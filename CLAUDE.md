@@ -16,6 +16,7 @@ python3 authoring/build-feed.py    # 重新產生 Atom 訂閱源 feed.xml（含�
 python3 authoring/build-static.py # 依 authoring/site.json 把頁首頁尾寫進每頁，並把文章卡片寫進 index.html／articles.html 的 <!--lists:start-->…<!--lists:end-->（給不執行 JS 的爬蟲；卡片結構須與 site.js 的 card() 相同；pre-commit 與 md2article 自動跑，check.py 驗證）
 python3 authoring/build-og.py     # 以本機 Chrome + macOS `sips` 產生社群分享圖 1200×630（缺圖或過期時 pre-commit 會自動跑；`images/og/.manifest.json` 記錄每張圖的輸入雜湊，改標題／標籤／日期／卡片設計都會自動重產）
 python3 authoring/md2article.py 原稿.md [--images 資料夾]  # Markdown＋frontmatter → 文章頁，並登錄 JSON、png/jpg 轉 webp、產分享圖、跑 check（新文章首選）；frontmatter 可加 updated／draft／adult，重跑同一份原稿即更新該篇
+python3 authoring/add-episode.py 網址 --title 標題 --summary 介紹  # Podcast 新集數：在 articles.json 登錄一筆外連卡片（分類 Podcast，不建站內頁），之後用 ship.sh 發布
 python3 authoring/mark-adult.py <slug>  # 把文章標成 18+（--undo 取消），見下方「成人文章」
 bash authoring/publish.sh 原稿.md [圖片資料夾]  # 發文一條龍：md2article → 本機預覽（按 Enter 確認）→ ship → 驗證線上 meta
 python3 authoring/verify-live.py <slug>  # 等線上頁面出現並檢查 canonical／og／分享圖
@@ -32,7 +33,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 **列表由 JSON 驅動。** `data/articles.json`（文章清單，首頁最新 3 篇與 `articles.html` 的標籤篩選都讀它；`draft: true` 會隱藏）與 `data/timeline.json`（`timeline.html`，依年份分組；選填 `url` 會把標題變成連結）都在 `site.js` 內用 `data-*` 屬性當掛載點渲染。文章頁本身是手寫的 HTML，上一篇／下一篇依 `<article data-slug>` 比對 JSON 產生。
 
-**文章頁是範本產物，不是自由排版。** 新文章用 `authoring/md2article.py` 從 Markdown 產生（套 `authoring/article-template.html`，所以改範本後舊文章不會自動更新）；也可手動複製範本，規範在 `authoring/DESIGN-SPEC.md`，給 AI 的提示詞在 `authoring/AI-PROMPT.md`。`check.py` 會強制：不得有 `style=`／`<style>`、`<script>` 恰好 2 個、恰好一個 `<h1>`、`<img>` 必須有 `alt`、不得殘留 `{{…}}`、`data-slug` 與檔名及 JSON 一致、每個 `articles/*.html` 都要登錄在 JSON。`articles.json` 每篇必填 `category`（主標籤／分類：`心得分享`／`技術教學`，定義在 `check.py` 的 `ARTICLE_CATEGORIES`，articles 頁篩選列與卡片只顯示它）；`tags` 是 1～3 個副標籤，只出現在文章頁（點了會到 `articles.html?tag=…` 列出同標籤的所有文章）與 meta，不放進篩選列。**新增文章選副標籤前，必須先讀 `data/articles.json` 現有的 tags，意思相同或相近的一律沿用既有用詞，不要另造新詞**（因為多數標籤只有一篇，沿用才會讓副標籤頁有東西可看），另有選填的 `updated`（頁面顯示「更新於」、ld+json `dateModified` 與 sitemap `lastmod` 用它）、`draft`（頁面 noindex，`check.py` 驗證）、`adult`。時間軸的 `category` 只能是固定六類（社會倡議／政策參與／社會服務／研習／研究／組織參與，定義在 `check.py` 的 `CATEGORIES`，改分類要同步改 `check.py` 與 `site.js` 篩選排序）。
+**文章頁是範本產物，不是自由排版。** 新文章用 `authoring/md2article.py` 從 Markdown 產生（套 `authoring/article-template.html`，所以改範本後舊文章不會自動更新）；也可手動複製範本，規範在 `authoring/DESIGN-SPEC.md`，給 AI 的提示詞在 `authoring/AI-PROMPT.md`。`check.py` 會強制：不得有 `style=`／`<style>`、`<script>` 恰好 2 個、恰好一個 `<h1>`、`<img>` 必須有 `alt`、不得殘留 `{{…}}`、`data-slug` 與檔名及 JSON 一致、每個 `articles/*.html` 都要登錄在 JSON。`articles.json` 每篇必填 `category`（主標籤／分類：`心得分享`／`技術教學`／`Podcast`，定義在 `check.py` 的 `ARTICLE_CATEGORIES`，articles 頁篩選列與卡片只顯示它）；`tags` 是 1～3 個副標籤，只出現在文章頁（點了會到 `articles.html?tag=…` 列出同標籤的所有文章）與 meta，不放進篩選列。**新增文章選副標籤前，必須先讀 `data/articles.json` 現有的 tags，意思相同或相近的一律沿用既有用詞，不要另造新詞**（因為多數標籤只有一篇，沿用才會讓副標籤頁有東西可看），另有選填的 `updated`（頁面顯示「更新於」、ld+json `dateModified` 與 sitemap `lastmod` 用它）、`draft`（頁面 noindex，`check.py` 驗證）、`adult`。時間軸的 `category` 只能是固定六類（社會倡議／政策參與／社會服務／研習／研究／組織參與，定義在 `check.py` 的 `CATEGORIES`，改分類要同步改 `check.py` 與 `site.js` 篩選排序）。
 
 **網域以 `CNAME`（`me.asdtw.org`）為唯一來源，但 HTML 裡有大量寫死的完整網址。** `build-sitemap.py` 與 `check.py` 都讀 `CNAME`；`robots.txt` 的 Sitemap 行、每頁的 `canonical`／`og:url`／`og:image`／`twitter:image`、文章範本與 JSON-LD 則是寫死的，換網域時要全站取代，`check.py` 會逐頁驗證它們與 `CNAME` 一致。
 
