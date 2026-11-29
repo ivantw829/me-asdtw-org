@@ -18,9 +18,9 @@ python3 authoring/build-og.py     # 以本機 Chrome + macOS `sips` 產生社群
 python3 authoring/md2article.py 原稿.md [--images 資料夾]  # Markdown＋frontmatter → 文章頁，並登錄 JSON、png/jpg 轉 webp、產分享圖、跑 check（新文章首選）；frontmatter 可加 updated／draft／adult，重跑同一份原稿即更新該篇
 python3 authoring/add-episode.py 網址 --title 標題 --summary 介紹  # Podcast 新集數：在 articles.json 登錄一筆外連卡片（分類 Podcast，不建站內頁），之後用 ship.sh 發布
 python3 authoring/mark-adult.py <slug>  # 把文章標成 18+（--undo 取消），見下方「成人文章」
-bash authoring/publish.sh 原稿.md [圖片資料夾]  # 發文一條龍：md2article → 本機預覽（按 Enter 確認）→ ship → 驗證線上 meta
+bash authoring/publish.sh 原稿.md [圖片資料夾]  # 發文一條龍：md2article → 本機預覽（按 Enter 確認）→ ship → 驗證線上 meta（需要互動；代理程式改用 md2article.py，預覽確認後再跑 ship.sh）
 python3 authoring/verify-live.py <slug>  # 等線上頁面出現並檢查 canonical／og／分享圖
-bash authoring/ship.sh "type(scope): 描述"  # 一鍵：分支→commit→push→PR→等 CI→auto squash merge→同步本機（環境變數 CO_AUTHOR、PR_BODY 可加共同作者與 PR 內文）
+bash authoring/ship.sh "type(scope): 描述"  # 一鍵：分支→commit→push→PR→等 CI→auto squash merge→同步本機（環境變數 CO_AUTHOR、PR_BODY 可加共同作者與 PR 內文）。注意：它會 git add -A，執行前先看 git status
 bash authoring/sync.sh             # 本機與 GitHub 對齊：prune、main 快轉、刪已合併的本機分支
 bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保護 main（已套用）
 ```
@@ -31,13 +31,13 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 **共用外框是建置產物。** 導覽項目（`nav`）、頁尾社群連結（`links`）、友站（`friends`）與頁尾聲明都在 `authoring/site.json`；`build-static.py` 把每個根目錄頁面與 `articles/*.html` 的 `<header data-site-header>…</header>`、`<footer data-site-footer>…</footer>` 整個元素重寫成一行靜態 HTML（依頁面位置用相對路徑，`404.html` 用 `/` 開頭，因為它會在任意深度的網址下顯示；`aria-current` 也在這時決定），不要手改這兩個元素。新頁面或範本只要放空的 `<header data-site-header></header>`、`<footer data-site-footer></footer>`，commit 時會被填入。`site.js` 只負責互動：深色模式按鈕（圖示由 CSS 依 `data-theme` 顯示）、把頁尾 `[data-year]` 換成今年；`email`、`giscus`、成年確認記憶天數（`ageGate`）仍在 `site.js` 最上方的 `SITE` 物件。`site.js` 用自己的 `<script src>` 位置推算站台根目錄 `BASE`，JS 產生的站內連結請沿用它；`404.html` 也載入 `site.js`，由 `data-404-suggest` 掛載點依網址猜文章。
 
-**列表由 JSON 驅動。** `data/articles.json`（文章清單，首頁最新 3 篇與 `articles.html` 的標籤篩選都讀它；`draft: true` 會隱藏）與 `data/timeline.json`（`timeline.html`，依年份分組；選填 `url` 會把標題變成連結）都在 `site.js` 內用 `data-*` 屬性當掛載點渲染。文章頁本身是手寫的 HTML，上一篇／下一篇依 `<article data-slug>` 比對 JSON 產生。
+**列表由 JSON 驅動。** `data/articles.json`（文章清單，首頁最新 3 篇與 `articles.html` 的分類篩選都讀它（副標籤只由 `?tag=` 進入）；`draft: true` 會隱藏）與 `data/timeline.json`（`timeline.html`，依年份分組；選填 `url` 會把標題變成連結）都在 `site.js` 內用 `data-*` 屬性當掛載點渲染。文章頁本身是手寫的 HTML，上一篇／下一篇依 `<article data-slug>` 比對 JSON 產生。有 `externalUrl` 的項目（Podcast 集數，另有 `externalSite` 顯示節目名）是外連卡片：不得有 `articles/<slug>.html`，也不進 sitemap、feed、分享圖與上一篇／下一篇。選填 `customOg: true` 表示分享圖自備，`build-og.py` 不會產生或覆蓋。
 
 **文章頁是範本產物，不是自由排版。** 新文章用 `authoring/md2article.py` 從 Markdown 產生（套 `authoring/article-template.html`，所以改範本後舊文章不會自動更新）；也可手動複製範本，規範在 `authoring/DESIGN-SPEC.md`，給 AI 的提示詞在 `authoring/AI-PROMPT.md`。`check.py` 會強制：不得有 `style=`／`<style>`、`<script>` 恰好 2 個、恰好一個 `<h1>`、`<img>` 必須有 `alt`、不得殘留 `{{…}}`、`data-slug` 與檔名及 JSON 一致、每個 `articles/*.html` 都要登錄在 JSON。`articles.json` 每篇必填 `category`（主標籤／分類：`心得分享`／`技術教學`／`Podcast`，定義在 `check.py` 的 `ARTICLE_CATEGORIES`，articles 頁篩選列與卡片只顯示它）；`tags` 是 1～3 個副標籤，只出現在文章頁（點了會到 `articles.html?tag=…` 列出同標籤的所有文章）與 meta，不放進篩選列。**新增文章選副標籤前，必須先讀 `data/articles.json` 現有的 tags，意思相同或相近的一律沿用既有用詞，不要另造新詞**（因為多數標籤只有一篇，沿用才會讓副標籤頁有東西可看），另有選填的 `updated`（頁面顯示「更新於」、ld+json `dateModified` 與 sitemap `lastmod` 用它）、`draft`（頁面 noindex，`check.py` 驗證）、`adult`。時間軸的 `category` 只能是固定六類（社會倡議／政策參與／社會服務／研習／研究／組織參與，定義在 `check.py` 的 `CATEGORIES`，改分類要同步改 `check.py` 與 `site.js` 篩選排序）。
 
 **網域以 `CNAME`（`me.asdtw.org`）為唯一來源，但 HTML 裡有大量寫死的完整網址。** `build-sitemap.py` 與 `check.py` 都讀 `CNAME`；`robots.txt` 的 Sitemap 行、每頁的 `canonical`／`og:url`／`og:image`／`twitter:image`、文章範本與 JSON-LD 則是寫死的，換網域時要全站取代，`check.py` 會逐頁驗證它們與 `CNAME` 一致。
 
-**新增一個站台頁面（非文章）要動 3 處，漏了 `check.py` 或 CI 會失敗：** ① 新頁面本身：空的 `<header data-site-header></header>`／`<footer data-site-footer></footer>` 掛載點，以及完整的 canonical／og／twitter meta（複製既有頁面，`og:image` 指向 `images/og/<頁面>.jpg`）；② `authoring/pages.json` 加一筆（`path`、`priority`、影響 lastmod 的檔案、分享圖設定）——`build-og.py`、`build-sitemap.py`、`check.py` 都讀它，`check.py` 也會抓出沒登錄的根目錄 HTML；③ 若要出現在導覽，加到 `authoring/site.json` 的 `nav`。
+**新增一個站台頁面（非文章）要動 3 處，漏了 `check.py` 或 CI 會失敗：** ① 新頁面本身：空的 `<header data-site-header></header>`／`<footer data-site-footer></footer>` 掛載點，以及完整的 canonical／og／twitter meta（複製既有頁面，`og:image` 指向 `images/og/<頁面>.jpg`），以及 `<head>` 裡 Atom 訂閱源的 `<link rel="alternate" …>`（逐字照抄，`check.py` 會比對）；② `authoring/pages.json` 加一筆（`path`、`priority`、影響 lastmod 的檔案、分享圖設定）——`build-og.py`、`build-sitemap.py`、`check.py` 都讀它，`check.py` 也會抓出沒登錄的根目錄 HTML；③ 若要出現在導覽，加到 `authoring/site.json` 的 `nav`。
 
 **樣式只有一個 `assets/css/style.css`。** 淺色/深色用 CSS 變數；深色變數有兩份（`[data-theme="dark"]` 與 `prefers-color-scheme: dark` 且非 `data-theme="light"`），改色票要兩處一起改。識別色（奶白、黃 `--accent`、青綠 `--teal`、墨黑 `--ink`）來自角色設定圖，條碼／鏤空字／× 等裝飾只用在首頁，文章內文不用。色票與元件規格的數值另外**手動複製**在 `authoring/DESIGN-SPEC.md`（文章用）與 `authoring/STYLE-PROMPT.md`（給 AI 的整站風格提示詞）裡，`check.py` 會驗證主要色票（淺色與深色）在這兩份的色票表裡與 `style.css` 一致，並檢查兩份深色變數互相一致；元件規格（字級、圓角等）仍需手動同步。
 
@@ -58,7 +58,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 ## 工作流程（完整版見 CONTRIBUTING.md）
 
 - `main` 受保護（已套用）：只能經 PR、CI（`check`、`pr-title`）通過後 squash merge；repo 只允許 squash、啟用 auto-merge、合併後自動刪分支。日常直接用 `authoring/ship.sh`。PR 標題即 `main` 上的 commit 訊息，必須是約定式 commit：`type(scope): 描述`，type 為 `feat fix content docs style refactor perf chore ci revert`。分支前綴對應 type（如 `content/…`）。
-- 本機 hooks 在 `.githooks/`，**每個 clone 要自己啟用**：`git config core.hooksPath .githooks`。pre-commit 會拒絕在 `main` 上提交、自動重建並 stage `sitemap.xml`、補缺少或過期的分享圖（需 Chrome，沒有需要時不會啟動）、再執行 `check.py`；pre-push 拒絕推 `main`（緊急用 `ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1`）。
+- 本機 hooks 在 `.githooks/`，**每個 clone 要自己啟用**：`git config core.hooksPath .githooks`。commit-msg 檢查約定式 commit 格式（描述限 72 字）；pre-commit 會拒絕在 `main` 上提交、自動重建並 stage `sitemap.xml`、補缺少或過期的分享圖（需 Chrome，沒有需要時不會啟動）、再執行 `check.py`；pre-push 拒絕推 `main`（緊急用 `ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1`）。
 - 提交信箱使用 GitHub noreply 位址（repo local config）。推送會動到 `.github/workflows/` 時，`gh` 的 token 需要 `workflow` scope。
 - Dependabot 每月只對 GitHub Actions 開 PR，標題前綴固定為 `ci(deps):` 才能通過 `pr-title` 檢查；CI 在 PR 上用新版本實際執行，所以通過即可直接合併。
 - 多個工作區／分支並行時，產物檔案（各頁 `?v=` 版本碼、`sitemap.xml`、`feed.xml`、`images/og/.manifest.json`）會互相衝突。`ship.sh` 推送前與等待 CI 期間（分支落後 `main`）會呼叫 `authoring/merge-main.py`：把 `origin/main` 併入並自動解決這類衝突、重建產物；只有真正的內容衝突（例如兩邊都改 `data/articles.json` 同一處）才中止並列出檔案，需手動處理。手動開 PR 時可自己跑 `python3 authoring/merge-main.py`。
@@ -70,4 +70,4 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 - 站長發言的聲明「個人發言僅代表個人立場，與所屬團體無關」固定顯示在頁尾，不要移除。
 - 排版：全形標點，中文與英數之間加半形空格，引號用「」。
 
-- 錯誤狀態：GitHub Pages 只能自訂 `404.html`。資料載入失敗一律走 `site.js` 的 `renderError`（附重試，`file://` 才顯示預覽提示）；靠 JS 渲染的頁面（index／articles／timeline／404）必須有 `<noscript>` 後備，`check.py` 會驗證。
+- 錯誤狀態：GitHub Pages 只能自訂 `404.html`。資料載入失敗一律走 `site.js` 的 `renderError`（附重試，`file://` 才顯示預覽提示）；index／articles 的無 JS 後備是 `build-static.py` 寫入的靜態文章卡片（`check.py` 以 `--check` 驗證是否最新）；timeline／404 靠 `<noscript>`，沒有自動檢查，改版時勿移除。
