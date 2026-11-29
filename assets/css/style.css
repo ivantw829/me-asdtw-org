@@ -244,6 +244,8 @@ button.tag[aria-pressed="true"] { background: var(--accent); color: var(--on-acc
 .article-cover figcaption { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 8px; }
 
 .prose { font-size: 1.06rem; line-height: 1.95; }
+.article a, .prose p, .prose li { overflow-wrap: anywhere; }  /* 裸網址、連續指令要能換行，否則手機版整頁被撐寬 */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .prose > p:first-of-type { font-size: 1.12rem; }
 .prose h2 { font-size: 1.55rem; margin: 2.4em 0 .7em; padding-left: 14px; border-left: 5px solid var(--accent); }
 .prose h3 { font-size: 1.25rem; margin: 2em 0 .6em; }

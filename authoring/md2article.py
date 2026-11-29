@@ -16,7 +16,7 @@
   title: 文章標題
   slug: my-article            # 小寫英文、數字、連字號
   date: 2026-11-11
-  category: 心得分享          # 分類，只能是 心得分享／技術教學（定義在 check.py 的 ARTICLE_CATEGORIES）；articles 頁依此篩選
+  category: 心得分享          # 分類，只能是 心得分享／技術教學／Podcast（定義在 check.py 的 ARTICLE_CATEGORIES）；articles 頁依此篩選
   tags: 標籤1, 標籤2          # 1～3 個副標籤。先看 data/articles.json 已有哪些，意思相近就沿用，不要另造新詞
   summary: 80～120 字摘要，會同時用在 description／og:description／articles.json
   lead: 一句話摘要（30～60 字），顯示在標題下
@@ -46,7 +46,7 @@ import subprocess
 import sys
 import urllib.parse
 
-ARTICLE_CATEGORIES = {"心得分享", "技術教學"}  # 與 check.py 同步
+ARTICLE_CATEGORIES = {"心得分享", "技術教學", "Podcast"}  # 與 check.py 同步
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "authoring" / "article-template.html"
