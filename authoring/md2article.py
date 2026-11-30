@@ -31,6 +31,7 @@
     ![圖說](檔名.png)         # 圖說同時當 alt；png／jpg／webp 都可，輸出一律 .webp；cover 開頭的檔名（cover.png 等）當作封面
     [[提示框：標題]] 下一段文字（到空行為止）
     [[金句：一句話]]
+    [[表格標題：…]]           # 放在表格前一行，成為表格的 <caption>（建議每張表都給）
     [[目錄]]                  # 在第一個大標前產生目錄
     `code`、**粗體**、[文字](網址)、裸網址（自動變連結）
     最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊
@@ -214,6 +215,7 @@ def convert(body: str, slug: str, dims=None):
     """回傳 (內文 HTML, 封面圖說, 參考資料清單, 圖片檔名集合)"""
     lines = body.strip("\n").split("\n")
     out, h2s, images = [], [], set()
+    caption = None
     cover = None
     sources = None
     want_toc = False
@@ -268,6 +270,11 @@ def convert(body: str, slug: str, dims=None):
             out.append(f'<div class="callout">\n  <p class="callout-title">{inline(m.group(1))}</p>\n'
                        + "\n".join(f"  <p>{inline(p)}</p>" for p in ps) + "\n</div>")
             continue
+        m = re.match(r"\[\[表格標題：(.*?)\]\]$", s)
+        if m:
+            caption = m.group(1)
+            i += 1
+            continue
         m = re.match(r"\[\[金句：(.*?)\]\]$", s)
         if m:
             out.append(f'<p class="pullquote">{inline(m.group(1))}</p>')
@@ -321,7 +328,9 @@ def convert(body: str, slug: str, dims=None):
                 i += 1
             cells = lambda r: [c.strip() for c in r.strip("|").split("|")]
             head, rest = cells(rows[0]), [cells(r) for r in rows[2:]]
-            out.append("<table>\n  <thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head)
+            cap = f"\n  <caption>{inline(caption)}</caption>" if caption else ""
+            caption = None
+            out.append(f"<table>{cap}\n  <thead><tr>" + "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
                        + "</tr></thead>\n  <tbody>\n"
                        + "\n".join("    <tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rest)
                        + "\n  </tbody>\n</table>")
@@ -365,7 +374,9 @@ def build(fm, body, slug, dims=None):
     main = re.sub(r"@@PRE(\d+)@@", lambda m: pres[int(m.group(1))], main)
     t = t[:a] + '<div class="prose">\n\n' + main + "\n\n      </div>\n" + t[b:]
     if sources:
-        lis = "\n".join(f"          <li>{inline(x)}</li>" for x in sources)
+        # 沒有任何中日韓文字的條目視為英文，標上語言讓螢幕閱讀器用英文發音
+        lang = lambda x: "" if re.search(r"[\u3000-\u9fff]", x) else ' lang="en"'
+        lis = "\n".join(f"          <li{lang(x)}>{inline(x)}</li>" for x in sources)
         t = re.sub(r'(<aside class="article-sources"[^>]*>\s*<h2 id="sources-title">參考資料</h2>\s*<ol>).*?(</ol>)',
                    lambda m: m.group(1) + "\n" + lis + "\n        " + m.group(2), t, flags=re.S)
     else:

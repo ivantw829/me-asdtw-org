@@ -9,6 +9,8 @@
    卡片結構必須與 assets/js/site.js 的 card() 完全相同：JS 載入後會用同樣的標記重畫，畫面不會跳動。
    排序與過濾同 site.js：排除 draft、依 date 新到舊。成人文章只放通用說明，不放摘要。
 
+3. 上一篇／下一篇：articles/*.html 的 data-article-nav 元素（僅限本站全文文章）。
+
 本機 pre-commit 與 md2article.py 會自動執行；會印出被改寫的檔案（供 pre-commit stage）。
 用法：python3 authoring/build-static.py [--check]   （--check 只檢查是否最新，過期回傳 1）
 """
@@ -24,6 +26,7 @@ TARGETS = [("index.html", "data-latest-articles", 3), ("articles.html", "data-ar
 EMPTY = '<p class="empty">還沒有文章，敬請期待。</p>'
 HEADER_RE = re.compile(r"<header\b[^>]*\bdata-site-header\b[^>]*>.*?</header>", re.S)
 FOOTER_RE = re.compile(r"<footer\b[^>]*\bdata-site-footer\b[^>]*>.*?</footer>", re.S)
+NAV_RE = re.compile(r"<(nav|div)\b[^>]*\bdata-article-nav\b[^>]*>.*?</\1>", re.S)
 
 
 def esc(s: str) -> str:  # 同 site.js 的 esc()
@@ -80,6 +83,22 @@ def apply_shell(rel: str, text: str, head: str, foot: str) -> str:
     return text
 
 
+# ---------- 上一篇／下一篇 ----------
+
+def article_nav(slug: str, local: list) -> str:
+    """local：本站全文文章（新到舊）。沒有可連的文章時用空的 <div>：空的 <nav> 過不了無障礙檢測。"""
+    i = next((n for n, a in enumerate(local) if a["slug"] == slug), None)
+    links = ""
+    if i is not None:
+        for cls, label, j in (("prev", "← 上一篇", i + 1), ("next", "下一篇 →", i - 1)):
+            if 0 <= j < len(local):
+                links += (f'<a class="{cls}" href="../articles/{esc(local[j]["slug"])}.html">'
+                          f'<small>{label}</small>{esc(local[j]["title"])}</a>')
+    if not links:
+        return "<div data-article-nav></div>"
+    return f'<nav class="article-nav" data-article-nav aria-label="上一篇與下一篇">{links}</nav>'
+
+
 # ---------- 文章卡片 ----------
 
 def fmt_date(iso: str) -> str:
@@ -124,11 +143,18 @@ def main() -> None:
     year = max((a.get("updated") or a["date"] for a in data), default="2026")[:4]
     lists = {rel: "".join(card(a) for a in articles[:limit]) or EMPTY for rel, _, limit in TARGETS}
 
+    local = [a for a in articles if not a.get("externalUrl")]
+
     stale = []
     for rel, base, current in shell_pages():
         p = ROOT / rel
         old = p.read_text(encoding="utf-8")
         new = apply_shell(rel, old, header(site, base, current), footer(site, base, year))
+        if rel.startswith("articles/"):
+            block = article_nav(p.stem, local)
+            new, n = NAV_RE.subn(lambda m: block, new, count=1)
+            if not n:
+                sys.exit(f"{rel}：找不到 data-article-nav 掛載點")
         for target, attr, _ in TARGETS:
             if rel == target:
                 new = apply_list(new, attr, lists[rel])
