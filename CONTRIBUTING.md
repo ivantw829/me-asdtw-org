@@ -98,7 +98,7 @@ bash authoring/publish.sh 原稿.md 圖片資料夾
 
 ## 5. CI 檢查了什麼
 
-`authoring/check.py` 會驗證：JSON 格式與必填欄位、slug／日期格式、文章檔與登錄一致、文章不得有範本占位符或 `style`、`<img>` 必須有 `alt`、站內連結與圖片都存在、sitemap 含所有已發布頁面、robots 與 CNAME 網域一致、草稿頁 noindex、`updated` 與頁面／ld+json 一致、IndexNow 金鑰檔存在。另外 `pr-title` 檢查 PR 標題格式。
+`authoring/check.py` 會驗證：JSON 格式與必填欄位、slug／日期格式、文章檔與登錄一致、文章不得有範本占位符或 `style`、`<img>` 必須有 `alt`、站內連結與圖片都存在、sitemap 含所有已發布頁面、robots 與 CNAME 網域一致、草稿頁 noindex、`updated` 與頁面／ld+json 一致、IndexNow 金鑰檔存在、每頁有「跳到主要內容」連結、`<th>` 有 `scope`。另外 `pr-title` 檢查 PR 標題格式。
 
 ## 6. 版本與還原
 

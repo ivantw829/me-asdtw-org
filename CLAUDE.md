@@ -9,11 +9,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-python3 -m http.server 8000        # 本機預覽；不能直接開 file://，因為頁面用 fetch 讀 data/*.json
+python3 -m http.server 8000        # 本機預覽（.claude/launch.json 已有名為 site 的同一設定）；不能直接開 file://，因為頁面用 fetch 讀 data/*.json
 python3 authoring/check.py         # 唯一的「測試」：資料、文章規範、站內連結、sitemap。CI 與 pre-commit 都會跑
 python3 authoring/build-sitemap.py # 重新產生 sitemap.xml（pre-commit 會自動跑並 stage，通常不用手動）
 python3 authoring/build-feed.py    # 重新產生 Atom 訂閱源 feed.xml（含全文：取自文章頁 .prose 與延伸閱讀，站內網址改為完整網址；排除草稿與 18+；pre-commit 自動跑並 stage，check.py 以 --check 驗證是否最新）
-python3 authoring/build-static.py # 依 authoring/site.json 把頁首頁尾寫進每頁，並把文章卡片寫進 index.html／articles.html 的 <!--lists:start-->…<!--lists:end-->（給不執行 JS 的爬蟲；卡片結構須與 site.js 的 card() 相同；pre-commit 與 md2article 自動跑，check.py 驗證）
+python3 authoring/build-static.py # 依 authoring/site.json 把頁首頁尾寫進每頁，並把文章卡片寫進 index.html／articles.html 的 <!--lists:start-->…<!--lists:end-->，並寫入文章頁的上一篇／下一篇（給不執行 JS 的爬蟲與檢測工具；卡片結構須與 site.js 的 card() 相同；pre-commit 與 md2article 自動跑，check.py 驗證）
 python3 authoring/build-og.py     # 以本機 Chrome + macOS `sips` 產生社群分享圖 1200×630（缺圖或過期時 pre-commit 會自動跑；`images/og/.manifest.json` 記錄每張圖的輸入雜湊，改標題／標籤／日期／卡片設計都會自動重產）
 python3 authoring/md2article.py 原稿.md [--images 資料夾]  # Markdown＋frontmatter → 文章頁，並登錄 JSON、png/jpg 轉 webp、產分享圖、跑 check（新文章首選）；frontmatter 可加 updated／draft／adult，重跑同一份原稿即更新該篇
 python3 authoring/add-episode.py 網址 --title 標題 --summary 介紹  # Podcast 新集數：在 articles.json 登錄一筆外連卡片（分類 Podcast，不建站內頁），之後用 ship.sh 發布
@@ -33,7 +33,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 **列表由 JSON 驅動。** `data/articles.json`（文章清單，首頁最新 3 篇與 `articles.html` 的分類篩選都讀它（副標籤只由 `?tag=` 進入）；`draft: true` 會隱藏）與 `data/timeline.json`（`timeline.html`，依年份分組；選填 `url` 會把標題變成連結）都在 `site.js` 內用 `data-*` 屬性當掛載點渲染。文章頁本身是手寫的 HTML，上一篇／下一篇由 `build-static.py` 依檔名比對 JSON 寫進 `data-article-nav` 元素（不靠 JS；沒有可連的文章時是空的 `<div>`，不要改回空的 `<nav>`，Freego 會判不通過）。有 `externalUrl` 的項目（Podcast 集數，另有 `externalSite` 顯示節目名）是外連卡片：不得有 `articles/<slug>.html`，也不進 sitemap、feed、分享圖與上一篇／下一篇。選填 `customOg: true` 表示分享圖自備，`build-og.py` 不會產生或覆蓋。
 
-**文章頁是範本產物，不是自由排版。** 新文章用 `authoring/md2article.py` 從 Markdown 產生（套 `authoring/article-template.html`，所以改範本後舊文章不會自動更新）；也可手動複製範本，規範在 `authoring/DESIGN-SPEC.md`，給 AI 的提示詞在 `authoring/AI-PROMPT.md`。`check.py` 會強制：不得有 `style=`／`<style>`、`<script>` 恰好 2 個、恰好一個 `<h1>`、`<img>` 必須有 `alt`、不得殘留 `{{…}}`、`data-slug` 與檔名及 JSON 一致、每個 `articles/*.html` 都要登錄在 JSON。`articles.json` 每篇必填 `category`（主標籤／分類：`心得分享`／`技術教學`／`Podcast`，定義在 `check.py` 的 `ARTICLE_CATEGORIES`，articles 頁篩選列與卡片只顯示它）；`tags` 是 1～3 個副標籤，只出現在文章頁（點了會到 `articles.html?tag=…` 列出同標籤的所有文章）與 meta，不放進篩選列。**新增文章選副標籤前，必須先讀 `data/articles.json` 現有的 tags，意思相同或相近的一律沿用既有用詞，不要另造新詞**（因為多數標籤只有一篇，沿用才會讓副標籤頁有東西可看），另有選填的 `updated`（頁面顯示「更新於」、ld+json `dateModified` 與 sitemap `lastmod` 用它）、`draft`（頁面 noindex，`check.py` 驗證）、`adult`。時間軸的 `category` 只能是固定六類（社會倡議／政策參與／社會服務／研習／研究／組織參與，定義在 `check.py` 的 `CATEGORIES`，改分類要同步改 `check.py` 與 `site.js` 篩選排序）。
+**文章頁是範本產物，不是自由排版。** 新文章用 `authoring/md2article.py` 從 Markdown 產生（套 `authoring/article-template.html`，所以改範本後舊文章不會自動更新）；也可手動複製範本，規範在 `authoring/DESIGN-SPEC.md`，給 AI 的提示詞在 `authoring/AI-PROMPT.md`。`check.py` 會強制：不得有 `style=`／`<style>`、`<script>` 恰好 2 個、恰好一個 `<h1>`、`<img>` 必須有 `alt`、不得殘留 `{{…}}`、`data-slug` 與檔名及 JSON 一致、每個 `articles/*.html` 都要登錄在 JSON。`articles.json` 每篇必填 `category`（主標籤／分類：`心得分享`／`技術教學`／`Podcast`，`ARTICLE_CATEGORIES` 在 `check.py` 與 `md2article.py` 各定義一份，改分類要兩邊同步；articles 頁篩選列與卡片只顯示它）；`tags` 是 1～3 個副標籤，只出現在文章頁（點了會到 `articles.html?tag=…` 列出同標籤的所有文章）與 meta，不放進篩選列。**新增文章選副標籤前，必須先讀 `data/articles.json` 現有的 tags，意思相同或相近的一律沿用既有用詞，不要另造新詞**（因為多數標籤只有一篇，沿用才會讓副標籤頁有東西可看），另有選填的 `updated`（頁面顯示「更新於」、ld+json `dateModified` 與 sitemap `lastmod` 用它）、`draft`（頁面 noindex，`check.py` 驗證）、`adult`。時間軸的 `category` 只能是固定六類（社會倡議／政策參與／社會服務／研習／研究／組織參與，定義在 `check.py` 的 `CATEGORIES`，改分類要同步改 `check.py` 與 `site.js` 篩選排序）。
 
 **網域以 `CNAME`（`me.asdtw.org`）為唯一來源，但 HTML 裡有大量寫死的完整網址。** `build-sitemap.py` 與 `check.py` 都讀 `CNAME`；`robots.txt` 的 Sitemap 行、每頁的 `canonical`／`og:url`／`og:image`／`twitter:image`、文章範本與 JSON-LD 則是寫死的，換網域時要全站取代，`check.py` 會逐頁驗證它們與 `CNAME` 一致。
 
@@ -45,11 +45,20 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 **成人文章（18+）閘門。** `data/articles.json` 的 `adult: true` ⇄ 文章 `<article data-age-gate>` ⇄ CSS 預設隱藏（fail-closed，`.age-ok` 才顯示）⇄ `site.js` 的 `<dialog>` 彈窗，四者必須一致；一律用 `python3 authoring/mark-adult.py <slug>`（`--undo` 取消）套用，`check.py` 驗證（noindex、rating/RTA、通用分享圖 `images/og/adult.jpg`、不在 sitemap）。這只是自我聲明，不是年齡驗證，不要宣稱它具法律效力。瀏覽器在沒有使用者互動前會讓 Esc 關閉 `<dialog>`，所以 `close` 事件會重新打開它，勿移除。
 
-**切頁不再需要阻塞渲染。** 以前頁首由 JS 注入，每頁要用 `<link rel="expect" href="#page-end" blocking="render">` 等 `site.js` 跑完才渲染，否則切頁時頁首會閃空白；現在頁首頁尾是靜態 HTML，這個補丁與 `#page-end` 已移除（2026-11-14），不要加回去。深淺色不閃爍靠的是 `<head>` 裡那段讀 `localStorage` 的內嵌 script，勿移除。
+**深淺色不閃爍**靠的是 `<head>` 裡那段讀 `localStorage` 的內嵌 script，勿移除。頁首頁尾是靜態 HTML，不要加回 `<link rel="expect" … blocking="render">`。
 
 **快取版本碼。** GitHub Pages 的 CSS/JS 快取 10 分鐘，所以每頁引用 `style.css`、`site.js` 時都帶內容雜湊 `?v=xxxxxxxx`（`authoring/build-assets.py` 產生，pre-commit 與 `md2article.py` 自動執行並 stage；`check.py` 驗證每頁都是最新版本碼）。改了 CSS 或 JS 後，全部 HTML 會各有一行版本碼 diff，屬預期；新頁面請照既有頁面寫引用即可，版本碼會被自動補上。與別人同時改到 HTML 的 PR 容易衝突，重新套用即可。
 
-**字型決定（2026-11-12）：維持 Google Fonts，不自架。** `<head>` 已有 `preconnect` 與 `display=swap`。量測（內建瀏覽器、線上站，Resource Timing）：首頁 `fonts.googleapis.com` 的 CSS 約 169KB（5 個字重 × 數十個 unicode-range 切片宣告；渲染阻塞），整頁 6 個請求約 265KB，CLS 0，DOMContentLoaded 約 2.0s、load 約 2.7s（此環境網路偏慢，僅供相對參考）；文章頁 CLS 0，字型 CSS 走快取，DOMContentLoaded 約 0.5s。結論：再訪者幾乎無成本，首訪才有那份 CSS；中文字型完整自架要 20MB 以上，子集化要 fonttools 且每次發文可能要重跑，目前不划算。若日後要減量：先檢查字重 500 是否值得保留（`style.css` 只有 5 處用到），再考慮子集化。
+**字型維持 Google Fonts，不自架**（2026-11-12 量測後決定）：中文字型完整自架要 20MB 以上，子集化要 fonttools 且每次發文可能要重跑。要減量時，先檢查字重 500 是否值得保留（`style.css` 只有 5 處用到），再考慮子集化。
+
+**無障礙（目標 WCAG 2.1 AA；台灣的檢測工具 Freego 以停用 JavaScript 的方式掃描線上站）。**
+
+- `check.py` 強制每頁有 `<a class="skip" href="#main">`、每個 `<th>` 有 `scope`。
+- 靜態 HTML 不能有空的 `<nav>`（Freego `HM1240102C`）。
+- `:focus-visible` 用 `--accent-ink`，不要改回黃色（`--accent` 在淺色底只有約 1.55:1）。
+- JS 重畫的篩選結果用 `site.js` 的 `announce()` 報讀；會移除目前焦點按鈕的操作，要把焦點移回「全部」。
+- 文章表格由 `site.js` 包進 `.table-wrap` 捲動（沒有 JS 時退回 CSS 的 `display: block`），實際溢出的表格與 `pre` 才加 `tabindex`。表格標題在 Markdown 用 `[[表格標題：…]]`。
+- 流程圖、架構圖的 `alt` 要寫出完整步驟與關係，不能只寫圖名。
 
 **搜尋引擎擁有權驗證：** `index.html` 的 `<meta name="msvalidate.01" …>` 是 Bing Webmaster Tools 的網站驗證，必須永久保留，改版或改首頁 `<head>` 時不可移除。
 
