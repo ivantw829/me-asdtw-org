@@ -142,6 +142,15 @@ for page in sorted(pages):
         if not target.resolve().exists():
             err(f"{rel}：找不到連結目標「{ref}」")
 
+# ---------- 3.4 無障礙基本要求 ----------
+for page in sorted(pages):
+    rel = page.relative_to(ROOT).as_posix()
+    text = page.read_text(encoding="utf-8")
+    if 'class="skip" href="#main"' not in text:
+        err(f"{rel}：缺少「跳到主要內容」連結（<a class=\"skip\" href=\"#main\">）")
+    if re.search(r"<th(?![a-z])(?![^>]*\sscope=)[^>]*>", text):
+        err(f"{rel}：<th> 缺少 scope（col 或 row）")
+
 # ---------- 3.5 CSS／JS 版本碼（快取） ----------
 import hashlib
 for rel, pat in (("assets/css/style.css", r'href="[^"?#]*assets/css/style\.css(\?v=[0-9a-f]{8})?"'),

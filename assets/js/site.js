@@ -59,6 +59,37 @@ const SITE = {
     el.querySelector("[data-retry]").addEventListener("click", () => { el.innerHTML = ""; retry(); });
   };
 
+  /* ---------- 無障礙輔助 ---------- */
+  // 篩選結果用常駐的 live region 報讀（要先在頁面上，之後改文字才會被讀出）
+  let status;
+  if (document.querySelector("[data-article-list], [data-timeline]")) {
+    status = document.createElement("p");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
+    document.body.appendChild(status);
+  }
+  const announce = (msg) => { if (status) status.textContent = msg; };
+
+  // 文章裡太寬的表格與程式碼要能用鍵盤捲動；表格外包一層，保留原本的表格語意
+  if ("ResizeObserver" in window) {
+    const watch = (box, label) => {
+      const ro = new ResizeObserver(() => {
+        const on = box.scrollWidth > box.clientWidth + 1;
+        [["tabindex", "0"], ["role", "region"], ["aria-label", label]].forEach(([k, v]) => (on ? box.setAttribute(k, v) : box.removeAttribute(k)));
+      });
+      ro.observe(box);
+      if (box.firstElementChild) ro.observe(box.firstElementChild);
+    };
+    document.querySelectorAll(".prose table").forEach((t, i) => {
+      const box = document.createElement("div");
+      box.className = "table-wrap";
+      t.before(box);
+      box.appendChild(t);
+      watch(box, t.caption ? `表格：${t.caption.textContent.trim()}` : `表格 ${i + 1}`);
+    });
+    document.querySelectorAll(".prose pre").forEach((el, i) => watch(el, `程式碼 ${i + 1}`));
+  }
+
   const card = (a) => `<article class="card">
     ${a.cover && !a.adult ? `<img class="card-cover" src="${BASE}${esc(a.cover)}" alt="" loading="lazy">` : ""}
     <div class="meta">${fmtDate(a.date)}${a.readingTime ? ` · 約 ${a.readingTime} 分鐘` : ""}${a.externalSite ? ` · ${esc(a.externalSite)}` : ""}</div>
@@ -83,41 +114,27 @@ const SITE = {
     const qs = new URLSearchParams(location.search);
     let active = qs.get("category") || "";
     let activeTag = qs.get("tag") || "";  // 副標籤：從文章頁點進來才會有，不放在篩選列
+    const focusAll = () => { const b = filterEl && filterEl.querySelector("button"); if (b) b.focus(); };
     const run = () => loadArticles().then((list) => {
-      const render = () => {
+      const render = (byUser) => {
         const shown = list.filter((a) => (!active || a.category === active) && (!activeTag || (a.tags || []).includes(activeTag)));
         listEl.innerHTML = shown.length ? shown.map(card).join("") : '<div class="empty"><p>目前沒有符合的文章。</p><button type="button" class="btn" data-clear>清除篩選</button></div>';
         const clear = listEl.querySelector("[data-clear]");
-        if (clear) clear.addEventListener("click", () => { active = ""; activeTag = ""; render(); });
+        if (clear) clear.addEventListener("click", () => { active = ""; activeTag = ""; render(true); focusAll(); });
         filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(!b.dataset.tagchip && (b.dataset.cat || "") === active && !activeTag)));
         const old = filterEl && filterEl.querySelector("[data-tagchip]");
         if (old) old.remove();
-        if (filterEl && activeTag) filterEl.insertAdjacentHTML("beforeend", `<button type="button" class="tag" data-tagchip="1" aria-pressed="true">標籤：${esc(activeTag)} ✕</button>`);
+        if (filterEl && activeTag) filterEl.insertAdjacentHTML("beforeend", `<button type="button" class="tag" data-tagchip="1" aria-pressed="true">標籤：${esc(activeTag)} <span aria-hidden="true">✕</span></button>`);
+        if (byUser) announce(shown.length ? `共 ${shown.length} 篇文章` : "目前沒有符合的文章");
       };
       if (filterEl) {
         const cats = [...new Set(list.map((a) => a.category).filter(Boolean))];
         filterEl.innerHTML = [""].concat(cats).map((t) => `<button type="button" class="tag" data-cat="${esc(t)}">${t ? esc(t) : "全部"}</button>`).join("");
-        if (!filterEl.dataset.bound) { filterEl.dataset.bound = "1"; filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat || ""; activeTag = ""; render(); }); }
+        if (!filterEl.dataset.bound) { filterEl.dataset.bound = "1"; filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat || ""; activeTag = ""; render(true); if (b.dataset.tagchip) focusAll(); }); }
       }
       render();
     }).catch(() => { cache = null; renderError(listEl, "文章清單", run); });
     run();
-  }
-
-  // 文章頁：上一篇／下一篇（僅限本站全文文章）
-  const nav = document.querySelector("[data-article-nav]");
-  const art = document.querySelector("article[data-slug]");
-  if (nav && art) {
-    nav.className = "article-nav";
-    loadArticles().then((list) => {
-      const local = list.filter((a) => !a.externalUrl);
-      const i = local.findIndex((a) => a.slug === art.dataset.slug);
-      if (i < 0) return;
-      const newer = local[i - 1], older = local[i + 1];
-      nav.innerHTML =
-        (older ? `<a class="prev" href="${BASE}articles/${esc(older.slug)}.html"><small>← 上一篇</small>${esc(older.title)}</a>` : "") +
-        (newer ? `<a class="next" href="${BASE}articles/${esc(newer.slug)}.html"><small>下一篇 →</small>${esc(newer.title)}</a>` : "");
-    }).catch(() => {});
   }
 
   // 文章頁：giscus 留言（成人文章需通過成年確認後才載入）
@@ -194,7 +211,7 @@ const SITE = {
     let active = "";
     const runTl = () => fetch(BASE + "data/timeline.json").then((r) => r.json()).then((list) => {
       list.sort((a, b) => (a.date < b.date ? 1 : -1));
-      const render = () => {
+      const render = (byUser) => {
         const shown = active ? list.filter((i) => i.category === active) : list;
         const years = [...new Set(shown.map((i) => i.date.slice(0, 4)))];
         tlEl.innerHTML = years.map((y) => `<h2 class="tl-year">${y}</h2><ol class="tl-list">` +
@@ -204,12 +221,13 @@ const SITE = {
             ${i.role ? `<div class="tl-role">${esc(i.role)}</div>` : ""}
           </li>`).join("") + "</ol>").join("") || '<p class="empty">沒有符合的項目。</p>';
         filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
+        if (byUser) announce(shown.length ? `共 ${shown.length} 筆經歷` : "沒有符合的項目");
       };
       if (filterEl) {
         const order = ["社會倡議", "政策參與", "社會服務", "研習", "研究", "組織參與"];
         const cats = [...new Set(list.map((i) => i.category))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
         filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(c) : "全部"}</button>`).join("");
-        filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(); });
+        filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
       }
       render();
     }).catch(() => renderError(tlEl, "時間軸", runTl));

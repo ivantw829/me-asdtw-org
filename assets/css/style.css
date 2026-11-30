@@ -82,7 +82,7 @@ body {
 img, svg, video { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent-ink); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
 h1, h2, h3, h4 { font-family: var(--font-serif); line-height: 1.35; margin: 0; font-weight: 700; }
 p { margin: 0 0 1em; }
 .wrap { width: min(100% - 32px, var(--maxw)); margin-inline: auto; }
@@ -139,7 +139,7 @@ main { min-height: 60vh; }
 }
 a.tag:hover, button.tag:hover { border-color: var(--accent); }
 button.tag { cursor: pointer; font-family: inherit; }
-button.tag[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+button.tag[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent-ink); font-weight: 700; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- Hero（角色識別） ---------- */
@@ -272,6 +272,10 @@ button.tag[aria-pressed="true"] { background: var(--accent); color: var(--on-acc
 .prose table { width: 100%; border-collapse: collapse; margin: 1.6em 0; font-size: .95rem; display: block; overflow-x: auto; }
 .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; white-space: nowrap; }
 .prose th { font-family: var(--font-serif); background: var(--surface-2); }
+.prose caption { text-align: left; font-size: .95rem; padding-bottom: 8px; }
+/* site.js 把表格包進 .table-wrap 來捲動，表格本身維持 display: table；沒有 JS 時沿用上面的 display: block */
+.prose .table-wrap { overflow-x: auto; margin: 1.6em 0; }
+.prose .table-wrap table { display: table; overflow: visible; margin: 0; }
 .callout {
   margin: 1.8em 0; padding: 16px 20px; border-radius: 12px; background: var(--accent-soft);
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);

@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=a408f747">
+  <link rel="stylesheet" href="../assets/css/style.css?v=11588245">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
@@ -128,7 +128,8 @@
         <h2 id="s2">2. 開始之前：你需要準備什麼</h2>
 
         <table>
-          <thead><tr><th>項目</th><th>說明</th></tr></thead>
+          <caption class="sr-only">開始之前的準備</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">說明</th></tr></thead>
           <tbody>
             <tr><td>瀏覽器</td><td><strong>Google Chrome</strong>（版本 116 以上）。Edge、Brave、Arc 等理論上也能用，但沒有測試過</td></tr>
             <tr><td>claude.ai 帳號</td><td>在 Chrome 裡登入 <a href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></td></tr>
@@ -263,7 +264,8 @@
         </ul>
 
         <table>
-          <thead><tr><th>上限</th><th>數值</th></tr></thead>
+          <caption class="sr-only">附件上限</caption>
+          <thead><tr><th scope="col">上限</th><th scope="col">數值</th></tr></thead>
           <tbody>
             <tr><td>單一檔案</td><td>30MB</td></tr>
             <tr><td>每則訊息</td><td>20 個檔案</td></tr>
@@ -291,7 +293,8 @@
         </ol>
 
         <table>
-          <thead><tr><th>按鈕</th><th>會發生什麼事</th></tr></thead>
+          <caption class="sr-only">確認列的按鈕</caption>
+          <thead><tr><th scope="col">按鈕</th><th scope="col">會發生什麼事</th></tr></thead>
           <tbody>
             <tr><td><strong>送出</strong></td><td>幫你按下送出，確認訊息真的出現在對話裡之後，才從佇列移除</td></tr>
             <tr><td><strong>取消</strong></td><td>從佇列移除這則訊息，文字留在輸入框讓你自己處理</td></tr>
@@ -330,7 +333,8 @@
         <h3>送出</h3>
 
         <table>
-          <thead><tr><th>設定</th><th>預設</th><th>說明</th></tr></thead>
+          <caption class="sr-only">送出設定</caption>
+          <thead><tr><th scope="col">設定</th><th scope="col">預設</th><th scope="col">說明</th></tr></thead>
           <tbody>
             <tr><td>重置後自動送出（不需確認）</td><td>關閉</td><td>額度重置後自動開啟原對話、填入文字，倒數 3 秒後送出（倒數時可以取消）。注意：你不在電腦前時也會送出，對話情境可能已經改變，送出後無法撤回</td></tr>
             <tr><td>桌面通知</td><td>開啟</td><td>額度重置時發通知。關閉後只會在工具列圖示顯示數量</td></tr>
@@ -365,7 +369,8 @@
         <h3>自動重設</h3>
 
         <table>
-          <thead><tr><th>設定</th><th>預設</th><th>說明</th></tr></thead>
+          <caption class="sr-only">自動重設設定</caption>
+          <thead><tr><th scope="col">設定</th><th scope="col">預設</th><th scope="col">說明</th></tr></thead>
           <tbody>
             <tr><td>工作階段歸零時自動送出一則訊息</td><td>關閉</td><td>見下一節</td></tr>
             <tr><td>要送出的訊息</td><td><code>Hello World!</code></td><td>越短越省額度，最多 200 字</td></tr>
@@ -379,7 +384,8 @@
         <h3>更新</h3>
 
         <table>
-          <thead><tr><th>設定</th><th>預設</th><th>說明</th></tr></thead>
+          <caption class="sr-only">更新設定</caption>
+          <thead><tr><th scope="col">設定</th><th scope="col">預設</th><th scope="col">說明</th></tr></thead>
           <tbody>
             <tr><td>自動檢查新版本</td><td>開啟</td><td>每天一次讀取 GitHub 上的版本號，<strong>不送出任何資料</strong>。有新版本時發一次桌面通知，工具列小視窗上方也會顯示提示</td></tr>
           </tbody>
@@ -410,7 +416,8 @@
         <h3>舉例：</h3>
 
         <table>
-          <thead><tr><th></th><th>沒開自動重設</th><th>開了自動重設</th></tr></thead>
+          <caption class="sr-only">有無開啟自動重設的比較</caption>
+          <thead><tr><th scope="col">時間</th><th scope="col">沒開自動重設</th><th scope="col">開了自動重設</th></tr></thead>
           <tbody>
             <tr><td>凌晨 3:00</td><td>工作階段結束，停在歸零</td><td>工作階段結束，自動送出訊息，新的工作階段開始（8:00 結束）</td></tr>
             <tr><td>早上 7:00 起床</td><td>送出第一則訊息，工作階段開始（12:00 結束）</td><td>目前的工作階段還能用 1 小時</td></tr>
@@ -624,11 +631,11 @@
       </div>
     </article>
 
-    <nav data-article-nav aria-label="上一篇與下一篇"></nav>
+    <div data-article-nav></div>
     <section data-giscus></section>
   </main>
 
   <footer class="site-footer" data-site-footer><div class="wrap"><div class="footer-links"><a href="https://discord.gg/b8BwFtv3C9" target="_blank" rel="noopener">Discord</a><a href="https://www.instagram.com/ivantw829/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@yian.earth" target="_blank" rel="noopener">Threads</a><a href="https://bsky.app/profile/me.asdtw.org" target="_blank" rel="noopener">Bluesky</a><a href="https://www.youtube.com/channel/UCvTDRWA06FqA7SXe5jkCEWw" target="_blank" rel="noopener">YouTube</a><a href="https://github.com/ivantw829" target="_blank" rel="noopener">GitHub</a><a href="../feed.xml">訂閱</a></div><div class="footer-friends"><span class="footer-label">友站</span><a href="https://asdtw.org/" target="_blank" rel="noopener">福爾摩沙自閉大公社</a><a href="https://nyanko.host/" target="_blank" rel="noopener">雲端貓居 NyankoHost</a><a href="https://www.youtube.com/@nonsocialworker" target="_blank" rel="noopener">不是社工的社工</a><a href="https://tywd.org/" target="_blank" rel="noopener">社團法人臺灣障礙青年協會</a><a href="https://newpowerparty.tw/" target="_blank" rel="noopener">時代力量</a><a href="https://www.greenparty.org.tw/" target="_blank" rel="noopener">臺灣綠黨</a><a href="https://taiwangogo.tw/" target="_blank" rel="noopener">台灣前進陣線</a></div><small>個人發言僅代表個人立場，與所屬團體無關。</small><small>© <span data-year>2026</span> 賴奕帆</small></div></footer>
-  <script src="../assets/js/site.js?v=8fb3d625"></script>
+  <script src="../assets/js/site.js?v=5e79f460"></script>
 </body>
 </html>
