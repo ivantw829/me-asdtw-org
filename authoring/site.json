@@ -24,5 +24,12 @@
     { "label": "臺灣綠黨", "href": "https://www.greenparty.org.tw/" },
     { "label": "台灣前進陣線", "href": "https://taiwangogo.tw/" }
   ],
-  "disclaimer": "個人發言僅代表個人立場，與所屬團體無關。"
+  "disclaimer": "個人發言僅代表個人立場，與所屬團體無關。",
+  "license": [
+    "本站文章採用 ",
+    { "label": "CC BY-NC-ND 4.0 授權（另開新視窗）", "href": "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant" },
+    "，綱領、標誌與其他內容保留所有權利，本站所有繪師皆不接受 AI 二次創作；網站原始碼採用 ",
+    { "label": "MIT 授權（另開新視窗）", "href": "https://github.com/ivantw829/me-asdtw-org/blob/main/LICENSE" },
+    "。"
+  ]
 }
