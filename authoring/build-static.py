@@ -56,10 +56,12 @@ def header(site: dict, base: str, current: str) -> str:
 def footer(site: dict, base: str, year: str) -> str:
     links = "".join(link(l, base) for l in site["links"])
     friends = "".join(link(l, base) for l in site["friends"])
+    lic = "".join(esc(x) if isinstance(x, str) else link(x, base) for x in site["license"])
     return (f'<footer class="site-footer" data-site-footer><div class="wrap">'
             f'<div class="footer-links">{links}</div>'
             f'<div class="footer-friends"><span class="footer-label">友站</span>{friends}</div>'
             f'<small>{esc(site["disclaimer"])}</small>'
+            f'<small>{lic}</small>'
             f'<small>© <span data-year>{year}</span> {esc(site["name"])}</small>'
             f'</div></footer>')
 
