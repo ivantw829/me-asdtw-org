@@ -5,8 +5,24 @@
   <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles.html"/>
   <link rel="self" type="application/atom+xml" href="https://me.asdtw.org/feed.xml"/>
   <id>https://me.asdtw.org/</id>
-  <updated>2026-12-04T00:00:00+08:00</updated>
+  <updated>2026-12-05T00:00:00+08:00</updated>
   <author><name>賴奕帆</name><uri>https://me.asdtw.org/about.html</uri></author>
+  <entry>
+    <title>116 年特殊選才　東吳大學社會學系　面試心得</title>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-scu-sociology-interview.html"/>
+    <id>https://me.asdtw.org/articles/116-scu-sociology-interview.html</id>
+    <published>2026-12-05T00:00:00+08:00</published>
+    <updated>2026-12-05T00:00:00+08:00</updated>
+    <summary type="text">賴奕帆分享 116 學年度東吳大學社會學系特殊選才的簡章時程、書審準備方向、外雙溪校區報到流程，以及面試現場與三位教授探討社會議題、田野觀察與報考動機的完整問答實錄與考後反思。</summary>
+    <content type="html">&lt;div class="prose"&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/116-scu-sociology-interview/01.webp" alt="東吳社會是媽媽嗎" loading="lazy" width="1024" height="576"&gt;
+&lt;/figure&gt;
+&lt;/div&gt;</content>
+    <category term="特殊選才"/>
+    <category term="面試心得"/>
+    <category term="東吳大學"/>
+  </entry>
   <entry>
     <title>116 年特殊選才　東吳大學社會工作學系　面試心得</title>
     <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-scu-social-work-interview.html"/>
