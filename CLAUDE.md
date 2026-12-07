@@ -20,7 +20,7 @@ python3 authoring/add-episode.py 網址 --title 標題 --summary 介紹  # Podca
 python3 authoring/mark-adult.py <slug>  # 把文章標成 18+（--undo 取消），見下方「成人文章」
 bash authoring/publish.sh 原稿.md [圖片資料夾]  # 發文一條龍：md2article → 本機預覽（按 Enter 確認）→ ship → 驗證線上 meta（需要互動；代理程式改用 md2article.py，預覽確認後再跑 ship.sh）
 python3 authoring/verify-live.py <slug>  # 等線上頁面出現並檢查 canonical／og／分享圖
-bash authoring/ship.sh "type(scope): 描述"  # 一鍵：分支→commit→push→PR→等 CI→auto squash merge→同步本機（環境變數 CO_AUTHOR、PR_BODY 可加共同作者與 PR 內文）。注意：它會 git add -A，執行前先看 git status
+bash authoring/ship.sh [--pr] "type(scope): 描述"  # 一鍵發布：在 main 上時，小改動直接 commit＋push main；動到 PR 限定檔案（或加 --pr、或在功能分支上）則分支→PR→等 CI→auto squash merge→同步本機（環境變數 CO_AUTHOR、PR_BODY）。注意：它會 git add -A，執行前先看 git status
 bash authoring/sync.sh             # 本機與 GitHub 對齊：prune、main 快轉、刪已合併的本機分支
 bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保護 main（已套用）
 ```
@@ -66,8 +66,9 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 ## 工作流程（完整版見 CONTRIBUTING.md）
 
-- `main` 受保護（已套用）：只能經 PR、CI（`check`、`pr-title`）通過後 squash merge；repo 只允許 squash、啟用 auto-merge、合併後自動刪分支。日常直接用 `authoring/ship.sh`。PR 標題即 `main` 上的 commit 訊息，必須是約定式 commit：`type(scope): 描述`，type 為 `feat fix content docs style refactor perf chore ci revert`。分支前綴對應 type（如 `content/…`）。
-- 本機 hooks 在 `.githooks/`，**每個 clone 要自己啟用**：`git config core.hooksPath .githooks`。commit-msg 檢查約定式 commit 格式（描述限 72 字）；pre-commit 會拒絕在 `main` 上提交、自動重建並 stage `sitemap.xml`、補缺少或過期的分享圖（需 Chrome，沒有需要時不會啟動）、再執行 `check.py`；pre-push 拒絕推 `main`（緊急用 `ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1`）。
+- **小改動直推 `main`，大改動走 PR**（2026-12-07 站長決定，因為每次走 PR 太慢）。哪些檔案必須走 PR 定義在 `.githooks/lib/pr-only.sh`（`assets/css/`、`assets/js/`、`authoring/`（`site.json` 除外）、`.github/`、`.githooks/`、`CNAME`、`robots.txt`、`404.html`、新增或刪除根目錄頁面），pre-commit、pre-push 與 `ship.sh` 共用；文章、`data/*.json`、圖片、`authoring/site.json` 等可直推。日常一律用 `authoring/ship.sh`，它會自動判斷。直推時本機 pre-commit 照跑 `check.py`，push 後 CI 在 `main` 上再跑一次（但那時已上線，失敗要立刻修）。
+- GitHub 端 `main` 受保護（已套用）：非管理員只能經 PR、CI（`check`、`pr-title`）通過後 squash merge；`enforce_admins` 為 false，站長直推靠的就是這點，不要改成 true。repo 只允許 squash、啟用 auto-merge、合併後自動刪分支。commit 訊息（直推）與 PR 標題（squash 後即 `main` 上的 commit 訊息）都必須是約定式 commit：`type(scope): 描述`，type 為 `feat fix content docs style refactor perf chore ci revert`。分支前綴對應 type（如 `content/…`）。
+- 本機 hooks 在 `.githooks/`，**每個 clone 要自己啟用**：`git config core.hooksPath .githooks`。commit-msg 檢查約定式 commit 格式（描述限 72 字）；pre-commit 在 `main` 上只擋 PR 限定檔案、自動重建並 stage `sitemap.xml`、補缺少或過期的分享圖（需 Chrome，沒有需要時不會啟動）、再執行 `check.py`；pre-push 推 `main` 時同樣擋 PR 限定檔案（緊急用 `ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1`）。
 - 提交信箱使用 GitHub noreply 位址（repo local config）。推送會動到 `.github/workflows/` 時，`gh` 的 token 需要 `workflow` scope。
 - Dependabot 每月只對 GitHub Actions 開 PR，標題前綴固定為 `ci(deps):` 才能通過 `pr-title` 檢查；CI 在 PR 上用新版本實際執行，所以通過即可直接合併。
 - 多個工作區／分支並行時，產物檔案（各頁 `?v=` 版本碼、`sitemap.xml`、`feed.xml`、`images/og/.manifest.json`）會互相衝突。`ship.sh` 推送前與等待 CI 期間（分支落後 `main`）會呼叫 `authoring/merge-main.py`：把 `origin/main` 併入並自動解決這類衝突、重建產物；只有真正的內容衝突（例如兩邊都改 `data/articles.json` 同一處）才中止並列出檔案，需手動處理。手動開 PR 時可自己跑 `python3 authoring/merge-main.py`。

@@ -1,10 +1,17 @@
 #!/usr/bin/env bash
-# 提交前：禁止直接在 main 提交 → 自動更新 sitemap、Atom feed、靜態頁首頁尾／文章列表 與 CSS/JS 版本碼 → 補缺少的分享圖 → 網站品質檢查
+# 提交前：main 上只允許小改動（見 .githooks/lib/pr-only.sh） → 自動更新 sitemap、Atom feed、靜態頁首頁尾／文章列表 與 CSS/JS 版本碼 → 補缺少的分享圖 → 網站品質檢查
 branch=$(git symbolic-ref --short HEAD 2>/dev/null)
 if [ "$branch" = "main" ] && [ -z "$ALLOW_MAIN_COMMIT" ]; then
-  echo "✗ 請不要直接在 main 上提交。先開分支：git switch -c content/<名稱>（或用 authoring/ship.sh）" >&2
-  echo "  （緊急情況可用 ALLOW_MAIN_COMMIT=1 git commit …）" >&2
-  exit 1
+  # 小改動可以直接提交到 main；動到樣式、腳本、建置流程等的變更必須走 PR（規則見 .githooks/lib/pr-only.sh）
+  . "$(git rev-parse --show-toplevel)/.githooks/lib/pr-only.sh"
+  blocked=$(git diff --cached --name-status -M | pr_only_files)
+  if [ -n "$blocked" ]; then
+    echo "✗ 這些檔案的變更要走 PR，不能直接提交到 main：" >&2
+    printf '    %s\n' $blocked >&2
+    echo "  請用 bash authoring/ship.sh \"type(scope): 描述\"（會自動開分支與 PR）" >&2
+    echo "  （緊急情況可用 ALLOW_MAIN_COMMIT=1 git commit …）" >&2
+    exit 1
+  fi
 fi
 python3 authoring/build-sitemap.py >/dev/null && git add sitemap.xml
 python3 authoring/build-feed.py >/dev/null && git add feed.xml

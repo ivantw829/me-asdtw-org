@@ -1,6 +1,11 @@
 # 工作流程
 
-這是單人維護的個人網站，採 **trunk-based development**：`main` 永遠可部署（推到 `main` 就會自動上線到 me.asdtw.org），所有變更都在短命分支完成，經 PR 與 CI 檢查後 squash merge。
+這是單人維護的個人網站，採 **trunk-based development**：`main` 永遠可部署（推到 `main` 就會自動上線到 me.asdtw.org）。
+
+- **小改動直接推 `main`**：文章、經歷、`data/*.json`、圖片、`authoring/site.json`、文字修改。本機 pre-commit 會先跑 `check.py`，推上去後 CI 會在 `main` 上再檢查一次。
+- **大改動走 PR**：`assets/css/`、`assets/js/`、`authoring/`（`site.json` 除外）、`.github/`、`.githooks/`、`CNAME`、`robots.txt`、`404.html`、新增或刪除根目錄頁面。這些一壞就影響全站，先在短命分支經 CI 檢查後再 squash merge。清單定義在 `.githooks/lib/pr-only.sh`，本機 hook 會擋。
+
+`authoring/ship.sh` 會自動判斷該走哪一種。
 
 ```
 main ──●────────●────────●──   （受保護，每個點都可部署）
@@ -18,8 +23,8 @@ main ──●────────●────────●──   （
 | `style/` `refactor/` | 外觀、重構（不改行為） | `style/hero-spacing` |
 | `docs/` `chore/` `ci/` | 文件、雜項、自動化 | `chore/update-sitemap` |
 
-- 從最新的 `main` 開分支，**存活不超過幾天**。
-- 不直接在 `main` 上提交或推送（本機 hook 會擋）。
+- 大改動才需要分支。從最新的 `main` 開分支，**存活不超過幾天**。
+- 在 `main` 上提交或推送 PR 限定檔案會被本機 hook 擋下。
 - 分支名只用小寫英數與連字號。
 
 ## 2. Commit 訊息（約定式 commit）
@@ -45,17 +50,20 @@ style(home): 調整科技樹手機版間距
 
 ### 一鍵發布（建議）
 
-改好檔案後，一行完成「開分支 → 檢查 → commit → push → 開 PR → 等 CI → 自動 squash merge → 同步本機」：
+改好檔案後一行發布：
 
 ```bash
 bash authoring/ship.sh "content(article): 新增〈標題〉"
 ```
 
-- 在 `main` 上執行會自動開分支；在功能分支上執行則沿用該分支。
+- 在 `main` 上執行、而且只有小改動：快轉到最新 `main` → commit（hook 跑檢查）→ 直接推送 `main`，約 1 分鐘上線。快轉或推送失敗時自動改走 PR。
+- 動到 PR 限定檔案、加了 `--pr`（`bash authoring/ship.sh --pr "…"`），或在功能分支上執行：開分支 → commit → push → 開 PR → 等 CI → 自動 squash merge → 同步本機。
 - CI 通過後由 GitHub 自動合併（repo 已啟用 auto-merge），合併後自動刪遠端分支、同步本機並清掉本機舊分支。
 - 提交時 pre-commit 會**自動更新 `sitemap.xml`** 並跑 `check.py`，不需要手動跑 `build-sitemap.py`。
 
 ### 手動流程
+
+小改動：在 `main` 上 `git pull`、修改、`git commit`、`git push` 即可。大改動：
 
 ```bash
 git switch main && git pull           # 1. 同步（或 bash authoring/sync.sh）
@@ -68,9 +76,9 @@ gh pr merge --auto --squash           # 6. CI 通過後自動合併
 bash authoring/sync.sh                # 7. 同步本機與 GitHub
 ```
 
-- **一個 PR 做一件事**。內容與程式碼變更盡量分開，方便回溯與還原。
-- Squash merge 後 `main` 是線性歷史，**PR 標題就是 `main` 上的 commit 訊息**。
-- 合併到 `main` 後 GitHub Pages 自動部署，約 1～2 分鐘。
+- **一個 commit／PR 做一件事**。內容與程式碼變更盡量分開，方便回溯與還原。
+- `main` 是線性歷史：直推的 commit 訊息與 PR 標題（squash merge 後）都會成為 `main` 上的 commit 訊息。
+- 推送或合併到 `main` 後 GitHub Pages 自動部署，約 1～2 分鐘。直推後若 `main` 上的 CI 失敗，網站已經上線，要立刻修正或 `git revert`。
 - 隨時可跑 `bash authoring/sync.sh`：抓取、`main` 快轉到最新、刪除已合併的本機分支，並確認本機 `main` 與 GitHub 一致。
 - Dependabot 每月會自動開 GitHub Actions 版本更新的 PR（標題 `ci(deps): …`），CI 通過後直接合併即可。
 
@@ -84,7 +92,7 @@ bash authoring/publish.sh 原稿.md 圖片資料夾
 
 不確定該用哪種格式（提示框、引言、金句、表格……）時，看 `authoring/format-demo.md`（格式示範原稿，需要看實際效果時用 `md2article.py` 產生後預覽，不要發布）。
 
-它會依序：產生文章頁（png/jpg 自動轉 webp）→ 登錄 `articles.json` → 開本機預覽等你按 Enter → 開 PR、等 CI、合併 → 驗證線上頁面的 canonical、og 與分享圖。
+它會依序：產生文章頁（png/jpg 自動轉 webp）→ 登錄 `articles.json` → 開本機預覽等你按 Enter → 直接推送 `main`（新文章屬小改動）→ 驗證線上頁面的 canonical、og 與分享圖。
 
 - **草稿**：frontmatter 寫 `draft: true`，頁面 noindex、不進列表／sitemap；知道網址的人仍看得到，不要放敏感內容。拿掉 `draft` 重跑即正式發布。
 - **修改已發布的文章**：改原稿、加 `updated: YYYY-MM-DD`，重跑 `publish.sh`（會顯示「更新於」並更新 sitemap `lastmod`）。
@@ -94,7 +102,7 @@ bash authoring/publish.sh 原稿.md 圖片資料夾
 - **訂閱源**：`feed.xml`（Atom，含摘要與全文，全文取自文章頁）由 `build-feed.py` 產生，commit 時自動更新；草稿與 18+ 不會出現。
 - **CSS／JS 版本碼**：頁面引用 `style.css`／`site.js` 的 `?v=` 由 `build-assets.py` 依檔案內容自動更新，commit 時自動處理，部署後回訪者不會再看到舊樣式。
 - 上線驗證可單獨跑：`python3 authoring/verify-live.py <slug>`。
-- **IndexNow**：合併到 `main` 且有 `articles/*.html` 變動時，GitHub Action 會等頁面上線後通知 Bing 等搜尋引擎（排除草稿與 18+）。手動補送所有文章：Actions → IndexNow → Run workflow。Google 不支援 IndexNow，靠 sitemap。
+- **IndexNow**：推送或合併到 `main` 且有 `articles/*.html` 變動時，GitHub Action 會等頁面上線後通知 Bing 等搜尋引擎（排除草稿與 18+）。手動補送所有文章：Actions → IndexNow → Run workflow。Google 不支援 IndexNow，靠 sitemap。
 
 ## 5. CI 檢查了什麼
 
@@ -102,14 +110,14 @@ bash authoring/publish.sh 原稿.md 圖片資料夾
 
 ## 6. 版本與還原
 
-- **還原**：不改歷史，用 `git revert <commit>` 開 PR（type 用 `revert`）。部署出問題時這是最快的做法。
+- **還原**：不改歷史，用 `git revert <commit>`，再用 `ship.sh` 發布（type 用 `revert`；還原的是 PR 限定檔案時會自動走 PR）。部署出問題時這是最快的做法。
 - **標記版本**：大改版（例如換整體設計）在 `main` 打 tag：`git tag -a v2026.11 -m "…" && git push origin v2026.11`，以日期為版本號。
 - 絕對不要在 `main` 上 force push 或 rebase。
 
 ## 7. 緊急情況
 
-站長有繞過保護的權限，只在網站壞掉需要立刻處理時使用：
-`ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1` 可略過本機 hook。事後請補一個 PR 或 issue 說明。
+站長有繞過保護的權限，只在網站壞掉、PR 限定檔案需要立刻修時使用：
+`ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1` 可略過本機 hook 的 PR 限定檢查。事後請補一個 PR 或 issue 說明。
 
 ## 8. 初次設定（只需做一次）
 
