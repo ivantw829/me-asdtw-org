@@ -1,8 +1,24 @@
 #!/usr/bin/env bash
-# 禁止直接推送到遠端 main，一律經由 PR
+# 推送到遠端 main 時，只允許小改動；動到樣式、腳本、建置流程等的變更必須走 PR（規則見 .githooks/lib/pr-only.sh）
+. "$(git rev-parse --show-toplevel)/.githooks/lib/pr-only.sh"
+zero=0000000000000000000000000000000000000000
 while read -r local_ref local_sha remote_ref remote_sha; do
-  if [ "$remote_ref" = "refs/heads/main" ] && [ -z "$ALLOW_MAIN_PUSH" ]; then
-    echo "✗ 不直接推送 main，請推分支並開 PR。（緊急情況：ALLOW_MAIN_PUSH=1 git push）" >&2
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  [ -z "$ALLOW_MAIN_PUSH" ] || continue
+  if [ "$local_sha" = "$zero" ] || [ "$remote_sha" = "$zero" ]; then
+    echo "✗ 不能刪除或重建遠端 main。" >&2
+    exit 1
+  fi
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "✗ 本機 main 落後或分歧於遠端，請先 git pull --ff-only（或改用 bash authoring/ship.sh）。" >&2
+    exit 1
+  fi
+  blocked=$(git diff --name-status -M "$remote_sha" "$local_sha" | pr_only_files)
+  if [ -n "$blocked" ]; then
+    echo "✗ 這些檔案的變更要走 PR，不能直接推送 main：" >&2
+    printf '    %s\n' $blocked >&2
+    echo "  請改推分支並開 PR（bash authoring/ship.sh 會自動處理）。（緊急情況：ALLOW_MAIN_PUSH=1 git push）" >&2
     exit 1
   fi
 done
+exit 0

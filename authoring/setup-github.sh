@@ -23,4 +23,4 @@ gh api -X PUT "repos/$REPO/branches/main/protection" --input - <<JSON
   "required_conversation_resolution": true
 }
 JSON
-echo "完成。站長（admin）仍可在緊急時繞過保護。"
+echo "完成。enforce_admins 為 false：站長（admin）可直推 main（小改動由 authoring/ship.sh 直推，規則見 .githooks/lib/pr-only.sh）。"

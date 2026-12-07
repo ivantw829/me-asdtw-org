@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一條龍發文：Markdown → 文章頁 → 本機預覽（等你確認）→ PR 合併上線 → 驗證線上 meta。
+# 一條龍發文：Markdown → 文章頁 → 本機預覽（等你確認）→ ship.sh 上線（新文章屬小改動，直推 main） → 驗證線上 meta。
 # 用法：bash authoring/publish.sh 原稿.md [圖片資料夾]
 # 環境變數：CO_AUTHOR（提交共同作者）、PREVIEW_PORT（預設 8765）
 # 草稿：原稿 frontmatter 寫 draft: true，一樣會上線但 noindex 且不進列表；拿掉後重跑即正式發布。
