@@ -59,7 +59,7 @@
           <a class="tag" href="../articles.html?tag=%E6%95%99%E5%AD%B8">教學</a>
         </p>
         <h1>MacBook 鍵盤壞掉怎麼辦？用 Karabiner-Elements 鎖住故障按鍵（中英對照）</h1>
-        <p class="article-summary">只封鎖內建鍵盤上壞掉的那幾個鍵，外接鍵盤照常打字。This guide is also available in English below.</p>
+        <p class="article-summary">只封鎖內建鍵盤上壞掉的那幾個鍵，外接鍵盤照常打字。</p>
         <p class="article-meta">
           <time datetime="2026-12-07">2026 年 12 月 7 日</time>
           <span aria-hidden="true">·</span>
@@ -110,7 +110,7 @@
           <figcaption>示意圖 01：MacBook 鍵盤上，F 鍵與上下左右四個方向鍵以黃色標示並打上紅色 ×，代表會自己觸發、有時按不動，是需要處理的鍵。</figcaption>
         </figure>
 
-        <p>以我那台為例，最嚴重的是 F 鍵與四個方向鍵，本文就用這五個鍵示範。你的情況不同的話，把步驟裡的鍵換成自己壞掉的鍵就好。</p>
+        <p>本文就用這五個鍵示範。你的情況不同的話，把步驟裡的鍵換成自己壞掉的鍵就好。</p>
 
         <h2 id="s2">原理：只攔截內建鍵盤的那幾個鍵</h2>
 
@@ -193,8 +193,6 @@
           <figcaption>示意圖 11：用 Karabiner-EventViewer 測試的結果。按內建鍵盤的 F 與左方向鍵都沒有事件；按外接鍵盤的 F 顯示 key_code: f；按內建鍵盤的 G 顯示 key_code: g。右側列出壞鍵仍出現時的檢查重點：對應是否建在內建鍵盤底下、Devices 分頁裡內建鍵盤是否開啟、四項權限是否都允許、鍵名是否以 EventViewer 顯示的為準。</figcaption>
         </figure>
 
-        <p>如果壞鍵還是有反應，依序檢查：對應是不是建在內建鍵盤底下、「Devices」分頁裡內建鍵盤有沒有開啟、四項權限是否都允許了，以及鍵名對不對。鍵名以 EventViewer 顯示的為準。</p>
-
         <figure>
           <img src="../images/articles/macbook-lock-broken-keys/07-after-zh.webp" alt="示意圖 07：設定完成後的鍵盤。F 鍵與四個方向鍵變成灰色並加上鎖頭，代表已封鎖；其他鍵維持正常。" loading="lazy" width="1600" height="761">
           <figcaption>示意圖 07：設定完成後的鍵盤。F 鍵與四個方向鍵變成灰色並加上鎖頭，代表已封鎖；其他鍵維持正常。</figcaption>
@@ -209,7 +207,7 @@
           <figcaption>示意圖 09：Karabiner-Elements 設定視窗的 Misc 分頁示意，標示「Copy the current configuration to the system default configuration」按鈕。複製過去的設定會在任何人登入之前就套用；這是複製一份，之後改了按鍵設定要再按一次。</figcaption>
         </figure>
 
-        <p>這個動作是「複製一份」設定過去，之後改了按鍵設定，要再按一次才會同步。官方文件也提醒，如果這台 Mac 有其他人使用，開啟前要先告知他們，免得對方在登入畫面發現某些鍵按不出來。</p>
+        <p>官方文件提醒，如果這台 Mac 有其他人使用，開啟前要先告知他們，免得對方在登入畫面發現某些鍵按不出來。</p>
 
         <h2 id="s8">什麼時候鎖不住</h2>
 
@@ -225,8 +223,6 @@
           <img src="../images/articles/macbook-lock-broken-keys/10-coverage-zh.webp" alt="示意圖 10：生效範圍。開機解鎖（開啟 FileVault 時開機後第一個密碼畫面）與復原模式無效；登入畫面要做第 09 步的設定才有效；登入之後日常使用全程有效。無效的階段請用外接鍵盤操作。" loading="lazy" width="1600" height="634">
           <figcaption>示意圖 10：生效範圍。開機解鎖（開啟 FileVault 時開機後第一個密碼畫面）與復原模式無效；登入畫面要做第 09 步的設定才有效；登入之後日常使用全程有效。無效的階段請用外接鍵盤操作。</figcaption>
         </figure>
-
-        <p>這幾個階段請一律用外接鍵盤操作。</p>
 
         <h2 id="s9">另一招：整把內建鍵盤一起停用</h2>
 
@@ -263,7 +259,7 @@
           <figcaption>Diagram 01: A MacBook keyboard with the F key and the four arrow keys highlighted in yellow and marked with a red ×, meaning they fire by themselves or won&#x27;t press, and need to be dealt with.</figcaption>
         </figure>
 
-        <p>On my machine, the F key and the four arrow keys were the worst, so this guide uses those five keys as the example. Swap in your own broken keys as you follow along.</p>
+        <p>This guide uses those five keys as the example. Swap in your own broken keys as you follow along.</p>
 
         <h3>How it works</h3>
 
@@ -343,8 +339,6 @@
           <figcaption>Diagram 11: Testing with Karabiner-EventViewer. Pressing F and the left arrow on the built-in keyboard shows no event; F on the external keyboard shows key_code: f; G on the built-in keyboard shows key_code: g. On the right, a checklist for when a locked key still shows up: the mapping is under the built-in keyboard, the built-in keyboard is enabled in the Devices tab, all four permissions are allowed, and the key name matches what EventViewer shows.</figcaption>
         </figure>
 
-        <p>If a broken key still responds, check in this order: the mapping is under the built-in keyboard, the built-in keyboard is enabled in the Devices tab, all four permissions are allowed, and the key name is right. Use the key name that EventViewer shows.</p>
-
         <figure>
           <img src="../images/articles/macbook-lock-broken-keys/07-after-en.webp" alt="Diagram 07: The keyboard after setup. The F key and the four arrow keys are greyed out with a padlock, meaning they are locked; all other keys work normally." loading="lazy" width="1600" height="761">
           <figcaption>Diagram 07: The keyboard after setup. The F key and the four arrow keys are greyed out with a padlock, meaning they are locked; all other keys work normally.</figcaption>
@@ -359,7 +353,7 @@
           <figcaption>Diagram 09: Mock-up of the Misc tab in the Karabiner-Elements settings window, highlighting the Copy the current configuration to the system default configuration button. The copied configuration applies before anyone logs in. It is a one-time copy, so press it again whenever you change your remaps.</figcaption>
         </figure>
 
-        <p>This is a one-time copy, so click it again after you change your remaps. The official docs also advise telling anyone else who uses the Mac before you turn this on, so they aren't surprised when some keys do nothing at the login window.</p>
+        <p>The official docs advise telling anyone else who uses the Mac before you turn this on, so they aren't surprised when some keys do nothing at the login window.</p>
 
         <h3>When the lock doesn't work</h3>
 
@@ -375,8 +369,6 @@
           <img src="../images/articles/macbook-lock-broken-keys/10-coverage-en.webp" alt="Diagram 10: When the lock works. It doesn&#x27;t work at the startup unlock screen with FileVault on, or in Recovery. The login window works only after the step in diagram 09. After login, everyday use is covered. Use the external keyboard in the uncovered stages." loading="lazy" width="1600" height="634">
           <figcaption>Diagram 10: When the lock works. It doesn&#x27;t work at the startup unlock screen with FileVault on, or in Recovery. The login window works only after the step in diagram 09. After login, everyday use is covered. Use the external keyboard in the uncovered stages.</figcaption>
         </figure>
-
-        <p>Use the external keyboard for these stages.</p>
 
         <h3>Alternative: disable the whole built-in keyboard</h3>
 

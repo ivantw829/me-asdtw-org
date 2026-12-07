@@ -44,7 +44,7 @@
 &lt;img src="https://me.asdtw.org/images/articles/macbook-lock-broken-keys/01-symptoms-zh.webp" alt="示意圖 01：MacBook 鍵盤上，F 鍵與上下左右四個方向鍵以黃色標示並打上紅色 ×，代表會自己觸發、有時按不動，是需要處理的鍵。" loading="lazy" width="1600" height="761"&gt;
 &lt;figcaption&gt;示意圖 01：MacBook 鍵盤上，F 鍵與上下左右四個方向鍵以黃色標示並打上紅色 ×，代表會自己觸發、有時按不動，是需要處理的鍵。&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;以我那台為例，最嚴重的是 F 鍵與四個方向鍵，本文就用這五個鍵示範。你的情況不同的話，把步驟裡的鍵換成自己壞掉的鍵就好。&lt;/p&gt;
+&lt;p&gt;本文就用這五個鍵示範。你的情況不同的話，把步驟裡的鍵換成自己壞掉的鍵就好。&lt;/p&gt;
 &lt;h2 id="s2"&gt;原理：只攔截內建鍵盤的那幾個鍵&lt;/h2&gt;
 &lt;p&gt;Karabiner-Elements 是 macOS 上免費、開源的改鍵軟體。它位在鍵盤和 macOS 之間，可以「依裝置」決定要不要改：只對內建鍵盤把壞鍵改成 &lt;code&gt;vk_none&lt;/code&gt;，外接鍵盤則原封不動放行。&lt;/p&gt;
 &lt;figure&gt;
@@ -104,7 +104,6 @@
 &lt;img src="https://me.asdtw.org/images/articles/macbook-lock-broken-keys/11-test-zh.webp" alt="示意圖 11：用 Karabiner-EventViewer 測試的結果。按內建鍵盤的 F 與左方向鍵都沒有事件；按外接鍵盤的 F 顯示 key_code: f；按內建鍵盤的 G 顯示 key_code: g。右側列出壞鍵仍出現時的檢查重點：對應是否建在內建鍵盤底下、Devices 分頁裡內建鍵盤是否開啟、四項權限是否都允許、鍵名是否以 EventViewer 顯示的為準。" loading="lazy" width="1600" height="633"&gt;
 &lt;figcaption&gt;示意圖 11：用 Karabiner-EventViewer 測試的結果。按內建鍵盤的 F 與左方向鍵都沒有事件；按外接鍵盤的 F 顯示 key_code: f；按內建鍵盤的 G 顯示 key_code: g。右側列出壞鍵仍出現時的檢查重點：對應是否建在內建鍵盤底下、Devices 分頁裡內建鍵盤是否開啟、四項權限是否都允許、鍵名是否以 EventViewer 顯示的為準。&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;如果壞鍵還是有反應，依序檢查：對應是不是建在內建鍵盤底下、「Devices」分頁裡內建鍵盤有沒有開啟、四項權限是否都允許了，以及鍵名對不對。鍵名以 EventViewer 顯示的為準。&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src="https://me.asdtw.org/images/articles/macbook-lock-broken-keys/07-after-zh.webp" alt="示意圖 07：設定完成後的鍵盤。F 鍵與四個方向鍵變成灰色並加上鎖頭，代表已封鎖；其他鍵維持正常。" loading="lazy" width="1600" height="761"&gt;
 &lt;figcaption&gt;示意圖 07：設定完成後的鍵盤。F 鍵與四個方向鍵變成灰色並加上鎖頭，代表已封鎖；其他鍵維持正常。&lt;/figcaption&gt;
@@ -115,7 +114,7 @@
 &lt;img src="https://me.asdtw.org/images/articles/macbook-lock-broken-keys/09-login-window-zh.webp" alt="示意圖 09：Karabiner-Elements 設定視窗的 Misc 分頁示意，標示「Copy the current configuration to the system default configuration」按鈕。複製過去的設定會在任何人登入之前就套用；這是複製一份，之後改了按鍵設定要再按一次。" loading="lazy" width="1600" height="815"&gt;
 &lt;figcaption&gt;示意圖 09：Karabiner-Elements 設定視窗的 Misc 分頁示意，標示「Copy the current configuration to the system default configuration」按鈕。複製過去的設定會在任何人登入之前就套用；這是複製一份，之後改了按鍵設定要再按一次。&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;這個動作是「複製一份」設定過去，之後改了按鍵設定，要再按一次才會同步。官方文件也提醒，如果這台 Mac 有其他人使用，開啟前要先告知他們，免得對方在登入畫面發現某些鍵按不出來。&lt;/p&gt;
+&lt;p&gt;官方文件提醒，如果這台 Mac 有其他人使用，開啟前要先告知他們，免得對方在登入畫面發現某些鍵按不出來。&lt;/p&gt;
 &lt;h2 id="s8"&gt;什麼時候鎖不住&lt;/h2&gt;
 &lt;p&gt;Karabiner-Elements 是在 macOS 裡執行的軟體，macOS 還沒啟動之前它管不到。所以下面這些時候，壞鍵仍然可能自己觸發：&lt;/p&gt;
 &lt;ul&gt;
@@ -127,7 +126,6 @@
 &lt;img src="https://me.asdtw.org/images/articles/macbook-lock-broken-keys/10-coverage-zh.webp" alt="示意圖 10：生效範圍。開機解鎖（開啟 FileVault 時開機後第一個密碼畫面）與復原模式無效；登入畫面要做第 09 步的設定才有效；登入之後日常使用全程有效。無效的階段請用外接鍵盤操作。" loading="lazy" width="1600" height="634"&gt;
 &lt;figcaption&gt;示意圖 10：生效範圍。開機解鎖（開啟 FileVault 時開機後第一個密碼畫面）與復原模式無效；登入畫面要做第 09 步的設定才有效；登入之後日常使用全程有效。無效的階段請用外接鍵盤操作。&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;這幾個階段請一律用外接鍵盤操作。&lt;/p&gt;
 &lt;h2 id="s9"&gt;另一招：整把內建鍵盤一起停用&lt;/h2&gt;
 &lt;p&gt;如果壞掉的鍵太多，或你習慣把外接鍵盤直接放在內建鍵盤上面，可以改用整把停用的方式。到「Devices」分頁，在外接鍵盤那一列開啟「Disable the built-in keyboard while this device is connected」：只要這把外接鍵盤連著，內建鍵盤就整把停用。&lt;/p&gt;
 &lt;figure&gt;
@@ -150,7 +148,7 @@
 &lt;img src="https://me.asdtw.org/images/articles/macbook-lock-broken-keys/01-symptoms-en.webp" alt="Diagram 01: A MacBook keyboard with the F key and the four arrow keys highlighted in yellow and marked with a red ×, meaning they fire by themselves or won&amp;#x27;t press, and need to be dealt with." loading="lazy" width="1600" height="761"&gt;
 &lt;figcaption&gt;Diagram 01: A MacBook keyboard with the F key and the four arrow keys highlighted in yellow and marked with a red ×, meaning they fire by themselves or won&amp;#x27;t press, and need to be dealt with.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;On my machine, the F key and the four arrow keys were the worst, so this guide uses those five keys as the example. Swap in your own broken keys as you follow along.&lt;/p&gt;
+&lt;p&gt;This guide uses those five keys as the example. Swap in your own broken keys as you follow along.&lt;/p&gt;
 &lt;h3&gt;How it works&lt;/h3&gt;
 &lt;p&gt;Karabiner-Elements is a free, open-source key remapper for macOS. It sits between your keyboards and macOS and can filter per device: on the built-in keyboard only, it maps the broken keys to &lt;code&gt;vk_none&lt;/code&gt;, while everything from the external keyboard passes through untouched.&lt;/p&gt;
 &lt;figure&gt;
@@ -207,7 +205,6 @@
 &lt;img src="https://me.asdtw.org/images/articles/macbook-lock-broken-keys/11-test-en.webp" alt="Diagram 11: Testing with Karabiner-EventViewer. Pressing F and the left arrow on the built-in keyboard shows no event; F on the external keyboard shows key_code: f; G on the built-in keyboard shows key_code: g. On the right, a checklist for when a locked key still shows up: the mapping is under the built-in keyboard, the built-in keyboard is enabled in the Devices tab, all four permissions are allowed, and the key name matches what EventViewer shows." loading="lazy" width="1600" height="661"&gt;
 &lt;figcaption&gt;Diagram 11: Testing with Karabiner-EventViewer. Pressing F and the left arrow on the built-in keyboard shows no event; F on the external keyboard shows key_code: f; G on the built-in keyboard shows key_code: g. On the right, a checklist for when a locked key still shows up: the mapping is under the built-in keyboard, the built-in keyboard is enabled in the Devices tab, all four permissions are allowed, and the key name matches what EventViewer shows.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;If a broken key still responds, check in this order: the mapping is under the built-in keyboard, the built-in keyboard is enabled in the Devices tab, all four permissions are allowed, and the key name is right. Use the key name that EventViewer shows.&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src="https://me.asdtw.org/images/articles/macbook-lock-broken-keys/07-after-en.webp" alt="Diagram 07: The keyboard after setup. The F key and the four arrow keys are greyed out with a padlock, meaning they are locked; all other keys work normally." loading="lazy" width="1600" height="761"&gt;
 &lt;figcaption&gt;Diagram 07: The keyboard after setup. The F key and the four arrow keys are greyed out with a padlock, meaning they are locked; all other keys work normally.&lt;/figcaption&gt;
@@ -218,7 +215,7 @@
 &lt;img src="https://me.asdtw.org/images/articles/macbook-lock-broken-keys/09-login-window-en.webp" alt="Diagram 09: Mock-up of the Misc tab in the Karabiner-Elements settings window, highlighting the Copy the current configuration to the system default configuration button. The copied configuration applies before anyone logs in. It is a one-time copy, so press it again whenever you change your remaps." loading="lazy" width="1600" height="815"&gt;
 &lt;figcaption&gt;Diagram 09: Mock-up of the Misc tab in the Karabiner-Elements settings window, highlighting the Copy the current configuration to the system default configuration button. The copied configuration applies before anyone logs in. It is a one-time copy, so press it again whenever you change your remaps.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;This is a one-time copy, so click it again after you change your remaps. The official docs also advise telling anyone else who uses the Mac before you turn this on, so they aren't surprised when some keys do nothing at the login window.&lt;/p&gt;
+&lt;p&gt;The official docs advise telling anyone else who uses the Mac before you turn this on, so they aren't surprised when some keys do nothing at the login window.&lt;/p&gt;
 &lt;h3&gt;When the lock doesn't work&lt;/h3&gt;
 &lt;p&gt;Karabiner-Elements runs inside macOS, so it can't do anything before macOS is up. Broken keys may still fire:&lt;/p&gt;
 &lt;ul&gt;
@@ -230,7 +227,6 @@
 &lt;img src="https://me.asdtw.org/images/articles/macbook-lock-broken-keys/10-coverage-en.webp" alt="Diagram 10: When the lock works. It doesn&amp;#x27;t work at the startup unlock screen with FileVault on, or in Recovery. The login window works only after the step in diagram 09. After login, everyday use is covered. Use the external keyboard in the uncovered stages." loading="lazy" width="1600" height="634"&gt;
 &lt;figcaption&gt;Diagram 10: When the lock works. It doesn&amp;#x27;t work at the startup unlock screen with FileVault on, or in Recovery. The login window works only after the step in diagram 09. After login, everyday use is covered. Use the external keyboard in the uncovered stages.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;Use the external keyboard for these stages.&lt;/p&gt;
 &lt;h3&gt;Alternative: disable the whole built-in keyboard&lt;/h3&gt;
 &lt;p&gt;If too many keys are broken, or you rest the external keyboard on top of the built-in one, you can disable the built-in keyboard entirely. In the Devices tab, on your external keyboard's row, turn on "Disable the built-in keyboard while this device is connected". As long as that external keyboard is connected, the built-in keyboard is off.&lt;/p&gt;
 &lt;figure&gt;
