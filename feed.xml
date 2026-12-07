@@ -255,6 +255,246 @@
     <category term="教學"/>
   </entry>
   <entry>
+    <title>字幕校對（Subtitle Proofreader）介紹與使用教學：搭配 AI 快速校對 Whisper 字幕</title>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html"/>
+    <id>https://me.asdtw.org/articles/subtitle-proofreader-guide.html</id>
+    <published>2026-12-07T00:00:00+08:00</published>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <summary type="text">我開發的單檔網頁工具「字幕校對（Subtitle Proofreader）」，用來人工校對 Whisper 產生的 SRT 字幕。搭配 AI 產生的待確認清單，一鍵跳到可疑句循環播放、套用建議或微調時間軸，所有檔案只在本機瀏覽器處理。</summary>
+    <content type="html">&lt;div class="prose"&gt;
+&lt;div class="callout"&gt;
+&lt;p class="callout-title"&gt;線上使用與專案原始碼&lt;/p&gt;
+&lt;p&gt;線上版（免安裝，開網頁即用）：&lt;a href="https://ivantw829.github.io/subtitle-proofreader/" target="_blank" rel="noopener"&gt;https://ivantw829.github.io/subtitle-proofreader/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;GitHub 專案頁面（MIT 開源授權）：&lt;a href="https://github.com/ivantw829/subtitle-proofreader" target="_blank" rel="noopener"&gt;https://github.com/ivantw829/subtitle-proofreader&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;製作影片字幕或 Podcast 逐字稿時，用 Whisper 在本機跑出 &lt;code&gt;.srt&lt;/code&gt; 初稿已經很方便，但同音錯字、專有名詞與偶爾跑掉的時間軸還是得靠人耳把關。就算先請 Claude 或 Gemini 幫忙列出可疑句子，過去還是要一邊看清單上的時間碼、一邊手動拖拉播放器進度條，再切回文字編輯器改字。為了省下這些來回切換的功夫，我做了 &lt;strong&gt;字幕校對（Subtitle Proofreader）&lt;/strong&gt; 這個單檔網頁工具，把影音播放、AI 待確認清單與字幕修改收進同一個畫面裡。&lt;/p&gt;
+&lt;div class="callout"&gt;
+&lt;p class="callout-title"&gt;本文目錄&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s1"&gt;為什麼需要「字幕校對」？&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s2"&gt;推薦的四步驟工作流程&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s3"&gt;免安裝、離線可用與本機隱私保護&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s4"&gt;介面導覽：五大工作區域&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s5"&gt;步驟一：複製內建提示詞，請 AI 產生待確認清單&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s6"&gt;步驟二：拖放載入檔案與三層自動對應&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s7"&gt;步驟三：單句循環播放、採用建議與切換候選詞&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s8"&gt;步驟四：微調時間軸與處理 VBR MP3 跳轉問題&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s9"&gt;雙手不離鍵盤：快捷鍵速查表&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s10"&gt;步驟五：自動存檔與匯出修正後字幕&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;
+&lt;h2 id="s1"&gt;為什麼需要「字幕校對」？&lt;/h2&gt;
+&lt;p&gt;Whisper 的語音辨識準確率雖然高，但遇到台灣常見的組織名稱、社會議題術語、人名或口語連音時，還是常出現同音錯字（例如把「自閉症類群」聽成「自閉症內群」、把「大公社」聽成「大公舍」），偶爾也會發生開頭第一個字太晚切入、時間軸偏掉的情況。&lt;/p&gt;
+&lt;p&gt;如果整支音檔從頭到尾重聽一遍太花時間，比較省力的做法是先交給 AI 挑出「可能有問題的句子」，人類只聽這幾十句就好。但實際動手校對時，真正的瓶頸往往卡在 &lt;strong&gt;操作工具的瑣碎動作&lt;/strong&gt;：看著 AI 列出的第幾句與幾分幾秒，去播放器手動拉時間軸、沒聽清楚按倒退、改完再找下一句。&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/01-pain-vs-solution.webp" alt="示意圖 01：對比傳統手動對照與「字幕校對」工具。左側以往手動對照需看時間碼拖動播放器進度條、反覆按倒退鍵找開頭、再切回文字編輯器搜尋行號改字，視窗切來切去容易看錯行或漏改；右側使用「字幕校對」將影音、SRT、待確認清單三合一，一鍵跳到待確認句並自動加前後留白循環播放，紅綠差異標色一鍵套用建議或候選詞，按快捷鍵即可完成並跳下一句。" loading="lazy" width="1600" height="820"&gt;
+&lt;figcaption&gt;示意圖 01：對比傳統手動對照與「字幕校對」工具。左側以往手動對照需看時間碼拖動播放器進度條、反覆按倒退鍵找開頭、再切回文字編輯器搜尋行號改字，視窗切來切去容易看錯行或漏改；右側使用「字幕校對」將影音、SRT、待確認清單三合一，一鍵跳到待確認句並自動加前後留白循環播放，紅綠差異標色一鍵套用建議或候選詞，按快捷鍵即可完成並跳下一句。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;「字幕校對」解決的就是最後一哩的人工確認流程：載入檔案後，點一下就能跳到待確認句、自動無限循環播放那一句的前後片段，讓你專心用耳朵判斷、按一下快捷鍵改好就自動推進到下一題。&lt;/p&gt;
+&lt;h2 id="s2"&gt;推薦的四步驟工作流程&lt;/h2&gt;
+&lt;p&gt;這套工具設計給「本機語音辨識 ＋ AI 初篩 ＋ 人工聽寫定稿」的工作流程，整個過程分成四步：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;用 Whisper 產生初稿&lt;/strong&gt;：先在本機把影片或錄音檔轉成原始 &lt;code&gt;.srt&lt;/code&gt; 字幕。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;請 AI 標出可疑句子&lt;/strong&gt;：複製網頁內建的 AI 提示詞，連同 &lt;code&gt;.srt&lt;/code&gt;（若模型支援聽音訊也可一併附上音檔）交給 Claude 或 Gemini，產出待確認 &lt;code&gt;.json&lt;/code&gt; 清單。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;載入工具逐句校對&lt;/strong&gt;：打開「字幕校對」，把影音、SRT、JSON 三個檔案一起拖進視窗，只針對標出來的句子聽寫確認、套用候選詞或微調時間。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;匯出修正版 SRT&lt;/strong&gt;：全部確認完畢後，按「匯出 SRT」下載重新編號好的 &lt;code&gt;原檔名.corrected.srt&lt;/code&gt;。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/02-workflow.webp" alt="示意圖 02：四步驟工作流程圖。步驟一「Whisper 轉錄」在本機將影片或錄音檔轉成原始 .srt 字幕初稿；步驟二「AI 挑出可疑句」用網頁內建提示詞請 Claude 或 Gemini 輸出待確認 .json；步驟三「逐句循環聽寫」把影音、SRT、JSON 拖進本工具逐句聽音訊、選詞或調時間；步驟四「匯出修正字幕」下載重新編號好的 .corrected.srt。" loading="lazy" width="1600" height="780"&gt;
+&lt;figcaption&gt;示意圖 02：四步驟工作流程圖。步驟一「Whisper 轉錄」在本機將影片或錄音檔轉成原始 .srt 字幕初稿；步驟二「AI 挑出可疑句」用網頁內建提示詞請 Claude 或 Gemini 輸出待確認 .json；步驟三「逐句循環聽寫」把影音、SRT、JSON 拖進本工具逐句聽音訊、選詞或調時間；步驟四「匯出修正字幕」下載重新編號好的 .corrected.srt。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p class="pullquote"&gt;讓 AI 負責大海撈針挑出可疑處，人類只把時間花在真正需要用耳朵確認的句子上。&lt;/p&gt;
+&lt;h2 id="s3"&gt;免安裝、離線可用與本機隱私保護&lt;/h2&gt;
+&lt;p&gt;整個專案就只有一個 &lt;code&gt;index.html&lt;/code&gt; 檔案，沒有後端伺服器，也沒有引入任何外部框架或套件。你可以直接打開 &lt;a href="https://ivantw829.github.io/subtitle-proofreader/" target="_blank" rel="noopener"&gt;線上版網頁&lt;/a&gt; 使用，也可以到 GitHub 把 &lt;code&gt;index.html&lt;/code&gt; 下載回電腦，用 Chrome、Edge、Safari 或 Firefox 直接開啟，就算沒有網路也能照常運作，並會自動跟隨系統切換淺色與深色模式。&lt;/p&gt;
+&lt;p&gt;在隱私設計上，你載入的影片、錄音與字幕 &lt;strong&gt;只會在你自己的瀏覽器裡讀取與播放&lt;/strong&gt;，不會上傳到任何伺服器；校對進度也只存在同一台電腦的瀏覽器 &lt;code&gt;localStorage&lt;/code&gt; 裡，處理尚未公開的訪談錄音或剪輯毛片時不必擔心外流。&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/03-privacy-offline.webp" alt="示意圖 03：單檔免安裝與本機隱私架構圖。左側為你的電腦瀏覽器（Chrome、Edge、Safari、Firefox），影音播放透過本機 Object URL 直接解碼、字幕比對與修改於記憶體內即時運算、進度寫入本機 localStorage；中間以紅色叉號標示零網路傳輸；右側外部伺服器無後端、不收資料，斷開網路也能打開 index.html 離線校對。" loading="lazy" width="1600" height="800"&gt;
+&lt;figcaption&gt;示意圖 03：單檔免安裝與本機隱私架構圖。左側為你的電腦瀏覽器（Chrome、Edge、Safari、Firefox），影音播放透過本機 Object URL 直接解碼、字幕比對與修改於記憶體內即時運算、進度寫入本機 localStorage；中間以紅色叉號標示零網路傳輸；右側外部伺服器無後端、不收資料，斷開網路也能打開 index.html 離線校對。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;div class="callout"&gt;
+&lt;p class="callout-title"&gt;想先試玩看看？&lt;/p&gt;
+&lt;p&gt;GitHub 儲存庫的 &lt;code&gt;examples/&lt;/code&gt; 資料夾裡附有一組約 38 秒的示範音檔 &lt;code&gt;example.m4a&lt;/code&gt;、故意放入錯字與時間偏差的 &lt;code&gt;example.srt&lt;/code&gt;，以及模擬各種情境的 &lt;code&gt;example.review.json&lt;/code&gt;。把這三個檔案下載下來一起拖進網頁，就能馬上體驗完整流程。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id="s4"&gt;介面導覽：五大工作區域&lt;/h2&gt;
+&lt;p&gt;打開頁面並載入檔案後，畫面分為頂端工具列與左右兩欄，一共五個區域：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;頂端工具列&lt;/strong&gt;：左側三個藥丸按鈕分別顯示「影音」「SRT」「待確認 JSON」的載入狀態，旁邊有「複製 AI 提示詞」與「下載」按鈕；右側則顯示處理進度條、「匯出未處理」與「匯出 SRT」。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;影音播放與即時字幕區&lt;/strong&gt;：載入影片時，目前時間對應的字幕會直接疊在影片下方預覽；載入純音訊檔時，播放器會縮成精簡高度，改在下方獨立一行大字顯示台詞。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;彩色標記時間軸與播放控制列&lt;/strong&gt;：時間軸上會用橘色（疑似錯字）、紅色（需要聽）、綠色（已處理）標出所有待確認句的位置，點色塊可直接跳過去；下方可開關「循環本句」、調整前後留白秒數、勾選「選句時自動播放」，以及切換 &lt;code&gt;0.5×&lt;/code&gt; 到 &lt;code&gt;2×&lt;/code&gt; 播放速度。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;單句校對編輯器&lt;/strong&gt;：集中顯示目前這一句的編號、時間、上下句脈絡、AI 標記原因、原句與建議句差異比對、候選詞按鈕、文字輸入框與起訖時間微調控制。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;右側字幕清單與篩選搜尋&lt;/strong&gt;：列出整份 SRT 的每一句，左側色條對應處理狀態，正在播放的那一句時間碼會亮起提示。上方可切換「全部／待確認／未處理／已修改」四種篩選，也能直接輸入關鍵字搜尋字幕原文或修改後內容。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/04-interface-overview.webp" alt="示意圖 04：介面總覽圖，標示五大工作區域。區域 1 為頂端工具列（載入三個檔案、複製或下載 AI 提示詞、查看進度條與匯出按鈕）；區域 2 為左欄上方的影音播放與即時字幕區；區域 3 為彩色標記時間軸與播放控制列（標示橘、紅、綠狀態點與留白、倍速設定）；區域 4 為左欄下方的單句校對編輯器；區域 5 為右欄的字幕清單與四種篩選、關鍵字搜尋列，右下角另有問號按鈕可查看快捷鍵。" loading="lazy" width="1600" height="980"&gt;
+&lt;figcaption&gt;示意圖 04：介面總覽圖，標示五大工作區域。區域 1 為頂端工具列（載入三個檔案、複製或下載 AI 提示詞、查看進度條與匯出按鈕）；區域 2 為左欄上方的影音播放與即時字幕區；區域 3 為彩色標記時間軸與播放控制列（標示橘、紅、綠狀態點與留白、倍速設定）；區域 4 為左欄下方的單句校對編輯器；區域 5 為右欄的字幕清單與四種篩選、關鍵字搜尋列，右下角另有問號按鈕可查看快捷鍵。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="s5"&gt;步驟一：複製內建提示詞，請 AI 產生待確認清單&lt;/h2&gt;
+&lt;p&gt;拿到 Whisper 產出的 &lt;code&gt;.srt&lt;/code&gt; 後，先打開「字幕校對」網頁，點頂端工具列的 &lt;strong&gt;「複製 AI 提示詞」&lt;/strong&gt;（或點旁邊的「下載」存成 &lt;code&gt;字幕待確認-AI提示詞.txt&lt;/code&gt;），把提示詞貼給 Claude 或 Gemini，並附上你的 &lt;code&gt;.srt&lt;/code&gt; 檔案。如果使用的模型支援直接聽音訊，也可以把音檔一併附上去。&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/05-ai-prompt-flow.webp" alt="示意圖 05：產生待確認 JSON 三步驟流程圖。步驟一在工具列點「複製 AI 提示詞」或下載 .txt；步驟二把提示詞貼給 Claude 或 Gemini 並附上 .srt（及選附音檔）；步驟三將 AI 回覆存成 .json 或 .txt 即可載入，即使前後包著程式碼區塊或說明文字也能自動擷取。下方補充雙模型交叉檢查技巧：可合併 Claude 與 Gemini 兩份 items 陣列一起載入。" loading="lazy" width="1600" height="820"&gt;
+&lt;figcaption&gt;示意圖 05：產生待確認 JSON 三步驟流程圖。步驟一在工具列點「複製 AI 提示詞」或下載 .txt；步驟二把提示詞貼給 Claude 或 Gemini 並附上 .srt（及選附音檔）；步驟三將 AI 回覆存成 .json 或 .txt 即可載入，即使前後包著程式碼區塊或說明文字也能自動擷取。下方補充雙模型交叉檢查技巧：可合併 Claude 與 Gemini 兩份 items 陣列一起載入。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;工具內建的提示詞範本如下，你也可以直接複製這段使用：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;你是中文字幕校對助手。附件是 whisper 自動產生的 SRT 字幕（和對應音訊）。
+請找出可能有錯的字幕句，只輸出 JSON，不要其他說明文字。
+判斷原則：
+- 同音錯字、專有名詞、人名、組織名、術語、斷句明顯怪異的地方都要列出。
+- 你確定正確答案的，type 用 "typo"，並填 suggestion。
+- 你不確定、需要人工聽音訊確認的，type 用 "unclear"；有猜測就填 candidates，沒把握就讓 suggestion 留空字串。
+- 時間軸疑似錯位（字被切掉、太早或太晚開始）也用 "unclear" 標出，並在 note 說明。
+- 沒問題的句子不要列。
+格式：
+{
+"version": 1,
+"items": [
+{
+"index": SRT 序號（數字）,
+"start": "SRT 中該句的開始時間",
+"end": "SRT 中該句的結束時間",
+"original": "SRT 中該句原文，一字不改",
+"target": "原句中可疑的那段文字，沒有特定段落就留空",
+"candidates": ["可能的正確詞1", "可能的正確詞2"],
+"suggestion": "你認為正確的整句，沒把握就留空",
+"type": "typo 或 unclear",
+"note": "簡短說明原因"
+}
+]
+}&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;兩種待確認標記：&lt;code&gt;typo&lt;/code&gt; 與 &lt;code&gt;unclear&lt;/code&gt;&lt;/h3&gt;
+&lt;p&gt;從上面的提示詞可以看到，AI 會把找出來的地方分成兩種等級，載入工具後也會以不同顏色呈現：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;疑似錯字（&lt;code&gt;typo&lt;/code&gt;，橘色標記）&lt;/strong&gt;：AI 從前後文就能確定正確寫法（像是固定組織名或明顯的同音錯字），會直接填好整句 &lt;code&gt;suggestion&lt;/code&gt;。校對時瞄一眼確認沒問題，按一下「採用」就改好了。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;需要聽（&lt;code&gt;unclear&lt;/code&gt;，紅色標記）&lt;/strong&gt;：AI 沒把握說話者實際講的是哪個詞，或是懷疑開頭有字被切掉、時間軸太晚開始。這時 AI 會標出可疑片段 &lt;code&gt;target&lt;/code&gt; 並列出幾個可能的 &lt;code&gt;candidates&lt;/code&gt; 候選詞，留給人類邊聽邊選。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/06-json-types.webp" alt="示意圖 06：對照兩種待確認標記類型。左側橘色標籤為「疑似錯字（type: typo）」，AI 確定同音錯字或專有名詞誤植並給出完整建議句（如將「大公舍」改為「大公社」），按 Option+A 或 Alt+A 即可一鍵採用整句；右側紅色標籤為「需要聽（type: unclear）」，AI 沒把握時標出可疑處「內群」並提供「類群」「光譜」候選詞按鈕，聽清楚後按 Option+1 到 9 秒換候選詞。" loading="lazy" width="1600" height="860"&gt;
+&lt;figcaption&gt;示意圖 06：對照兩種待確認標記類型。左側橘色標籤為「疑似錯字（type: typo）」，AI 確定同音錯字或專有名詞誤植並給出完整建議句（如將「大公舍」改為「大公社」），按 Option+A 或 Alt+A 即可一鍵採用整句；右側紅色標籤為「需要聽（type: unclear）」，AI 沒把握時標出可疑處「內群」並提供「類群」「光譜」候選詞按鈕，聽清楚後按 Option+1 到 9 秒換候選詞。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;table&gt;
+&lt;caption&gt;待確認 JSON 各欄位用途說明&lt;/caption&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;欄位&lt;/th&gt;&lt;th scope="col"&gt;是否必填&lt;/th&gt;&lt;th scope="col"&gt;用途說明&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;index&lt;/code&gt;&lt;/td&gt;&lt;td&gt;建議填&lt;/td&gt;&lt;td&gt;SRT 裡的字幕序號，是對應字幕句的主要依據&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;start&lt;/code&gt;／&lt;code&gt;end&lt;/code&gt;&lt;/td&gt;&lt;td&gt;選填&lt;/td&gt;&lt;td&gt;該句的起訖時間，當序號對不上時改用時間重疊比對&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;original&lt;/code&gt;&lt;/td&gt;&lt;td&gt;建議填&lt;/td&gt;&lt;td&gt;AI 看到的原句全文，用來核對序號有沒有指錯行&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;target&lt;/code&gt;&lt;/td&gt;&lt;td&gt;選填&lt;/td&gt;&lt;td&gt;原句裡可疑的那一小段文字，套用候選詞時會精準替換這段&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;candidates&lt;/code&gt;&lt;/td&gt;&lt;td&gt;選填&lt;/td&gt;&lt;td&gt;可能的正確詞彙陣列，依可能性排序&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;suggestion&lt;/code&gt;&lt;/td&gt;&lt;td&gt;選填&lt;/td&gt;&lt;td&gt;AI 認為正確的整句，沒把握時留空字串&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;type&lt;/code&gt;&lt;/td&gt;&lt;td&gt;選填&lt;/td&gt;&lt;td&gt;&lt;code&gt;"typo"&lt;/code&gt; 代表疑似錯字，&lt;code&gt;"unclear"&lt;/code&gt; 代表需要人工聽（預設）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;note&lt;/code&gt;&lt;/td&gt;&lt;td&gt;選填&lt;/td&gt;&lt;td&gt;簡短說明為什麼標出這一句&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;不怕 AI 多寫廢話的容錯讀取&lt;/h3&gt;
+&lt;p&gt;實際請 AI 輸出 JSON 時，模型常會習慣在前後加上 Markdown 的 &lt;code&gt;json&lt;/code&gt; 程式碼區塊或幾句客套說明。你 &lt;strong&gt;不需要手動刪掉前後文字&lt;/strong&gt;，直接把整段回覆存成 &lt;code&gt;.json&lt;/code&gt; 或 &lt;code&gt;.txt&lt;/code&gt; 檔丟進工具，程式會自動抓取最外層的 &lt;code&gt;{...}&lt;/code&gt; 或 &lt;code&gt;[...]&lt;/code&gt; 解析。如果你同時請 Claude 和 Gemini 各檢查一次，也可以把兩份結果放進同一個 &lt;code&gt;items&lt;/code&gt; 陣列裡載入，同一句的多筆提醒會自動疊在同一張卡片上。&lt;/p&gt;
+&lt;h2 id="s6"&gt;步驟二：拖放載入檔案與三層自動對應&lt;/h2&gt;
+&lt;p&gt;準備好「影片或音訊檔」「原始 &lt;code&gt;.srt&lt;/code&gt;」「待確認 &lt;code&gt;.json&lt;/code&gt;」之後，直接把 &lt;strong&gt;三個檔案一起拖進瀏覽器視窗&lt;/strong&gt; 放開即可，拖放順序完全不拘（工具內部會自動先讀 SRT、再套用 JSON、最後掛載影音）；當然也可以點頂端工具列的三個按鈕分別選檔。支援常見的 &lt;code&gt;mp4&lt;/code&gt;、&lt;code&gt;mov&lt;/code&gt;、&lt;code&gt;webm&lt;/code&gt;、&lt;code&gt;mkv&lt;/code&gt;、&lt;code&gt;mp3&lt;/code&gt;、&lt;code&gt;m4a&lt;/code&gt;、&lt;code&gt;wav&lt;/code&gt;、&lt;code&gt;flac&lt;/code&gt;、&lt;code&gt;ogg&lt;/code&gt;、&lt;code&gt;opus&lt;/code&gt; 等瀏覽器可解碼的影音格式。&lt;/p&gt;
+&lt;p&gt;AI 在處理長篇字幕時，偶爾會把 &lt;code&gt;index&lt;/code&gt; 序號算錯一兩行。為了避免序號一錯就把修改建議貼到別句字幕上，工具內建了三層自動比對機制：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;先依序號找字幕&lt;/strong&gt;：先比對 &lt;code&gt;index&lt;/code&gt;，找到後還會檢查 &lt;code&gt;original&lt;/code&gt; 與該句字幕的文字相似度是否達標；如果差太多，就判定 AI 把序號寫錯了，往下走第二層。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;改依時間重疊比對&lt;/strong&gt;：利用 &lt;code&gt;start&lt;/code&gt;／&lt;code&gt;end&lt;/code&gt; 找出時間區間重疊最多、且文字相似度合理的字幕句。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;最後依原文全文比對&lt;/strong&gt;：利用 &lt;code&gt;original&lt;/code&gt; 在整份字幕裡搜尋字面最相近的一句。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;如果三層都找不到相符的句子（例如 AI 自己編造了一句不存在的台詞），工具 &lt;strong&gt;不會默默把這筆提醒吃掉&lt;/strong&gt;，而是會在右側清單頂端展開一塊橘色提示區，把對不上的項目全部列出來讓你人工確認。&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/07-drag-drop-matching.webp" alt="示意圖 07：拖放載入與三層自動對應流程圖。左側將影片或音訊、Whisper .srt、待確認 .json 一次拖進視窗；中間進入三層依序比對引擎：第一層比對 index 序號並核對原文相似度達 50% 以上，第二層在序號錯誤時改找 start 與 end 時間重疊最多的字幕，第三層全文搜尋 original 原文相似度達 60% 以上的句子；右側分為對應成功（掛到該句並合併同句提醒）與完全對不上（集中列在右側清單上方摺疊提示區，絕不丟失）。" loading="lazy" width="1600" height="860"&gt;
+&lt;figcaption&gt;示意圖 07：拖放載入與三層自動對應流程圖。左側將影片或音訊、Whisper .srt、待確認 .json 一次拖進視窗；中間進入三層依序比對引擎：第一層比對 index 序號並核對原文相似度達 50% 以上，第二層在序號錯誤時改找 start 與 end 時間重疊最多的字幕，第三層全文搜尋 original 原文相似度達 60% 以上的句子；右側分為對應成功（掛到該句並合併同句提醒）與完全對不上（集中列在右側清單上方摺疊提示區，絕不丟失）。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="s7"&gt;步驟三：單句循環播放、採用建議與切換候選詞&lt;/h2&gt;
+&lt;p&gt;檔案載入完成後，焦點會自動停在 &lt;strong&gt;第一個未處理的待確認句&lt;/strong&gt;。這時候你幾乎不用碰滑鼠，就能順著節奏一路校對下去。&lt;/p&gt;
+&lt;h3&gt;自動加前後留白的單句循環播放&lt;/h3&gt;
+&lt;p&gt;點選任何一句字幕時，播放器預設不會只死板地從 &lt;code&gt;start&lt;/code&gt; 播到 &lt;code&gt;end&lt;/code&gt;，而是從 &lt;strong&gt;開頭前 0.5 秒播到結尾後 0.3 秒&lt;/strong&gt;，播完自動跳回這段開頭無限循環。多留這一點前後緩衝非常實用：一聽就能馬上察覺這一句開頭有沒有漏掉半個字、或是尾音還沒收完就被切斷。&lt;/p&gt;
+&lt;p&gt;如果講者語速很快或口齒不清，可以在播放控制列調整前留白、後留白秒數，或把播放速度調慢到 &lt;code&gt;0.75×&lt;/code&gt;、&lt;code&gt;0.5×&lt;/code&gt;（熟悉內容想快速掃過時也能加速到 &lt;code&gt;1.25×&lt;/code&gt;、&lt;code&gt;1.5×&lt;/code&gt;、&lt;code&gt;2×&lt;/code&gt;）。這些播放偏好都會自動記在瀏覽器裡。&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/08-loop-playback.webp" alt="示意圖 08：單句循環播放與前後留白時間軸示意圖。中間實線區塊為字幕本身的時間區間（00:00:04,432 至 00:00:08,454），左側虛線區塊為「前留白 0.5 秒」用來聽清楚第一個字有沒有被切掉，右側虛線區塊為「後留白 0.3 秒」用來確認尾音是否收完；播到後留白結束時會自動跳回前留白開頭無限循環，並支援 0.5 倍至 2 倍變速。" loading="lazy" width="1600" height="820"&gt;
+&lt;figcaption&gt;示意圖 08：單句循環播放與前後留白時間軸示意圖。中間實線區塊為字幕本身的時間區間（00:00:04,432 至 00:00:08,454），左側虛線區塊為「前留白 0.5 秒」用來聽清楚第一個字有沒有被切掉，右側虛線區塊為「後留白 0.3 秒」用來確認尾音是否收完；播到後留白結束時會自動跳回前留白開頭無限循環，並支援 0.5 倍至 2 倍變速。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h3&gt;在編輯器裡快速改字與切換候選詞&lt;/h3&gt;
+&lt;p&gt;左欄下方的編輯器把所有判斷線索收在一起：最上方是這句的編號、狀態標籤與「待確認第幾題／共幾題」，接著用灰色小字並列顯示 &lt;strong&gt;上一句與下一句台詞&lt;/strong&gt;，讓你不用轉頭去右邊翻清單就能確認上下文語意。&lt;/p&gt;
+&lt;p&gt;針對 AI 給出的建議，你有三種改法可以隨時混用：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;採用整句建議&lt;/strong&gt;：原句與 AI 的 &lt;code&gt;suggestion&lt;/code&gt; 會用紅底刪除線與綠底標出差異字元。確認 AI 改得對，點「採用」或按 &lt;code&gt;⌥A&lt;/code&gt;（Windows 按 &lt;code&gt;Alt+A&lt;/code&gt;）就會整句替換進輸入框。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;一鍵套用與切換候選詞&lt;/strong&gt;：如果 AI 提供了候選詞按鈕（標有 &lt;code&gt;⌥1&lt;/code&gt;、&lt;code&gt;⌥2&lt;/code&gt;…），按下對應快捷鍵就會把原句裡的 &lt;code&gt;target&lt;/code&gt; 可疑片段換成該候選詞。萬一按了 &lt;code&gt;⌥1&lt;/code&gt; 覺得不對，直接再按 &lt;code&gt;⌥2&lt;/code&gt; 就會把剛才換上去的詞改換成第二個候選詞，不必先復原再重選。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;直接在文字框打字&lt;/strong&gt;：游標預設就停在文字輸入框裡，隨時能手動增刪字句或調整標點。如果不小心改亂了，按 &lt;code&gt;⌥Z&lt;/code&gt;（Windows 按 &lt;code&gt;Alt+Z&lt;/code&gt;）就能把文字與起訖時間一次還原回 Whisper 原始狀態。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;確認這一句沒問題後，按右下角的「完成，下一個」或鍵盤 &lt;code&gt;⌘↵&lt;/code&gt;（Windows 按 &lt;code&gt;Ctrl+Enter&lt;/code&gt;），這一句就會標成綠色的「已處理」，並立刻跳到下一個還沒處理的待確認句繼續播放。另外，右側清單裡的 &lt;strong&gt;任何一句字幕都能隨時點開修改&lt;/strong&gt;，就算當初 AI 沒標到，你聽到順手想改也完全沒問題。&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/09-editor-diff-chips.webp" alt="示意圖 09：校對編輯器細部構造示意圖。卡片上方顯示句號 #5、疑似錯字與已修改標籤、時間碼與進度「待確認 3 / 4」；中間夾著上下句灰色脈絡，並以紅綠差異標色對比原句「大公舍」與建議「大公社」，附「採用 Option+A」與「Option+1 大公社」候選詞按鈕；下方為文字輸入框與「還原原句 Option+Z」「重播本句 Option+R」「完成，下一個 Command+Enter」按鈕。右側拉出三個重點說明：上下句脈絡並列、候選詞可反覆切換、一鍵還原原始紀錄。" loading="lazy" width="1600" height="960"&gt;
+&lt;figcaption&gt;示意圖 09：校對編輯器細部構造示意圖。卡片上方顯示句號 #5、疑似錯字與已修改標籤、時間碼與進度「待確認 3 / 4」；中間夾著上下句灰色脈絡，並以紅綠差異標色對比原句「大公舍」與建議「大公社」，附「採用 Option+A」與「Option+1 大公社」候選詞按鈕；下方為文字輸入框與「還原原句 Option+Z」「重播本句 Option+R」「完成，下一個 Command+Enter」按鈕。右側拉出三個重點說明：上下句脈絡並列、候選詞可反覆切換、一鍵還原原始紀錄。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="s8"&gt;步驟四：微調時間軸與處理 VBR MP3 跳轉問題&lt;/h2&gt;
+&lt;p&gt;除了改錯字，Whisper 偶爾也會把某句話的開始時間切得太晚（把第一個字吃掉），或結束時間拉得太長。編輯器下方提供了兩組起訖時間工具：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;±0.1 秒微調&lt;/strong&gt;：點開始或結束時間旁邊的 &lt;code&gt;−0.1&lt;/code&gt;、&lt;code&gt;+0.1&lt;/code&gt; 按鈕（或按 &lt;code&gt;⌥←&lt;/code&gt;／&lt;code&gt;⌥→&lt;/code&gt; 微調開始、&lt;code&gt;⌥⇧←&lt;/code&gt;／&lt;code&gt;⌥⇧→&lt;/code&gt; 微調結束），每次增減 &lt;code&gt;0.1&lt;/code&gt; 秒。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;設為目前播放點&lt;/strong&gt;：先把影音暫停在你想切入或切出的瞬間，點「設為播放點」（或按 &lt;code&gt;⌥[&lt;/code&gt; 設開始、&lt;code&gt;⌥]&lt;/code&gt; 設結束），就能直接抓進精確時間碼；也可以直接在欄位裡手打 &lt;code&gt;00:01:02,300&lt;/code&gt; 格式的時間。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;為了讓你馬上確認切點準不準，每次改動「開始時間」後，播放器會自動跳到新的開始點試播；改動「結束時間」時，則會自動從 &lt;strong&gt;新的結束點前 1.2 秒&lt;/strong&gt; 開始播到結尾，用耳朵一聽就知道有沒有切在對的拍子上。萬一不小心把結束時間調得比開始時間還早，時間框會變紅字提醒你。&lt;/p&gt;
+&lt;h3&gt;為什麼我的 MP3 跳轉會差好幾秒？（VBR 自動偵測）&lt;/h3&gt;
+&lt;p&gt;如果你載入的是長篇 Podcast 或演講的 &lt;code&gt;.mp3&lt;/code&gt; 音檔，有時會發現點選後半段的字幕時，放出來的聲音跟字幕差了好幾秒，看起來很像整份時間軸飄掉了。這通常不是 Whisper 算錯時間，而是因為那個 MP3 採用 &lt;strong&gt;可變位元率（VBR）&lt;/strong&gt; 編碼——瀏覽器在 VBR MP3 裡跳轉時只能靠檔頭的粗略目錄估算位置，音檔越長誤差越大。&lt;/p&gt;
+&lt;p&gt;「字幕校對」在載入 MP3 時會自動檢查檔頭（辨識 &lt;code&gt;Xing&lt;/code&gt; 或 &lt;code&gt;VBRI&lt;/code&gt; 標記）。只要偵測到是 VBR MP3，播放器下方就會主動跳出黃色提醒框，並附上把檔名填好的 &lt;code&gt;ffmpeg&lt;/code&gt; 轉檔指令：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;ffmpeg -i "你的音檔.mp3" -vn -c:a aac -b:a 192k "你的音檔.m4a"&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;只要花幾秒鐘轉成 &lt;code&gt;.m4a&lt;/code&gt; 再重新拖進視窗，跳轉就會完全精準，音質也幾乎沒有差別。&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/10-timeline-nudge.webp" alt="示意圖 10：時間軸微調與 VBR MP3 偵測示意圖。上方卡片展示開始與結束時間輸入框、正負 0.1 秒按鈕與「設為播放點」快捷鍵，說明微調開始會從新起點試播、微調結束會從結尾前 1.2 秒試播；下方橘底卡片說明可變位元率（VBR）MP3 在瀏覽器跳轉會產生數秒誤差，工具會自動偵測檔頭並顯示 ffmpeg 轉成 m4a 的指令。" loading="lazy" width="1600" height="880"&gt;
+&lt;figcaption&gt;示意圖 10：時間軸微調與 VBR MP3 偵測示意圖。上方卡片展示開始與結束時間輸入框、正負 0.1 秒按鈕與「設為播放點」快捷鍵，說明微調開始會從新起點試播、微調結束會從結尾前 1.2 秒試播；下方橘底卡片說明可變位元率（VBR）MP3 在瀏覽器跳轉會產生數秒誤差，工具會自動偵測檔頭並顯示 ffmpeg 轉成 m4a 的指令。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="s9"&gt;雙手不離鍵盤：快捷鍵速查表&lt;/h2&gt;
+&lt;p&gt;為了讓校對長片時手不用一直在鍵盤與滑鼠之間來回移動，所有高頻率動作都配有鍵盤快捷鍵，而且有兩個特別針對中文校對設計的細節：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;游標停在文字輸入框裡也能直接按&lt;/strong&gt;：多數組合鍵使用 &lt;code&gt;⌥ Option&lt;/code&gt;（Windows 為 &lt;code&gt;Alt&lt;/code&gt;）或 &lt;code&gt;⌘ Command&lt;/code&gt;（Windows 為 &lt;code&gt;Ctrl&lt;/code&gt;），就算你正在文字框裡改字，也不用先點外面取消焦點就能重播、調時間或跳下一句。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;打注音、倉頡選字時絕不搶鍵&lt;/strong&gt;：程式會偵測輸入法組字狀態（&lt;code&gt;isComposing&lt;/code&gt;），當你正在拼注音按 &lt;code&gt;Esc&lt;/code&gt; 取消選字、或按 &lt;code&gt;Enter&lt;/code&gt; 確認中文字時，不會誤觸播放暫停或跳句。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;忘記快捷鍵時，隨時點畫面右下角的 &lt;code&gt;?&lt;/code&gt; 按鈕（或不在輸入框時按鍵盤 &lt;code&gt;?&lt;/code&gt;），就能叫出完整的快捷鍵小抄。&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/11-shortcuts-map.webp" alt="示意圖 11：快捷鍵速查圖，分為三欄卡片。左欄「聽寫與推進」包含 Esc 播放暫停、Command+Enter（Ctrl+Enter）完成並跳下一待確認、Option+上下鍵跳待確認句、Option+R 重播本句、Option+L 循環開關；中欄「快速改字與還原」包含 Option+A 採用 AI 整句建議、Option+1 至 9 套用並切換候選詞、Option+Z 還原原始文字與時間；右欄「時間微調與倍速」包含 Option+左右鍵微調開始時間、Option+Shift+左右鍵微調結束時間、Option+左右中括號設為播放點、Option+逗號與句號調整倍速。" loading="lazy" width="1600" height="950"&gt;
+&lt;figcaption&gt;示意圖 11：快捷鍵速查圖，分為三欄卡片。左欄「聽寫與推進」包含 Esc 播放暫停、Command+Enter（Ctrl+Enter）完成並跳下一待確認、Option+上下鍵跳待確認句、Option+R 重播本句、Option+L 循環開關；中欄「快速改字與還原」包含 Option+A 採用 AI 整句建議、Option+1 至 9 套用並切換候選詞、Option+Z 還原原始文字與時間；右欄「時間微調與倍速」包含 Option+左右鍵微調開始時間、Option+Shift+左右鍵微調結束時間、Option+左右中括號設為播放點、Option+逗號與句號調整倍速。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;table&gt;
+&lt;caption&gt;字幕校對鍵盤快捷鍵對照表&lt;/caption&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;按鍵（macOS ／ Windows）&lt;/th&gt;&lt;th scope="col"&gt;功能說明&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;Esc&lt;/code&gt;&lt;/td&gt;&lt;td&gt;播放／暫停影音&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌘↵&lt;/code&gt; ／ &lt;code&gt;Ctrl+Enter&lt;/code&gt;&lt;/td&gt;&lt;td&gt;完成目前這句，跳到下一個未處理的待確認句&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌥↓&lt;/code&gt; &lt;code&gt;⌥↑&lt;/code&gt; ／ &lt;code&gt;Alt+↓&lt;/code&gt; &lt;code&gt;Alt+↑&lt;/code&gt;&lt;/td&gt;&lt;td&gt;跳到下一個／上一個待確認句&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌥R&lt;/code&gt; ／ &lt;code&gt;Alt+R&lt;/code&gt;&lt;/td&gt;&lt;td&gt;從本句開頭（含前留白）重新播放&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌥A&lt;/code&gt; ／ &lt;code&gt;Alt+A&lt;/code&gt;&lt;/td&gt;&lt;td&gt;採用 AI 提供的整句建議&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌥1&lt;/code&gt;～&lt;code&gt;⌥9&lt;/code&gt; ／ &lt;code&gt;Alt+1&lt;/code&gt;～&lt;code&gt;Alt+9&lt;/code&gt;&lt;/td&gt;&lt;td&gt;套用第 1～9 個候選詞（再按另一個數字可直接換詞）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌥Z&lt;/code&gt; ／ &lt;code&gt;Alt+Z&lt;/code&gt;&lt;/td&gt;&lt;td&gt;還原成 Whisper 原始句子與原始起訖時間&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌥[&lt;/code&gt; &lt;code&gt;⌥]&lt;/code&gt; ／ &lt;code&gt;Alt+[&lt;/code&gt; &lt;code&gt;Alt+]&lt;/code&gt;&lt;/td&gt;&lt;td&gt;把目前播放位置設為本句的開始／結束時間&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌥←&lt;/code&gt; &lt;code&gt;⌥→&lt;/code&gt; ／ &lt;code&gt;Alt+←&lt;/code&gt; &lt;code&gt;Alt+→&lt;/code&gt;&lt;/td&gt;&lt;td&gt;開始時間 −0.1 秒／+0.1 秒&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌥⇧←&lt;/code&gt; &lt;code&gt;⌥⇧→&lt;/code&gt; ／ &lt;code&gt;Alt+Shift+←&lt;/code&gt; &lt;code&gt;Alt+Shift+→&lt;/code&gt;&lt;/td&gt;&lt;td&gt;結束時間 −0.1 秒／+0.1 秒&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌥L&lt;/code&gt; ／ &lt;code&gt;Alt+L&lt;/code&gt;&lt;/td&gt;&lt;td&gt;切換「循環本句」開／關&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;⌥,&lt;/code&gt; &lt;code&gt;⌥.&lt;/code&gt; ／ &lt;code&gt;Alt+,&lt;/code&gt; &lt;code&gt;Alt+.&lt;/code&gt;&lt;/td&gt;&lt;td&gt;放慢／加快播放速度&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;↑&lt;/code&gt; &lt;code&gt;↓&lt;/code&gt; 或 &lt;code&gt;j&lt;/code&gt; &lt;code&gt;k&lt;/code&gt;&lt;/td&gt;&lt;td&gt;（焦點不在輸入框時）移動到上一句／下一句字幕&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;Space&lt;/code&gt;&lt;/td&gt;&lt;td&gt;（焦點不在輸入框時）播放／暫停影音&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="s10"&gt;步驟五：自動存檔與匯出修正後字幕&lt;/h2&gt;
+&lt;p&gt;一集一小時的節目不一定能一次校對完。你在工具裡做的每一次文字修改、時間調整與「已完成」標記，都會自動以「檔名 ＋ 原始 SRT 內容雜湊值」為識別碼存進瀏覽器。就算中途關掉分頁或重開機，下次再把 &lt;strong&gt;同一份原始 SRT 檔&lt;/strong&gt; 拖進來時，畫面會跳出詢問視窗，讓你選擇要接著上次的進度繼續，還是從頭重新開始。&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/12-autosave-export.webp" alt="示意圖 12：自動存檔與兩種匯出格式說明圖。左欄「自動存檔」依檔名與 SRT 雜湊存入瀏覽器，下次載入同一份 SRT 會詢問是否接續進度；中欄「匯出 SRT」輸出原檔名.corrected.srt，會自動從 1 重新連續編號，並自動刪除文字清空的空白句，匯出前也會檢查是否有未處理句或時間顛倒；右欄「匯出未處理」輸出原檔名.remaining.json，保留尚未完成的項目供分批校對、多人交棒或再交給 AI 複查。" loading="lazy" width="1600" height="830"&gt;
+&lt;figcaption&gt;示意圖 12：自動存檔與兩種匯出格式說明圖。左欄「自動存檔」依檔名與 SRT 雜湊存入瀏覽器，下次載入同一份 SRT 會詢問是否接續進度；中欄「匯出 SRT」輸出原檔名.corrected.srt，會自動從 1 重新連續編號，並自動刪除文字清空的空白句，匯出前也會檢查是否有未處理句或時間顛倒；右欄「匯出未處理」輸出原檔名.remaining.json，保留尚未完成的項目供分批校對、多人交棒或再交給 AI 複查。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;校對告一段落時，頂端工具列右側有兩種匯出按鈕：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;匯出 SRT&lt;/strong&gt;：下載修正完成的 &lt;code&gt;原檔名.corrected.srt&lt;/code&gt;（UTF-8 編碼），並自動從 &lt;code&gt;1&lt;/code&gt; 開始重新連續編號。如果還有待確認項目沒處理完，或有句子結束時間早於開始時間，匯出前會先跳出提醒讓你確認。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;匯出未處理&lt;/strong&gt;：把還沒標記「完成」的待確認項目匯出成 &lt;code&gt;原檔名.remaining.json&lt;/code&gt;，格式與原本輸入的 JSON 完全相同。你可以用它把剩下的句子交棒給共同主持人接著聽，或是把挑不出答案的幾句再丟回給另一個 AI 模型二次判斷。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="callout"&gt;
+&lt;p class="callout-title"&gt;順手刪掉 Whisper 幻覺廢句的小技巧&lt;/p&gt;
+&lt;p&gt;只要把某一句字幕的文字完全清空，「匯出 SRT」時就會自動刪掉那一句並重新編號。遇到 Whisper 在靜音或片尾配樂幻覺生出來的「謝謝觀看」「字幕由某某提供」等廢句，直接把文字刪空即可。&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;如果你也有在做影片字幕或 Podcast 逐字稿，歡迎直接開 &lt;a href="https://ivantw829.github.io/subtitle-proofreader/" target="_blank" rel="noopener"&gt;線上版&lt;/a&gt; 試用看看；有任何問題、功能建議或想改進的地方，也歡迎到 &lt;a href="https://github.com/ivantw829/subtitle-proofreader" target="_blank" rel="noopener"&gt;GitHub 儲存庫&lt;/a&gt; 開 Issue 或送 PR。&lt;/p&gt;
+&lt;/div&gt;&lt;aside class="article-sources" aria-labelledby="sources-title"&gt;
+&lt;h2 id="sources-title"&gt;參考資料&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;賴奕帆，〈字幕校對（Subtitle Proofreader）線上版〉，&lt;a href="https://ivantw829.github.io/subtitle-proofreader/" target="_blank" rel="noopener"&gt;https://ivantw829.github.io/subtitle-proofreader/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;賴奕帆，〈ivantw829/subtitle-proofreader 專案原始碼與待確認 JSON 格式說明〉，GitHub，&lt;a href="https://github.com/ivantw829/subtitle-proofreader" target="_blank" rel="noopener"&gt;https://github.com/ivantw829/subtitle-proofreader&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/aside&gt;</content>
+    <category term="字幕校對"/>
+    <category term="教學"/>
+  </entry>
+  <entry>
     <title>116 年特殊選才　東吳大學社會學系　面試心得</title>
     <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-scu-sociology-interview.html"/>
     <id>https://me.asdtw.org/articles/116-scu-sociology-interview.html</id>

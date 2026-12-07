@@ -241,5 +241,17 @@
     ],
     "summary": "MacBook 內建鍵盤有幾個鍵會自己觸發或按不動時，不必整把換掉。本文用免費的 Karabiner-Elements，只封鎖內建鍵盤上故障的那幾個鍵，外接鍵盤照常使用，並說明登入畫面的設定、無法生效的時機與解除方法，附中英文版本與示意圖。",
     "readingTime": 8
+  },
+  {
+    "slug": "subtitle-proofreader-guide",
+    "title": "字幕校對（Subtitle Proofreader）介紹與使用教學：搭配 AI 快速校對 Whisper 字幕",
+    "date": "2026-12-07",
+    "category": "技術教學",
+    "tags": [
+      "字幕校對",
+      "教學"
+    ],
+    "summary": "我開發的單檔網頁工具「字幕校對（Subtitle Proofreader）」，用來人工校對 Whisper 產生的 SRT 字幕。搭配 AI 產生的待確認清單，一鍵跳到可疑句循環播放、套用建議或微調時間軸，所有檔案只在本機瀏覽器處理。",
+    "readingTime": 12
   }
 ]
