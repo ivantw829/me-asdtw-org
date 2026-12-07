@@ -264,7 +264,7 @@
     <content type="html">&lt;div class="prose"&gt;
 &lt;div class="callout"&gt;
 &lt;p class="callout-title"&gt;線上使用與專案原始碼&lt;/p&gt;
-&lt;p&gt;線上版（免安裝，開網頁即用）：&lt;a href="https://ivantw829.github.io/subtitle-proofreader/" target="_blank" rel="noopener"&gt;https://ivantw829.github.io/subtitle-proofreader/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;線上版（免安裝，開網頁即用）：&lt;a href="https://cc.asdtw.org" target="_blank" rel="noopener"&gt;https://cc.asdtw.org&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;GitHub 專案頁面（MIT 開源授權）：&lt;a href="https://github.com/ivantw829/subtitle-proofreader" target="_blank" rel="noopener"&gt;https://github.com/ivantw829/subtitle-proofreader&lt;/a&gt;&lt;/p&gt;
 &lt;/div&gt;
 &lt;p&gt;製作影片字幕或 Podcast 逐字稿時，用 Whisper 在本機跑出 &lt;code&gt;.srt&lt;/code&gt; 初稿已經很方便，但同音錯字、專有名詞與偶爾跑掉的時間軸還是得靠人耳把關。就算先請 Claude 或 Gemini 幫忙列出可疑句子，過去還是要一邊看清單上的時間碼、一邊手動拖拉播放器進度條，再切回文字編輯器改字。為了省下這些來回切換的功夫，我做了 &lt;strong&gt;字幕校對（Subtitle Proofreader）&lt;/strong&gt; 這個單檔網頁工具，把影音播放、AI 待確認清單與字幕修改收進同一個畫面裡。&lt;/p&gt;
@@ -305,7 +305,7 @@
 &lt;/figure&gt;
 &lt;p class="pullquote"&gt;讓 AI 負責大海撈針挑出可疑處，人類只把時間花在真正需要用耳朵確認的句子上。&lt;/p&gt;
 &lt;h2 id="s3"&gt;免安裝、離線可用與本機隱私保護&lt;/h2&gt;
-&lt;p&gt;整個專案就只有一個 &lt;code&gt;index.html&lt;/code&gt; 檔案，沒有後端伺服器，也沒有引入任何外部框架或套件。你可以直接打開 &lt;a href="https://ivantw829.github.io/subtitle-proofreader/" target="_blank" rel="noopener"&gt;線上版網頁&lt;/a&gt; 使用，也可以到 GitHub 把 &lt;code&gt;index.html&lt;/code&gt; 下載回電腦，用 Chrome、Edge、Safari 或 Firefox 直接開啟，就算沒有網路也能照常運作，並會自動跟隨系統切換淺色與深色模式。&lt;/p&gt;
+&lt;p&gt;整個專案就只有一個 &lt;code&gt;index.html&lt;/code&gt; 檔案，沒有後端伺服器，也沒有引入任何外部框架或套件。你可以直接打開 &lt;a href="https://cc.asdtw.org" target="_blank" rel="noopener"&gt;線上版網頁&lt;/a&gt; 使用，也可以到 GitHub 把 &lt;code&gt;index.html&lt;/code&gt; 下載回電腦，用 Chrome、Edge、Safari 或 Firefox 直接開啟，就算沒有網路也能照常運作，並會自動跟隨系統切換淺色與深色模式。&lt;/p&gt;
 &lt;p&gt;在隱私設計上，你載入的影片、錄音與字幕 &lt;strong&gt;只會在你自己的瀏覽器裡讀取與播放&lt;/strong&gt;，不會上傳到任何伺服器；校對進度也只存在同一台電腦的瀏覽器 &lt;code&gt;localStorage&lt;/code&gt; 裡，處理尚未公開的訪談錄音或剪輯毛片時不必擔心外流。&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src="https://me.asdtw.org/images/articles/subtitle-proofreader-guide/03-privacy-offline.webp" alt="示意圖 03：單檔免安裝與本機隱私架構圖。左側為你的電腦瀏覽器（Chrome、Edge、Safari、Firefox），影音播放透過本機 Object URL 直接解碼、字幕比對與修改於記憶體內即時運算、進度寫入本機 localStorage；中間以紅色叉號標示零網路傳輸；右側外部伺服器無後端、不收資料，斷開網路也能打開 index.html 離線校對。" loading="lazy" width="1600" height="800"&gt;
@@ -483,11 +483,11 @@
 &lt;p class="callout-title"&gt;順手刪掉 Whisper 幻覺廢句的小技巧&lt;/p&gt;
 &lt;p&gt;只要把某一句字幕的文字完全清空，「匯出 SRT」時就會自動刪掉那一句並重新編號。遇到 Whisper 在靜音或片尾配樂幻覺生出來的「謝謝觀看」「字幕由某某提供」等廢句，直接把文字刪空即可。&lt;/p&gt;
 &lt;/div&gt;
-&lt;p&gt;如果你也有在做影片字幕或 Podcast 逐字稿，歡迎直接開 &lt;a href="https://ivantw829.github.io/subtitle-proofreader/" target="_blank" rel="noopener"&gt;線上版&lt;/a&gt; 試用看看；有任何問題、功能建議或想改進的地方，也歡迎到 &lt;a href="https://github.com/ivantw829/subtitle-proofreader" target="_blank" rel="noopener"&gt;GitHub 儲存庫&lt;/a&gt; 開 Issue 或送 PR。&lt;/p&gt;
+&lt;p&gt;如果你也有在做影片字幕或 Podcast 逐字稿，歡迎直接開 &lt;a href="https://cc.asdtw.org" target="_blank" rel="noopener"&gt;線上版&lt;/a&gt; 試用看看；有任何問題、功能建議或想改進的地方，也歡迎到 &lt;a href="https://github.com/ivantw829/subtitle-proofreader" target="_blank" rel="noopener"&gt;GitHub 儲存庫&lt;/a&gt; 開 Issue 或送 PR。&lt;/p&gt;
 &lt;/div&gt;&lt;aside class="article-sources" aria-labelledby="sources-title"&gt;
 &lt;h2 id="sources-title"&gt;參考資料&lt;/h2&gt;
 &lt;ol&gt;
-&lt;li&gt;賴奕帆，〈字幕校對（Subtitle Proofreader）線上版〉，&lt;a href="https://ivantw829.github.io/subtitle-proofreader/" target="_blank" rel="noopener"&gt;https://ivantw829.github.io/subtitle-proofreader/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;賴奕帆，〈字幕校對（Subtitle Proofreader）線上版〉，&lt;a href="https://cc.asdtw.org" target="_blank" rel="noopener"&gt;https://cc.asdtw.org&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;賴奕帆，〈ivantw829/subtitle-proofreader 專案原始碼與待確認 JSON 格式說明〉，GitHub，&lt;a href="https://github.com/ivantw829/subtitle-proofreader" target="_blank" rel="noopener"&gt;https://github.com/ivantw829/subtitle-proofreader&lt;/a&gt;&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/aside&gt;</content>
