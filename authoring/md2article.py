@@ -33,6 +33,7 @@
     [[金句：一句話]]
     [[表格標題：…]]           # 放在表格前一行，成為表格的 <caption>（建議每張表都給）
     [[目錄]]                  # 在第一個大標前產生目錄
+    [[語言：en]] … [[語言：結束]]  # 包成 <div lang="en" id="en">，同頁雙語時給另一種語言的段落用（id 可當錨點 #en）
     `code`、**粗體**、[文字](網址)、裸網址（自動變連結）
     最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊
 """
@@ -245,6 +246,12 @@ def convert(body: str, slug: str, dims=None):
             continue
         if s == "[[目錄]]":
             want_toc = True
+            i += 1
+            continue
+        m = re.match(r"\[\[語言：([a-zA-Z-]+|結束)\]\]$", s)
+        if m:
+            code = m.group(1)
+            out.append("</div>" if code == "結束" else f'<div lang="{code}" id="{code.lower()}">')
             i += 1
             continue
         if s == "---":

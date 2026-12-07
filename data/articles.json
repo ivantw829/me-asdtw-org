@@ -229,5 +229,17 @@
     "summary": "2026 年九合一地方選舉在 11 月 28 日落幕，馬尾和奕帆在開票隔天錄了這集，從各縣市的結果聊起，談沈伯洋為什麼一開始被看成炮灰、民進黨在其他縣市的外溢效應，以及這次選舉比起傳統的藍綠對決，是不是更像一場左右派大戰。後半段聊政治網紅化與網紅政治化、有錢就比較容易選上的選舉制度，還有臺灣前進陣線的成績。",
     "externalUrl": "https://sw.asdtw.org/share/ep1/",
     "externalSite": "不是社工的社工"
+  },
+  {
+    "slug": "macbook-lock-broken-keys",
+    "title": "MacBook 鍵盤壞掉怎麼辦？用 Karabiner-Elements 鎖住故障按鍵（中英對照）",
+    "date": "2026-12-07",
+    "category": "技術教學",
+    "tags": [
+      "MacBook",
+      "教學"
+    ],
+    "summary": "MacBook 內建鍵盤有幾個鍵會自己觸發或按不動時，不必整把換掉。本文用免費的 Karabiner-Elements，只封鎖內建鍵盤上故障的那幾個鍵，外接鍵盤照常使用，並說明登入畫面的設定、無法生效的時機與解除方法，附中英文版本與示意圖。",
+    "readingTime": 8
   }
 ]
