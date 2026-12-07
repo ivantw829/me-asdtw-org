@@ -15,6 +15,11 @@
     <updated>2026-12-07T00:00:00+08:00</updated>
     <summary type="text">MacBook 內建鍵盤有幾個鍵會自己觸發或按不動時，不必整把換掉。本文用免費的 Karabiner-Elements，只封鎖內建鍵盤上故障的那幾個鍵，外接鍵盤照常使用，並說明登入畫面的設定、無法生效的時機與解除方法，附中英文版本與示意圖。</summary>
     <content type="html">&lt;div class="prose"&gt;
+&lt;div class="callout"&gt;
+&lt;p class="callout-title"&gt;下載 Karabiner-Elements／Download Karabiner-Elements&lt;/p&gt;
+&lt;p&gt;官方網站下載：&lt;a href="https://karabiner-elements.pqrs.org/" target="_blank" rel="noopener"&gt;https://karabiner-elements.pqrs.org/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Download from the official site: &lt;a href="https://karabiner-elements.pqrs.org/" target="_blank" rel="noopener"&gt;https://karabiner-elements.pqrs.org/&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
 &lt;p&gt;我之前出清的那台 MacBook Air M2，內建鍵盤有好幾個鍵出問題：F 鍵和四個方向鍵會自己觸發，有時又按不動。這種「幽靈按鍵」最麻煩的地方是，就算接了外接鍵盤，內建鍵盤的壞鍵還是會在你打字時亂入。解法是把內建鍵盤上故障的那幾個鍵鎖起來，只留外接鍵盤的同一個鍵能用。這篇整理用免費軟體 Karabiner-Elements 做到這件事的步驟。&lt;/p&gt;
 &lt;p&gt;English readers: see the English version at the end of this page (&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#en"&gt;jump to English&lt;/a&gt;).&lt;/p&gt;
 &lt;div class="callout"&gt;
