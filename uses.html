@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>數位工具箱（/uses）：寫稿、錄音與開發工作流｜賴奕帆</title>
+  <meta name="description" content="賴奕帆日常使用的數位工具箱與工作流程（/uses）：涵蓋 Whisper 搭配自製字幕校對工具、Karabiner-Elements、AI 額度佇列擴充功能、Discord 社群管理與純靜態網站架構。">
+  <link rel="canonical" href="https://me.asdtw.org/uses.html">
+  <meta name="author" content="賴奕帆">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f8f6ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1612" media="(prefers-color-scheme: dark)">
+  <meta property="og:site_name" content="賴奕帆">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://me.asdtw.org/uses.html">
+  <meta property="og:title" content="數位工具箱">
+  <meta property="og:description" content="賴奕帆日常使用的數位工具箱與工作流程（/uses）：涵蓋 Whisper 搭配自製字幕校對工具、Karabiner-Elements、AI 額度佇列擴充功能、Discord 社群管理與純靜態網站架構。">
+  <meta property="og:image" content="https://me.asdtw.org/images/og/uses.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="數位工具箱：寫稿、錄製 Podcast、倡議與開發的日常工具">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="數位工具箱">
+  <meta name="twitter:description" content="賴奕帆日常使用的數位工具箱與工作流程（/uses）：涵蓋 Whisper 搭配自製字幕校對工具、Karabiner-Elements、AI 額度佇列擴充功能、Discord 社群管理與純靜態網站架構。">
+  <meta name="twitter:image" content="https://me.asdtw.org/images/og/uses.jpg">
+  <meta name="twitter:image:alt" content="數位工具箱：寫稿、錄製 Podcast、倡議與開發的日常工具">
+  <link rel="alternate" type="application/atom+xml" title="賴奕帆｜文章" href="https://me.asdtw.org/feed.xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=66e92b9b">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="site-header" data-site-header><div class="wrap"><a class="brand" href="index.html">賴奕帆</a><nav class="nav" aria-label="主要導覽"><a href="index.html">首頁</a><a href="about.html">關於</a><a href="advocacy.html">倡議</a><a href="projects.html" class="is-section">作品</a><a href="articles.html">文章</a></nav><button class="theme-toggle" type="button" aria-label="切換深色模式"></button></div></header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <nav class="subnav" data-site-subnav aria-label="作品與工具頁面"><a href="projects.html">專案與作品</a><a href="uses.html" aria-current="page">數位工具箱</a></nav>
+        <p class="eyebrow">USES</p>
+        <h1 class="page-title">數位工具箱</h1>
+        <p class="section-sub">整理我平常寫文章、錄製 Podcast、經營千人社群與開發網站時實際在用的軟體與工作流。選工具的原則很簡單：<strong>低成本、開源優先、能在本機跑就不上雲端</strong>。</p>
+      </div>
+
+      <div class="prose">
+        <h2>Podcast 與影音字幕工作流</h2>
+        <ul>
+          <li><strong>Whisper</strong>：在本機把錄音或影片轉成 <code>.srt</code> 字幕初稿，不用把音檔上傳到付費平台。</li>
+          <li><strong>Claude／Gemini 初篩＋字幕校對（Subtitle Proofreader）</strong>：先請 AI 挑出同音異字或專有名詞可疑處，再丟進我寫的<a href="https://cc.asdtw.org" target="_blank" rel="noopener">字幕校對網頁工具 <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>單句循環試聽與微調時間軸。完整四步驟寫在〈<a href="articles/subtitle-proofreader-guide.html">字幕校對介紹與使用教學</a>〉。</li>
+        </ul>
+
+        <h2>AI 輔助與瀏覽器擴充功能</h2>
+        <ul>
+          <li><strong>Claude 與 Gemini</strong>：日常用來協助法規條文比對、文獻整理、字幕錯字檢查與程式腳本協作。</li>
+          <li><strong>claude-queue／gemini-queue</strong>：網頁版對話遇到用量上限時最怕打一半的長訊息消失，所以我寫了這兩個 Chrome 擴充功能，先在瀏覽器暫存訊息並追蹤額度重設時間（原始碼見<a href="projects.html">專案與作品</a>）。</li>
+        </ul>
+
+        <h2>macOS 與硬體急救小工具</h2>
+        <ul>
+          <li><strong>Karabiner-Elements</strong>：macOS 上必備的免費鍵盤重映射工具。之前遇到 MacBook 內建鍵盤特定按鍵自己亂觸發時，就靠它只封鎖內建鍵盤上的壞鍵、保留外接鍵盤正常打字，省下整組換鍵盤的維修費（設定方式見〈<a href="articles/macbook-lock-broken-keys.html">用 Karabiner-Elements 鎖住故障按鍵</a>〉）。</li>
+          <!-- 站長待補：可在此新增目前主力電腦型號、外接鍵盤、錄音麥克風或常用程式編輯器 -->
+        </ul>
+
+        <h2>社群經營與現場無障礙溝通</h2>
+        <ul>
+          <li><strong>Discord＋OuO Bot</strong>：不管是倡議工作群組還是兩千人的交流社群，都用自己維護五年的 OuO Bot 處理新成員驗證、自助身份組、客服工單與投票（見〈<a href="articles/build-discord-server-with-ouo-bot.html">從零使用 OuO Bot 建置你的 Discord 伺服器</a>〉）。</li>
+          <li><strong>看我說（kan-wo-shuo）</strong>：在吵雜場合、不便口語溝通或需要筆談時，打開網頁打字就能全螢幕大字顯示給對方看。</li>
+        </ul>
+
+        <h2>網站架設與發布管線</h2>
+        <ul>
+          <li><strong>純靜態 HTML／CSS／原生 JavaScript＋GitHub Pages</strong>：不依賴前端框架與第三方套件，推上 <code>main</code> 即上線，長期維護不怕套件過期壞掉。</li>
+          <li><strong>Python 標準函式庫建置腳本＋本機 Chrome／sips</strong>：提交前由 Git hooks 自動把導覽與清單靜態寫入 HTML（確保無 JS 環境與台灣無障礙檢測工具 Freego 能完整讀取）、產生全文 Atom 訂閱源 <code>feed.xml</code>、以無頭 Chrome 截圖轉出 1200×630 分享圖，最後跑 <code>check.py</code> 一次驗證所有連結與無障礙基本規範。</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-site-footer><div class="wrap"><div class="footer-grid"><div class="footer-col"><p class="footer-brand-name">賴奕帆</p><p class="footer-tagline">多元平權倡議者・開源工具開發者</p><div class="footer-cta"><a class="btn btn-sm btn-primary" href="sponsor.html">贊助行動</a><a class="btn btn-sm" href="mailto:ouob@duck.com">寄信聯絡</a></div></div><nav class="footer-col" aria-labelledby="footer-nav-0"><h2 class="footer-heading" id="footer-nav-0">認識與合作</h2><ul class="footer-list"><li><a href="index.html">首頁</a></li><li><a href="about.html">關於我</a></li><li><a href="now.html">近況（/now）</a></li><li><a href="press.html">媒體與邀約</a></li><li><a href="sponsor.html">贊助行動</a></li></ul></nav><nav class="footer-col" aria-labelledby="footer-nav-1"><h2 class="footer-heading" id="footer-nav-1">倡議與創作</h2><ul class="footer-list"><li><a href="advocacy.html">議題追蹤</a></li><li><a href="timeline.html">經歷時間軸</a></li><li><a href="projects.html">專案與作品</a></li><li><a href="uses.html">數位工具箱（/uses）</a></li><li><a href="articles.html">全部文章</a></li></ul></nav><div class="footer-col"><h2 class="footer-heading">社群與訂閱</h2><ul class="footer-list"><li><a href="https://discord.gg/b8BwFtv3C9" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.instagram.com/ivantw829/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.threads.com/@yian.earth" target="_blank" rel="noopener">Threads</a></li><li><a href="https://bsky.app/profile/me.asdtw.org" target="_blank" rel="noopener">Bluesky</a></li><li><a href="https://www.youtube.com/channel/UCvTDRWA06FqA7SXe5jkCEWw" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://github.com/ivantw829" target="_blank" rel="noopener">GitHub</a></li><li><a href="feed.xml">Atom 訂閱</a></li></ul></div></div><div class="footer-friends"><span class="footer-label">友站</span><a href="https://asdtw.org/" target="_blank" rel="noopener">福爾摩沙自閉大公社</a><a href="https://nyanko.host/" target="_blank" rel="noopener">雲端貓居 NyankoHost</a><a href="https://zw.asdtw.org/" target="_blank" rel="noopener">不是社工的社工</a><a href="https://tywd.org/" target="_blank" rel="noopener">社團法人臺灣障礙青年協會</a><a href="https://newpowerparty.tw/" target="_blank" rel="noopener">時代力量</a><a href="https://www.greenparty.org.tw/" target="_blank" rel="noopener">臺灣綠黨</a><a href="https://taiwangogo.tw/" target="_blank" rel="noopener">台灣前進陣線</a></div><div class="footer-legal"><small>個人發言僅代表個人立場，與所屬團體無關。</small><small>本站文章採用 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC-ND 4.0 授權（另開新視窗）</a>，綱領、標誌與其他內容保留所有權利，本站所有繪師皆不接受 AI 二次創作；網站原始碼採用 <a href="https://github.com/ivantw829/me-asdtw-org/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權（另開新視窗）</a>。</small><small>© <span data-year>2026</span> 賴奕帆</small></div></div></footer>
+  <script src="assets/js/site.js?v=2bb32486"></script>
+</body>
+</html>

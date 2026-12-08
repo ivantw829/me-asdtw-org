@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""把「不需要 JS 也該看得到」的共用區塊靜態寫進 HTML，讓爬蟲、閱讀模式與不執行 JS 的讀者都看得到。
+"""把「不需要 JS 也該看得到」的共用區塊與清單靜態寫進 HTML，讓爬蟲、閱讀模式、Freego 無障礙掃描與不執行 JS 的讀者都看得到完整內容。
 
-1. 頁首與頁尾：每個根目錄頁面與 articles/*.html 的 <header data-site-header>…</header>、
-   <footer data-site-footer>…</footer> 整個元素依 authoring/site.json 重寫（導覽、社群連結、友站、聲明）。
-   各寫成一行，讓 merge-main.py 能從衝突區塊辨認出它們是產物。連結依頁面位置用相對路徑；404.html 用 / 開頭（會在任意深度顯示）。
-   年份取文章最新日期的年份（輸出只由資料決定，--check 才不會因跨年失敗）；site.js 會把 [data-year] 換成今年。
-2. 文章卡片：index.html（最新 3 篇）與 articles.html（全部）的 <!--lists:start--> … <!--lists:end-->。
-   卡片結構必須與 assets/js/site.js 的 card() 完全相同：JS 載入後會用同樣的標記重畫，畫面不會跳動。
-   排序與過濾同 site.js：排除 draft、依 date 新到舊。成人文章只放通用說明，不放摘要。
-
+1. 頁首、次導覽與頁尾：
+   - 每個根目錄頁面與 articles/*.html 的 <header data-site-header>…</header>、<footer data-site-footer>…</footer>
+     依 authoring/site.json 重寫（主導覽、多欄頁尾網站地圖、社群連結、友站、聲明）。
+   - 屬於群組頁面的 <nav data-site-subnav …>…</nav> 依 authoring/site.json 的 subnavs 重寫。
+   - 各寫成單行，讓 merge-main.py 能從衝突區塊辨認出它們是產物。
+2. 靜態預渲染清單（<!--lists:start--> … <!--lists:end-->）：
+   - index.html（最新 3 篇文章）
+   - articles.html（全部文章卡片 + <!--tags:start-->…<!--tags:end--> 全部主題標籤索引）
+   - timeline.html（完整經歷時間軸）
+   - projects.html（完整專案與作品卡片）
+   - advocacy.html（完整倡議議題追蹤卡片）
+   卡片結構與 assets/js/site.js 完全一致：JS 載入後接手篩選與搜尋，畫面不會跳動。
 3. 上一篇／下一篇：articles/*.html 的 data-article-nav 元素（僅限本站全文文章）。
 
-本機 pre-commit 與 md2article.py 會自動執行；會印出被改寫的檔案（供 pre-commit stage）。
 用法：python3 authoring/build-static.py [--check]   （--check 只檢查是否最新，過期回傳 1）
 """
+from __future__ import annotations
+from collections import Counter
 import json
 import pathlib
 import re
@@ -22,19 +27,20 @@ import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 START, END = "<!--lists:start-->", "<!--lists:end-->"
-TARGETS = [("index.html", "data-latest-articles", 3), ("articles.html", "data-article-list", None)]
+TSTART, TEND = "<!--tags:start-->", "<!--tags:end-->"
 EMPTY = '<p class="empty">還沒有文章，敬請期待。</p>'
 HEADER_RE = re.compile(r"<header\b[^>]*\bdata-site-header\b[^>]*>.*?</header>", re.S)
+SUBNAV_RE = re.compile(r"<nav\b[^>]*\bdata-site-subnav\b[^>]*>.*?</nav>", re.S)
 FOOTER_RE = re.compile(r"<footer\b[^>]*\bdata-site-footer\b[^>]*>.*?</footer>", re.S)
 NAV_RE = re.compile(r"<(nav|div)\b[^>]*\bdata-article-nav\b[^>]*>.*?</\1>", re.S)
 
 
-def esc(s: str) -> str:  # 同 site.js 的 esc()
+def esc(s: str) -> str:
     return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             .replace('"', "&quot;").replace("'", "&#39;"))
 
 
-# ---------- 頁首／頁尾 ----------
+# ---------- 頁首／次導覽／頁尾 ----------
 
 def link(item: dict, base: str) -> str:
     if item.get("path"):
@@ -42,10 +48,16 @@ def link(item: dict, base: str) -> str:
     return f'<a href="{esc(item["href"])}" target="_blank" rel="noopener">{esc(item["label"])}</a>'
 
 
-def header(site: dict, base: str, current: str) -> str:
-    cur = ' aria-current="page"'
-    nav = "".join(f'<a href="{base}{esc(n["path"])}"{cur if n["path"] == current else ""}>{esc(n["label"])}</a>'
-                  for n in site["nav"])
+def header(site: dict, base: str, current: str | None, is_article_detail: bool = False) -> str:
+    nav_parts = []
+    for n in site["nav"]:
+        attr = ""
+        if not is_article_detail and n["path"] == current:
+            attr = ' aria-current="page"'
+        elif (is_article_detail and n["path"] == "articles.html") or (current and current in n.get("children", [])):
+            attr = ' class="is-section"'
+        nav_parts.append(f'<a href="{base}{esc(n["path"])}"{attr}>{esc(n["label"])}</a>')
+    nav = "".join(nav_parts)
     return (f'<header class="site-header" data-site-header><div class="wrap">'
             f'<a class="brand" href="{base}index.html">{esc(site["name"])}</a>'
             f'<nav class="nav" aria-label="主要導覽">{nav}</nav>'
@@ -53,35 +65,80 @@ def header(site: dict, base: str, current: str) -> str:
             f'</div></header>')
 
 
+def subnav_for(site: dict, base: str, current: str | None) -> str | None:
+    if not current:
+        return None
+    cur = ' aria-current="page"'
+    for group in site.get("subnavs", []):
+        paths = [it["path"] for it in group["items"]]
+        if current in paths:
+            items = "".join(
+                f'<a href="{base}{esc(it["path"])}"{cur if it["path"] == current else ""}>{esc(it["label"])}</a>'
+                for it in group["items"]
+            )
+            return f'<nav class="subnav" data-site-subnav aria-label="{esc(group["label"])}">{items}</nav>'
+    return None
+
+
 def footer(site: dict, base: str, year: str) -> str:
-    links = "".join(link(l, base) for l in site["links"])
+    cols = []
+    email = site.get("email", "ouob@duck.com")
+    tagline = site.get("tagline", "多元平權倡議者")
+    cols.append(
+        f'<div class="footer-col">'
+        f'<p class="footer-brand-name">{esc(site["name"])}</p>'
+        f'<p class="footer-tagline">{esc(tagline)}</p>'
+        f'<div class="footer-cta">'
+        f'<a class="btn btn-sm btn-primary" href="{base}sponsor.html">贊助行動</a>'
+        f'<a class="btn btn-sm" href="mailto:{esc(email)}">寄信聯絡</a>'
+        f'</div></div>'
+    )
+    for idx, group in enumerate(site.get("footerNav", [])):
+        hid = f"footer-nav-{idx}"
+        lis = "".join(f'<li>{link(it, base)}</li>' for it in group["items"])
+        cols.append(
+            f'<nav class="footer-col" aria-labelledby="{hid}">'
+            f'<h2 class="footer-heading" id="{hid}">{esc(group["title"])}</h2>'
+            f'<ul class="footer-list">{lis}</ul></nav>'
+        )
+    social_lis = "".join(f'<li>{link(l, base)}</li>' for l in site["links"])
+    cols.append(
+        f'<div class="footer-col">'
+        f'<h2 class="footer-heading">社群與訂閱</h2>'
+        f'<ul class="footer-list">{social_lis}</ul></div>'
+    )
     friends = "".join(link(l, base) for l in site["friends"])
     lic = "".join(esc(x) if isinstance(x, str) else link(x, base) for x in site["license"])
     return (f'<footer class="site-footer" data-site-footer><div class="wrap">'
-            f'<div class="footer-links">{links}</div>'
+            f'<div class="footer-grid">{"".join(cols)}</div>'
             f'<div class="footer-friends"><span class="footer-label">友站</span>{friends}</div>'
+            f'<div class="footer-legal">'
             f'<small>{esc(site["disclaimer"])}</small>'
             f'<small>{lic}</small>'
             f'<small>© <span data-year>{year}</span> {esc(site["name"])}</small>'
-            f'</div></footer>')
+            f'</div></div></footer>')
 
 
 def shell_pages():
-    """(相對路徑, 連結前綴, 導覽中標成目前頁面的 path)"""
+    """(相對路徑, 連結前綴, 目前頁面檔名, 是否為文章內頁)"""
     for p in sorted(ROOT.glob("*.html")):
         if p.name == "404.html":
-            yield p.name, "/", None
+            yield p.name, "/", None, False
         else:
-            yield p.name, "", p.name
+            yield p.name, "", p.name, False
     for p in sorted((ROOT / "articles").glob("*.html")):
-        yield f"articles/{p.name}", "../", "articles.html"
+        yield f"articles/{p.name}", "../", "articles.html", True
 
 
-def apply_shell(rel: str, text: str, head: str, foot: str) -> str:
+def apply_shell(rel: str, text: str, head: str, sub: str | None, foot: str) -> str:
     for rx, block, what in ((HEADER_RE, head, "<header data-site-header>"), (FOOTER_RE, foot, "<footer data-site-footer>")):
         text, n = rx.subn(lambda m: block, text, count=1)
         if not n:
             sys.exit(f"{rel}：找不到 {what} 掛載點")
+    if sub is not None:
+        text, n = SUBNAV_RE.subn(lambda m: sub, text, count=1)
+        if not n:
+            sys.exit(f"{rel}：屬於次導覽群組，但找不到 <nav data-site-subnav> 掛載點")
     return text
 
 
@@ -101,7 +158,7 @@ def article_nav(slug: str, local: list) -> str:
     return f'<nav class="article-nav" data-article-nav aria-label="上一篇與下一篇">{links}</nav>'
 
 
-# ---------- 文章卡片 ----------
+# ---------- 卡片與清單渲染（與 site.js 結構一致） ----------
 
 def fmt_date(iso: str) -> str:
     y, m, d = iso.split("-")
@@ -109,7 +166,7 @@ def fmt_date(iso: str) -> str:
 
 
 def card(a: dict) -> str:
-    cover = f'<img class="card-cover" src="{esc(a["cover"])}" alt="" loading="lazy">' if a.get("cover") and not a.get("adult") else ""
+    cover = f'<img class="card-cover" src="{esc(a["cover"])}" alt="" aria-hidden="true" loading="lazy">' if a.get("cover") and not a.get("adult") else ""
     rt = f' · 約 {a["readingTime"]} 分鐘' if a.get("readingTime") else ""
     site = f' · {esc(a["externalSite"])}' if a.get("externalSite") else ""
     summary = "此文章含成人內容，需年滿 18 歲才能閱讀。" if a.get("adult") else esc(a.get("summary", ""))
@@ -119,18 +176,93 @@ def card(a: dict) -> str:
     if a.get("category"):
         chips += f'<a class="tag" href="articles.html?category={urllib.parse.quote(a["category"], safe="")}">{esc(a["category"])}</a>'
     cover = f"\n    {cover}" if cover else ""
-    title_link = (f'<a href="{esc(a["externalUrl"])}" target="_blank" rel="noopener">{esc(a["title"])} ↗</a>'
+    title_link = (f'<a href="{esc(a["externalUrl"])}" target="_blank" rel="noopener">{esc(a["title"])} <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>'
                   if a.get("externalUrl") else f'<a href="articles/{esc(a["slug"])}.html">{esc(a["title"])}</a>')
     return (f'<article class="card">{cover}\n    <div class="meta">{fmt_date(a["date"])}{rt}{site}</div>\n'
             f'    <h3>{title_link}</h3>\n    <p>{summary}</p>\n'
             f'    <div class="chips">{chips}</div>\n  </article>')
 
 
-def apply_list(text: str, attr: str, inner: str) -> str:
-    block = f"{START}{inner}{END}"
-    if START in text:
-        return re.sub(rf"({re.escape(attr)}[^>]*>){re.escape(START)}.*?{re.escape(END)}", lambda m: m.group(1) + block, text, count=1, flags=re.S)
-    new, n = re.subn(rf"({re.escape(attr)}[^>]*>)<p class=\"empty\">載入中…</p><noscript>.*?</noscript>(</div>)",
+def tag_index_html(articles: list) -> str:
+    counts = Counter(t for a in articles if not a.get("adult") for t in a.get("tags", []))
+    ordered = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    return "".join(
+        f'<a class="tag" href="articles.html?tag={urllib.parse.quote(tag, safe="")}">{esc(tag)} <span class="tag-count">{cnt}</span></a>'
+        for tag, cnt in ordered
+    )
+
+
+def action_btn(lnk: dict) -> str:
+    cls = "btn btn-sm btn-primary" if lnk.get("primary") else "btn btn-sm"
+    if lnk.get("path"):
+        return f'<a class="{cls}" href="{esc(lnk["path"])}">{esc(lnk["label"])}</a>'
+    return (f'<a class="{cls}" href="{esc(lnk["url"])}" target="_blank" rel="noopener">'
+            f'{esc(lnk["label"])} <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>')
+
+
+def project_card(p: dict) -> str:
+    badges = f'<span class="chip chip-neutral">{esc(p["category"])}</span>'
+    if p.get("highlight"):
+        badges += f'<span class="chip chip-hot">{esc(p["highlight"])}</span>'
+    for b in p.get("badges", []):
+        badges += f'<span class="chip">{esc(b)}</span>'
+    actions = "".join(action_btn(l) for l in p.get("links", []))
+    actions_html = f'<div class="card-actions">{actions}</div>' if actions else ""
+    return (f'<article class="panel-card">'
+            f'<div class="card-top">{badges}</div>'
+            f'<h3>{esc(p["title"])}</h3>'
+            f'<p>{esc(p["summary"])}</p>'
+            f'{actions_html}'
+            f'</article>')
+
+
+def advocacy_card(item: dict) -> str:
+    st = item["status"]
+    st_cls = "chip chip-hot" if st == "附議進行中" else ("chip" if st == "政策研商" else "chip chip-neutral")
+    upd = item["updated"].replace("-", "/")
+    top = (f'<span class="{st_cls}">{esc(st)}</span>'
+           f'<span class="chip">{esc(item["topic"])}</span>'
+           f'<span class="card-date">更新：{esc(upd)}</span>')
+    ms = "".join(f'<li>{esc(m)}</li>' for m in item.get("milestones", []))
+    actions = "".join(action_btn(l) for l in item.get("links", []))
+    return (f'<article class="panel-card">'
+            f'<div class="card-top">{top}</div>'
+            f'<h3>{esc(item["title"])}</h3>'
+            f'<p>{esc(item["summary"])}</p>'
+            f'<ul class="milestone-list">{ms}</ul>'
+            f'<div class="card-actions">{actions}</div>'
+            f'</article>')
+
+
+def timeline_html(items: list) -> str:
+    shown = sorted(items, key=lambda i: i["date"], reverse=True)
+    years = list(dict.fromkeys(i["date"][:4] for i in shown))
+    parts = []
+    for y in years:
+        lis = []
+        for i in shown:
+            if not i["date"].startswith(y):
+                continue
+            url = i.get("url") or ""
+            title = (f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(i["title"])} <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>'
+                     if url.startswith("https://") else esc(i["title"]))
+            role = f'\n            <div class="tl-role">{esc(i["role"])}</div>' if i.get("role") else ""
+            lis.append(
+                f'<li class="tl-item">\n'
+                f'            <div class="tl-meta"><span>{esc(i["display"])}</span><span class="chip">{esc(i["category"])}</span></div>\n'
+                f'            <div class="tl-title">{title}</div>{role}\n'
+                f'          </li>'
+            )
+        parts.append(f'<h2 class="tl-year">{y}</h2><ol class="tl-list">{"".join(lis)}</ol>')
+    return "".join(parts) or '<p class="empty">沒有符合的項目。</p>'
+
+
+def apply_marker_block(text: str, attr: str, inner: str, start_m: str = START, end_m: str = END) -> str:
+    block = f"{start_m}{inner}{end_m}"
+    rx = re.compile(rf"({re.escape(attr)}[^>]*>){re.escape(start_m)}.*?{re.escape(end_m)}", re.S)
+    if rx.search(text):
+        return rx.sub(lambda m: m.group(1) + block, text, count=1)
+    new, n = re.subn(rf"({re.escape(attr)}[^>]*>).*?(</div>)",
                      lambda m: m.group(1) + block + m.group(2), text, count=1, flags=re.S)
     if not n:
         sys.exit(f"找不到 {attr} 掛載點")
@@ -141,32 +273,46 @@ def main() -> None:
     check = "--check" in sys.argv
     site = json.loads((ROOT / "authoring" / "site.json").read_text(encoding="utf-8"))
     data = json.loads((ROOT / "data" / "articles.json").read_text(encoding="utf-8"))
+    timeline_data = json.loads((ROOT / "data" / "timeline.json").read_text(encoding="utf-8"))
+    projects_data = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
+    advocacy_data = json.loads((ROOT / "data" / "advocacy.json").read_text(encoding="utf-8"))
+
     articles = sorted((a for a in data if not a.get("draft")), key=lambda a: a["date"], reverse=True)
     year = max((a.get("updated") or a["date"] for a in data), default="2026")[:4]
-    lists = {rel: "".join(card(a) for a in articles[:limit]) or EMPTY for rel, _, limit in TARGETS}
-
     local = [a for a in articles if not a.get("externalUrl")]
 
+    rendered_lists = {
+        "index.html": ("data-latest-articles", "".join(card(a) for a in articles[:3]) or EMPTY),
+        "articles.html": ("data-article-list", "".join(card(a) for a in articles) or EMPTY),
+        "timeline.html": ("data-timeline", timeline_html(timeline_data)),
+        "projects.html": ("data-project-list", "".join(project_card(p) for p in projects_data)),
+        "advocacy.html": ("data-advocacy-list", "".join(advocacy_card(it) for it in advocacy_data)),
+    }
+    tags_html = tag_index_html(articles)
+
     stale = []
-    for rel, base, current in shell_pages():
+    for rel, base, current, is_art in shell_pages():
         p = ROOT / rel
         old = p.read_text(encoding="utf-8")
-        new = apply_shell(rel, old, header(site, base, current), footer(site, base, year))
-        if rel.startswith("articles/"):
+        sub = None if is_art else subnav_for(site, base, current)
+        new = apply_shell(rel, old, header(site, base, current, is_art), sub, footer(site, base, year))
+        if is_art:
             block = article_nav(p.stem, local)
             new, n = NAV_RE.subn(lambda m: block, new, count=1)
             if not n:
                 sys.exit(f"{rel}：找不到 data-article-nav 掛載點")
-        for target, attr, _ in TARGETS:
-            if rel == target:
-                new = apply_list(new, attr, lists[rel])
+        if rel in rendered_lists:
+            attr, inner = rendered_lists[rel]
+            new = apply_marker_block(new, attr, inner)
+        if rel == "articles.html" and "data-tag-index" in new:
+            new = apply_marker_block(new, "data-tag-index", tags_html, TSTART, TEND)
         if new != old:
             stale.append(rel)
             if not check:
                 p.write_text(new, encoding="utf-8")
                 print(rel)
     if check and stale:
-        print("頁首頁尾或文章列表的靜態內容過期：", "、".join(stale), "（請執行 python3 authoring/build-static.py）", file=sys.stderr)
+        print("靜態頁首頁尾或預渲染清單過期：", "、".join(stale), "（請執行 python3 authoring/build-static.py）", file=sys.stderr)
         sys.exit(1)
 
 

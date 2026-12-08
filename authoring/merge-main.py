@@ -29,8 +29,8 @@ def resolve_html(path):
         k = j + 1; theirs = []
         while not lines[k].startswith(">>>>>>> "): theirs.append(lines[k]); k += 1
         norm = lambda ls: [V.sub("?v=X", l) for l in ls]
-        # 靜態頁首頁尾與文章卡片（build-static.py 的產物）：兩邊各加一篇文章或各改 site.json 時必衝突 → 取目前分支，之後重新產生
-        generated = any(m in l for l in ours + theirs for m in ('class="card"', "<!--lists:", "data-site-header", "data-site-footer", "data-article-nav"))
+        # 靜態頁首、次導覽、頁尾與各頁預渲染清單（build-static.py 的產物）：兩邊改動時必衝突 → 取目前分支，之後重新產生
+        generated = any(m in l for l in ours + theirs for m in ('class="card"', 'class="panel-card"', 'class="tl-list"', "<!--lists:", "<!--tags:", "data-site-header", "data-site-subnav", "data-site-footer", "data-article-nav"))
         if norm(ours) != norm(theirs) and not generated:
             return False
         out.extend(ours); i = k + 1

@@ -1,8 +1,7 @@
 /* ==========================================================
    賴奕帆 個人網站 — 共用腳本
-   功能：深色模式、讀取 data/articles.json、giscus 留言、成年確認
-   頁首與頁尾（導覽、社群連結、友站、聲明）是建置時寫進 HTML 的：改 authoring/site.json，
-   再跑 python3 authoring/build-static.py（pre-commit 會自動跑）。
+   功能：深色模式、文章篩選與搜尋、專案與倡議篩選、時間軸篩選、簡介複製、giscus 留言、成年確認
+   頁首、次導覽、頁尾與各清單預設內容皆由 authoring/build-static.py 靜態寫入 HTML，無 JS 亦可完整瀏覽。
    ========================================================== */
 const SITE = {
   email: "ouob@duck.com",
@@ -14,7 +13,6 @@ const SITE = {
 
 (function () {
   const script = document.currentScript;
-  // 以本腳本位置推算網站根目錄，讓首頁與 articles/ 內的頁面都能用同一份導覽
   const BASE = new URL("../../", script.src).href;
   const here = location.pathname;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -28,11 +26,9 @@ const SITE = {
   const isDark = () => root.getAttribute("data-theme") === "dark" ||
     (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
 
-  /* ---------- 頁首 / 頁尾（HTML 由 build-static.py 產生，這裡只處理互動） ---------- */
-  // 圖示（☀／☾）由 CSS 依 data-theme 顯示，這裡只維護 aria-pressed
   const btn = document.querySelector("[data-site-header] .theme-toggle");
   if (btn) {
-    const paint = () => btn.setAttribute("aria-pressed", isDark());
+    const paint = () => btn.setAttribute("aria-pressed", String(isDark()));
     paint();
     btn.addEventListener("click", () => {
       const next = isDark() ? "light" : "dark";
@@ -42,35 +38,19 @@ const SITE = {
     });
   }
 
-  // 靜態年份取自最新文章日期；這裡換成今年
   document.querySelectorAll("[data-site-footer] [data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- 文章資料 ---------- */
-  const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return `${y} 年 ${+m} 月 ${+d} 日`; };
-  let cache;
-  const loadArticles = () => cache || (cache = fetch(BASE + "data/articles.json")
-    .then((r) => r.json())
-    .then((list) => list.filter((a) => !a.draft).sort((a, b) => (a.date < b.date ? 1 : -1))));
-
-  // 資料載入失敗的統一呈現：說明＋重新載入；本機 file:// 開啟時才顯示預覽提示
-  const renderError = (el, what, retry) => {
-    const dev = location.protocol === "file:";
-    el.innerHTML = `<div class="empty empty--error" role="alert"><p>${esc(what)}載入失敗。${dev ? "你似乎是直接開啟檔案，請改用 <code>python3 -m http.server</code> 預覽。" : "請檢查網路連線後再試一次。"}</p><button type="button" class="btn" data-retry>重新載入</button></div>`;
-    el.querySelector("[data-retry]").addEventListener("click", () => { el.innerHTML = ""; retry(); });
-  };
-
-  /* ---------- 無障礙輔助 ---------- */
-  // 篩選結果用常駐的 live region 報讀（要先在頁面上，之後改文字才會被讀出）
+  /* ---------- 無障礙輔助（常駐 live region 與橫向捲動鍵盤支援） ---------- */
   let status;
-  if (document.querySelector("[data-article-list], [data-timeline]")) {
+  if (document.querySelector("[data-article-list], [data-timeline], [data-project-list], [data-advocacy-list], [data-copy-target]")) {
     status = document.createElement("p");
     status.className = "sr-only";
     status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
     document.body.appendChild(status);
   }
   const announce = (msg) => { if (status) status.textContent = msg; };
 
-  // 文章裡太寬的表格與程式碼要能用鍵盤捲動；表格外包一層，保留原本的表格語意
   if ("ResizeObserver" in window) {
     const watch = (box, label) => {
       const ro = new ResizeObserver(() => {
@@ -90,10 +70,24 @@ const SITE = {
     document.querySelectorAll(".prose pre").forEach((el, i) => watch(el, `程式碼 ${i + 1}`));
   }
 
+  const renderError = (el, what, retry) => {
+    const dev = location.protocol === "file:";
+    el.innerHTML = `<div class="empty empty--error" role="alert"><p>${esc(what)}載入失敗。${dev ? "你似乎是直接開啟檔案，請改用 <code>python3 -m http.server</code> 預覽。" : "請檢查網路連線後再試一次。"}</p><button type="button" class="btn" data-retry>重新載入</button></div>`;
+    el.querySelector("[data-retry]").addEventListener("click", () => { el.innerHTML = ""; retry(); });
+  };
+
+  /* ---------- 文章資料與卡片（結構與 build-static.py 完全相同） ---------- */
+  const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return `${y} 年 ${+m} 月 ${+d} 日`; };
+  const extMark = ' <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span>';
+  let cache;
+  const loadArticles = () => cache || (cache = fetch(BASE + "data/articles.json")
+    .then((r) => r.json())
+    .then((list) => list.filter((a) => !a.draft).sort((a, b) => (a.date < b.date ? 1 : -1))));
+
   const card = (a) => `<article class="card">
-    ${a.cover && !a.adult ? `<img class="card-cover" src="${BASE}${esc(a.cover)}" alt="" loading="lazy">` : ""}
+    ${a.cover && !a.adult ? `<img class="card-cover" src="${BASE}${esc(a.cover)}" alt="" aria-hidden="true" loading="lazy">` : ""}
     <div class="meta">${fmtDate(a.date)}${a.readingTime ? ` · 約 ${a.readingTime} 分鐘` : ""}${a.externalSite ? ` · ${esc(a.externalSite)}` : ""}</div>
-    <h3>${a.externalUrl ? `<a href="${esc(a.externalUrl)}" target="_blank" rel="noopener">${esc(a.title)} ↗</a>` : `<a href="${BASE}articles/${esc(a.slug)}.html">${esc(a.title)}</a>`}</h3>
+    <h3>${a.externalUrl ? `<a href="${esc(a.externalUrl)}" target="_blank" rel="noopener">${esc(a.title)}${extMark}</a>` : `<a href="${BASE}articles/${esc(a.slug)}.html">${esc(a.title)}</a>`}</h3>
     <p>${a.adult ? "此文章含成人內容，需年滿 18 歲才能閱讀。" : esc(a.summary || "")}</p>
     <div class="chips">${a.adult ? '<span class="tag tag-adult">18+</span>' : ""}${a.category ? `<a class="tag" href="${BASE}articles.html?category=${encodeURIComponent(a.category)}">${esc(a.category)}</a>` : ""}</div>
   </article>`;
@@ -107,37 +101,183 @@ const SITE = {
     run();
   }
 
-  // 文章列表頁：分類篩選
+  // 文章列表頁：分類篩選＋副標籤＋即時關鍵字搜尋
   const listEl = document.querySelector("[data-article-list]");
   if (listEl) {
     const filterEl = document.querySelector("[data-category-filter]");
+    const searchWrap = document.querySelector("[data-article-search-wrap]");
+    const searchInput = document.querySelector("#article-search");
+    const tagDrawer = document.querySelector("[data-tag-drawer]");
+    if (searchWrap) searchWrap.hidden = false;
     const qs = new URLSearchParams(location.search);
     let active = qs.get("category") || "";
-    let activeTag = qs.get("tag") || "";  // 副標籤：從文章頁點進來才會有，不放在篩選列
+    let activeTag = qs.get("tag") || "";
+    let query = qs.get("q") || "";
+    if (searchInput && query) searchInput.value = query;
+
     const focusAll = () => { const b = filterEl && filterEl.querySelector("button"); if (b) b.focus(); };
+    const syncUrl = () => {
+      const p = new URLSearchParams();
+      if (active) p.set("category", active);
+      if (activeTag) p.set("tag", activeTag);
+      if (query) p.set("q", query);
+      const next = location.pathname + (p.toString() ? "?" + p.toString() : "");
+      try { history.replaceState(null, "", next); } catch (e) {}
+    };
+
     const run = () => loadArticles().then((list) => {
+      let searchTimer;
       const render = (byUser) => {
-        const shown = list.filter((a) => (!active || a.category === active) && (!activeTag || (a.tags || []).includes(activeTag)));
-        listEl.innerHTML = shown.length ? shown.map(card).join("") : '<div class="empty"><p>目前沒有符合的文章。</p><button type="button" class="btn" data-clear>清除篩選</button></div>';
+        const q = query.trim().toLowerCase();
+        const shown = list.filter((a) => {
+          if (active && a.category !== active) return false;
+          if (activeTag && !(a.tags || []).includes(activeTag)) return false;
+          if (q) {
+            const hay = [a.title, a.adult ? "" : a.summary, a.category, a.externalSite, ...(a.tags || [])].filter(Boolean).join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        listEl.innerHTML = shown.length ? shown.map(card).join("") : '<div class="empty"><p>目前沒有符合條件的文章。</p><button type="button" class="btn" data-clear>清除篩選與搜尋</button></div>';
         const clear = listEl.querySelector("[data-clear]");
-        if (clear) clear.addEventListener("click", () => { active = ""; activeTag = ""; render(true); focusAll(); });
+        if (clear) clear.addEventListener("click", () => {
+          active = ""; activeTag = ""; query = "";
+          if (searchInput) searchInput.value = "";
+          syncUrl(); render(true); focusAll();
+        });
         filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(!b.dataset.tagchip && (b.dataset.cat || "") === active && !activeTag)));
         const old = filterEl && filterEl.querySelector("[data-tagchip]");
         if (old) old.remove();
         if (filterEl && activeTag) filterEl.insertAdjacentHTML("beforeend", `<button type="button" class="tag" data-tagchip="1" aria-pressed="true">標籤：${esc(activeTag)} <span aria-hidden="true">✕</span></button>`);
-        if (byUser) announce(shown.length ? `共 ${shown.length} 篇文章` : "目前沒有符合的文章");
+        if (byUser) announce(shown.length ? `顯示 ${shown.length} 篇文章` : "目前沒有符合條件的文章");
       };
+
       if (filterEl) {
-        const cats = [...new Set(list.map((a) => a.category).filter(Boolean))];
+        const order = ["心得分享", "技術教學", "Podcast"];
+        const cats = [...new Set(list.map((a) => a.category).filter(Boolean))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
         filterEl.innerHTML = [""].concat(cats).map((t) => `<button type="button" class="tag" data-cat="${esc(t)}">${t ? esc(t) : "全部"}</button>`).join("");
-        if (!filterEl.dataset.bound) { filterEl.dataset.bound = "1"; filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat || ""; activeTag = ""; render(true); if (b.dataset.tagchip) focusAll(); }); }
+        if (!filterEl.dataset.bound) {
+          filterEl.dataset.bound = "1";
+          filterEl.addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            const wasTagChip = Boolean(b.dataset.tagchip);
+            active = wasTagChip ? "" : (b.dataset.cat || "");
+            activeTag = "";
+            syncUrl(); render(true);
+            if (wasTagChip) focusAll();
+          });
+        }
+      }
+      if (searchInput && !searchInput.dataset.bound) {
+        searchInput.dataset.bound = "1";
+        searchInput.addEventListener("input", () => {
+          query = searchInput.value;
+          syncUrl();
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => render(true), 120);
+        });
+      }
+      if (tagDrawer && !tagDrawer.dataset.bound) {
+        tagDrawer.dataset.bound = "1";
+        tagDrawer.addEventListener("click", (e) => {
+          const a = e.target.closest("a.tag");
+          if (!a) return;
+          const u = new URL(a.href, location.href);
+          const t = u.searchParams.get("tag");
+          if (!t) return;
+          e.preventDefault();
+          active = ""; activeTag = t;
+          tagDrawer.open = false;
+          syncUrl(); render(true);
+          const chip = filterEl && filterEl.querySelector("[data-tagchip]");
+          if (chip) chip.focus();
+        });
       }
       render();
     }).catch(() => { cache = null; renderError(listEl, "文章清單", run); });
     run();
   }
 
-  // 文章頁：giscus 留言（成人文章需通過成年確認後才載入）
+  /* ---------- 專案與作品頁：分類篩選 ---------- */
+  const actionBtn = (l) => {
+    const cls = l.primary ? "btn btn-sm btn-primary" : "btn btn-sm";
+    return l.path
+      ? `<a class="${cls}" href="${BASE}${esc(l.path)}">${esc(l.label)}</a>`
+      : `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}${extMark}</a>`;
+  };
+
+  const projEl = document.querySelector("[data-project-list]");
+  if (projEl) {
+    const filterEl = document.querySelector("[data-project-filter]");
+    let active = "";
+    const projectCard = (p) => {
+      const actions = (p.links || []).map(actionBtn).join("");
+      return `<article class="panel-card"><div class="card-top"><span class="chip chip-neutral">${esc(p.category)}</span>${p.highlight ? `<span class="chip chip-hot">${esc(p.highlight)}</span>` : ""}${(p.badges || []).map((b) => `<span class="chip">${esc(b)}</span>`).join("")}</div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${actions ? `<div class="card-actions">${actions}</div>` : ""}</article>`;
+    };
+    const runProj = () => fetch(BASE + "data/projects.json").then((r) => r.json()).then((list) => {
+      const render = (byUser) => {
+        const shown = active ? list.filter((p) => p.category === active) : list;
+        projEl.innerHTML = shown.length ? shown.map(projectCard).join("") : '<p class="empty">目前沒有符合的作品。</p>';
+        filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
+        if (byUser) announce(shown.length ? `共 ${shown.length} 項作品` : "目前沒有符合的作品");
+      };
+      if (filterEl) {
+        const order = ["開源工具", "社群與機器人", "網站建置"];
+        const cats = [...new Set(list.map((p) => p.category))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
+        filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(c) : "全部"}</button>`).join("");
+        filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
+      }
+      render();
+    }).catch(() => renderError(projEl, "專案清單", runProj));
+    runProj();
+  }
+
+  /* ---------- 倡議議題追蹤頁：狀態篩選 ---------- */
+  const advEl = document.querySelector("[data-advocacy-list]");
+  if (advEl) {
+    const filterEl = document.querySelector("[data-advocacy-filter]");
+    let active = "";
+    const advocacyCard = (it) => {
+      const stCls = it.status === "附議進行中" ? "chip chip-hot" : (it.status === "政策研商" ? "chip" : "chip chip-neutral");
+      const upd = String(it.updated || "").replace(/-/g, "/");
+      return `<article class="panel-card"><div class="card-top"><span class="${stCls}">${esc(it.status)}</span><span class="chip">${esc(it.topic)}</span><span class="card-date">更新：${esc(upd)}</span></div><h3>${esc(it.title)}</h3><p>${esc(it.summary)}</p><ul class="milestone-list">${(it.milestones || []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul><div class="card-actions">${(it.links || []).map(actionBtn).join("")}</div></article>`;
+    };
+    const runAdv = () => fetch(BASE + "data/advocacy.json").then((r) => r.json()).then((list) => {
+      const render = (byUser) => {
+        const shown = active ? list.filter((i) => i.status === active) : list;
+        advEl.innerHTML = shown.length ? shown.map(advocacyCard).join("") : '<p class="empty">目前沒有符合的議題。</p>';
+        filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
+        if (byUser) announce(shown.length ? `共 ${shown.length} 項倡議議題` : "目前沒有符合的議題");
+      };
+      if (filterEl) {
+        const order = ["附議進行中", "政策研商", "持續倡議"];
+        const cats = [...new Set(list.map((i) => i.status))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
+        filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(c) : "全部"}</button>`).join("");
+        filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
+      }
+      render();
+    }).catch(() => renderError(advEl, "倡議清單", runAdv));
+    runAdv();
+  }
+
+  /* ---------- 媒體與邀約頁：一鍵複製公開簡介 ---------- */
+  document.querySelectorAll("[data-copy-target]").forEach((copyBtn) => {
+    if (!navigator.clipboard) return;
+    copyBtn.hidden = false;
+    const orig = copyBtn.textContent;
+    copyBtn.addEventListener("click", () => {
+      const target = document.getElementById(copyBtn.dataset.copyTarget);
+      if (!target) return;
+      navigator.clipboard.writeText(target.textContent.trim()).then(() => {
+        copyBtn.textContent = "已複製 ✓";
+        announce("已複製簡介文字到剪貼簿");
+        setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+      }).catch(() => {});
+    });
+  });
+
+  /* ---------- 文章頁：giscus 留言與成年確認 ---------- */
   const gc = document.querySelector("[data-giscus]");
   const loadComments = () => {
     if (!gc || !SITE.giscus.repo || gc.dataset.loaded) return;
@@ -154,8 +294,6 @@ const SITE = {
     gc.appendChild(s);
   };
 
-  // 成年確認：<article data-age-gate> 的成人文章。預設隱藏內容（CSS，沒有 JS 也不會顯示），聲明年滿 18 歲後才顯示。
-  // 注意：這是「自我聲明」，不是真正的年齡驗證；內容仍存在於 HTML 原始碼中。
   const gated = document.querySelector("article[data-age-gate]");
   if (gated) {
     const KEY = "age-gate-ok";
@@ -188,23 +326,22 @@ const SITE = {
         <p class="age-gate-note">按下「繼續閱讀」，代表你聲明自己已年滿 18 歲。本網站不會儲存任何個人資料。</p>
       </form>`;
       document.body.appendChild(dlg);
-      dlg.addEventListener("cancel", (e) => e.preventDefault());   // 不能用 Esc 略過
-      // 瀏覽器在「尚無使用者互動」時不允許阻止 Esc 關閉；內容仍是隱藏的，這裡立刻重新打開，避免卡在空白頁
+      dlg.addEventListener("cancel", (e) => e.preventDefault());
       dlg.addEventListener("close", () => { if (dlg.isConnected && !gated.classList.contains("age-ok")) dlg.showModal(); });
       dlg.querySelector("[data-yes]").addEventListener("click", () => {
         try { store().setItem(KEY, days > 0 ? String(Date.now() + days * 864e5) : "1"); } catch (e) {}
-        gated.classList.add("age-ok");   // 先標記，避免 close 事件把彈窗重新打開
+        gated.classList.add("age-ok");
         dlg.close(); dlg.remove(); unlock();
       });
       dlg.querySelector("[data-no]").addEventListener("click", () => { location.replace(BASE + "index.html"); });
       dlg.showModal();
-      dlg.querySelector("[data-no]").focus();   // 預設焦點放在「離開」，避免誤按 Enter 就通過
+      dlg.querySelector("[data-no]").focus();
     }
   } else {
     loadComments();
   }
 
-  // 經歷頁：依年份分組的時間軸，可依類別篩選（資料在 data/timeline.json）
+  /* ---------- 經歷頁：依年份分組的時間軸，可依類別篩選 ---------- */
   const tlEl = document.querySelector("[data-timeline]");
   if (tlEl) {
     const filterEl = document.querySelector("[data-timeline-filter]");
@@ -216,8 +353,8 @@ const SITE = {
         const years = [...new Set(shown.map((i) => i.date.slice(0, 4)))];
         tlEl.innerHTML = years.map((y) => `<h2 class="tl-year">${y}</h2><ol class="tl-list">` +
           shown.filter((i) => i.date.startsWith(y)).map((i) => `<li class="tl-item">
-            <div class="tl-meta"><span>${esc(i.display)}</span><span class="tag">${esc(i.category)}</span></div>
-            <div class="tl-title">${/^https:\/\//.test(i.url || "") ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title)}</div>
+            <div class="tl-meta"><span>${esc(i.display)}</span><span class="chip">${esc(i.category)}</span></div>
+            <div class="tl-title">${/^https:\/\//.test(i.url || "") ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}${extMark}</a>` : esc(i.title)}</div>
             ${i.role ? `<div class="tl-role">${esc(i.role)}</div>` : ""}
           </li>`).join("") + "</ol>").join("") || '<p class="empty">沒有符合的項目。</p>';
         filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
@@ -234,7 +371,7 @@ const SITE = {
     runTl();
   }
 
-  // 404 頁：依網址猜使用者想找的文章，猜不到就列最新文章
+  /* ---------- 404 頁：依網址猜使用者想找的文章 ---------- */
   const nf = document.querySelector("[data-404-suggest]");
   if (nf) {
     const norm = (t) => t.toLowerCase().replace(/\.html?$/, "").replace(/[^\p{L}\p{N}]+/g, "");
@@ -267,10 +404,9 @@ const SITE = {
       nf.querySelector("[data-404-suggest-title]").textContent = hits.length ? "你是不是要找" : "最新文章";
       nf.querySelector("[data-404-list]").innerHTML = shown.map(card).join("");
       nf.hidden = false;
-    }).catch(() => {});   // 失敗就只留下按鈕，不再顯示錯誤
+    }).catch(() => {});
   }
 
-  // 首頁「聯絡我」區塊：Email
   document.querySelectorAll("[data-email]").forEach((el) => {
     const t = el.querySelector("[data-email-text]");
     if (SITE.email) { el.href = "mailto:" + SITE.email; if (t) t.textContent = SITE.email; }
