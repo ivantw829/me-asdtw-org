@@ -5,10 +5,10 @@
   "nav": [
     { "label": "首頁", "path": "index.html" },
     { "label": "關於", "path": "about.html", "children": ["now.html", "press.html", "sponsor.html"] },
+    { "label": "文章", "path": "articles.html" },
     { "label": "倡議", "path": "advocacy.html", "children": ["timeline.html"] },
-    { "label": "作品", "path": "projects.html", "children": ["uses.html"] },
     { "label": "行程", "path": "events.html" },
-    { "label": "文章", "path": "articles.html" }
+    { "label": "作品", "path": "projects.html", "children": ["uses.html"] }
   ],
   "subnavs": [
     {
