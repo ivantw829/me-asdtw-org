@@ -261,7 +261,7 @@ const SITE = {
     runAdv();
   }
 
-  /* ---------- 公開行程頁：互動月曆、狀態篩選與單場 .ics 下載 ---------- */
+  /* ---------- 公開行程頁：互動月曆、狀態篩選與單場分享連結 ---------- */
   const evEl = document.querySelector("[data-events-list]");
   if (evEl) {
     const calEl = document.querySelector("[data-events-calendar]");
@@ -271,21 +271,6 @@ const SITE = {
     const pastWrap = document.querySelector("[data-events-past]");
     const pastLabel = document.querySelector("[data-events-past-label]");
     const pastListEl = document.querySelector("[data-events-past-list]");
-    const copyIcsBtn = document.querySelector("[data-copy-ics]");
-
-    if (copyIcsBtn && navigator.clipboard) {
-      copyIcsBtn.hidden = false;
-      const orig = copyIcsBtn.textContent;
-      copyIcsBtn.addEventListener("click", () => {
-        const icsUrl = new URL("events.ics", BASE).href;
-        navigator.clipboard.writeText(icsUrl).then(() => {
-          copyIcsBtn.textContent = "已複製 ✓";
-          announce("已複製公開行事曆訂閱網址");
-          setTimeout(() => { copyIcsBtn.textContent = orig; }, 2000);
-        }).catch(() => {});
-      });
-    }
-
     const WD = ["日", "一", "二", "三", "四", "五", "六"];
     const pad2 = (n) => String(n).padStart(2, "0");
     const parseIso = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -317,99 +302,6 @@ const SITE = {
       return base;
     };
 
-    const gcalDates = (ev) => {
-      const dStart = ev.date.replace(/-/g, "");
-      const dEndIso = ev.endDate || ev.date;
-      if (ev.startTime) {
-        const [sh, sm] = ev.startTime.split(":");
-        const start = `${dStart}T${sh}${sm}00`;
-        let end;
-        if (ev.endTime) {
-          const [eh, em] = ev.endTime.split(":");
-          end = `${dEndIso.replace(/-/g, "")}T${eh}${em}00`;
-        } else {
-          const dt = parseIso(dEndIso);
-          dt.setHours(Number(sh) + 2, Number(sm), 0, 0);
-          end = `${dt.getFullYear()}${pad2(dt.getMonth() + 1)}${pad2(dt.getDate())}T${pad2(dt.getHours())}${pad2(dt.getMinutes())}00`;
-        }
-        return `${start}/${end}`;
-      }
-      const next = parseIso(dEndIso);
-      next.setDate(next.getDate() + 1);
-      return `${dStart}/${toIso(next).replace(/-/g, "")}`;
-    };
-
-    const gcalUrl = (ev) => {
-      const parts = [ev.summary];
-      if (ev.meetupNote) parts.push(`現場交流：${ev.meetupNote}`);
-      parts.push(`行程頁：${new URL("events.html#event-" + ev.slug, BASE).href}`);
-      const p = new URLSearchParams({
-        action: "TEMPLATE",
-        text: ev.title,
-        dates: gcalDates(ev),
-        ctz: "Asia/Taipei",
-        location: ev.location,
-        details: parts.join("\n\n"),
-      });
-      return "https://calendar.google.com/calendar/render?" + p.toString();
-    };
-
-    const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
-    const makeSingleIcs = (ev) => {
-      const host = location.hostname || "me.asdtw.org";
-      const dStart = ev.date.replace(/-/g, "");
-      const dEndIso = ev.endDate || ev.date;
-      const desc = [`出席狀態：${ev.status}`, ev.summary];
-      if (ev.timeNote) desc.splice(1, 0, `時間備註：${ev.timeNote}`);
-      if (ev.meetupNote) desc.push(`現場交流：${ev.meetupNote}`);
-      const url = new URL("events.html#event-" + ev.slug, BASE).href;
-      desc.push(`行程頁：${url}`);
-      const lines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        `PRODID:-//${host}//Events//ZH-TW`,
-        "CALSCALE:GREGORIAN",
-        "BEGIN:VTIMEZONE",
-        "TZID:Asia/Taipei",
-        "BEGIN:STANDARD",
-        "TZOFFSETFROM:+0800",
-        "TZOFFSETTO:+0800",
-        "TZNAME:CST",
-        "DTSTART:19700101T000000",
-        "END:STANDARD",
-        "END:VTIMEZONE",
-        "BEGIN:VEVENT",
-        `UID:${ev.slug}@${host}`,
-        `DTSTAMP:${dStart}T000000Z`,
-      ];
-      if (ev.startTime) {
-        const [sh, sm] = ev.startTime.split(":");
-        lines.push(`DTSTART;TZID=Asia/Taipei:${dStart}T${sh}${sm}00`);
-        if (ev.endTime) {
-          const [eh, em] = ev.endTime.split(":");
-          lines.push(`DTEND;TZID=Asia/Taipei:${dEndIso.replace(/-/g, "")}T${eh}${em}00`);
-        } else {
-          const dt = parseIso(dEndIso);
-          dt.setHours(Number(sh) + 2, Number(sm), 0, 0);
-          lines.push(`DTEND;TZID=Asia/Taipei:${dt.getFullYear()}${pad2(dt.getMonth() + 1)}${pad2(dt.getDate())}T${pad2(dt.getHours())}${pad2(dt.getMinutes())}00`);
-        }
-      } else {
-        const next = parseIso(dEndIso);
-        next.setDate(next.getDate() + 1);
-        lines.push(`DTSTART;VALUE=DATE:${dStart}`);
-        lines.push(`DTEND;VALUE=DATE:${toIso(next).replace(/-/g, "")}`);
-      }
-      lines.push(
-        `SUMMARY:${icsEsc(ev.title)}`,
-        `LOCATION:${icsEsc(ev.location)}`,
-        `DESCRIPTION:${icsEsc(desc.join("\n"))}`,
-        `URL:${url}`,
-        "END:VEVENT",
-        "END:VCALENDAR"
-      );
-      return lines.join("\r\n") + "\r\n";
-    };
-
     const relBadge = (ev) => {
       const start = parseIso(ev.date);
       const end = parseIso(ev.endDate || ev.date);
@@ -432,9 +324,8 @@ const SITE = {
       if (ev.organizer) metaRows.push(`<div><dt>主辦</dt><dd>${esc(ev.organizer)}</dd></div>`);
       const meetup = ev.meetupNote ? `<p class="event-meetup"><strong>現場交流：</strong>${esc(ev.meetupNote)}</p>` : "";
       const actions = (ev.links || []).map(actionBtn).join("");
-      const gcal = `<a class="btn btn-sm" href="${esc(gcalUrl(ev))}" target="_blank" rel="noopener">加入 Google 日曆${extMark}</a>`;
-      const icsBtn = `<button type="button" class="btn btn-sm" data-event-ics="${esc(ev.slug)}">下載 .ics</button>`;
-      return `<article class="panel-card event-card" id="event-${esc(ev.slug)}" data-event-date="${esc(ev.date)}"><div class="event-date-box" aria-hidden="true"><span class="event-date-month">${d.getMonth() + 1} 月</span><span class="event-date-day">${pad2(d.getDate())}</span><span class="event-date-week">週${w}</span></div><div class="event-body"><div class="card-top"><span class="${stCls}">${esc(ev.status)}</span><span class="chip">${esc(ev.category)}</span>${relBadge(ev)}</div><h3>${esc(ev.title)}</h3><dl class="event-meta">${metaRows.join("")}</dl><p>${esc(ev.summary)}</p>${meetup}<div class="card-actions">${actions}${gcal}${icsBtn}</div></div></article>`;
+      const share = `<a class="btn btn-sm" href="#event-${esc(ev.slug)}" data-event-share>分享連結<span class="sr-only">：${esc(ev.title)}</span></a>`;
+      return `<article class="panel-card event-card" id="event-${esc(ev.slug)}" data-event-date="${esc(ev.date)}"><div class="event-date-box" aria-hidden="true"><span class="event-date-month">${d.getMonth() + 1} 月</span><span class="event-date-day">${pad2(d.getDate())}</span><span class="event-date-week">週${w}</span></div><div class="event-body"><div class="card-top"><span class="${stCls}">${esc(ev.status)}</span><span class="chip">${esc(ev.category)}</span>${relBadge(ev)}</div><h3>${esc(ev.title)}</h3><dl class="event-meta">${metaRows.join("")}</dl><p>${esc(ev.summary)}</p>${meetup}<div class="card-actions">${actions}${share}</div></div></article>`;
     };
 
     let activeStatus = "";
@@ -443,7 +334,6 @@ const SITE = {
     let viewMonth = todayMid.getMonth();
 
     const runEvents = () => fetch(BASE + "data/events.json").then((r) => r.json()).then((list) => {
-      const bySlug = Object.fromEntries(list.map((ev) => [ev.slug, ev]));
       const upcomingAll = list.filter((ev) => (ev.endDate || ev.date) >= todayIso)
         .sort((a, b) => (a.date + (a.startTime || "")).localeCompare(b.date + (b.startTime || "")));
       if (upcomingAll.length) {
@@ -583,26 +473,49 @@ const SITE = {
         });
       }
 
-      const handleIcsClick = (e) => {
-        const b = e.target.closest("[data-event-ics]");
-        if (!b) return;
-        const ev = bySlug[b.dataset.eventIcs];
+      const showTarget = () => {
+        const ev = list.find((x) => location.hash === `#event-${x.slug}`);
         if (!ev) return;
-        const blob = new Blob([makeSingleIcs(ev)], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${ev.slug}.ics`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        announce(`已下載「${ev.title}」的行事曆檔案`);
+        activeStatus = "";
+        selectedDate = "";
+        const d = parseIso(ev.date);
+        viewYear = d.getFullYear();
+        viewMonth = d.getMonth();
+        render();
+        const card = document.getElementById(`event-${ev.slug}`);
+        if (!card) return;
+        if (pastWrap && pastWrap.contains(card)) pastWrap.open = true;
+        card.classList.add("is-target");
+        card.setAttribute("tabindex", "-1");
+        card.focus({ preventScroll: true });
+        card.scrollIntoView({ behavior: "instant" });
+        document.fonts && document.fonts.ready.then(() => card.scrollIntoView({ behavior: "instant" }));
       };
-      evEl.addEventListener("click", handleIcsClick);
-      if (pastListEl) pastListEl.addEventListener("click", handleIcsClick);
+
+      const copyShareLink = (e) => {
+        const a = e.target.closest("[data-event-share]");
+        if (!a || !navigator.clipboard || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        const url = new URL("events.html" + a.getAttribute("href"), BASE).href;
+        const orig = a.innerHTML;
+        if (a.dataset.copied) return;
+        navigator.clipboard.writeText(url).then(() => {
+          a.dataset.copied = "1";
+          a.textContent = "已複製連結 ✓";
+          announce("已複製這場活動的分享連結");
+          setTimeout(() => { a.innerHTML = orig; delete a.dataset.copied; }, 2000);
+        }).catch(() => { location.hash = a.getAttribute("href"); });
+      };
+
+      if (!evEl.dataset.bound) {
+        evEl.dataset.bound = "1";
+        evEl.addEventListener("click", copyShareLink);
+        if (pastListEl) pastListEl.addEventListener("click", copyShareLink);
+        window.addEventListener("hashchange", showTarget);
+      }
 
       render();
+      showTarget();
     }).catch(() => renderError(evEl, "行程清單", runEvents));
     runEvents();
   }
