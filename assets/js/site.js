@@ -154,8 +154,12 @@ const SITE = {
 
       if (filterEl) {
         const order = ["心得分享", "技術教學", "Podcast"];
-        const cats = [...new Set(list.map((a) => a.category).filter(Boolean))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
-        filterEl.innerHTML = [""].concat(cats).map((t) => `<button type="button" class="tag" data-cat="${esc(t)}">${t ? esc(t) : "全部"}</button>`).join("");
+        const counts = list.reduce((m, a) => {
+          if (a.category) m[a.category] = (m[a.category] || 0) + 1;
+          return m;
+        }, {});
+        const cats = Object.keys(counts).sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
+        filterEl.innerHTML = [""].concat(cats).map((t) => `<button type="button" class="tag" data-cat="${esc(t)}">${t ? esc(t) : "全部"} (${t ? counts[t] : list.length})</button>`).join("");
         if (!filterEl.dataset.bound) {
           filterEl.dataset.bound = "1";
           filterEl.addEventListener("click", (e) => {
