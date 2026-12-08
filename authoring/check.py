@@ -223,7 +223,16 @@ for page in sorted((ROOT / "articles").glob("*.html")):
 
 # ---------- 3. 站內連結與資源 ----------
 SKIP = ("http://", "https://", "mailto:", "tel:", "#", "data:", "javascript:")
-pages = [p for p in ROOT.glob("*.html")] + list((ROOT / "articles").glob("*.html"))
+event_pages = sorted((ROOT / "events").glob("*.html")) if (ROOT / "events").exists() else []
+for ev in events:
+    ep = ROOT / "events" / f"{ev['slug']}.html"
+    if not ep.exists():
+        err(f"events/{ev['slug']}.html：events.json 有登錄但檔案不存在（請執行 python3 authoring/build-static.py）")
+for ep in event_pages:
+    if ep.stem not in seen_ev:
+        err(f"events/{ep.name}：檔案存在但沒有登錄在 data/events.json（請執行 python3 authoring/build-static.py）")
+
+pages = [p for p in ROOT.glob("*.html")] + list((ROOT / "articles").glob("*.html")) + event_pages
 for page in sorted(pages):
     rel = page.relative_to(ROOT).as_posix()
     text = page.read_text(encoding="utf-8")
@@ -298,7 +307,7 @@ import hashlib
 for rel, pat in (("assets/css/style.css", r'href="[^"?#]*assets/css/style\.css(\?v=[0-9a-f]{8})?"'),
                  ("assets/js/site.js", r'src="[^"?#]*assets/js/site\.js(\?v=[0-9a-f]{8})?"')):
     ver = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:8]
-    for page in sorted(ROOT.glob("*.html")) + sorted((ROOT / "articles").glob("*.html")):
+    for page in sorted(ROOT.glob("*.html")) + sorted((ROOT / "articles").glob("*.html")) + event_pages:
         for m in re.finditer(pat, page.read_text(encoding="utf-8")):
             if m.group(1) != f"?v={ver}":
                 err(f"{page.relative_to(ROOT).as_posix()}：{rel} 的版本碼不是最新（應為 ?v={ver}），請執行 python3 authoring/build-assets.py")
@@ -328,6 +337,7 @@ else:
         sitemap = sm_file.read_text(encoding="utf-8")
         need = [f"https://{domain}/{pg['path']}" for pg in PAGE_LIST]
         need += [f"https://{domain}/articles/{a['slug']}.html" for a in published if not a.get("adult") and not a.get("externalUrl")]
+        need += [f"https://{domain}/events/{ev['slug']}.html" for ev in events]
         for a in published:
             if a.get("adult") and f"/articles/{a['slug']}.html" in sitemap:
                 err(f"sitemap.xml：成人文章 {a['slug']} 不應出現在 sitemap")
@@ -373,7 +383,7 @@ if domain:
             if _r.returncode != 0:
                 err(_r.stderr.strip() or _r.stdout.strip() or "build-feed.py --check 失敗")
     FEED_TAG = f'<link rel="alternate" type="application/atom+xml" title="賴奕帆｜文章" href="https://{domain}/feed.xml">'
-    for page in sorted(ROOT.glob("*.html")) + sorted((ROOT / "articles").glob("*.html")):
+    for page in sorted(ROOT.glob("*.html")) + sorted((ROOT / "articles").glob("*.html")) + event_pages:
         if FEED_TAG not in page.read_text(encoding="utf-8"):
             err(f"{page.relative_to(ROOT).as_posix()}：缺少 Atom 訂閱源的 autodiscovery <link>（見 index.html 的 <head>）")
 
@@ -405,6 +415,7 @@ def meta(text: str, key: str, attr: str = "property"):
 if domain:
     base = f"https://{domain}"
     by_slug = {a.get("slug"): a for a in articles}
+    ev_by_slug = {ev.get("slug"): ev for ev in events}
     for page in sorted(pages):
         rel = page.relative_to(ROOT).as_posix()
         if rel == "404.html":
@@ -482,6 +493,18 @@ if domain:
                         err(f"{rel}：ld+json 的 dateModified 應為 updated（沒有就是 date）")
                 except json.JSONDecodeError:
                     pass
+            if '"@type":"BreadcrumbList"' not in text:
+                err(f"{rel}：缺少 BreadcrumbList 結構化資料（ld+json）")
+        # 單場公開行程頁專屬：與 data/events.json 一致
+        if rel.startswith("events/") and page.stem in ev_by_slug:
+            ev = ev_by_slug[page.stem]
+            if meta(text, "og:title") != ev.get("title"):
+                err(f"{rel}：og:title 與 events.json 的 title 不一致")
+            want_img = f"{base}/images/og/events/{page.stem}.jpg"
+            if meta(text, "og:image") != want_img:
+                err(f"{rel}：og:image 應為 {want_img}")
+            if '"@type":"Event"' not in text:
+                err(f"{rel}：缺少 Event 結構化資料（ld+json）")
             if '"@type":"BreadcrumbList"' not in text:
                 err(f"{rel}：缺少 BreadcrumbList 結構化資料（ld+json）")
 

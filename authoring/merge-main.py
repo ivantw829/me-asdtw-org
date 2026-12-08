@@ -47,7 +47,7 @@ def main():
         conflicted = run("git", "diff", "--name-only", "--diff-filter=U").stdout.split()
         bad = []
         for f in conflicted:
-            if f in GEN:
+            if f in GEN or f.startswith("events/"):
                 run("git", "checkout", "--ours", "--", f)
             elif f == MANIFEST:
                 ours = json.loads(run("git", "show", f":2:{f}").stdout)
