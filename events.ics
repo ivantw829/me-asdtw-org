@@ -15,6 +15,120 @@ DTSTART:19700101T000000
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:2026-10-30-taiwan-trans-march@me.asdtw.org
+DTSTAMP:20261030T000000Z
+DTSTART;TZID=Asia/Taipei:20261030T183000
+DTEND;TZID=Asia/Taipei:20261030T213000
+SUMMARY:第 8 屆台灣跨性別遊行
+LOCATION:二二八和平公園
+DESCRIPTION:出席狀態：確定出席\n時間備註：18:30 集結，19:3
+ 0 出發\n第 8 屆台灣跨性別遊行，大會主題為「跨越邊界
+ ，並肩同行（Together Stronger）」。當天帶領捍衛全台學權
+ 行動隊伍參與，福爾摩沙自閉大公社亦自成一隊同行。\n
+ 行程頁：https://me.asdtw.org/events.html#event-2026-10-30-taiwan-trans
+ -march
+URL:https://me.asdtw.org/events.html#event-2026-10-30-taiwan-trans-march
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-31-taiwan-lgbt-pride@me.asdtw.org
+DTSTAMP:20261031T000000Z
+DTSTART;TZID=Asia/Taipei:20261031T130000
+DTEND;TZID=Asia/Taipei:20261031T184000
+SUMMARY:第 24 屆臺灣同志遊行
+LOCATION:臺北市政府前廣場（市民廣場）
+DESCRIPTION:出席狀態：確定出席\n時間備註：12:00 彩虹市集
+ 開場，13:00 集合，14:05 出發\n第 24 屆臺灣同志遊行，年
+ 度主題為「聲做伙聽，路做伙行（Our Voices\, Our Journey）
+ 」，採南、北雙路線繞行台北東區。當天帶領捍衛全台
+ 學權行動隊伍參與，福爾摩沙自閉大公社亦自成一隊編
+ 於黃色大隊同行。\n行程頁：https://me.asdtw.org/events.html#eve
+ nt-2026-10-31-taiwan-lgbt-pride
+URL:https://me.asdtw.org/events.html#event-2026-10-31-taiwan-lgbt-pride
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-07-vagabond-festival-tywd@me.asdtw.org
+DTSTAMP:20261107T000000Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261109
+SUMMARY:2026 浪人祭—臺灣障礙青年協會 NGO 攤位
+LOCATION:台南安平觀夕平台旁大草皮（NGO 攤位區）
+DESCRIPTION:出席狀態：擺攤駐點\n於「2026 浪人祭｜百年好
+ 運・億載千秋」NGO 攤位區擔任臺灣障礙青年協會（臺障
+ 青）帶隊總召，現場進行手作幸運符、周邊貼紙與障礙
+ 權利倡議交流，並由福爾摩沙自閉大公社提供「障礙找
+ 找看」互動網頁遊戲技術支援。\n行程頁：https://me.asdtw.o
+ rg/events.html#event-2026-11-07-vagabond-festival-tywd
+URL:https://me.asdtw.org/events.html#event-2026-11-07-vagabond-festival-tyw
+ d
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-16-tsu-water-balloon-hearing@me.asdtw.org
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:2026 台聯黨水球案開庭
+LOCATION:臺灣宜蘭地方法院羅東辦公室
+DESCRIPTION:出席狀態：確定出席\n2026 年五一勞動節教育部
+ 前抗議台聯黨水球案之開庭行程。\n行程頁：https://me.asdt
+ w.org/events.html#event-2026-11-16-tsu-water-balloon-hearing
+URL:https://me.asdtw.org/events.html#event-2026-11-16-tsu-water-balloon-hea
+ ring
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-22-tsa-annual-meeting@me.asdtw.org
+DTSTAMP:20261122T000000Z
+DTSTART;VALUE=DATE:20261122
+DTEND;VALUE=DATE:20261123
+SUMMARY:2026 年臺灣社會學會年會
+LOCATION:東吳大學外雙溪校區
+DESCRIPTION:出席狀態：確定出席\n2026 年臺灣社會學會年會
+ ，會議主題為「抵抗與團結：為動盪世界而生的社會學
+ 」，涵蓋多場論文發表、特色論壇與新書論壇，探討動
+ 盪局勢下的社會不平等、勞動、社會運動與民主防衛。\n
+ 行程頁：https://me.asdtw.org/events.html#event-2026-11-22-tsa-annual-m
+ eeting
+URL:https://me.asdtw.org/events.html#event-2026-11-22-tsa-annual-meeting
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-scu-social-work-interview@me.asdtw.org
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:東吳大學社會工作學系 116 學年度特殊選才面試
+LOCATION:東吳大學外雙溪校區
+DESCRIPTION:出席狀態：確定出席\n東吳大學社會工作學系 116
+  學年度特殊選才面試。\n行程頁：https://me.asdtw.org/events.h
+ tml#event-2026-12-04-scu-social-work-interview
+URL:https://me.asdtw.org/events.html#event-2026-12-04-scu-social-work-inter
+ view
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-scu-sociology-interview@me.asdtw.org
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:東吳大學社會學系 116 學年度特殊選才面試
+LOCATION:東吳大學外雙溪校區
+DESCRIPTION:出席狀態：確定出席\n東吳大學社會學系 116 學
+ 年度特殊選才面試。\n行程頁：https://me.asdtw.org/events.html#
+ event-2026-12-05-scu-sociology-interview
+URL:https://me.asdtw.org/events.html#event-2026-12-05-scu-sociology-intervi
+ ew
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-thu-sociology-interview@me.asdtw.org
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:東海大學社會學系 116 學年度特殊選才面試
+LOCATION:東海大學
+DESCRIPTION:出席狀態：確定出席\n東海大學社會學系 116 學
+ 年度特殊選才面試。\n行程頁：https://me.asdtw.org/events.html#
+ event-2026-12-05-thu-sociology-interview
+URL:https://me.asdtw.org/events.html#event-2026-12-05-thu-sociology-intervi
+ ew
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-12-palestine-solidarity-march@me.asdtw.org
 DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Taipei:20261212T133000

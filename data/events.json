@@ -1,5 +1,150 @@
 [
   {
+    "slug": "2026-10-30-taiwan-trans-march",
+    "title": "第 8 屆台灣跨性別遊行",
+    "date": "2026-10-30",
+    "startTime": "18:30",
+    "endTime": "21:30",
+    "timeNote": "18:30 集結，19:30 出發",
+    "status": "確定出席",
+    "category": "集會遊行",
+    "location": "二二八和平公園",
+    "organizer": "社團法人台灣同志諮詢熱線協會",
+    "summary": "第 8 屆台灣跨性別遊行，大會主題為「跨越邊界，並肩同行（Together Stronger）」。當天帶領捍衛全台學權行動隊伍參與，福爾摩沙自閉大公社亦自成一隊同行。",
+    "links": [
+      {
+        "label": "台灣同志諮詢熱線協會",
+        "url": "https://hotline.org.tw/events/trans-march",
+        "primary": true
+      },
+      {
+        "label": "福爾摩沙自閉大公社",
+        "url": "https://asdtw.org/"
+      }
+    ]
+  },
+  {
+    "slug": "2026-10-31-taiwan-lgbt-pride",
+    "title": "第 24 屆臺灣同志遊行",
+    "date": "2026-10-31",
+    "startTime": "13:00",
+    "endTime": "18:40",
+    "timeNote": "12:00 彩虹市集開場，13:00 集合，14:05 出發",
+    "status": "確定出席",
+    "category": "集會遊行",
+    "location": "臺北市政府前廣場（市民廣場）",
+    "organizer": "社團法人臺灣彩虹公民行動協會",
+    "summary": "第 24 屆臺灣同志遊行，年度主題為「聲做伙聽，路做伙行（Our Voices, Our Journey）」，採南、北雙路線繞行台北東區。當天帶領捍衛全台學權行動隊伍參與，福爾摩沙自閉大公社亦自成一隊編於黃色大隊同行。",
+    "links": [
+      {
+        "label": "臺灣同志遊行官方網站",
+        "url": "https://www.taiwanpride.org/",
+        "primary": true
+      },
+      {
+        "label": "福爾摩沙自閉大公社",
+        "url": "https://asdtw.org/"
+      }
+    ]
+  },
+  {
+    "slug": "2026-11-07-vagabond-festival-tywd",
+    "title": "2026 浪人祭—臺灣障礙青年協會 NGO 攤位",
+    "date": "2026-11-07",
+    "endDate": "2026-11-08",
+    "status": "擺攤駐點",
+    "category": "市集與擺攤",
+    "location": "台南安平觀夕平台旁大草皮（NGO 攤位區）",
+    "organizer": "浪人祭主辦・社團法人臺灣障礙青年協會擺攤",
+    "summary": "於「2026 浪人祭｜百年好運・億載千秋」NGO 攤位區擔任臺灣障礙青年協會（臺障青）帶隊總召，現場進行手作幸運符、周邊貼紙與障礙權利倡議交流，並由福爾摩沙自閉大公社提供「障礙找找看」互動網頁遊戲技術支援。",
+    "links": [
+      {
+        "label": "臺灣障礙青年協會官網",
+        "url": "https://tywd.org/",
+        "primary": true
+      },
+      {
+        "label": "浪人祭官網",
+        "url": "https://vagabondfest.com/"
+      },
+      {
+        "label": "福爾摩沙自閉大公社",
+        "url": "https://asdtw.org/"
+      }
+    ]
+  },
+  {
+    "slug": "2026-11-16-tsu-water-balloon-hearing",
+    "title": "2026 台聯黨水球案開庭",
+    "date": "2026-11-16",
+    "status": "確定出席",
+    "category": "其他活動",
+    "location": "臺灣宜蘭地方法院羅東辦公室",
+    "organizer": "臺灣宜蘭地方法院",
+    "summary": "2026 年五一勞動節教育部前抗議台聯黨水球案之開庭行程。"
+  },
+  {
+    "slug": "2026-11-22-tsa-annual-meeting",
+    "title": "2026 年臺灣社會學會年會",
+    "date": "2026-11-22",
+    "status": "確定出席",
+    "category": "座談講座",
+    "location": "東吳大學外雙溪校區",
+    "organizer": "臺灣社會學會、中央研究院社會學研究所、東吳大學社會學系",
+    "summary": "2026 年臺灣社會學會年會，會議主題為「抵抗與團結：為動盪世界而生的社會學」，涵蓋多場論文發表、特色論壇與新書論壇，探討動盪局勢下的社會不平等、勞動、社會運動與民主防衛。",
+    "links": [
+      {
+        "label": "臺灣社會學會年會官網",
+        "url": "https://www.tsameetings.org.tw",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-04-scu-social-work-interview",
+    "title": "東吳大學社會工作學系 116 學年度特殊選才面試",
+    "date": "2026-12-04",
+    "status": "確定出席",
+    "category": "其他活動",
+    "location": "東吳大學外雙溪校區",
+    "organizer": "東吳大學社會工作學系",
+    "summary": "東吳大學社會工作學系 116 學年度特殊選才面試。",
+    "links": [
+      {
+        "label": "面試心得文章",
+        "path": "articles/116-scu-social-work-interview.html",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-05-scu-sociology-interview",
+    "title": "東吳大學社會學系 116 學年度特殊選才面試",
+    "date": "2026-12-05",
+    "status": "確定出席",
+    "category": "其他活動",
+    "location": "東吳大學外雙溪校區",
+    "organizer": "東吳大學社會學系",
+    "summary": "東吳大學社會學系 116 學年度特殊選才面試。",
+    "links": [
+      {
+        "label": "面試心得文章",
+        "path": "articles/116-scu-sociology-interview.html",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-05-thu-sociology-interview",
+    "title": "東海大學社會學系 116 學年度特殊選才面試",
+    "date": "2026-12-05",
+    "status": "確定出席",
+    "category": "其他活動",
+    "location": "東海大學",
+    "organizer": "東海大學社會學系",
+    "summary": "東海大學社會學系 116 學年度特殊選才面試。"
+  },
+  {
     "slug": "2026-12-12-palestine-solidarity-march",
     "title": "百工百業挺人權：巴勒斯坦團結遊行",
     "date": "2026-12-12",
