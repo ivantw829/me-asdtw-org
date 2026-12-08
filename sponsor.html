@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8b106ff8">
+  <link rel="stylesheet" href="assets/css/style.css?v=45911077">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
@@ -135,15 +135,15 @@
 
     <dialog id="transfer-dialog" class="modal-dialog" aria-labelledby="transfer-dialog-title" aria-describedby="transfer-dialog-desc">
       <form method="dialog">
+        <button class="modal-close" type="submit" aria-label="關閉"><span aria-hidden="true">×</span></button>
         <h2 id="transfer-dialog-title">銀行轉帳與 LINE Pay Money</h2>
         <p id="transfer-dialog-desc">因帳號資訊不便公開，如需使用銀行轉帳或 LINE Pay Money 贊助，請透過社群平台私訊或寄送 Email 與我聯繫。</p>
-        <div class="modal-dialog-actions">
-          <a class="btn btn-primary btn-sm" href="mailto:ouob@duck.com">寄送 Email</a>
-          <a class="btn btn-sm" href="https://www.instagram.com/ivantw829/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>
-          <a class="btn btn-sm" href="https://www.threads.com/@yian.earth" target="_blank" rel="noopener">Threads <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>
-          <a class="btn btn-sm" href="https://discord.gg/b8BwFtv3C9" target="_blank" rel="noopener">Discord <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>
-          <button class="btn btn-sm" type="submit">關閉</button>
-        </div>
+        <ul class="contact-list">
+          <li><a class="is-primary" href="mailto:ouob@duck.com"><span class="contact-name">Email</span><span class="contact-info">ouob@duck.com</span><span class="contact-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="https://www.instagram.com/ivantw829/" target="_blank" rel="noopener"><span class="contact-name">Instagram</span><span class="contact-info">@ivantw829</span><span class="contact-arrow" aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a></li>
+          <li><a href="https://www.threads.com/@yian.earth" target="_blank" rel="noopener"><span class="contact-name">Threads</span><span class="contact-info">@yian.earth</span><span class="contact-arrow" aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a></li>
+          <li><a href="https://discord.gg/b8BwFtv3C9" target="_blank" rel="noopener"><span class="contact-name">Discord</span><span class="contact-info">加入伺服器</span><span class="contact-arrow" aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a></li>
+        </ul>
       </form>
     </dialog>
   </main>
