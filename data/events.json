@@ -1,0 +1,49 @@
+[
+  {
+    "slug": "2026-12-12-human-rights-market",
+    "title": "臺障青人權市集擺攤（2026 人權辦桌暨人權市集）",
+    "date": "2026-12-12",
+    "startTime": "14:00",
+    "endTime": "19:00",
+    "status": "擺攤駐點",
+    "category": "市集與擺攤",
+    "location": "台北市中正區青島東路（中山南路至鎮江街之間，立法院旁）",
+    "shortLocation": "青島東路（人權市集）",
+    "organizer": "陳文成博士紀念基金會主辦・臺灣障礙青年協會擺攤",
+    "summary": "與社團法人臺灣障礙青年協會（臺障青）一起到第 11 屆「2026 人權辦桌暨人權市集」擺攤。市集免費入場（18:00–20:00 為「人權辦桌」，需持邀請卡入場）。",
+    "meetupNote": "臺障青攤位編號尚未公布，最新動態可留意臺障青 Instagram；當天歡迎來攤位打招呼、聊聊天！",
+    "links": [
+      {
+        "label": "臺障青 Instagram",
+        "url": "https://www.instagram.com/twyouthwithdisability/",
+        "primary": true
+      },
+      {
+        "label": "人權辦桌暨人權市集 Threads",
+        "url": "https://www.threads.com/@humanrights.pantoh"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-20-sbipt-rally",
+    "title": "台灣照顧勞動產業工會（SBIPT）台北車站抗議遊行",
+    "date": "2026-12-20",
+    "startTime": "10:00",
+    "endTime": "12:00",
+    "timeNote": "10:00 集結（結束時間尚未公布）",
+    "status": "確定出席",
+    "category": "集會遊行",
+    "location": "台北車站東一門外火車頭小廣場",
+    "shortLocation": "台北車站東一門外火車頭小廣場",
+    "organizer": "台灣照顧勞動產業工會（SBIPT）主辦・台灣移工聯盟（MENT）協辦・福爾摩沙自閉大公社等團體聯合聲援",
+    "summary": "由在台印尼籍家務與家庭看護移工組成的工會發起之示威遊行／集結抗議，主要訴求為合理且公平地調漲家務移工／家庭看護工薪資（台灣最低工資 2027 年起將調升至 30,900 元，家務移工目前仍為 20,000 元），並確實落實與尊重休假權益。",
+    "meetupNote": "目前正在福爾摩沙自閉大公社召集這場聲援行動，當天會到場參與（現場認明 SBIPT 旗幟）。歡迎自備中文聲援板、鍋碗瓢盆或攜帶團體旗幟、標語到場，也歡迎傳訊息約碰面或現場打聲招呼！",
+    "links": [
+      {
+        "label": "活動資訊整理",
+        "url": "https://asdtw.org/articles/migrant-care-workers-rally.html",
+        "primary": true
+      }
+    ]
+  }
+]

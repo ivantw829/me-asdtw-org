@@ -19,6 +19,7 @@
 """
 from __future__ import annotations
 from collections import Counter
+import datetime as dt
 import json
 import pathlib
 import re
@@ -257,6 +258,180 @@ def timeline_html(items: list) -> str:
     return "".join(parts) or '<p class="empty">沒有符合的項目。</p>'
 
 
+WEEKDAYS = "一二三四五六日"
+
+
+def _ev_date_obj(iso: str) -> dt.date:
+    y, m, d = (int(x) for x in iso.split("-"))
+    return dt.date(y, m, d)
+
+
+def _ev_weekday(iso: str) -> str:
+    return WEEKDAYS[_ev_date_obj(iso).weekday()]
+
+
+def _ev_time_text(ev: dict) -> str:
+    d = _ev_date_obj(ev["date"])
+    w = WEEKDAYS[d.weekday()]
+    base = f"{d.year} 年 {d.month} 月 {d.day} 日（{w}）"
+    if ev.get("endDate") and ev["endDate"] != ev["date"]:
+        ed = _ev_date_obj(ev["endDate"])
+        ew = WEEKDAYS[ed.weekday()]
+        if ed.year == d.year:
+            base += f"–{ed.month} 月 {ed.day} 日（{ew}）"
+        else:
+            base += f"–{ed.year} 年 {ed.month} 月 {ed.day} 日（{ew}）"
+    if ev.get("timeNote"):
+        return f"{base}{ev['timeNote']}"
+    if ev.get("startTime") and ev.get("endTime"):
+        return f"{base}{ev['startTime']}–{ev['endTime']}"
+    if ev.get("startTime"):
+        return f"{base}{ev['startTime']} 開始"
+    return base
+
+
+def _ev_gcal_dates(ev: dict) -> str:
+    d_start = ev["date"].replace("-", "")
+    d_end_iso = ev.get("endDate") or ev["date"]
+    if ev.get("startTime"):
+        sh, sm = ev["startTime"].split(":")
+        start = f"{d_start}T{sh}{sm}00"
+        if ev.get("endTime"):
+            eh, em = ev["endTime"].split(":")
+            end = f"{d_end_iso.replace('-', '')}T{eh}{em}00"
+        else:
+            end_dt = dt.datetime.strptime(f"{d_end_iso} {ev['startTime']}", "%Y-%m-%d %H:%M") + dt.timedelta(hours=2)
+            end = end_dt.strftime("%Y%m%dT%H%M%S")
+        return f"{start}/{end}"
+    next_day = (_ev_date_obj(d_end_iso) + dt.timedelta(days=1)).strftime("%Y%m%d")
+    return f"{d_start}/{next_day}"
+
+
+def google_cal_url(ev: dict, domain: str) -> str:
+    desc_parts = [ev["summary"]]
+    if ev.get("meetupNote"):
+        desc_parts.append(f"現場交流：{ev['meetupNote']}")
+    desc_parts.append(f"行程頁：https://{domain}/events.html#event-{ev['slug']}")
+    params = {
+        "action": "TEMPLATE",
+        "text": ev["title"],
+        "dates": _ev_gcal_dates(ev),
+        "ctz": "Asia/Taipei",
+        "location": ev["location"],
+        "details": "\n\n".join(desc_parts),
+    }
+    return "https://calendar.google.com/calendar/render?" + urllib.parse.urlencode(params)
+
+
+def event_card(ev: dict, domain: str) -> str:
+    d = _ev_date_obj(ev["date"])
+    w = WEEKDAYS[d.weekday()]
+    st = ev["status"]
+    st_cls = "chip chip-hot" if st in ("擺攤駐點", "確定出席") else ("chip chip-teal" if st == "講者／志工" else "chip")
+    top = (f'<span class="{st_cls}">{esc(st)}</span>'
+           f'<span class="chip">{esc(ev["category"])}</span>'
+           f'<span class="card-date">{d.year}/{d.month:02d}/{d.day:02d}（{w}）</span>')
+    meta_rows = [
+        f'<div><dt>時間</dt><dd>{esc(_ev_time_text(ev))}</dd></div>',
+        f'<div><dt>地點</dt><dd>{esc(ev["location"])}</dd></div>',
+    ]
+    if ev.get("organizer"):
+        meta_rows.append(f'<div><dt>主辦</dt><dd>{esc(ev["organizer"])}</dd></div>')
+    meetup = f'<p class="event-meetup"><strong>現場交流：</strong>{esc(ev["meetupNote"])}</p>' if ev.get("meetupNote") else ""
+    actions = "".join(action_btn(l) for l in ev.get("links", []))
+    gcal = (f'<a class="btn btn-sm" href="{esc(google_cal_url(ev, domain))}" target="_blank" rel="noopener">'
+            f'加入 Google 日曆 <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>')
+    ics_btn = f'<button type="button" class="btn btn-sm" data-event-ics="{esc(ev["slug"])}" hidden>下載 .ics</button>'
+    return (f'<article class="panel-card event-card" id="event-{esc(ev["slug"])}" data-event-date="{esc(ev["date"])}">'
+            f'<div class="event-date-box" aria-hidden="true">'
+            f'<span class="event-date-month">{d.month} 月</span>'
+            f'<span class="event-date-day">{d.day:02d}</span>'
+            f'<span class="event-date-week">週{w}</span>'
+            f'</div>'
+            f'<div class="event-body">'
+            f'<div class="card-top">{top}</div>'
+            f'<h3>{esc(ev["title"])}</h3>'
+            f'<dl class="event-meta">{"".join(meta_rows)}</dl>'
+            f'<p>{esc(ev["summary"])}</p>'
+            f'{meetup}'
+            f'<div class="card-actions">{actions}{gcal}{ics_btn}</div>'
+            f'</div></article>')
+
+
+def _ics_esc(s: str) -> str:
+    return str(s).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def _ics_fold(line: str) -> str:
+    out, cur = [], ""
+    for ch in line:
+        if len((cur + ch).encode("utf-8")) > 75:
+            out.append(cur)
+            cur = " " + ch
+        else:
+            cur += ch
+    out.append(cur)
+    return "\r\n".join(out)
+
+
+def build_ics(events: list, site_name: str, domain: str) -> str:
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        f"PRODID:-//{domain}//Events//ZH-TW",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        f"X-WR-CALNAME:{_ics_esc(site_name)}｜公開行程",
+        "X-WR-TIMEZONE:Asia/Taipei",
+        "BEGIN:VTIMEZONE",
+        "TZID:Asia/Taipei",
+        "BEGIN:STANDARD",
+        "TZOFFSETFROM:+0800",
+        "TZOFFSETTO:+0800",
+        "TZNAME:CST",
+        "DTSTART:19700101T000000",
+        "END:STANDARD",
+        "END:VTIMEZONE",
+    ]
+    for ev in sorted(events, key=lambda e: (e["date"], e.get("startTime") or "")):
+        d_start = ev["date"].replace("-", "")
+        d_end_iso = ev.get("endDate") or ev["date"]
+        desc_parts = [f"出席狀態：{ev['status']}", ev["summary"]]
+        if ev.get("timeNote"):
+            desc_parts.insert(1, f"時間備註：{ev['timeNote']}")
+        if ev.get("meetupNote"):
+            desc_parts.append(f"現場交流：{ev['meetupNote']}")
+        url = f"https://{domain}/events.html#event-{ev['slug']}"
+        desc_parts.append(f"行程頁：{url}")
+        lines.extend([
+            "BEGIN:VEVENT",
+            f"UID:{ev['slug']}@{domain}",
+            f"DTSTAMP:{d_start}T000000Z",
+        ])
+        if ev.get("startTime"):
+            sh, sm = ev["startTime"].split(":")
+            lines.append(f"DTSTART;TZID=Asia/Taipei:{d_start}T{sh}{sm}00")
+            if ev.get("endTime"):
+                eh, em = ev["endTime"].split(":")
+                lines.append(f"DTEND;TZID=Asia/Taipei:{d_end_iso.replace('-', '')}T{eh}{em}00")
+            else:
+                end_dt = dt.datetime.strptime(f"{d_end_iso} {ev['startTime']}", "%Y-%m-%d %H:%M") + dt.timedelta(hours=2)
+                lines.append(f"DTEND;TZID=Asia/Taipei:{end_dt.strftime('%Y%m%dT%H%M%S')}")
+        else:
+            next_day = (_ev_date_obj(d_end_iso) + dt.timedelta(days=1)).strftime("%Y%m%d")
+            lines.append(f"DTSTART;VALUE=DATE:{d_start}")
+            lines.append(f"DTEND;VALUE=DATE:{next_day}")
+        lines.extend([
+            f"SUMMARY:{_ics_esc(ev['title'])}",
+            f"LOCATION:{_ics_esc(ev['location'])}",
+            f"DESCRIPTION:{_ics_esc(chr(10).join(desc_parts))}",
+            f"URL:{url}",
+            "END:VEVENT",
+        ])
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(_ics_fold(l) for l in lines) + "\r\n"
+
+
 def apply_marker_block(text: str, attr: str, inner: str, start_m: str = START, end_m: str = END) -> str:
     block = f"{start_m}{inner}{end_m}"
     rx = re.compile(rf"({re.escape(attr)}[^>]*>){re.escape(start_m)}.*?{re.escape(end_m)}", re.S)
@@ -272,25 +447,38 @@ def apply_marker_block(text: str, attr: str, inner: str, start_m: str = START, e
 def main() -> None:
     check = "--check" in sys.argv
     site = json.loads((ROOT / "authoring" / "site.json").read_text(encoding="utf-8"))
+    domain = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
     data = json.loads((ROOT / "data" / "articles.json").read_text(encoding="utf-8"))
     timeline_data = json.loads((ROOT / "data" / "timeline.json").read_text(encoding="utf-8"))
     projects_data = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
     advocacy_data = json.loads((ROOT / "data" / "advocacy.json").read_text(encoding="utf-8"))
+    events_data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
+    events_sorted = sorted(events_data, key=lambda e: (e["date"], e.get("startTime") or ""))
 
     articles = sorted((a for a in data if not a.get("draft")), key=lambda a: a["date"], reverse=True)
     year = max((a.get("updated") or a["date"] for a in data), default="2026")[:4]
     local = [a for a in articles if not a.get("externalUrl")]
 
+    EMPTY_EVENTS = '<p class="empty">目前沒有排定的公開線下活動，歡迎先追蹤社群接收最新動態。</p>'
     rendered_lists = {
         "index.html": ("data-latest-articles", "".join(card(a) for a in articles[:3]) or EMPTY),
         "articles.html": ("data-article-list", "".join(card(a) for a in articles) or EMPTY),
         "timeline.html": ("data-timeline", timeline_html(timeline_data)),
         "projects.html": ("data-project-list", "".join(project_card(p) for p in projects_data)),
         "advocacy.html": ("data-advocacy-list", "".join(advocacy_card(it) for it in advocacy_data)),
+        "events.html": ("data-events-list", "".join(event_card(ev, domain) for ev in events_sorted) or EMPTY_EVENTS),
     }
     tags_html = tag_index_html(articles)
 
     stale = []
+    ics_path = ROOT / "events.ics"
+    ics_new = build_ics(events_sorted, site["name"], domain).encode("utf-8")
+    ics_old = ics_path.read_bytes() if ics_path.exists() else b""
+    if ics_new != ics_old:
+        stale.append("events.ics")
+        if not check:
+            ics_path.write_bytes(ics_new)
+            print("events.ics")
     for rel, base, current, is_art in shell_pages():
         p = ROOT / rel
         old = p.read_text(encoding="utf-8")

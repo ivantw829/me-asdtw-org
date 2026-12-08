@@ -7,6 +7,7 @@
     { "label": "關於", "path": "about.html", "children": ["now.html", "press.html", "sponsor.html"] },
     { "label": "倡議", "path": "advocacy.html", "children": ["timeline.html"] },
     { "label": "作品", "path": "projects.html", "children": ["uses.html"] },
+    { "label": "行程", "path": "events.html" },
     { "label": "文章", "path": "articles.html" }
   ],
   "subnavs": [
@@ -41,6 +42,7 @@
         { "label": "首頁", "path": "index.html" },
         { "label": "關於我", "path": "about.html" },
         { "label": "近況（/now）", "path": "now.html" },
+        { "label": "公開行程", "path": "events.html" },
         { "label": "媒體與邀約", "path": "press.html" },
         { "label": "贊助行動", "path": "sponsor.html" }
       ]

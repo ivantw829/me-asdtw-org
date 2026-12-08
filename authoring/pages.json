@@ -63,6 +63,13 @@
     "og": {"image": "images/og/uses.jpg", "kind": "page", "eyebrow": "USES", "title": "數位工具箱", "sub": "寫稿、錄音與開發的日常工具"}
   },
   {
+    "path": "events.html",
+    "file": "events.html",
+    "priority": "0.8",
+    "lastmod": ["events.html", "data/events.json"],
+    "og": {"image": "images/og/events.jpg", "kind": "page", "eyebrow": "EVENTS", "title": "公開行程", "sub": "即將參與的實體活動與現場交流資訊"}
+  },
+  {
     "path": "articles.html",
     "file": "articles.html",
     "priority": "0.8",

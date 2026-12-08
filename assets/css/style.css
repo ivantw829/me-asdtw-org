@@ -569,3 +569,182 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 .age-gate-actions { display: grid; gap: 10px; margin-top: 6px; }
 .age-gate-actions .btn { justify-content: center; font-family: inherit; font-size: 1rem; cursor: pointer; }
 .age-gate-note { font-size: .82rem; }
+
+/* ==========================================================
+   通用說明彈窗（<dialog class="modal-dialog">）
+   ========================================================== */
+.modal-dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 30rem); color: var(--text); }
+.modal-dialog::backdrop { background: color-mix(in srgb, var(--bg) 60%, #000 40%); backdrop-filter: blur(6px); }
+.modal-dialog form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; box-shadow: var(--shadow); display: grid; gap: 14px; }
+.modal-dialog h2 { font-size: 1.3rem; margin: 0; }
+.modal-dialog p { margin: 0; color: var(--muted); font-size: .96rem; }
+.modal-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+/* ==========================================================
+   公開行程（events.html）
+   ========================================================== */
+.events-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+  margin-top: 20px;
+}
+.events-tz { color: var(--muted); font-size: .88rem; }
+[data-events-filter]:not(:empty) {
+  margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line);
+}
+
+.events-layout {
+  display: grid; gap: 28px; align-items: start;
+}
+@media (min-width: 860px) {
+  .events-layout { grid-template-columns: 320px minmax(0, 1fr); gap: 32px; }
+  .events-side { position: sticky; top: 88px; }
+}
+.events-side { display: grid; gap: 20px; }
+
+/* 互動月曆卡片 */
+.cal-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+}
+.cal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 12px;
+}
+.cal-title {
+  margin: 0; font-family: var(--font-serif); font-weight: 700;
+  font-size: 1.08rem; font-variant-numeric: tabular-nums;
+}
+.cal-nav {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text);
+  font-size: 1.2rem; line-height: 1; cursor: pointer;
+  display: inline-grid; place-items: center;
+  transition: background-color .15s, border-color .15s;
+}
+.cal-nav:hover { background: var(--surface-2); border-color: var(--muted); }
+.cal-weekdays, .cal-grid {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px; text-align: center;
+}
+.cal-weekdays {
+  font-size: .8rem; color: var(--muted); font-weight: 500;
+  margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+}
+.cal-cell {
+  aspect-ratio: 1; min-height: 36px; border-radius: 10px;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: .9rem; font-variant-numeric: tabular-nums; position: relative;
+}
+.cal-day { color: var(--muted); }
+.cal-day.is-today {
+  color: var(--text); font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px var(--teal);
+}
+button.cal-day.has-event {
+  border: 1.5px solid color-mix(in srgb, var(--accent-ink) 35%, transparent);
+  background: var(--accent-soft); color: var(--text); font-weight: 700;
+  cursor: pointer; padding: 0; font-family: inherit;
+  transition: background-color .15s, transform .15s, border-color .15s;
+}
+button.cal-day.has-event:hover {
+  background: var(--accent); color: var(--on-accent);
+  border-color: var(--accent); transform: translateY(-1px);
+}
+button.cal-day.has-event.is-selected {
+  background: var(--accent); color: var(--on-accent);
+  border-color: var(--accent-ink); box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.cal-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent-ink); margin-top: 2px;
+}
+button.cal-day.has-event:hover .cal-dot,
+button.cal-day.has-event.is-selected .cal-dot { background: var(--on-accent); }
+.cal-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-top: 12px; padding-top: 10px;
+  border-top: 1px dashed var(--line); font-size: .82rem; color: var(--muted);
+}
+.cal-legend { display: inline-flex; align-items: center; gap: 6px; }
+.cal-legend-dot {
+  width: 10px; height: 10px; border-radius: 3px;
+  background: var(--accent); border: 1px solid var(--accent-ink);
+}
+.cal-today-btn {
+  border: 0; background: transparent; color: var(--accent-ink);
+  font: inherit; font-weight: 500; cursor: pointer; padding: 2px 4px;
+  text-decoration: underline; text-underline-offset: .2em;
+}
+
+/* 現場交流小卡 */
+.meetup-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+}
+.meetup-card .eyebrow { margin-bottom: 4px; }
+.meetup-card h2 { font-size: 1.15rem; margin-bottom: 8px; }
+.meetup-card p { font-size: .92rem; color: var(--muted); margin-bottom: 14px; }
+
+/* 活動列表與卡片 */
+.events-list-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 16px;
+}
+.events-section-title { font-size: 1.35rem; }
+.event-card {
+  display: grid; gap: 18px; align-items: start;
+}
+@media (min-width: 560px) {
+  .event-card { grid-template-columns: 78px minmax(0, 1fr); gap: 20px; }
+}
+.event-date-box {
+  display: flex; flex-direction: row; align-items: baseline; gap: 8px;
+  padding: 8px 14px; border-radius: 12px;
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent-ink) 25%, transparent);
+  color: var(--text); font-variant-numeric: tabular-nums;
+}
+@media (min-width: 560px) {
+  .event-date-box {
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; padding: 12px 8px; text-align: center;
+  }
+}
+.event-date-month { font-size: .82rem; font-weight: 700; color: var(--accent-ink); }
+.event-date-day {
+  font-family: var(--font-serif); font-size: 1.65rem; font-weight: 700; line-height: 1.1;
+}
+.event-date-week { font-size: .8rem; color: var(--muted); }
+.event-body { min-width: 0; }
+.chip-teal {
+  background: color-mix(in srgb, var(--teal) 18%, var(--surface));
+  color: var(--text); border-color: color-mix(in srgb, var(--teal) 45%, transparent);
+}
+.card-date.is-soon { color: var(--accent-ink); font-weight: 700; }
+
+.event-meta {
+  display: grid; gap: 4px; margin: 10px 0 12px; padding: 10px 14px;
+  background: var(--bg); border-radius: 10px; border: 1px solid var(--line);
+  font-size: .92rem;
+}
+.event-meta > div { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 8px; }
+.event-meta dt { color: var(--muted); font-weight: 500; }
+.event-meta dd { margin: 0; color: var(--text); }
+
+.event-meetup {
+  margin: 0 0 14px; padding: 10px 14px; border-radius: 10px;
+  background: var(--accent-soft); color: var(--text); font-size: .92rem;
+}
+.event-meetup strong { color: var(--accent-ink); }
+
+.past-events {
+  margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--line);
+}
+.past-events > summary {
+  cursor: pointer; font-family: var(--font-serif); font-weight: 700;
+  font-size: 1.05rem; color: var(--muted); list-style-position: outside;
+  padding: 6px 0;
+}
+.past-events > summary:hover { color: var(--text); }
+.past-events[open] > summary { margin-bottom: 16px; }
+.past-events .event-card { opacity: .88; }

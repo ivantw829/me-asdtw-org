@@ -32,16 +32,20 @@ def load_json(rel: str):
 
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+TIME = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
 ARTICLE_CATEGORIES = {"心得分享", "技術教學", "Podcast"}
 CATEGORIES = {"社會倡議", "政策參與", "社會服務", "研習", "研究", "組織參與"}
 PROJECT_CATEGORIES = {"開源工具", "社群與機器人", "網站建置"}
 ADVOCACY_STATUSES = {"附議進行中", "政策研商", "持續倡議"}
+EVENT_STATUSES = {"確定出席", "預計前往", "擺攤駐點", "講者／志工"}
+EVENT_CATEGORIES = {"市集與擺攤", "集會遊行", "座談講座", "社群聚會", "其他活動"}
 
 # ---------- 1. 資料檔 ----------
 articles = load_json("data/articles.json")
 timeline = load_json("data/timeline.json")
 projects = load_json("data/projects.json")
 advocacy = load_json("data/advocacy.json")
+events = load_json("data/events.json")
 
 seen = set()
 for i, a in enumerate(articles):
@@ -142,6 +146,35 @@ for i, it in enumerate(advocacy):
     if not isinstance(it.get("milestones"), list) or not it.get("milestones"):
         err(f"{where}：milestones 必須是非空陣列")
     check_item_links(where, it.get("links", []))
+
+seen_ev = set()
+for i, ev in enumerate(events):
+    where = f"data/events.json[{i}]"
+    for k in ("slug", "title", "date", "status", "category", "location", "summary"):
+        if not ev.get(k):
+            err(f"{where}：缺少欄位 {k}")
+    eslug = ev.get("slug", "")
+    if eslug and not SLUG.match(eslug):
+        err(f"{where}：slug「{eslug}」只能用小寫英數與連字號")
+    if eslug in seen_ev:
+        err(f"{where}：slug「{eslug}」重複")
+    seen_ev.add(eslug)
+    if ev.get("date") and not DATE.match(ev["date"]):
+        err(f"{where}：date 格式必須是 YYYY-MM-DD")
+    if ev.get("endDate"):
+        if not DATE.match(ev["endDate"]):
+            err(f"{where}：endDate 格式必須是 YYYY-MM-DD")
+        elif ev.get("date") and ev["endDate"] < ev["date"]:
+            err(f"{where}：endDate 不能早於 date")
+    for tk in ("startTime", "endTime"):
+        if ev.get(tk) and not TIME.match(ev[tk]):
+            err(f"{where}：{tk} 格式必須是 HH:MM")
+    if ev.get("status") not in EVENT_STATUSES:
+        err(f"{where}：status「{ev.get('status')}」不在允許清單 {sorted(EVENT_STATUSES)}")
+    if ev.get("category") not in EVENT_CATEGORIES:
+        err(f"{where}：category「{ev.get('category')}」不在允許清單 {sorted(EVENT_CATEGORIES)}")
+    if "links" in ev:
+        check_item_links(where, ev.get("links", []), allow_empty=True)
 
 # ---------- 2. 文章頁 ----------
 published = [a for a in articles if not a.get("draft")]
@@ -496,4 +529,4 @@ if errors:
     for e in errors:
         print(f"  ✗ {e}")
     sys.exit(1)
-print(f"檢查通過：{len(published)} 篇文章、{len(timeline)} 筆經歷、{len(projects)} 項作品、{len(advocacy)} 項議題、{len(pages)} 個頁面。")
+print(f"檢查通過：{len(published)} 篇文章、{len(timeline)} 筆經歷、{len(projects)} 項作品、{len(advocacy)} 項議題、{len(events)} 場行程、{len(pages)} 個頁面。")
