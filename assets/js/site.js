@@ -316,7 +316,7 @@ const SITE = {
     const eventCard = (ev) => {
       const d = parseIso(ev.date);
       const w = WD[d.getDay()];
-      const stCls = ev.status === "擺攤駐點" || ev.status === "確定出席" ? "chip chip-hot" : (ev.status === "講者／志工" ? "chip chip-teal" : "chip");
+      const stCls = ev.status === "擺攤駐點" || ev.status === "確定出席" ? "chip chip-hot" : (ev.status === "講者／志工" ? "chip chip-teal" : (ev.status === "非實體活動" ? "chip chip-neutral" : "chip"));
       const metaRows = [
         `<div><dt>時間</dt><dd>${esc(fmtEventTime(ev))}</dd></div>`,
         `<div><dt>地點</dt><dd>${esc(ev.location)}</dd></div>`,
@@ -422,7 +422,7 @@ const SITE = {
       };
 
       if (filterEl) {
-        const order = ["擺攤駐點", "確定出席", "預計前往", "講者／志工"];
+        const order = ["擺攤駐點", "確定出席", "預計前往", "講者／志工", "非實體活動"];
         const statuses = [...new Set(list.map((ev) => ev.status))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
         if (statuses.length > 1) {
           filterEl.innerHTML = [""].concat(statuses).map((s) => `<button type="button" class="tag" data-cat="${esc(s)}">${s ? esc(s) : "全部"}</button>`).join("");

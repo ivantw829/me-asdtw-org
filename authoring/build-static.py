@@ -294,7 +294,7 @@ def event_card(ev: dict) -> str:
     d = _ev_date_obj(ev["date"])
     w = WEEKDAYS[d.weekday()]
     st = ev["status"]
-    st_cls = "chip chip-hot" if st in ("擺攤駐點", "確定出席") else ("chip chip-teal" if st == "講者／志工" else "chip")
+    st_cls = "chip chip-hot" if st in ("擺攤駐點", "確定出席") else ("chip chip-teal" if st == "講者／志工" else ("chip chip-neutral" if st == "非實體活動" else "chip"))
     top = (f'<span class="{st_cls}">{esc(st)}</span>'
            f'<span class="chip">{esc(ev["category"])}</span>'
            f'<span class="card-date">{d.year}/{d.month:02d}/{d.day:02d}（{w}）</span>')
