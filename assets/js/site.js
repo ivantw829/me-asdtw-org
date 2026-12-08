@@ -15,6 +15,8 @@ const SITE = {
   const script = document.currentScript;
   const BASE = new URL("../../", script.src).href;
   const here = location.pathname;
+  // 站內網址不帶 .html（規則同 authoring/siteurl.py）
+  const clean = (u) => u.replace(/^([^?#]*\/)?index\.html(?=[?#]|$)/, (m, dir) => dir || "./").replace(/^([^?#]*)\.html(?=[?#]|$)/, "$1");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /* ---------- 深色模式 ---------- */
@@ -87,9 +89,9 @@ const SITE = {
   const card = (a) => `<article class="card">
     ${a.cover && !a.adult ? `<img class="card-cover" src="${BASE}${esc(a.cover)}" alt="" aria-hidden="true" loading="lazy">` : ""}
     <div class="meta">${fmtDate(a.date)}${a.readingTime ? ` · 約 ${a.readingTime} 分鐘` : ""}${a.externalSite ? ` · ${esc(a.externalSite)}` : ""}</div>
-    <h3>${a.externalUrl ? `<a href="${esc(a.externalUrl)}" target="_blank" rel="noopener">${esc(a.title)}${extMark}</a>` : `<a href="${BASE}articles/${esc(a.slug)}.html">${esc(a.title)}</a>`}</h3>
+    <h3>${a.externalUrl ? `<a href="${esc(a.externalUrl)}" target="_blank" rel="noopener">${esc(a.title)}${extMark}</a>` : `<a href="${BASE}articles/${esc(a.slug)}">${esc(a.title)}</a>`}</h3>
     <p>${a.adult ? "此文章含成人內容，需年滿 18 歲才能閱讀。" : esc(a.summary || "")}</p>
-    <div class="chips">${a.adult ? '<span class="tag tag-adult">18+</span>' : ""}${a.category ? `<a class="tag" href="${BASE}articles.html?category=${encodeURIComponent(a.category)}">${esc(a.category)}</a>` : ""}</div>
+    <div class="chips">${a.adult ? '<span class="tag tag-adult">18+</span>' : ""}${a.category ? `<a class="tag" href="${BASE}articles?category=${encodeURIComponent(a.category)}">${esc(a.category)}</a>` : ""}</div>
   </article>`;
 
   // 首頁：最新文章
@@ -207,7 +209,7 @@ const SITE = {
   const actionBtn = (l) => {
     const cls = l.primary ? "btn btn-sm btn-primary" : "btn btn-sm";
     return l.path
-      ? `<a class="${cls}" href="${BASE}${esc(l.path)}">${esc(l.label)}</a>`
+      ? `<a class="${cls}" href="${esc(clean(BASE + l.path))}">${esc(l.label)}</a>`
       : `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}${extMark}</a>`;
   };
 
@@ -328,7 +330,7 @@ const SITE = {
       if (ev.organizer) metaRows.push(`<div><dt>主辦</dt><dd>${esc(ev.organizer)}</dd></div>`);
       const meetup = ev.meetupNote ? `<p class="event-meetup"><strong>現場交流：</strong>${esc(ev.meetupNote)}</p>` : "";
       const actions = (ev.links || []).map(actionBtn).join("");
-      const share = `<a class="btn btn-sm" href="events/${esc(ev.slug)}.html" data-event-share>分享連結<span class="sr-only">：${esc(ev.title)}</span></a>`;
+      const share = `<a class="btn btn-sm" href="events/${esc(ev.slug)}" data-event-share>分享連結<span class="sr-only">：${esc(ev.title)}</span></a>`;
       return `<article class="panel-card event-card" id="event-${esc(ev.slug)}" data-event-date="${esc(ev.date)}"><div class="event-date-box" aria-hidden="true"><span class="event-date-month">${d.getMonth() + 1} 月</span><span class="event-date-day">${pad2(d.getDate())}</span><span class="event-date-week">週${w}</span></div><div class="event-body"><div class="card-top"><span class="${stCls}">${esc(ev.status)}</span><span class="chip">${esc(ev.category)}</span>${relBadge(ev)}</div><h3>${esc(ev.title)}</h3><dl class="event-meta">${metaRows.join("")}</dl><p>${esc(ev.summary)}</p>${meetup}<div class="card-actions">${actions}${share}</div></div></article>`;
     };
 
@@ -595,7 +597,7 @@ const SITE = {
         gated.classList.add("age-ok");
         dlg.close(); dlg.remove(); unlock();
       });
-      dlg.querySelector("[data-no]").addEventListener("click", () => { location.replace(BASE + "index.html"); });
+      dlg.querySelector("[data-no]").addEventListener("click", () => { location.replace(BASE); });
       dlg.showModal();
       dlg.querySelector("[data-no]").focus();
     }

@@ -48,6 +48,8 @@ import subprocess
 import sys
 import urllib.parse
 
+from siteurl import clean
+
 ARTICLE_CATEGORIES = {"心得分享", "技術教學", "Podcast"}  # 與 check.py 同步
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -202,6 +204,8 @@ def inline(t: str) -> str:
 
     def link(m):
         href = m.group(2)
+        if not re.match(r"[a-z]+:|//", href) or href.startswith("https://me.asdtw.org/"):
+            href = clean(href)
         ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
         return f'<a href="{href}"{ext}>{m.group(1)}</a>'
 
@@ -417,11 +421,11 @@ def build(fm, body, slug, dims=None):
     t = t.replace("  <meta property=\"article:tag\" content=\"{{標籤1}}\">\n  <meta property=\"article:tag\" content=\"{{標籤2}}\">",
                   "\n".join(f'  <meta property="article:tag" content="{html.escape(x)}">' for x in tags))
     cat = fm["category"]
-    t = t.replace('<a class="tag" href="../articles.html?category={{分類}}">{{分類}}</a>',
-                  f'<a class="tag" href="../articles.html?category={urllib.parse.quote(cat)}">{html.escape(cat)}</a>')
-    t = t.replace('<a class="tag" href="../articles.html?tag={{標籤1}}">{{標籤1}}</a>\n          '
-                  '<a class="tag" href="../articles.html?tag={{標籤2}}">{{標籤2}}</a>',
-                  "\n          ".join(f'<a class="tag" href="../articles.html?tag={urllib.parse.quote(x)}">{html.escape(x)}</a>'
+    t = t.replace('<a class="tag" href="../articles?category={{分類}}">{{分類}}</a>',
+                  f'<a class="tag" href="../articles?category={urllib.parse.quote(cat)}">{html.escape(cat)}</a>')
+    t = t.replace('<a class="tag" href="../articles?tag={{標籤1}}">{{標籤1}}</a>\n          '
+                  '<a class="tag" href="../articles?tag={{標籤2}}">{{標籤2}}</a>',
+                  "\n          ".join(f'<a class="tag" href="../articles?tag={urllib.parse.quote(x)}">{html.escape(x)}</a>'
                                       for x in tags))
     t = re.sub(r"\n[ \t]+\n", "\n\n", t)
     t = re.sub(r"\n{3,}", "\n\n", t)

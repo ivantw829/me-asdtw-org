@@ -128,7 +128,7 @@
 3. 把 AI 輸出的 HTML 存成 `articles/<slug>.html`。
 4. 圖片依「圖片清單」放進 `images/articles/<slug>/`（轉成 webp、壓縮到 300KB 以下）。
 5. 把 JSON 那一筆加進 `data/articles.json`，接著執行 `python3 authoring/build-sitemap.py`。
-6. `python3 authoring/check.py` 檢查；`python3 -m http.server 8000` 本機預覽。
+6. `python3 authoring/check.py` 檢查；`python3 authoring/serve.py 8000` 本機預覽。
 7. `git add -A && git commit`（訊息：`content(article): 新增〈標題〉`）→ `git push` → `gh pr create --fill`。
 8. CI 通過後 `gh pr merge --squash`，GitHub Pages 自動更新。
 9. 草稿：在 `data/articles.json` 該筆加上 `"draft": true`，就不會出現在列表（但檔案仍可用網址直接開，真正私密的內容請不要放上來）。

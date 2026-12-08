@@ -2,14 +2,14 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hant-TW">
   <title>賴奕帆｜文章</title>
   <subtitle>倡議現場的心得與思考</subtitle>
-  <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles.html"/>
+  <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles"/>
   <link rel="self" type="application/atom+xml" href="https://me.asdtw.org/feed.xml"/>
   <id>https://me.asdtw.org/</id>
   <updated>2026-12-08T00:00:00+08:00</updated>
-  <author><name>賴奕帆</name><uri>https://me.asdtw.org/about.html</uri></author>
+  <author><name>賴奕帆</name><uri>https://me.asdtw.org/about</uri></author>
   <entry>
     <title>116 年特殊選才　臺灣大學社會學系　面試心得</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-ntu-sociology-interview.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-ntu-sociology-interview"/>
     <id>https://me.asdtw.org/articles/116-ntu-sociology-interview.html</id>
     <published>2026-12-08T00:00:00+08:00</published>
     <updated>2026-12-08T00:00:00+08:00</updated>
@@ -53,7 +53,7 @@
   </entry>
   <entry>
     <title>把人當成「風險」：〈移工管理專法〉提案錯在哪裡</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/migrant-worker-management-act.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/migrant-worker-management-act"/>
     <id>https://me.asdtw.org/articles/migrant-worker-management-act.html</id>
     <published>2026-12-08T00:00:00+08:00</published>
     <updated>2026-12-08T00:00:00+08:00</updated>
@@ -69,16 +69,16 @@
 &lt;div class="callout"&gt;
 &lt;p class="callout-title"&gt;本文目錄&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act.html#s1"&gt;一則逾 5,300 人附議的提案&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act.html#s2"&gt;一、失聯是誰製造的？&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act.html#s3"&gt;二、「責任對等」？權力從來不對等&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act.html#s4"&gt;三、「零負擔」神話與福利沙文主義&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act.html#s5"&gt;四、限制出境、生物辨識與集中收容：例外狀態的日常化&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act.html#s6"&gt;五、「本勞優先」如何把階級矛盾變成族群矛盾&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act.html#s7"&gt;六、我們社群為什麼要在乎：照顧鏈與「誰是負擔」&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act.html#s8"&gt;七、左翼的替代方案&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act.html#s9"&gt;結語&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act.html#s10"&gt;查證與限制說明&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act#s1"&gt;一則逾 5,300 人附議的提案&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act#s2"&gt;一、失聯是誰製造的？&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act#s3"&gt;二、「責任對等」？權力從來不對等&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act#s4"&gt;三、「零負擔」神話與福利沙文主義&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act#s5"&gt;四、限制出境、生物辨識與集中收容：例外狀態的日常化&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act#s6"&gt;五、「本勞優先」如何把階級矛盾變成族群矛盾&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act#s7"&gt;六、我們社群為什麼要在乎：照顧鏈與「誰是負擔」&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act#s8"&gt;七、左翼的替代方案&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act#s9"&gt;結語&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/migrant-worker-management-act#s10"&gt;查證與限制說明&lt;/a&gt;&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/div&gt;
 &lt;h2 id="s1"&gt;一則逾 5,300 人附議的提案&lt;/h2&gt;
@@ -150,7 +150,7 @@
   </entry>
   <entry>
     <title>116 年特殊選才　東吳大學社會學系　面試心得</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-scu-sociology-interview.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-scu-sociology-interview"/>
     <id>https://me.asdtw.org/articles/116-scu-sociology-interview.html</id>
     <published>2026-12-05T00:00:00+08:00</published>
     <updated>2026-12-08T00:00:00+08:00</updated>
@@ -198,7 +198,7 @@
   </entry>
   <entry>
     <title>MacBook 鍵盤壞掉怎麼辦？用 Karabiner-Elements 鎖住故障按鍵（中英對照）</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/macbook-lock-broken-keys"/>
     <id>https://me.asdtw.org/articles/macbook-lock-broken-keys.html</id>
     <published>2026-12-07T00:00:00+08:00</published>
     <updated>2026-12-07T00:00:00+08:00</updated>
@@ -214,21 +214,21 @@
 &lt;p&gt;不確定鍵盤上有哪些按鍵故障、無反應或會自己亂觸發？可以先用我寫的開源網頁工具「鍵盤按鍵診斷工具（keyboard-test）」直接線上檢測：&lt;a href="https://ivantw829.github.io/keyboard-test/" target="_blank" rel="noopener"&gt;前往線上使用 &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;span class="sr-only"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;（&lt;a href="https://github.com/ivantw829/keyboard-test" target="_blank" rel="noopener"&gt;GitHub 原始碼 &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;span class="sr-only"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;）。&lt;/p&gt;
 &lt;/div&gt;
 &lt;p&gt;我之前出清的那台 MacBook Air M2，內建鍵盤有好幾個鍵出問題：F 鍵和四個方向鍵會自己觸發，有時又按不動。這種「幽靈按鍵」最麻煩的地方是，就算接了外接鍵盤，內建鍵盤的壞鍵還是會在你打字時亂入。解法是把內建鍵盤上故障的那幾個鍵鎖起來，只留外接鍵盤的同一個鍵能用。這篇整理用免費軟體 Karabiner-Elements 做到這件事的步驟。&lt;/p&gt;
-&lt;p&gt;English readers: see the English version at the end of this page (&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#en"&gt;jump to English&lt;/a&gt;).&lt;/p&gt;
+&lt;p&gt;English readers: see the English version at the end of this page (&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#en"&gt;jump to English&lt;/a&gt;).&lt;/p&gt;
 &lt;div class="callout"&gt;
 &lt;p class="callout-title"&gt;本文目錄&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s1"&gt;先確認是哪幾個鍵壞了&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s2"&gt;原理：只攔截內建鍵盤的那幾個鍵&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s3"&gt;步驟一：安裝 Karabiner-Elements&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s4"&gt;步驟二：允許權限&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s5"&gt;步驟三：選內建鍵盤，把壞鍵改成 vk_none&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s6"&gt;步驟四：確認有鎖住&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s7"&gt;讓登入畫面也生效&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s8"&gt;什麼時候鎖不住&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s9"&gt;另一招：整把內建鍵盤一起停用&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s10"&gt;想解除的時候&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#s11"&gt;English version&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s1"&gt;先確認是哪幾個鍵壞了&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s2"&gt;原理：只攔截內建鍵盤的那幾個鍵&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s3"&gt;步驟一：安裝 Karabiner-Elements&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s4"&gt;步驟二：允許權限&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s5"&gt;步驟三：選內建鍵盤，把壞鍵改成 vk_none&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s6"&gt;步驟四：確認有鎖住&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s7"&gt;讓登入畫面也生效&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s8"&gt;什麼時候鎖不住&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s9"&gt;另一招：整把內建鍵盤一起停用&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s10"&gt;想解除的時候&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys#s11"&gt;English version&lt;/a&gt;&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/div&gt;
 &lt;h2 id="s1"&gt;先確認是哪幾個鍵壞了&lt;/h2&gt;
@@ -453,7 +453,7 @@
   </entry>
   <entry>
     <title>字幕校對（Subtitle Proofreader）介紹與使用教學：搭配 AI 快速校對 Whisper 字幕</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/subtitle-proofreader-guide"/>
     <id>https://me.asdtw.org/articles/subtitle-proofreader-guide.html</id>
     <published>2026-12-07T00:00:00+08:00</published>
     <updated>2026-12-07T00:00:00+08:00</updated>
@@ -468,16 +468,16 @@
 &lt;div class="callout"&gt;
 &lt;p class="callout-title"&gt;本文目錄&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s1"&gt;為什麼需要「字幕校對」？&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s2"&gt;推薦的四步驟工作流程&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s3"&gt;免安裝、離線可用與本機隱私保護&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s4"&gt;介面導覽：五大工作區域&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s5"&gt;步驟一：複製內建提示詞，請 AI 產生待確認清單&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s6"&gt;步驟二：拖放載入檔案與三層自動對應&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s7"&gt;步驟三：單句循環播放、採用建議與切換候選詞&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s8"&gt;步驟四：微調時間軸與處理 VBR MP3 跳轉問題&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s9"&gt;雙手不離鍵盤：快捷鍵速查表&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide.html#s10"&gt;步驟五：自動存檔與匯出修正後字幕&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide#s1"&gt;為什麼需要「字幕校對」？&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide#s2"&gt;推薦的四步驟工作流程&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide#s3"&gt;免安裝、離線可用與本機隱私保護&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide#s4"&gt;介面導覽：五大工作區域&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide#s5"&gt;步驟一：複製內建提示詞，請 AI 產生待確認清單&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide#s6"&gt;步驟二：拖放載入檔案與三層自動對應&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide#s7"&gt;步驟三：單句循環播放、採用建議與切換候選詞&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide#s8"&gt;步驟四：微調時間軸與處理 VBR MP3 跳轉問題&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide#s9"&gt;雙手不離鍵盤：快捷鍵速查表&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/subtitle-proofreader-guide#s10"&gt;步驟五：自動存檔與匯出修正後字幕&lt;/a&gt;&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/div&gt;
 &lt;h2 id="s1"&gt;為什麼需要「字幕校對」？&lt;/h2&gt;
@@ -693,7 +693,7 @@
   </entry>
   <entry>
     <title>116 年特殊選才　東吳大學社會工作學系　面試心得</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-scu-social-work-interview.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-scu-social-work-interview"/>
     <id>https://me.asdtw.org/articles/116-scu-social-work-interview.html</id>
     <published>2026-12-04T00:00:00+08:00</published>
     <updated>2026-12-04T00:00:00+08:00</updated>
@@ -806,7 +806,7 @@
   </entry>
   <entry>
     <title>參選聲明｜時代力量第五屆黨員代表</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/npp-5th-party-representative-statement.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/npp-5th-party-representative-statement"/>
     <id>https://me.asdtw.org/articles/npp-5th-party-representative-statement.html</id>
     <published>2026-12-03T00:00:00+08:00</published>
     <updated>2026-12-03T00:00:00+08:00</updated>
@@ -859,7 +859,7 @@
   </entry>
   <entry>
     <title>時代力量黨員權利精華解析：核心權利、黨職選舉與救濟保障</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/npp-member-rights-guide.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/npp-member-rights-guide"/>
     <id>https://me.asdtw.org/articles/npp-member-rights-guide.html</id>
     <published>2026-12-03T00:00:00+08:00</published>
     <updated>2026-12-03T00:00:00+08:00</updated>
@@ -878,11 +878,11 @@
 &lt;div class="callout"&gt;
 &lt;p class="callout-title"&gt;本文目錄&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/npp-member-rights-guide.html#s1"&gt;入黨資格與兩大制度脈絡&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/npp-member-rights-guide.html#s2"&gt;四大核心法定權利總覽&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/npp-member-rights-guide.html#s3"&gt;黨內參政權：投票與參選黨職機制&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/npp-member-rights-guide.html#s4"&gt;公職提名、黨務監督與紀律申訴&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/npp-member-rights-guide.html#s5"&gt;衍生權益、程序救濟與實務提醒&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/npp-member-rights-guide#s1"&gt;入黨資格與兩大制度脈絡&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/npp-member-rights-guide#s2"&gt;四大核心法定權利總覽&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/npp-member-rights-guide#s3"&gt;黨內參政權：投票與參選黨職機制&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/npp-member-rights-guide#s4"&gt;公職提名、黨務監督與紀律申訴&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/npp-member-rights-guide#s5"&gt;衍生權益、程序救濟與實務提醒&lt;/a&gt;&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/div&gt;
 &lt;h2 id="s1"&gt;入黨資格與兩大制度脈絡&lt;/h2&gt;
@@ -960,7 +960,7 @@
   </entry>
   <entry>
     <title>改善噪音汙染問題，檢討噪音管制標準相關規定</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/noise-control-standards.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/noise-control-standards"/>
     <id>https://me.asdtw.org/articles/noise-control-standards.html</id>
     <published>2026-11-29T00:00:00+08:00</published>
     <updated>2026-11-29T00:00:00+08:00</updated>
@@ -1002,7 +1002,7 @@
   </entry>
   <entry>
     <title>自閉症青少年的自我認同與社交互動分析</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/autism-youth-identity-essay.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/autism-youth-identity-essay"/>
     <id>https://me.asdtw.org/articles/autism-youth-identity-essay.html</id>
     <published>2026-11-26T00:00:00+08:00</published>
     <updated>2026-11-26T00:00:00+08:00</updated>
@@ -1187,7 +1187,7 @@
   </entry>
   <entry>
     <title>116 年特殊選才 天主教輔仁大學社會學系 面試心得</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-fju-sociology-interview.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-fju-sociology-interview"/>
     <id>https://me.asdtw.org/articles/116-fju-sociology-interview.html</id>
     <published>2026-11-06T00:00:00+08:00</published>
     <updated>2026-11-24T00:00:00+08:00</updated>
@@ -1276,7 +1276,7 @@
 &lt;p&gt;你只要有內涵，練習一下口才，還有控制好每段話想表達的重點和時間即可。&lt;/p&gt;
 &lt;p&gt;放榜後編輯：輔仁大學是野狗學校。&lt;/p&gt;
 &lt;h2&gt;贊助&lt;/h2&gt;
-&lt;p&gt;覺得有幫助？幫我買男娘飲料（魔爪）。&lt;a href="https://me.asdtw.org/sponsor.html"&gt;前往贊助頁面&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;覺得有幫助？幫我買男娘飲料（魔爪）。&lt;a href="https://me.asdtw.org/sponsor"&gt;前往贊助頁面&lt;/a&gt;&lt;/p&gt;
 &lt;/div&gt;&lt;aside class="article-sources" aria-labelledby="sources-title"&gt;
 &lt;h2 id="sources-title"&gt;延伸閱讀&lt;/h2&gt;
 &lt;ol&gt;
@@ -1289,7 +1289,7 @@
   </entry>
   <entry>
     <title>從零使用 OuO Bot 建置你的 Discord 伺服器</title>
-    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html"/>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot"/>
     <id>https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html</id>
     <published>2026-11-11T00:00:00+08:00</published>
     <updated>2026-11-11T00:00:00+08:00</updated>
@@ -1305,17 +1305,17 @@
 &lt;div class="callout"&gt;
 &lt;p class="callout-title"&gt;本文目錄&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s1"&gt;前置準備：邀請機器人&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s2"&gt;前置準備：把機器人的身份組往上拖&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s3"&gt;前置準備：認識 setup 面板&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s4"&gt;一、打地基：整理頻道與身份組&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s5"&gt;二、大門：驗證與歡迎&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s6"&gt;三、讓成員自己領身份組&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s7"&gt;四、守住安全：成員管理與操作紀錄&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s8"&gt;五、服務成員：工單、回報、評價與匿名&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s9"&gt;六、經營社群：讓頻道保持活力&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s10"&gt;七、辦活動：抽獎、投票與其他&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot.html#s11"&gt;結語：把整座咖啡館蓋起來&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s1"&gt;前置準備：邀請機器人&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s2"&gt;前置準備：把機器人的身份組往上拖&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s3"&gt;前置準備：認識 setup 面板&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s4"&gt;一、打地基：整理頻道與身份組&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s5"&gt;二、大門：驗證與歡迎&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s6"&gt;三、讓成員自己領身份組&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s7"&gt;四、守住安全：成員管理與操作紀錄&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s8"&gt;五、服務成員：工單、回報、評價與匿名&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s9"&gt;六、經營社群：讓頻道保持活力&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s10"&gt;七、辦活動：抽獎、投票與其他&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://me.asdtw.org/articles/build-discord-server-with-ouo-bot#s11"&gt;結語：把整座咖啡館蓋起來&lt;/a&gt;&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/div&gt;
 &lt;h2 id="s1"&gt;前置準備：邀請機器人&lt;/h2&gt;

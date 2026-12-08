@@ -12,7 +12,7 @@
 ## 檢查清單
 
 - [ ] 本機執行 `python3 authoring/check.py` 通過
-- [ ] 本機用 `python3 -m http.server` 看過相關頁面（淺色、深色、手機寬度）
+- [ ] 本機用 `python3 authoring/serve.py` 看過相關頁面（淺色、深色、手機寬度）
 - [ ] 新文章：已登錄 `data/articles.json`（sitemap 等產物由 pre-commit 自動更新）
 - [ ] 內容沒有未經同意的個資（全名、學校、聯絡方式、可辨識的未成年人照片）
 - [ ] 圖片已壓縮（單張 ≤ 300KB）且有 alt 文字

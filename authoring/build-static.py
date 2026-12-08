@@ -27,6 +27,8 @@ import re
 import sys
 import urllib.parse
 
+from siteurl import clean
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 START, END = "<!--lists:start-->", "<!--lists:end-->"
 TSTART, TEND = "<!--tags:start-->", "<!--tags:end-->"
@@ -46,7 +48,7 @@ def esc(s: str) -> str:
 
 def link(item: dict, base: str) -> str:
     if item.get("path"):
-        return f'<a href="{base}{esc(item["path"])}">{esc(item["label"])}</a>'
+        return f'<a href="{esc(clean(base + item["path"]))}">{esc(item["label"])}</a>'
     return f'<a href="{esc(item["href"])}" target="_blank" rel="noopener">{esc(item["label"])}</a>'
 
 
@@ -58,10 +60,10 @@ def header(site: dict, base: str, current: str | None, is_detail: bool = False) 
             attr = ' aria-current="page"'
         elif (is_detail and n["path"] == current) or (current and current in n.get("children", [])):
             attr = ' class="is-section"'
-        nav_parts.append(f'<a href="{base}{esc(n["path"])}"{attr}>{esc(n["label"])}</a>')
+        nav_parts.append(f'<a href="{esc(clean(base + n["path"]))}"{attr}>{esc(n["label"])}</a>')
     nav = "".join(nav_parts)
     return (f'<header class="site-header" data-site-header><div class="wrap">'
-            f'<a class="brand" href="{base}index.html">{esc(site["name"])}</a>'
+            f'<a class="brand" href="{esc(clean(base + "index.html"))}">{esc(site["name"])}</a>'
             f'<nav class="nav" aria-label="主要導覽">{nav}</nav>'
             f'<button class="theme-toggle" type="button" aria-label="切換深色模式"></button>'
             f'</div></header>')
@@ -75,7 +77,7 @@ def subnav_for(site: dict, base: str, current: str | None) -> str | None:
         paths = [it["path"] for it in group["items"]]
         if current in paths:
             items = "".join(
-                f'<a href="{base}{esc(it["path"])}"{cur if it["path"] == current else ""}>{esc(it["label"])}</a>'
+                f'<a href="{esc(clean(base + it["path"]))}"{cur if it["path"] == current else ""}>{esc(it["label"])}</a>'
                 for it in group["items"]
             )
             return f'<nav class="subnav" data-site-subnav aria-label="{esc(group["label"])}">{items}</nav>'
@@ -91,7 +93,7 @@ def footer(site: dict, base: str, year: str) -> str:
         f'<p class="footer-brand-name">{esc(site["name"])}</p>'
         f'<p class="footer-tagline">{esc(tagline)}</p>'
         f'<div class="footer-cta">'
-        f'<a class="btn btn-sm btn-primary" href="{base}sponsor.html">贊助行動</a>'
+        f'<a class="btn btn-sm btn-primary" href="{base}sponsor">贊助行動</a>'
         f'<a class="btn btn-sm" href="mailto:{esc(email)}">寄信聯絡</a>'
         f'</div></div>'
     )
@@ -153,7 +155,7 @@ def article_nav(slug: str, local: list) -> str:
     if i is not None:
         for cls, label, j in (("prev", "← 上一篇", i + 1), ("next", "下一篇 →", i - 1)):
             if 0 <= j < len(local):
-                links += (f'<a class="{cls}" href="../articles/{esc(local[j]["slug"])}.html">'
+                links += (f'<a class="{cls}" href="../articles/{esc(local[j]["slug"])}">'
                           f'<small>{label}</small>{esc(local[j]["title"])}</a>')
     if not links:
         return "<div data-article-nav></div>"
@@ -176,10 +178,10 @@ def card(a: dict) -> str:
     if a.get("adult"):
         chips += '<span class="tag tag-adult">18+</span>'
     if a.get("category"):
-        chips += f'<a class="tag" href="articles.html?category={urllib.parse.quote(a["category"], safe="")}">{esc(a["category"])}</a>'
+        chips += f'<a class="tag" href="articles?category={urllib.parse.quote(a["category"], safe="")}">{esc(a["category"])}</a>'
     cover = f"\n    {cover}" if cover else ""
     title_link = (f'<a href="{esc(a["externalUrl"])}" target="_blank" rel="noopener">{esc(a["title"])} <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>'
-                  if a.get("externalUrl") else f'<a href="articles/{esc(a["slug"])}.html">{esc(a["title"])}</a>')
+                  if a.get("externalUrl") else f'<a href="articles/{esc(a["slug"])}">{esc(a["title"])}</a>')
     return (f'<article class="card">{cover}\n    <div class="meta">{fmt_date(a["date"])}{rt}{site}</div>\n'
             f'    <h3>{title_link}</h3>\n    <p>{summary}</p>\n'
             f'    <div class="chips">{chips}</div>\n  </article>')
@@ -189,7 +191,7 @@ def tag_index_html(articles: list) -> str:
     counts = Counter(t for a in articles if not a.get("adult") for t in a.get("tags", []))
     ordered = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
     return "".join(
-        f'<a class="tag" href="articles.html?tag={urllib.parse.quote(tag, safe="")}">{esc(tag)} <span class="tag-count">{cnt}</span></a>'
+        f'<a class="tag" href="articles?tag={urllib.parse.quote(tag, safe="")}">{esc(tag)} <span class="tag-count">{cnt}</span></a>'
         for tag, cnt in ordered
     )
 
@@ -197,7 +199,7 @@ def tag_index_html(articles: list) -> str:
 def action_btn(lnk: dict, base: str = "") -> str:
     cls = "btn btn-sm btn-primary" if lnk.get("primary") else "btn btn-sm"
     if lnk.get("path"):
-        return f'<a class="{cls}" href="{base}{esc(lnk["path"])}">{esc(lnk["label"])}</a>'
+        return f'<a class="{cls}" href="{esc(clean(base + lnk["path"]))}">{esc(lnk["label"])}</a>'
     return (f'<a class="{cls}" href="{esc(lnk["url"])}" target="_blank" rel="noopener">'
             f'{esc(lnk["label"])} <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>')
 
@@ -307,7 +309,7 @@ def event_card(ev: dict) -> str:
         meta_rows.append(f'<div><dt>主辦</dt><dd>{esc(ev["organizer"])}</dd></div>')
     meetup = f'<p class="event-meetup"><strong>現場交流：</strong>{esc(ev["meetupNote"])}</p>' if ev.get("meetupNote") else ""
     actions = "".join(action_btn(l) for l in ev.get("links", []))
-    share = (f'<a class="btn btn-sm" href="events/{esc(ev["slug"])}.html" data-event-share>分享連結'
+    share = (f'<a class="btn btn-sm" href="events/{esc(ev["slug"])}" data-event-share>分享連結'
              f'<span class="sr-only">：{esc(ev["title"])}</span></a>')
     return (f'<article class="panel-card event-card" id="event-{esc(ev["slug"])}" data-event-date="{esc(ev["date"])}">'
             f'<div class="event-date-box" aria-hidden="true">'
@@ -368,7 +370,7 @@ def build_ics(events: list, site_name: str, domain: str) -> str:
             desc_parts.insert(1, f"時間備註：{ev['timeNote']}")
         if ev.get("meetupNote"):
             desc_parts.append(f"現場交流：{ev['meetupNote']}")
-        url = f"https://{domain}/events/{ev['slug']}.html"
+        url = f"https://{domain}/events/{ev['slug']}"
         desc_parts.append(f"活動頁：{url}")
         lines.extend([
             "BEGIN:VEVENT",
@@ -416,7 +418,7 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
     time_text = _ev_time_text(ev)
     short_loc = ev.get("shortLocation") or ev["location"]
     desc = f"{time_text}｜{short_loc}。{ev['summary']}"
-    url = f"https://{domain}/events/{slug}.html"
+    url = f"https://{domain}/events/{slug}"
     img = f"https://{domain}/images/og/events/{slug}.jpg"
     img_alt = f"{title}｜{time_text}（{short_loc}）"
 
@@ -433,9 +435,9 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         meta_rows.append(f'<div><dt>主辦</dt><dd>{esc(ev["organizer"])}</dd></div>')
     meetup = f'\n            <p class="event-meetup"><strong>現場交流：</strong>{esc(ev["meetupNote"])}</p>' if ev.get("meetupNote") else ""
     actions = "".join(action_btn(l, "../") for l in ev.get("links", []))
-    share = (f'<a class="btn btn-sm" href="{esc(slug)}.html" data-event-share>複製分享連結'
+    share = (f'<a class="btn btn-sm" href="{esc(slug)}" data-event-share>複製分享連結'
              f'<span class="sr-only">：{esc(title)}</span></a>')
-    back_btn = f'<a class="btn btn-sm" href="../events.html#event-{esc(slug)}">查看全部行程</a>'
+    back_btn = f'<a class="btn btn-sm" href="../events#event-{esc(slug)}">查看全部行程</a>'
 
     ld_event: dict = {
         "@context": "https://schema.org",
@@ -461,7 +463,7 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"https://{domain}/"},
-            {"@type": "ListItem", "position": 2, "name": "公開行程", "item": f"https://{domain}/events.html"},
+            {"@type": "ListItem", "position": 2, "name": "公開行程", "item": f"https://{domain}/events"},
             {"@type": "ListItem", "position": 3, "name": title},
         ],
     }
