@@ -573,12 +573,27 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 /* ==========================================================
    通用說明彈窗（<dialog class="modal-dialog">）
    ========================================================== */
-.modal-dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 30rem); color: var(--text); }
-.modal-dialog::backdrop { background: color-mix(in srgb, var(--bg) 60%, #000 40%); backdrop-filter: blur(6px); }
-.modal-dialog form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; box-shadow: var(--shadow); display: grid; gap: 14px; }
-.modal-dialog h2 { font-size: 1.3rem; margin: 0; }
-.modal-dialog p { margin: 0; color: var(--muted); font-size: .96rem; }
-.modal-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.modal-dialog { border: 0; padding: 0; background: transparent; width: min(92vw, 27rem); color: var(--text); }
+.modal-dialog::backdrop { background: rgba(26, 22, 18, .55); backdrop-filter: blur(4px); }
+.modal-dialog form { position: relative; background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--accent); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+.modal-dialog h2 { font-size: 1.25rem; line-height: 1.5; margin: 0; padding-right: 44px; text-wrap: balance; }
+.modal-dialog p { margin: 10px 0 18px; color: var(--muted); font-size: .94rem; text-wrap: pretty; }
+.modal-close { position: absolute; top: 14px; right: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: 1.6rem/1 var(--font-sans); cursor: pointer; }
+.modal-close:hover { background: var(--surface-2); color: var(--text); }
+.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.contact-list a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; }
+.contact-list a:hover { background: var(--surface-2); text-decoration: none; }
+.contact-name { font-weight: 700; min-width: 5.5em; }
+.contact-info { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--muted); font-size: .9rem; text-align: right; }
+.contact-list a.is-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.contact-list a.is-primary:hover { filter: brightness(1.04); }
+.contact-list a.is-primary .contact-info { color: var(--on-accent); }
+@media (max-width: 420px) {
+  .modal-dialog form { padding: 22px 18px; }
+  .contact-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; line-height: 1.5; }
+  .contact-info { grid-row: 2; grid-column: 1; text-align: left; }
+  .contact-arrow { grid-row: 1 / 3; grid-column: 2; }
+}
 
 /* ==========================================================
    公開行程（events.html）

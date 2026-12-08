@@ -15,6 +15,23 @@ DTSTART:19700101T000000
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:2026-12-12-palestine-solidarity-march@me.asdtw.org
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Taipei:20261212T133000
+DTEND;TZID=Asia/Taipei:20261212T153000
+SUMMARY:百工百業挺人權：巴勒斯坦團結遊行
+LOCATION:華山文創園區大門口（八德路一段）
+DESCRIPTION:出席狀態：預計前往\n時間備註：13:30 集合\n由 1
+ 3 個公民團體與學生組織組成的「台灣巴勒斯坦自由連線
+ 」主辦之巴勒斯坦團結遊行，邀請百工百業的各領域工
+ 作者一同上街發聲，持續關注巴勒斯坦人權與和平。\n現
+ 場交流：同日 14:00 後也會在附近青島東路的人權市集（
+ 臺障青攤位）出沒，歡迎現場碰面打招呼！\n行程頁：htt
+ ps://me.asdtw.org/events.html#event-2026-12-12-palestine-solidarity-march
+URL:https://me.asdtw.org/events.html#event-2026-12-12-palestine-solidarity-
+ march
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-12-human-rights-market@me.asdtw.org
 DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Taipei:20261212T140000
