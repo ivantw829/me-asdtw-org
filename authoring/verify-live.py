@@ -43,7 +43,7 @@ def main() -> None:
                 if a["slug"] == slug), None)
     if not art:
         sys.exit(f"data/articles.json 找不到 {slug}")
-    url = f"{BASE}/articles/{slug}.html"
+    url = f"{BASE}/articles/{slug}"
 
     text, deadline = None, time.time() + wait
     print(f"等待 {url} 上線…")

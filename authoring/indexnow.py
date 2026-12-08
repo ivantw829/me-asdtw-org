@@ -48,7 +48,7 @@ def main() -> None:
     if not slugs:
         print("沒有需要通知的文章。")
         return
-    urls = [f"{BASE}/", f"{BASE}/articles.html"] + [f"{BASE}/articles/{s}.html" for s in sorted(slugs)]
+    urls = [f"{BASE}/", f"{BASE}/articles"] + [f"{BASE}/articles/{s}" for s in sorted(slugs)]
     print("要送出：\n  " + "\n  ".join(urls))
     if dry:
         return

@@ -9,10 +9,10 @@
 | 頁面 | 內容 |
 | --- | --- |
 | [首頁](https://me.asdtw.org/) | 關注議題、倡議與技能版圖、最新文章 |
-| [關於](https://me.asdtw.org/about.html) | 認識我 |
-| [文章](https://me.asdtw.org/articles.html) | 倡議心得與技術教學，可依分類篩選 |
-| [經歷](https://me.asdtw.org/timeline.html) | 倡議、政策參與、社會服務與研習的時間軸 |
-| [贊助](https://me.asdtw.org/sponsor.html) | 我做什麼、贊助會用在哪裡、贊助方案與聯絡方式 |
+| [關於](https://me.asdtw.org/about) | 認識我 |
+| [文章](https://me.asdtw.org/articles) | 倡議心得與技術教學，可依分類篩選 |
+| [經歷](https://me.asdtw.org/timeline) | 倡議、政策參與、社會服務與研習的時間軸 |
+| [贊助](https://me.asdtw.org/sponsor) | 我做什麼、贊助會用在哪裡、贊助方案與聯絡方式 |
 
 網站支援深色模式，可以用頁首的按鈕切換，預設跟隨裝置設定。
 

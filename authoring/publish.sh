@@ -28,11 +28,11 @@ git ls-files --error-unmatch "articles/$slug.html" >/dev/null 2>&1 && existed=1
 
 if [ -n "$imgs" ]; then python3 authoring/md2article.py "$src" --images "$imgs"; else python3 authoring/md2article.py "$src"; fi
 
-python3 -m http.server "$port" >/dev/null 2>&1 &
+python3 authoring/serve.py "$port" >/dev/null 2>&1 &
 server=$!
 trap 'kill $server 2>/dev/null || true' EXIT
 sleep 1
-url="http://localhost:$port/articles/$slug.html"
+url="http://localhost:$port/articles/$slug"
 echo "預覽：$url"
 command -v open >/dev/null && open "$url" || true
 read -r -p "確認沒問題請按 Enter 發布（Ctrl+C 取消，檔案會留在工作區）… " _

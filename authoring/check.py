@@ -240,11 +240,19 @@ for page in sorted(pages):
         if not ref or ref.startswith(SKIP) or "{{" in ref:
             continue
         path = re.split(r"[?#]", ref)[0]
+        if path.endswith(".html"):
+            err(f"{rel}：站內連結不帶 .html「{ref}」")
+            continue
         target = (ROOT / path.lstrip("/")) if path.startswith("/") else (page.parent / path)
         if path.endswith("/") or path == "":
             target = target / "index.html"
-        if not target.resolve().exists():
+        elif not target.suffix:  # 對外網址省略 .html
+            target = target.with_name(target.name + ".html")
+        if not target.resolve().is_file():
             err(f"{rel}：找不到連結目標「{ref}」")
+    own = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
+    for url in re.findall(rf"https://{re.escape(own)}/[\w\-./]*\.html\b", text):
+        err(f"{rel}：站內網址不帶 .html「{url}」")
 
 # ---------- 3.4 無障礙（WCAG 2.1 AA 與 Freego 靜態規則） ----------
 for page in sorted(pages):
@@ -336,10 +344,10 @@ else:
     else:
         sitemap = sm_file.read_text(encoding="utf-8")
         need = [f"https://{domain}/{pg['path']}" for pg in PAGE_LIST]
-        need += [f"https://{domain}/articles/{a['slug']}.html" for a in published if not a.get("adult") and not a.get("externalUrl")]
-        need += [f"https://{domain}/events/{ev['slug']}.html" for ev in events]
+        need += [f"https://{domain}/articles/{a['slug']}" for a in published if not a.get("adult") and not a.get("externalUrl")]
+        need += [f"https://{domain}/events/{ev['slug']}" for ev in events]
         for a in published:
-            if a.get("adult") and f"/articles/{a['slug']}.html" in sitemap:
+            if a.get("adult") and f"/articles/{a['slug']}</loc>" in sitemap:
                 err(f"sitemap.xml：成人文章 {a['slug']} 不應出現在 sitemap")
         for url in need:
             if f"<loc>{url}</loc>" not in sitemap:
@@ -421,7 +429,7 @@ if domain:
         if rel == "404.html":
             continue
         text = page.read_text(encoding="utf-8")
-        path = "" if rel == "index.html" else rel
+        path = "" if rel == "index.html" else rel.removesuffix(".html")
         want_url = f"{base}/{path}"
         canon = re.search(r'<link rel="canonical" href="([^"]*)"', text)
         if not canon or canon.group(1) != want_url:

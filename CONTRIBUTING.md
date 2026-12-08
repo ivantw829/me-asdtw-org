@@ -68,7 +68,7 @@ bash authoring/ship.sh "content(article): 新增〈標題〉"
 ```bash
 git switch main && git pull           # 1. 同步（或 bash authoring/sync.sh）
 git switch -c content/<名稱>           # 2. 開分支
-# …修改、預覽（python3 -m http.server 8000）…
+# …修改、預覽（python3 authoring/serve.py 8000）…
 git add -A && git commit              # 3. 提交（hook 會更新 sitemap、檢查、驗證 commit 格式）
 git push                              # 4. 推分支（首次自動設定 upstream）
 gh pr create --fill                   # 5. 開 PR（標題須符合約定式 commit）

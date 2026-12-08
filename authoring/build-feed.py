@@ -61,17 +61,17 @@ def render() -> str:
            '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hant-TW">',
            f"  <title>{escape(TITLE)}</title>",
            f"  <subtitle>{escape(SUBTITLE)}</subtitle>",
-           f'  <link rel="alternate" type="text/html" href="{BASE}/articles.html"/>',
+           f'  <link rel="alternate" type="text/html" href="{BASE}/articles"/>',
            f'  <link rel="self" type="application/atom+xml" href="{BASE}/feed.xml"/>',
            f"  <id>{BASE}/</id>",
            f"  <updated>{feed_updated}{TZ}</updated>",
-           f"  <author><name>賴奕帆</name><uri>{BASE}/about.html</uri></author>"]
+           f"  <author><name>賴奕帆</name><uri>{BASE}/about</uri></author>"]
     for a in items:
-        url = f"{BASE}/articles/{a['slug']}.html"
+        url = f"{BASE}/articles/{a['slug']}"
         out += ["  <entry>",
                 f"    <title>{escape(a['title'])}</title>",
                 f'    <link rel="alternate" type="text/html" href="{url}"/>',
-                f"    <id>{url}</id>",
+                f"    <id>{url}.html</id>",  # 識別碼沿用舊格式，改了訂閱器會把舊文當新文
                 f"    <published>{a['date']}{TZ}</published>",
                 f"    <updated>{(a.get('updated') or a['date'])}{TZ}</updated>",
                 f'    <summary type="text">{escape(a["summary"])}</summary>',

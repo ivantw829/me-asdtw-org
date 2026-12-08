@@ -7,70 +7,70 @@
     "og": {"image": "assets/img/og.jpg", "kind": "site", "title": "多元平權倡議者"}
   },
   {
-    "path": "about.html",
+    "path": "about",
     "file": "about.html",
     "priority": "0.7",
     "lastmod": ["about.html"],
     "og": {"image": "images/og/about.jpg", "kind": "page", "eyebrow": "ABOUT", "title": "關於我", "sub": "高三學生、多元平權倡議者"}
   },
   {
-    "path": "now.html",
+    "path": "now",
     "file": "now.html",
     "priority": "0.6",
     "lastmod": ["now.html"],
     "og": {"image": "images/og/now.jpg", "kind": "page", "eyebrow": "NOW", "title": "近況", "sub": "近期推進的倡議、節目與生活"}
   },
   {
-    "path": "press.html",
+    "path": "press",
     "file": "press.html",
     "priority": "0.6",
     "lastmod": ["press.html"],
     "og": {"image": "images/og/press.jpg", "kind": "page", "eyebrow": "PRESS & SPEAKING", "title": "媒體與邀約", "sub": "報導紀錄、公開簡介與合作須知"}
   },
   {
-    "path": "sponsor.html",
+    "path": "sponsor",
     "file": "sponsor.html",
     "priority": "0.5",
     "lastmod": ["sponsor.html"],
     "og": {"image": "images/og/sponsor.jpg", "kind": "page", "eyebrow": "SUPPORT", "title": "贊助我的倡議行動", "sub": "支持內容製作與現場行動"}
   },
   {
-    "path": "advocacy.html",
+    "path": "advocacy",
     "file": "advocacy.html",
     "priority": "0.8",
     "lastmod": ["advocacy.html", "data/advocacy.json"],
     "og": {"image": "images/og/advocacy.jpg", "kind": "page", "eyebrow": "ADVOCACY", "title": "倡議議題追蹤", "sub": "政策提案、連署與部會研商紀錄"}
   },
   {
-    "path": "timeline.html",
+    "path": "timeline",
     "file": "timeline.html",
     "priority": "0.7",
     "lastmod": ["timeline.html", "data/timeline.json"],
     "og": {"image": "images/og/timeline.jpg", "kind": "page", "eyebrow": "EXPERIENCE", "title": "經歷時間軸", "sub": "倡議、政策參與、社會服務與研習"}
   },
   {
-    "path": "projects.html",
+    "path": "projects",
     "file": "projects.html",
     "priority": "0.8",
     "lastmod": ["projects.html", "data/projects.json"],
     "og": {"image": "images/og/projects.jpg", "kind": "page", "eyebrow": "PROJECTS", "title": "專案與作品", "sub": "開源工具、社群機器人與網站"}
   },
   {
-    "path": "uses.html",
+    "path": "uses",
     "file": "uses.html",
     "priority": "0.6",
     "lastmod": ["uses.html"],
     "og": {"image": "images/og/uses.jpg", "kind": "page", "eyebrow": "USES", "title": "數位工具箱", "sub": "寫稿、錄音與開發的日常工具"}
   },
   {
-    "path": "events.html",
+    "path": "events",
     "file": "events.html",
     "priority": "0.8",
     "lastmod": ["events.html", "data/events.json"],
     "og": {"image": "images/og/events.jpg", "kind": "page", "eyebrow": "EVENTS", "title": "公開行程", "sub": "即將參與的實體活動與現場交流資訊"}
   },
   {
-    "path": "articles.html",
+    "path": "articles",
     "file": "articles.html",
     "priority": "0.8",
     "lastmod": ["articles.html", "data/articles.json"],
