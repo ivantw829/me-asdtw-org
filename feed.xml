@@ -20,6 +20,10 @@
 &lt;p&gt;官方網站下載：&lt;a href="https://karabiner-elements.pqrs.org/" target="_blank" rel="noopener"&gt;https://karabiner-elements.pqrs.org/&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;Download from the official site: &lt;a href="https://karabiner-elements.pqrs.org/" target="_blank" rel="noopener"&gt;https://karabiner-elements.pqrs.org/&lt;/a&gt;&lt;/p&gt;
 &lt;/div&gt;
+&lt;div class="callout"&gt;
+&lt;p class="callout-title"&gt;先測看看是哪幾個鍵壞了&lt;/p&gt;
+&lt;p&gt;不確定鍵盤上有哪些按鍵故障、無反應或會自己亂觸發？可以先用我寫的開源網頁工具「鍵盤按鍵診斷工具（keyboard-test）」直接線上檢測：&lt;a href="https://ivantw829.github.io/keyboard-test/" target="_blank" rel="noopener"&gt;前往線上使用 &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;span class="sr-only"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;（&lt;a href="https://github.com/ivantw829/keyboard-test" target="_blank" rel="noopener"&gt;GitHub 原始碼 &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;span class="sr-only"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;）。&lt;/p&gt;
+&lt;/div&gt;
 &lt;p&gt;我之前出清的那台 MacBook Air M2，內建鍵盤有好幾個鍵出問題：F 鍵和四個方向鍵會自己觸發，有時又按不動。這種「幽靈按鍵」最麻煩的地方是，就算接了外接鍵盤，內建鍵盤的壞鍵還是會在你打字時亂入。解法是把內建鍵盤上故障的那幾個鍵鎖起來，只留外接鍵盤的同一個鍵能用。這篇整理用免費軟體 Karabiner-Elements 做到這件事的步驟。&lt;/p&gt;
 &lt;p&gt;English readers: see the English version at the end of this page (&lt;a href="https://me.asdtw.org/articles/macbook-lock-broken-keys.html#en"&gt;jump to English&lt;/a&gt;).&lt;/p&gt;
 &lt;div class="callout"&gt;
@@ -141,6 +145,10 @@
 &lt;p&gt;如果有複製設定到登入畫面，也記得在「Misc」分頁把系統預設設定移除。&lt;/p&gt;
 &lt;div lang="en" id="en"&gt;
 &lt;h2 id="s11"&gt;English version&lt;/h2&gt;
+&lt;div class="callout"&gt;
+&lt;p class="callout-title"&gt;Check which keys are faulty first&lt;/p&gt;
+&lt;p&gt;Not sure which keys are dead or firing ghost presses? Test them directly in your browser with my open-source Keyboard Diagnostic Tool (keyboard-test): &lt;a href="https://ivantw829.github.io/keyboard-test/" target="_blank" rel="noopener"&gt;Open online tool &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;span class="sr-only"&gt;(opens in a new tab)&lt;/span&gt;&lt;/a&gt; (&lt;a href="https://github.com/ivantw829/keyboard-test" target="_blank" rel="noopener"&gt;GitHub source &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;span class="sr-only"&gt;(opens in a new tab)&lt;/span&gt;&lt;/a&gt;).&lt;/p&gt;
+&lt;/div&gt;
 &lt;p&gt;My old MacBook Air M2 had several faulty keys on its built-in keyboard: the F key and all four arrow keys would fire on their own, and sometimes wouldn't press at all. The worst part about these "ghost presses" is that they keep interfering even when you type on an external keyboard. The fix is to lock just those keys on the built-in keyboard, while the same keys on your external keyboard keep working. Here is how to do it with the free app Karabiner-Elements.&lt;/p&gt;
 &lt;h3&gt;Find out which keys are broken&lt;/h3&gt;
 &lt;p&gt;Before you start, list the keys you want to lock. Faulty keys usually fail in one of three ways: one press registers twice, a press does nothing, or the key fires by itself. Keys that fire by themselves need locking the most, because they insert stray characters or make the cursor jump while you type.&lt;/p&gt;

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""網站品質檢查（只用標準函式庫）。本機 pre-commit hook 與 CI 都會執行。
+"""網站品質與 WCAG 2.1 AA 無障礙檢查（只用標準函式庫）。本機 pre-commit hook 與 CI 都會執行。
 
 用法：python3 authoring/check.py
 有任何錯誤會以非 0 狀態結束。
 """
+from __future__ import annotations
 import html
 import json
 import pathlib
@@ -33,10 +34,14 @@ SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ARTICLE_CATEGORIES = {"心得分享", "技術教學", "Podcast"}
 CATEGORIES = {"社會倡議", "政策參與", "社會服務", "研習", "研究", "組織參與"}
+PROJECT_CATEGORIES = {"開源工具", "社群與機器人", "網站建置"}
+ADVOCACY_STATUSES = {"附議進行中", "政策研商", "持續倡議"}
 
 # ---------- 1. 資料檔 ----------
 articles = load_json("data/articles.json")
 timeline = load_json("data/timeline.json")
+projects = load_json("data/projects.json")
+advocacy = load_json("data/advocacy.json")
 
 seen = set()
 for i, a in enumerate(articles):
@@ -78,10 +83,69 @@ for i, t in enumerate(timeline):
     if t.get("url") and not t["url"].startswith("https://"):
         err(f"{where}：url 必須以 https:// 開頭")
 
+draft_slugs = {a["slug"] for a in articles if a.get("draft")}
+
+
+def check_item_links(where: str, links: list, allow_empty: bool = False) -> None:
+    if not isinstance(links, list) or (not allow_empty and not links):
+        err(f"{where}：links 必須是{'陣列' if allow_empty else '非空陣列'}")
+        return
+    for j, lnk in enumerate(links):
+        lw = f"{where}.links[{j}]"
+        if not lnk.get("label"):
+            err(f"{lw}：缺少 label")
+        if lnk.get("url"):
+            if not str(lnk["url"]).startswith("https://"):
+                err(f"{lw}：url 必須以 https:// 開頭")
+        elif lnk.get("path"):
+            p = re.split(r"[?#]", str(lnk["path"]))[0]
+            if not (ROOT / p).exists():
+                err(f"{lw}：找不到站內路徑「{lnk['path']}」")
+            if p.startswith("articles/") and pathlib.Path(p).stem in draft_slugs:
+                err(f"{lw}：不可連結到草稿文章「{p}」")
+        else:
+            err(f"{lw}：必須提供 url 或 path")
+
+
+seen_proj = set()
+for i, p in enumerate(projects):
+    where = f"data/projects.json[{i}]"
+    for k in ("slug", "title", "category", "summary"):
+        if not p.get(k):
+            err(f"{where}：缺少欄位 {k}")
+    pslug = p.get("slug", "")
+    if pslug and not SLUG.match(pslug):
+        err(f"{where}：slug「{pslug}」只能用小寫英數與連字號")
+    if pslug in seen_proj:
+        err(f"{where}：slug「{pslug}」重複")
+    seen_proj.add(pslug)
+    if p.get("category") not in PROJECT_CATEGORIES:
+        err(f"{where}：category「{p.get('category')}」不在允許清單 {sorted(PROJECT_CATEGORIES)}")
+    check_item_links(where, p.get("links", []), allow_empty=True)
+
+seen_adv = set()
+for i, it in enumerate(advocacy):
+    where = f"data/advocacy.json[{i}]"
+    for k in ("slug", "title", "status", "topic", "updated", "summary", "milestones", "links"):
+        if not it.get(k):
+            err(f"{where}：缺少欄位 {k}")
+    aslug = it.get("slug", "")
+    if aslug and not SLUG.match(aslug):
+        err(f"{where}：slug「{aslug}」只能用小寫英數與連字號")
+    if aslug in seen_adv:
+        err(f"{where}：slug「{aslug}」重複")
+    seen_adv.add(aslug)
+    if it.get("status") not in ADVOCACY_STATUSES:
+        err(f"{where}：status「{it.get('status')}」不在允許清單 {sorted(ADVOCACY_STATUSES)}")
+    if it.get("updated") and not DATE.match(it["updated"]):
+        err(f"{where}：updated 格式必須是 YYYY-MM-DD")
+    if not isinstance(it.get("milestones"), list) or not it.get("milestones"):
+        err(f"{where}：milestones 必須是非空陣列")
+    check_item_links(where, it.get("links", []))
+
 # ---------- 2. 文章頁 ----------
 published = [a for a in articles if not a.get("draft")]
 adult_slugs = {a["slug"] for a in articles if a.get("adult")}
-draft_slugs = {a["slug"] for a in articles if a.get("draft")}
 for a in articles:
     slug = a.get("slug")
     page = ROOT / "articles" / f"{slug}.html"
@@ -119,8 +183,6 @@ for page in sorted((ROOT / "articles").glob("*.html")):
         err(f"{rel}：文章不得使用 style 屬性或 <style>（見 authoring/DESIGN-SPEC.md）")
     if len(re.findall(r"<script\b(?![^>]*application/ld\+json)", text)) != 2:
         err(f"{rel}：<script> 只能有範本中的 2 個（結構化資料 ld+json 不計）")
-    if len(re.findall(r"<h1\b", text)) != 1:
-        err(f"{rel}：必須恰好有一個 <h1>")
     for m in re.finditer(r"<img\b[^>]*>", text):
         tag = m.group(0)
         if not re.search(r'\salt="[^"]+"', tag):
@@ -142,14 +204,61 @@ for page in sorted(pages):
         if not target.resolve().exists():
             err(f"{rel}：找不到連結目標「{ref}」")
 
-# ---------- 3.4 無障礙基本要求 ----------
+# ---------- 3.4 無障礙（WCAG 2.1 AA 與 Freego 靜態規則） ----------
 for page in sorted(pages):
     rel = page.relative_to(ROOT).as_posix()
     text = page.read_text(encoding="utf-8")
-    if 'class="skip" href="#main"' not in text:
-        err(f"{rel}：缺少「跳到主要內容」連結（<a class=\"skip\" href=\"#main\">）")
+    if '<html lang="zh-Hant-TW">' not in text:
+        err(f"{rel}：缺少 <html lang=\"zh-Hant-TW\">（WCAG 3.1.1）")
+    if 'class="skip" href="#main"' not in text or '<main id="main">' not in text:
+        err(f"{rel}：缺少「跳到主要內容」連結或 <main id=\"main\"> 目標（WCAG 2.4.1）")
+    if re.search(r"<nav\b[^>]*>\s*</nav>", text):
+        err(f"{rel}：不得有空的 <nav> 元素（Freego HM1240102C）")
+    # 多個 <nav> 地標必須各有可區分的無障礙名稱
+    nav_tags = re.findall(r"<nav\b[^>]*>", text)
+    if len(nav_tags) > 1:
+        nav_names = []
+        for nt in nav_tags:
+            lbl = re.search(r'\s(?:aria-label|aria-labelledby)="([^"]+)"', nt)
+            if not lbl:
+                err(f"{rel}：頁面有多個 <nav>，每個都必須有 aria-label 或 aria-labelledby：{nt}")
+            else:
+                nav_names.append(lbl.group(1))
+        if len(nav_names) != len(set(nav_names)):
+            err(f"{rel}：多個 <nav> 使用了重複的名稱 {nav_names}")
+    # 標題階層：恰好一個 <h1>，且不得往下跳級（如 h1→h3 或 h2→h4）
+    hs = [int(h) for h in re.findall(r"<h([1-6])\b", text)]
+    if hs.count(1) != 1:
+        err(f"{rel}：必須恰好有一個 <h1>（目前 {hs.count(1)} 個）")
+    for prev_h, next_h in zip(hs, hs[1:]):
+        if next_h > prev_h + 1:
+            err(f"{rel}：標題階層不可跳級（出現 h{prev_h} 直接跳到 h{next_h}）")
+    # 表格表頭
     if re.search(r"<th(?![a-z])(?![^>]*\sscope=)[^>]*>", text):
         err(f"{rel}：<th> 缺少 scope（col 或 row）")
+    # 圖片替代文字：所有 <img> 必須有 alt；若為空字串（純裝飾）須標 aria-hidden="true" 或 role="presentation"
+    for m in re.finditer(r"<img\b[^>]*>", text):
+        tag = m.group(0)
+        alt_m = re.search(r'\salt="([^"]*)"', tag)
+        if alt_m is None:
+            err(f"{rel}：<img> 缺少 alt 屬性：{tag[:70]}")
+        elif alt_m.group(1) == "" and 'aria-hidden="true"' not in tag and 'role="presentation"' not in tag:
+            err(f"{rel}：裝飾用空 alt=\"\" 的 <img> 應加上 aria-hidden=\"true\"：{tag[:70]}")
+    # 表單欄位名稱
+    for m in re.finditer(r"<(?:input|select|textarea)\b[^>]*>", text):
+        tag = m.group(0)
+        if 'type="hidden"' in tag:
+            continue
+        has_aria = bool(re.search(r'\s(?:aria-label|aria-labelledby)="[^"]+"', tag))
+        id_m = re.search(r'\sid="([^"]+)"', tag)
+        has_label = bool(id_m and re.search(rf'<label\b[^>]*\bfor="{re.escape(id_m.group(1))}"', text))
+        if not (has_aria or has_label):
+            err(f"{rel}：表單欄位缺少對應的 <label for> 或 aria-label：{tag[:70]}")
+    # 按鈕無障礙名稱
+    for m in re.finditer(r"<button\b([^>]*)>(.*?)</button>", text, re.S):
+        attrs, inner = m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        if not inner and not re.search(r'\s(?:aria-label|aria-labelledby)="[^"]+"', attrs):
+            err(f"{rel}：<button> 缺少文字或 aria-label")
 
 # ---------- 3.5 CSS／JS 版本碼（快取） ----------
 import hashlib
@@ -343,7 +452,7 @@ if domain:
             if '"@type":"BreadcrumbList"' not in text:
                 err(f"{rel}：缺少 BreadcrumbList 結構化資料（ld+json）")
 
-# 靜態頁首頁尾（authoring/site.json）與文章列表（data/articles.json）必須是最新產物
+# 靜態頁首頁尾（authoring/site.json）與預渲染清單必須是最新產物
 _r = subprocess.run([sys.executable, str(ROOT / "authoring" / "build-static.py"), "--check"], capture_output=True, text=True)
 if _r.returncode != 0:
     err(_r.stderr.strip() or _r.stdout.strip() or "build-static.py --check 失敗")
@@ -387,4 +496,4 @@ if errors:
     for e in errors:
         print(f"  ✗ {e}")
     sys.exit(1)
-print(f"檢查通過：{len(published)} 篇文章、{len(timeline)} 筆經歷、{len(pages)} 個頁面。")
+print(f"檢查通過：{len(published)} 篇文章、{len(timeline)} 筆經歷、{len(projects)} 項作品、{len(advocacy)} 項議題、{len(pages)} 個頁面。")

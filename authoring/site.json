@@ -1,10 +1,60 @@
 {
   "name": "賴奕帆",
+  "tagline": "多元平權倡議者・開源工具開發者",
+  "email": "ouob@duck.com",
   "nav": [
     { "label": "首頁", "path": "index.html" },
-    { "label": "關於", "path": "about.html" },
-    { "label": "文章", "path": "articles.html" },
-    { "label": "贊助", "path": "sponsor.html" }
+    { "label": "關於", "path": "about.html", "children": ["now.html", "press.html", "sponsor.html"] },
+    { "label": "倡議", "path": "advocacy.html", "children": ["timeline.html"] },
+    { "label": "作品", "path": "projects.html", "children": ["uses.html"] },
+    { "label": "文章", "path": "articles.html" }
+  ],
+  "subnavs": [
+    {
+      "label": "認識與合作頁面",
+      "items": [
+        { "label": "關於我", "path": "about.html" },
+        { "label": "近況", "path": "now.html" },
+        { "label": "媒體與邀約", "path": "press.html" },
+        { "label": "贊助行動", "path": "sponsor.html" }
+      ]
+    },
+    {
+      "label": "倡議與經歷頁面",
+      "items": [
+        { "label": "議題追蹤", "path": "advocacy.html" },
+        { "label": "經歷時間軸", "path": "timeline.html" }
+      ]
+    },
+    {
+      "label": "作品與工具頁面",
+      "items": [
+        { "label": "專案與作品", "path": "projects.html" },
+        { "label": "數位工具箱", "path": "uses.html" }
+      ]
+    }
+  ],
+  "footerNav": [
+    {
+      "title": "認識與合作",
+      "items": [
+        { "label": "首頁", "path": "index.html" },
+        { "label": "關於我", "path": "about.html" },
+        { "label": "近況（/now）", "path": "now.html" },
+        { "label": "媒體與邀約", "path": "press.html" },
+        { "label": "贊助行動", "path": "sponsor.html" }
+      ]
+    },
+    {
+      "title": "倡議與創作",
+      "items": [
+        { "label": "議題追蹤", "path": "advocacy.html" },
+        { "label": "經歷時間軸", "path": "timeline.html" },
+        { "label": "專案與作品", "path": "projects.html" },
+        { "label": "數位工具箱（/uses）", "path": "uses.html" },
+        { "label": "全部文章", "path": "articles.html" }
+      ]
+    }
   ],
   "links": [
     { "label": "Discord", "href": "https://discord.gg/b8BwFtv3C9" },
@@ -13,7 +63,7 @@
     { "label": "Bluesky", "href": "https://bsky.app/profile/me.asdtw.org" },
     { "label": "YouTube", "href": "https://www.youtube.com/channel/UCvTDRWA06FqA7SXe5jkCEWw" },
     { "label": "GitHub", "href": "https://github.com/ivantw829" },
-    { "label": "訂閱", "path": "feed.xml" }
+    { "label": "Atom 訂閱", "path": "feed.xml" }
   ],
   "friends": [
     { "label": "福爾摩沙自閉大公社", "href": "https://asdtw.org/" },

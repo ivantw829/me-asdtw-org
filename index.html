@@ -36,12 +36,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=11588245">
+  <link rel="stylesheet" href="assets/css/style.css?v=66e92b9b">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
-  <header class="site-header" data-site-header><div class="wrap"><a class="brand" href="index.html">賴奕帆</a><nav class="nav" aria-label="主要導覽"><a href="index.html" aria-current="page">首頁</a><a href="about.html">關於</a><a href="articles.html">文章</a><a href="sponsor.html">贊助</a></nav><button class="theme-toggle" type="button" aria-label="切換深色模式"></button></div></header>
+  <header class="site-header" data-site-header><div class="wrap"><a class="brand" href="index.html">賴奕帆</a><nav class="nav" aria-label="主要導覽"><a href="index.html" aria-current="page">首頁</a><a href="about.html">關於</a><a href="advocacy.html">倡議</a><a href="projects.html">作品</a><a href="articles.html">文章</a></nav><button class="theme-toggle" type="button" aria-label="切換深色模式"></button></div></header>
 
   <main id="main">
     <div class="wrap">
@@ -50,13 +50,14 @@
           <p class="eyebrow">HELLO，我是</p>
           <h1><span class="name-label">賴奕帆</span></h1>
           <p class="tagline">多元平權倡議者</p>
-                  <p class="intro">高中三年級，來自宜蘭羅東。關注障礙、性別、青少年權益與交通安全，這裡記錄我在倡議現場的心得與思考。</p>
+          <p class="intro">高中三年級，來自宜蘭羅東。關注障礙、性別、青少年權益與交通安全，也開發開源小工具與經營社群，這裡記錄我在倡議現場的心得與作品。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="articles.html">閱讀文章</a>
-            <a class="btn" href="#contact">聯絡我</a>
+            <a class="btn" href="advocacy.html">倡議追蹤</a>
+            <a class="btn" href="projects.html">專案作品</a>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="false">
+        <div class="hero-art">
           <span class="outline-text" aria-hidden="true">IVAN</span>
           <span class="deco-barcode" aria-hidden="true"></span>
           <span class="deco-x" aria-hidden="true"><span>×</span><span>×</span><span>×</span></span>
@@ -67,18 +68,18 @@
       <aside class="issues-strip" aria-labelledby="issues-title">
         <h2 id="issues-title">關注議題</h2>
         <div class="chips">
-            <span class="chip">身心障礙者權益</span>
-            <span class="chip">LGBTQIAA+ 權益</span>
-            <span class="chip">未成年身心健康</span>
-            <span class="chip">學生權利</span>
-            <span class="chip">交通改革與安全</span>
-            <span class="chip">菸草減害</span>
-            <span class="chip">大麻除罪化</span>
-            <span class="chip">啟靈藥社群</span>
-          </div>
+          <span class="chip">身心障礙者權益</span>
+          <span class="chip">LGBTQIAA+ 權益</span>
+          <span class="chip">未成年身心健康</span>
+          <span class="chip">學生權利</span>
+          <span class="chip">交通改革與安全</span>
+          <span class="chip">菸草減害</span>
+          <span class="chip">大麻除罪化</span>
+          <span class="chip">啟靈藥社群</span>
+        </div>
       </aside>
 
-      <section class="section" aria-labelledby="tree-title" style="padding-top:8px">
+      <section class="section" aria-labelledby="tree-title">
         <div class="section-head">
           <div>
             <h2 class="section-title" id="tree-title">科技樹</h2>
@@ -96,7 +97,7 @@
                 <ul>
                   <li class="st-issue"><span class="st-label">身心障礙</span>
                     <ul>
-                      <li class="st-leaf"><a href="https://asdtw.org/" target="_blank" rel="noopener">福爾摩沙自閉大公社</a><span class="st-role hot">創辦人</span><span class="st-role">450 成員</span></li>
+                      <li class="st-leaf"><a href="https://asdtw.org/" target="_blank" rel="noopener">福爾摩沙自閉大公社<span class="sr-only">（另開新視窗）</span></a><span class="st-role hot">創辦人</span><span class="st-role">450 成員</span></li>
                       <li class="st-leaf">社團法人臺灣障礙青年協會<span class="st-role">會員</span><span class="st-role">秘書處</span></li>
                     </ul>
                   </li>
@@ -133,15 +134,19 @@
                   <li class="st-issue"><span class="st-label">政治參與</span>
                     <ul>
                       <li class="st-leaf">時代力量<span class="st-role">黨員</span></li>
-                      <li class="st-leaf">臺灣革命共產黨（火花）<span class="st-role">關注者</span><span class="st-desc">關注者並非正式黨員，本人與臺革共雖合作密切，惟因原有時代力量黨員身分，礙於雙重黨籍問題，並無入黨，也未介入臺革共內部黨務。如您有意認識臺革共，請瀏覽該黨官網 <a href="https://marxist.tw/" target="_blank" rel="noopener">marxist.tw</a>。</span></li>
+                      <li class="st-leaf">臺灣革命共產黨（火花）<span class="st-role">關注者</span><span class="st-desc">關注者並非正式黨員，本人與臺革共雖合作密切，惟因原有時代力量黨員身分，礙於雙重黨籍問題，並無入黨，也未介入臺革共內部黨務。如您有意認識臺革共，請瀏覽該黨官網 <a href="https://marxist.tw/" target="_blank" rel="noopener">marxist.tw<span class="sr-only">（另開新視窗）</span></a>。</span></li>
                     </ul>
                   </li>
                   <li class="st-issue"><span class="st-label">節目製作</span>
                     <ul>
-                      <li class="st-leaf"><a href="https://zw.asdtw.org/" target="_blank" rel="noopener">不是社工的社工</a> Podcast<span class="st-role">主持人</span></li>
+                      <li class="st-leaf"><a href="https://zw.asdtw.org/" target="_blank" rel="noopener">不是社工的社工<span class="sr-only">（另開新視窗）</span></a> Podcast<span class="st-role">主持人</span></li>
                     </ul>
                   </li>
                 </ul>
+                <div class="st-foot">
+                  <a class="btn btn-sm btn-primary" href="advocacy.html">議題進度追蹤 →</a>
+                  <a class="btn btn-sm" href="timeline.html">完整經歷時間軸 →</a>
+                </div>
               </section>
             </div>
 
@@ -161,40 +166,47 @@
                   </li>
                   <li class="st-issue"><span class="st-label">開源專案</span>
                     <ul>
-                      <li class="st-leaf"><a href="https://github.com/ivantw829/kan-wo-shuo" target="_blank" rel="noopener">看我說（kan-wo-shuo）</a>：打字後以大字全螢幕顯示的輔助溝通網頁</li>
-                      <li class="st-leaf"><a href="https://github.com/ivantw829/subtitle-proofreader" target="_blank" rel="noopener">字幕校對（subtitle-proofreader）</a>：單檔網頁工具，載入影音、whisper SRT 與 AI 待確認清單，快速人工校對字幕。</li>
-                      <li class="st-leaf"><a href="https://github.com/ivantw829/claude-queue" target="_blank" rel="noopener">claude-queue</a>：Chrome 擴充功能，claude.ai 用量達上限時保存訊息，到期後自動重設。</li>
-                      <li class="st-leaf"><a href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener">gemini-queue</a>：Chrome 擴充功能，gemini.google.com 用量自動重設。</li>
+                      <li class="st-leaf"><a href="https://github.com/ivantw829/kan-wo-shuo" target="_blank" rel="noopener">看我說（kan-wo-shuo）<span class="sr-only">（另開新視窗）</span></a>：打字後以大字全螢幕顯示的輔助溝通網頁</li>
+                      <li class="st-leaf"><a href="https://github.com/ivantw829/subtitle-proofreader" target="_blank" rel="noopener">字幕校對（subtitle-proofreader）<span class="sr-only">（另開新視窗）</span></a>：載入影音、Whisper SRT 與 AI 待確認清單的人工校對工具</li>
+                      <li class="st-leaf"><a href="https://github.com/ivantw829/keyboard-test" target="_blank" rel="noopener">鍵盤按鍵診斷工具（keyboard-test）<span class="sr-only">（另開新視窗）</span></a>：免安裝網頁版鍵盤按鍵觸發檢測工具</li>
+                      <li class="st-leaf"><a href="https://github.com/ivantw829/claude-queue" target="_blank" rel="noopener">claude-queue<span class="sr-only">（另開新視窗）</span></a>：claude.ai 用量達上限時保存訊息並自動重設的擴充功能</li>
+                      <li class="st-leaf"><a href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener">gemini-queue<span class="sr-only">（另開新視窗）</span></a>：gemini.google.com 用量自動重設擴充功能</li>
                     </ul>
                   </li>
-                  <li class="st-issue"><span class="st-label">網站</span>
+                  <li class="st-issue"><span class="st-label">網站建置</span>
                     <ul>
-                      <li class="st-leaf"><a href="https://asdtw.org" target="_blank" rel="noopener">asdtw.org</a>：臺灣自閉症光譜交流協會官方網站</li>
-                      <li class="st-leaf"><a href="https://adsr.asdtw.org" target="_blank" rel="noopener">adsr.asdtw.org</a>：捍衛全台學權行動 ADSR 資訊網站</li>
-                      <li class="st-leaf"><a href="https://me.asdtw.org" target="_blank" rel="noopener">me.asdtw.org</a>：個人介紹與文章網站</li>
-                      <li class="st-leaf"><a href="https://sw.asdtw.org" target="_blank" rel="noopener">sw.asdtw.org</a>：《不是社工的社工》Podcast 網站</li>
+                      <li class="st-leaf"><a href="https://asdtw.org" target="_blank" rel="noopener">asdtw.org<span class="sr-only">（另開新視窗）</span></a>：臺灣自閉症光譜交流協會官方網站</li>
+                      <li class="st-leaf"><a href="https://adsr.asdtw.org" target="_blank" rel="noopener">adsr.asdtw.org<span class="sr-only">（另開新視窗）</span></a>：捍衛全台學權行動 ADSR 資訊網站</li>
+                      <li class="st-leaf"><a href="https://me.asdtw.org">me.asdtw.org</a>：個人介紹與文章網站</li>
+                      <li class="st-leaf"><a href="https://sw.asdtw.org" target="_blank" rel="noopener">sw.asdtw.org<span class="sr-only">（另開新視窗）</span></a>：《不是社工的社工》Podcast 網站</li>
                     </ul>
                   </li>
-                  <li class="st-leaf">勞動部電腦硬體裝修丙級證照</li>
-                  <li class="st-leaf">勞動部網路架設丙級證照</li>
-                  <li class="st-leaf">AIS3 Junior<span class="st-role">學員</span></li>
-                  <li class="st-leaf">全國技能競賽北區分區（資訊與網路技術）<span class="st-role">參賽</span><span class="st-role">2024</span></li>
+                  <li class="st-issue"><span class="st-label">證照與培訓</span>
+                    <ul>
+                      <li class="st-leaf">勞動部電腦硬體裝修丙級、網路架設丙級證照</li>
+                      <li class="st-leaf">AIS3 Junior<span class="st-role">學員</span></li>
+                      <li class="st-leaf">全國技能競賽北區分區（資訊與網路技術）<span class="st-role">參賽</span><span class="st-role">2024</span></li>
+                    </ul>
+                  </li>
                 </ul>
+                <div class="st-foot">
+                  <a class="btn btn-sm btn-primary" href="projects.html">查看專案與作品 →</a>
+                  <a class="btn btn-sm" href="uses.html">數位工具箱 →</a>
+                </div>
               </section>
             </div>
 
           </div>
-          <p class="st-more"><a class="btn btn-primary" href="timeline.html">查看完整經歷時間軸 →</a></p>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="latest-title">
+      <section class="section section--tight" aria-labelledby="latest-title">
         <div class="section-head">
           <div>
             <h2 class="section-title" id="latest-title">最新文章</h2>
-            <p class="section-sub">最近寫下的心得</p>
+            <p class="section-sub">最近寫下的心得、教學與 Podcast 單集</p>
           </div>
-          <a href="articles.html">全部文章 →</a>
+          <a class="btn btn-sm" href="articles.html">全部文章 →</a>
         </div>
         <div class="grid" data-latest-articles><!--lists:start--><article class="card">
     <div class="meta">2026 年 12 月 7 日 · 約 8 分鐘</div>
@@ -208,20 +220,38 @@
     <div class="chips"><a class="tag" href="articles.html?category=%E6%8A%80%E8%A1%93%E6%95%99%E5%AD%B8">技術教學</a></div>
   </article><article class="card">
     <div class="meta">2026 年 12 月 6 日 · 不是社工的社工</div>
-    <h3><a href="https://sw.asdtw.org/share/ep0/" target="_blank" rel="noopener">EP0：你會在這聽到什麼 ↗</a></h3>
+    <h3><a href="https://sw.asdtw.org/share/ep0/" target="_blank" rel="noopener">EP0：你會在這聽到什麼 <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a></h3>
     <p>《不是社工的社工》Podcast 正式開播！在 EP0 中，馬尾與 18 歲的倡議者賴奕帆自我介紹並分享開節目的初衷：我們會談哪些議題？為什麼要從「A 想到 B」把推論講清楚？從毒品危害防制的歪樓玩笑、多元性別與跨性別歷程、台灣本土脈絡的「覺醒浪潮」，一路聊到高智商與溝通障礙、大學特殊選才與學歷反思。</p>
     <div class="chips"><a class="tag" href="articles.html?category=Podcast">Podcast</a></div>
   </article><!--lists:end--></div>
       </section>
 
-      <section class="section" id="contact" aria-labelledby="contact-title" style="padding-top:0">
-        <h2 class="section-title" id="contact-title">倡議合作或商務合作</h2>
-        <p class="section-sub"><a href="mailto:ouob@duck.com">ouob@duck.com</a></p>
+      <section class="section section--tight" id="contact" aria-labelledby="contact-title">
+        <h2 class="section-title" id="contact-title">合作邀約與行動支持</h2>
+        <p class="section-sub">不論是校園與 NGO 講座、媒體採訪、倡議串連，或是小額支持現場行動，都能從這裡找到入口。</p>
+        <div class="grid--2">
+          <article class="panel-card">
+            <h3>倡議合作、演講與媒體邀約</h3>
+            <p>歡迎講座與談、Podcast 來賓與採訪邀約。站上備有可引用的標準個人簡介、過往報導清單與頭像授權說明。</p>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary" href="mailto:ouob@duck.com">寄信至 ouob@duck.com</a>
+              <a class="btn btn-sm" href="press.html">媒體與邀約須知 →</a>
+            </div>
+          </article>
+          <article class="panel-card">
+            <h3>支持倡議行動與查看近況</h3>
+            <p>小額贊助將用於議題圖卡與影音製作、出席公聽會與記者會交通成本；想看我這個月正在忙什麼，可瀏覽近況頁。</p>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary" href="sponsor.html">贊助我的倡議行動 →</a>
+              <a class="btn btn-sm" href="now.html">查看近況（/now）</a>
+            </div>
+          </article>
+        </div>
       </section>
     </div>
   </main>
 
-  <footer class="site-footer" data-site-footer><div class="wrap"><div class="footer-links"><a href="https://discord.gg/b8BwFtv3C9" target="_blank" rel="noopener">Discord</a><a href="https://www.instagram.com/ivantw829/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@yian.earth" target="_blank" rel="noopener">Threads</a><a href="https://bsky.app/profile/me.asdtw.org" target="_blank" rel="noopener">Bluesky</a><a href="https://www.youtube.com/channel/UCvTDRWA06FqA7SXe5jkCEWw" target="_blank" rel="noopener">YouTube</a><a href="https://github.com/ivantw829" target="_blank" rel="noopener">GitHub</a><a href="feed.xml">訂閱</a></div><div class="footer-friends"><span class="footer-label">友站</span><a href="https://asdtw.org/" target="_blank" rel="noopener">福爾摩沙自閉大公社</a><a href="https://nyanko.host/" target="_blank" rel="noopener">雲端貓居 NyankoHost</a><a href="https://zw.asdtw.org/" target="_blank" rel="noopener">不是社工的社工</a><a href="https://tywd.org/" target="_blank" rel="noopener">社團法人臺灣障礙青年協會</a><a href="https://newpowerparty.tw/" target="_blank" rel="noopener">時代力量</a><a href="https://www.greenparty.org.tw/" target="_blank" rel="noopener">臺灣綠黨</a><a href="https://taiwangogo.tw/" target="_blank" rel="noopener">台灣前進陣線</a></div><small>個人發言僅代表個人立場，與所屬團體無關。</small><small>本站文章採用 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC-ND 4.0 授權（另開新視窗）</a>，綱領、標誌與其他內容保留所有權利，本站所有繪師皆不接受 AI 二次創作；網站原始碼採用 <a href="https://github.com/ivantw829/me-asdtw-org/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權（另開新視窗）</a>。</small><small>© <span data-year>2026</span> 賴奕帆</small></div></footer>
-  <script src="assets/js/site.js?v=5e79f460"></script>
+  <footer class="site-footer" data-site-footer><div class="wrap"><div class="footer-grid"><div class="footer-col"><p class="footer-brand-name">賴奕帆</p><p class="footer-tagline">多元平權倡議者・開源工具開發者</p><div class="footer-cta"><a class="btn btn-sm btn-primary" href="sponsor.html">贊助行動</a><a class="btn btn-sm" href="mailto:ouob@duck.com">寄信聯絡</a></div></div><nav class="footer-col" aria-labelledby="footer-nav-0"><h2 class="footer-heading" id="footer-nav-0">認識與合作</h2><ul class="footer-list"><li><a href="index.html">首頁</a></li><li><a href="about.html">關於我</a></li><li><a href="now.html">近況（/now）</a></li><li><a href="press.html">媒體與邀約</a></li><li><a href="sponsor.html">贊助行動</a></li></ul></nav><nav class="footer-col" aria-labelledby="footer-nav-1"><h2 class="footer-heading" id="footer-nav-1">倡議與創作</h2><ul class="footer-list"><li><a href="advocacy.html">議題追蹤</a></li><li><a href="timeline.html">經歷時間軸</a></li><li><a href="projects.html">專案與作品</a></li><li><a href="uses.html">數位工具箱（/uses）</a></li><li><a href="articles.html">全部文章</a></li></ul></nav><div class="footer-col"><h2 class="footer-heading">社群與訂閱</h2><ul class="footer-list"><li><a href="https://discord.gg/b8BwFtv3C9" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.instagram.com/ivantw829/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.threads.com/@yian.earth" target="_blank" rel="noopener">Threads</a></li><li><a href="https://bsky.app/profile/me.asdtw.org" target="_blank" rel="noopener">Bluesky</a></li><li><a href="https://www.youtube.com/channel/UCvTDRWA06FqA7SXe5jkCEWw" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://github.com/ivantw829" target="_blank" rel="noopener">GitHub</a></li><li><a href="feed.xml">Atom 訂閱</a></li></ul></div></div><div class="footer-friends"><span class="footer-label">友站</span><a href="https://asdtw.org/" target="_blank" rel="noopener">福爾摩沙自閉大公社</a><a href="https://nyanko.host/" target="_blank" rel="noopener">雲端貓居 NyankoHost</a><a href="https://zw.asdtw.org/" target="_blank" rel="noopener">不是社工的社工</a><a href="https://tywd.org/" target="_blank" rel="noopener">社團法人臺灣障礙青年協會</a><a href="https://newpowerparty.tw/" target="_blank" rel="noopener">時代力量</a><a href="https://www.greenparty.org.tw/" target="_blank" rel="noopener">臺灣綠黨</a><a href="https://taiwangogo.tw/" target="_blank" rel="noopener">台灣前進陣線</a></div><div class="footer-legal"><small>個人發言僅代表個人立場，與所屬團體無關。</small><small>本站文章採用 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC-ND 4.0 授權（另開新視窗）</a>，綱領、標誌與其他內容保留所有權利，本站所有繪師皆不接受 AI 二次創作；網站原始碼採用 <a href="https://github.com/ivantw829/me-asdtw-org/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權（另開新視窗）</a>。</small><small>© <span data-year>2026</span> 賴奕帆</small></div></div></footer>
+  <script src="assets/js/site.js?v=2bb32486"></script>
 </body>
 </html>
