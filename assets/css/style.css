@@ -763,3 +763,6 @@ button.cal-day.has-event.is-selected .cal-dot { background: var(--on-accent); }
 .past-events > summary:hover { color: var(--text); }
 .past-events[open] > summary { margin-bottom: 16px; }
 .past-events .event-card { opacity: .88; }
+.event-card { scroll-margin-top: 88px; }
+@media (max-width: 640px) { .event-card { scroll-margin-top: 124px; } }
+.event-card.is-target { border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-soft); opacity: 1; }

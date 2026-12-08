@@ -290,40 +290,7 @@ def _ev_time_text(ev: dict) -> str:
     return base
 
 
-def _ev_gcal_dates(ev: dict) -> str:
-    d_start = ev["date"].replace("-", "")
-    d_end_iso = ev.get("endDate") or ev["date"]
-    if ev.get("startTime"):
-        sh, sm = ev["startTime"].split(":")
-        start = f"{d_start}T{sh}{sm}00"
-        if ev.get("endTime"):
-            eh, em = ev["endTime"].split(":")
-            end = f"{d_end_iso.replace('-', '')}T{eh}{em}00"
-        else:
-            end_dt = dt.datetime.strptime(f"{d_end_iso} {ev['startTime']}", "%Y-%m-%d %H:%M") + dt.timedelta(hours=2)
-            end = end_dt.strftime("%Y%m%dT%H%M%S")
-        return f"{start}/{end}"
-    next_day = (_ev_date_obj(d_end_iso) + dt.timedelta(days=1)).strftime("%Y%m%d")
-    return f"{d_start}/{next_day}"
-
-
-def google_cal_url(ev: dict, domain: str) -> str:
-    desc_parts = [ev["summary"]]
-    if ev.get("meetupNote"):
-        desc_parts.append(f"現場交流：{ev['meetupNote']}")
-    desc_parts.append(f"行程頁：https://{domain}/events.html#event-{ev['slug']}")
-    params = {
-        "action": "TEMPLATE",
-        "text": ev["title"],
-        "dates": _ev_gcal_dates(ev),
-        "ctz": "Asia/Taipei",
-        "location": ev["location"],
-        "details": "\n\n".join(desc_parts),
-    }
-    return "https://calendar.google.com/calendar/render?" + urllib.parse.urlencode(params)
-
-
-def event_card(ev: dict, domain: str) -> str:
+def event_card(ev: dict) -> str:
     d = _ev_date_obj(ev["date"])
     w = WEEKDAYS[d.weekday()]
     st = ev["status"]
@@ -339,9 +306,9 @@ def event_card(ev: dict, domain: str) -> str:
         meta_rows.append(f'<div><dt>主辦</dt><dd>{esc(ev["organizer"])}</dd></div>')
     meetup = f'<p class="event-meetup"><strong>現場交流：</strong>{esc(ev["meetupNote"])}</p>' if ev.get("meetupNote") else ""
     actions = "".join(action_btn(l) for l in ev.get("links", []))
-    gcal = (f'<a class="btn btn-sm" href="{esc(google_cal_url(ev, domain))}" target="_blank" rel="noopener">'
-            f'加入 Google 日曆 <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>')
-    ics_btn = f'<button type="button" class="btn btn-sm" data-event-ics="{esc(ev["slug"])}" hidden>下載 .ics</button>'
+    anchor = f"event-{esc(ev['slug'])}"
+    share = (f'<a class="btn btn-sm" href="#{anchor}" data-event-share>分享連結'
+             f'<span class="sr-only">：{esc(ev["title"])}</span></a>')
     return (f'<article class="panel-card event-card" id="event-{esc(ev["slug"])}" data-event-date="{esc(ev["date"])}">'
             f'<div class="event-date-box" aria-hidden="true">'
             f'<span class="event-date-month">{d.month} 月</span>'
@@ -354,7 +321,7 @@ def event_card(ev: dict, domain: str) -> str:
             f'<dl class="event-meta">{"".join(meta_rows)}</dl>'
             f'<p>{esc(ev["summary"])}</p>'
             f'{meetup}'
-            f'<div class="card-actions">{actions}{gcal}{ics_btn}</div>'
+            f'<div class="card-actions">{actions}{share}</div>'
             f'</div></article>')
 
 
@@ -466,7 +433,7 @@ def main() -> None:
         "timeline.html": ("data-timeline", timeline_html(timeline_data)),
         "projects.html": ("data-project-list", "".join(project_card(p) for p in projects_data)),
         "advocacy.html": ("data-advocacy-list", "".join(advocacy_card(it) for it in advocacy_data)),
-        "events.html": ("data-events-list", "".join(event_card(ev, domain) for ev in events_sorted) or EMPTY_EVENTS),
+        "events.html": ("data-events-list", "".join(event_card(ev) for ev in events_sorted) or EMPTY_EVENTS),
     }
     tags_html = tag_index_html(articles)
 
