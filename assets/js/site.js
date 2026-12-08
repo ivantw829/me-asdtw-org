@@ -42,7 +42,7 @@ const SITE = {
 
   /* ---------- 無障礙輔助（常駐 live region 與橫向捲動鍵盤支援） ---------- */
   let status;
-  if (document.querySelector("[data-article-list], [data-timeline], [data-project-list], [data-advocacy-list], [data-copy-target]")) {
+  if (document.querySelector("[data-article-list], [data-timeline], [data-project-list], [data-advocacy-list], [data-events-list], [data-copy-target]")) {
     status = document.createElement("p");
     status.className = "sr-only";
     status.setAttribute("role", "status");
@@ -261,6 +261,352 @@ const SITE = {
     runAdv();
   }
 
+  /* ---------- 公開行程頁：互動月曆、狀態篩選與單場 .ics 下載 ---------- */
+  const evEl = document.querySelector("[data-events-list]");
+  if (evEl) {
+    const calEl = document.querySelector("[data-events-calendar]");
+    const filterEl = document.querySelector("[data-events-filter]");
+    const headingEl = document.querySelector("[data-events-heading]");
+    const clearDateBtn = document.querySelector("[data-events-clear-date]");
+    const pastWrap = document.querySelector("[data-events-past]");
+    const pastLabel = document.querySelector("[data-events-past-label]");
+    const pastListEl = document.querySelector("[data-events-past-list]");
+    const copyIcsBtn = document.querySelector("[data-copy-ics]");
+
+    if (copyIcsBtn && navigator.clipboard) {
+      copyIcsBtn.hidden = false;
+      const orig = copyIcsBtn.textContent;
+      copyIcsBtn.addEventListener("click", () => {
+        const icsUrl = new URL("events.ics", BASE).href;
+        navigator.clipboard.writeText(icsUrl).then(() => {
+          copyIcsBtn.textContent = "已複製 ✓";
+          announce("已複製公開行事曆訂閱網址");
+          setTimeout(() => { copyIcsBtn.textContent = orig; }, 2000);
+        }).catch(() => {});
+      });
+    }
+
+    const WD = ["日", "一", "二", "三", "四", "五", "六"];
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const parseIso = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+    const toIso = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    const todayDate = new Date();
+    const todayMid = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate());
+    const todayIso = toIso(todayMid);
+
+    const expandDates = (ev) => {
+      const out = [];
+      const cur = parseIso(ev.date);
+      const end = parseIso(ev.endDate || ev.date);
+      for (let d = new Date(cur); d <= end; d.setDate(d.getDate() + 1)) out.push(toIso(d));
+      return out;
+    };
+
+    const fmtEventTime = (ev) => {
+      const d = parseIso(ev.date);
+      let base = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）`;
+      if (ev.endDate && ev.endDate !== ev.date) {
+        const ed = parseIso(ev.endDate);
+        base += ed.getFullYear() === d.getFullYear()
+          ? `–${ed.getMonth() + 1} 月 ${ed.getDate()} 日（${WD[ed.getDay()]}）`
+          : `–${ed.getFullYear()} 年 ${ed.getMonth() + 1} 月 ${ed.getDate()} 日（${WD[ed.getDay()]}）`;
+      }
+      if (ev.timeNote) return `${base}${ev.timeNote}`;
+      if (ev.startTime && ev.endTime) return `${base}${ev.startTime}–${ev.endTime}`;
+      if (ev.startTime) return `${base}${ev.startTime} 開始`;
+      return base;
+    };
+
+    const gcalDates = (ev) => {
+      const dStart = ev.date.replace(/-/g, "");
+      const dEndIso = ev.endDate || ev.date;
+      if (ev.startTime) {
+        const [sh, sm] = ev.startTime.split(":");
+        const start = `${dStart}T${sh}${sm}00`;
+        let end;
+        if (ev.endTime) {
+          const [eh, em] = ev.endTime.split(":");
+          end = `${dEndIso.replace(/-/g, "")}T${eh}${em}00`;
+        } else {
+          const dt = parseIso(dEndIso);
+          dt.setHours(Number(sh) + 2, Number(sm), 0, 0);
+          end = `${dt.getFullYear()}${pad2(dt.getMonth() + 1)}${pad2(dt.getDate())}T${pad2(dt.getHours())}${pad2(dt.getMinutes())}00`;
+        }
+        return `${start}/${end}`;
+      }
+      const next = parseIso(dEndIso);
+      next.setDate(next.getDate() + 1);
+      return `${dStart}/${toIso(next).replace(/-/g, "")}`;
+    };
+
+    const gcalUrl = (ev) => {
+      const parts = [ev.summary];
+      if (ev.meetupNote) parts.push(`現場交流：${ev.meetupNote}`);
+      parts.push(`行程頁：${new URL("events.html#event-" + ev.slug, BASE).href}`);
+      const p = new URLSearchParams({
+        action: "TEMPLATE",
+        text: ev.title,
+        dates: gcalDates(ev),
+        ctz: "Asia/Taipei",
+        location: ev.location,
+        details: parts.join("\n\n"),
+      });
+      return "https://calendar.google.com/calendar/render?" + p.toString();
+    };
+
+    const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    const makeSingleIcs = (ev) => {
+      const host = location.hostname || "me.asdtw.org";
+      const dStart = ev.date.replace(/-/g, "");
+      const dEndIso = ev.endDate || ev.date;
+      const desc = [`出席狀態：${ev.status}`, ev.summary];
+      if (ev.timeNote) desc.splice(1, 0, `時間備註：${ev.timeNote}`);
+      if (ev.meetupNote) desc.push(`現場交流：${ev.meetupNote}`);
+      const url = new URL("events.html#event-" + ev.slug, BASE).href;
+      desc.push(`行程頁：${url}`);
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        `PRODID:-//${host}//Events//ZH-TW`,
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VTIMEZONE",
+        "TZID:Asia/Taipei",
+        "BEGIN:STANDARD",
+        "TZOFFSETFROM:+0800",
+        "TZOFFSETTO:+0800",
+        "TZNAME:CST",
+        "DTSTART:19700101T000000",
+        "END:STANDARD",
+        "END:VTIMEZONE",
+        "BEGIN:VEVENT",
+        `UID:${ev.slug}@${host}`,
+        `DTSTAMP:${dStart}T000000Z`,
+      ];
+      if (ev.startTime) {
+        const [sh, sm] = ev.startTime.split(":");
+        lines.push(`DTSTART;TZID=Asia/Taipei:${dStart}T${sh}${sm}00`);
+        if (ev.endTime) {
+          const [eh, em] = ev.endTime.split(":");
+          lines.push(`DTEND;TZID=Asia/Taipei:${dEndIso.replace(/-/g, "")}T${eh}${em}00`);
+        } else {
+          const dt = parseIso(dEndIso);
+          dt.setHours(Number(sh) + 2, Number(sm), 0, 0);
+          lines.push(`DTEND;TZID=Asia/Taipei:${dt.getFullYear()}${pad2(dt.getMonth() + 1)}${pad2(dt.getDate())}T${pad2(dt.getHours())}${pad2(dt.getMinutes())}00`);
+        }
+      } else {
+        const next = parseIso(dEndIso);
+        next.setDate(next.getDate() + 1);
+        lines.push(`DTSTART;VALUE=DATE:${dStart}`);
+        lines.push(`DTEND;VALUE=DATE:${toIso(next).replace(/-/g, "")}`);
+      }
+      lines.push(
+        `SUMMARY:${icsEsc(ev.title)}`,
+        `LOCATION:${icsEsc(ev.location)}`,
+        `DESCRIPTION:${icsEsc(desc.join("\n"))}`,
+        `URL:${url}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      );
+      return lines.join("\r\n") + "\r\n";
+    };
+
+    const relBadge = (ev) => {
+      const start = parseIso(ev.date);
+      const end = parseIso(ev.endDate || ev.date);
+      if (end < todayMid) return '<span class="card-date">已結束</span>';
+      if (start <= todayMid && todayMid <= end) return '<span class="card-date is-soon">進行中／今天</span>';
+      const diff = Math.round((start - todayMid) / 864e5);
+      if (diff === 1) return '<span class="card-date is-soon">明天</span>';
+      if (diff <= 14) return `<span class="card-date is-soon">${diff} 天後</span>`;
+      return `<span class="card-date">${start.getFullYear()}/${pad2(start.getMonth() + 1)}/${pad2(start.getDate())}（${WD[start.getDay()]}）</span>`;
+    };
+
+    const eventCard = (ev) => {
+      const d = parseIso(ev.date);
+      const w = WD[d.getDay()];
+      const stCls = ev.status === "擺攤駐點" || ev.status === "確定出席" ? "chip chip-hot" : (ev.status === "講者／志工" ? "chip chip-teal" : "chip");
+      const metaRows = [
+        `<div><dt>時間</dt><dd>${esc(fmtEventTime(ev))}</dd></div>`,
+        `<div><dt>地點</dt><dd>${esc(ev.location)}</dd></div>`,
+      ];
+      if (ev.organizer) metaRows.push(`<div><dt>主辦</dt><dd>${esc(ev.organizer)}</dd></div>`);
+      const meetup = ev.meetupNote ? `<p class="event-meetup"><strong>現場交流：</strong>${esc(ev.meetupNote)}</p>` : "";
+      const actions = (ev.links || []).map(actionBtn).join("");
+      const gcal = `<a class="btn btn-sm" href="${esc(gcalUrl(ev))}" target="_blank" rel="noopener">加入 Google 日曆${extMark}</a>`;
+      const icsBtn = `<button type="button" class="btn btn-sm" data-event-ics="${esc(ev.slug)}">下載 .ics</button>`;
+      return `<article class="panel-card event-card" id="event-${esc(ev.slug)}" data-event-date="${esc(ev.date)}"><div class="event-date-box" aria-hidden="true"><span class="event-date-month">${d.getMonth() + 1} 月</span><span class="event-date-day">${pad2(d.getDate())}</span><span class="event-date-week">週${w}</span></div><div class="event-body"><div class="card-top"><span class="${stCls}">${esc(ev.status)}</span><span class="chip">${esc(ev.category)}</span>${relBadge(ev)}</div><h3>${esc(ev.title)}</h3><dl class="event-meta">${metaRows.join("")}</dl><p>${esc(ev.summary)}</p>${meetup}<div class="card-actions">${actions}${gcal}${icsBtn}</div></div></article>`;
+    };
+
+    let activeStatus = "";
+    let selectedDate = "";
+    let viewYear = todayMid.getFullYear();
+    let viewMonth = todayMid.getMonth();
+
+    const runEvents = () => fetch(BASE + "data/events.json").then((r) => r.json()).then((list) => {
+      const bySlug = Object.fromEntries(list.map((ev) => [ev.slug, ev]));
+      const upcomingAll = list.filter((ev) => (ev.endDate || ev.date) >= todayIso)
+        .sort((a, b) => (a.date + (a.startTime || "")).localeCompare(b.date + (b.startTime || "")));
+      if (upcomingAll.length) {
+        const first = parseIso(upcomingAll[0].date);
+        viewYear = first.getFullYear();
+        viewMonth = first.getMonth();
+      }
+
+      const renderCal = (filtered) => {
+        if (!calEl) return;
+        calEl.hidden = false;
+        const byDate = {};
+        filtered.forEach((ev) => {
+          expandDates(ev).forEach((iso) => {
+            if (!byDate[iso]) byDate[iso] = [];
+            byDate[iso].push(ev);
+          });
+        });
+        const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const cells = [];
+        for (let i = 0; i < firstDay; i++) cells.push('<span class="cal-cell is-pad" aria-hidden="true"></span>');
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
+          const evs = byDate[iso] || [];
+          const isToday = iso === todayIso;
+          const isSel = iso === selectedDate;
+          if (evs.length) {
+            const titles = evs.map((e) => e.title).join("、");
+            cells.push(`<button type="button" class="cal-cell cal-day has-event${isToday ? " is-today" : ""}${isSel ? " is-selected" : ""}" data-cal-date="${iso}" aria-pressed="${isSel}" aria-label="${viewYear} 年 ${viewMonth + 1} 月 ${day} 日，${evs.length} 場活動：${esc(titles)}" title="${esc(titles)}"><span>${day}</span><span class="cal-dot" aria-hidden="true"></span></button>`);
+          } else {
+            cells.push(`<span class="cal-cell cal-day${isToday ? " is-today" : ""}"${isToday ? ' aria-label="今天"' : ""}>${day}</span>`);
+          }
+        }
+        const isCurrentMonth = viewYear === todayMid.getFullYear() && viewMonth === todayMid.getMonth();
+        calEl.innerHTML = `<div class="cal-head">
+          <button type="button" class="cal-nav" data-cal-dir="-1" aria-label="上個月">‹</button>
+          <p class="cal-title">${viewYear} 年 ${viewMonth + 1} 月</p>
+          <button type="button" class="cal-nav" data-cal-dir="1" aria-label="下個月">›</button>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">${WD.map((w) => `<span>${w}</span>`).join("")}</div>
+        <div class="cal-grid">${cells.join("")}</div>
+        <div class="cal-foot">
+          <span class="cal-legend"><span class="cal-legend-dot" aria-hidden="true"></span>有公開活動（點擊篩選）</span>
+          ${isCurrentMonth ? "" : '<button type="button" class="cal-today-btn" data-cal-today>回到本月</button>'}
+        </div>`;
+      };
+
+      const render = (byUser) => {
+        const filtered = activeStatus ? list.filter((ev) => ev.status === activeStatus) : list;
+        renderCal(filtered);
+
+        if (selectedDate) {
+          const d = parseIso(selectedDate);
+          const matched = filtered.filter((ev) => expandDates(ev).includes(selectedDate))
+            .sort((a, b) => (a.startTime || "").localeCompare(b.startTime || ""));
+          if (headingEl) headingEl.textContent = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）的活動`;
+          if (clearDateBtn) clearDateBtn.hidden = false;
+          evEl.innerHTML = matched.length ? matched.map(eventCard).join("") : '<p class="empty">這一天沒有符合條件的公開活動。</p>';
+          if (pastWrap) pastWrap.hidden = true;
+          if (byUser) announce(matched.length ? `${d.getMonth() + 1} 月 ${d.getDate()} 日有 ${matched.length} 場公開活動` : "這一天沒有符合條件的公開活動");
+        } else {
+          const upcoming = filtered.filter((ev) => (ev.endDate || ev.date) >= todayIso)
+            .sort((a, b) => (a.date + (a.startTime || "")).localeCompare(b.date + (b.startTime || "")));
+          const past = filtered.filter((ev) => (ev.endDate || ev.date) < todayIso)
+            .sort((a, b) => (b.date + (b.startTime || "")).localeCompare(a.date + (a.startTime || "")));
+          if (headingEl) headingEl.textContent = activeStatus ? `近期活動：${activeStatus}` : "近期公開活動";
+          if (clearDateBtn) clearDateBtn.hidden = true;
+          evEl.innerHTML = upcoming.length
+            ? upcoming.map(eventCard).join("")
+            : '<p class="empty">目前沒有排定的公開線下活動，歡迎先追蹤 Threads 或 Instagram 接收最新動態！</p>';
+          if (pastWrap && pastListEl) {
+            if (past.length) {
+              pastWrap.hidden = false;
+              if (pastLabel) pastLabel.textContent = `已結束的公開行程（${past.length} 場）`;
+              pastListEl.innerHTML = past.map(eventCard).join("");
+            } else {
+              pastWrap.hidden = true;
+              pastListEl.innerHTML = "";
+            }
+          }
+          if (byUser) announce(upcoming.length ? `目前顯示 ${upcoming.length} 場近期公開活動` : "目前沒有符合條件的近期公開活動");
+        }
+
+        filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === activeStatus)));
+      };
+
+      if (filterEl) {
+        const order = ["擺攤駐點", "確定出席", "預計前往", "講者／志工"];
+        const statuses = [...new Set(list.map((ev) => ev.status))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
+        if (statuses.length > 1) {
+          filterEl.innerHTML = [""].concat(statuses).map((s) => `<button type="button" class="tag" data-cat="${esc(s)}">${s ? esc(s) : "全部"}</button>`).join("");
+          filterEl.addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            activeStatus = b.dataset.cat;
+            selectedDate = "";
+            render(true);
+          });
+        }
+      }
+
+      if (calEl && !calEl.dataset.bound) {
+        calEl.dataset.bound = "1";
+        calEl.addEventListener("click", (e) => {
+          const nav = e.target.closest("[data-cal-dir]");
+          if (nav) {
+            const delta = Number(nav.dataset.calDir);
+            viewMonth += delta;
+            if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+            if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+            renderCal(activeStatus ? list.filter((ev) => ev.status === activeStatus) : list);
+            announce(`月曆切換到 ${viewYear} 年 ${viewMonth + 1} 月`);
+            return;
+          }
+          if (e.target.closest("[data-cal-today]")) {
+            viewYear = todayMid.getFullYear();
+            viewMonth = todayMid.getMonth();
+            renderCal(activeStatus ? list.filter((ev) => ev.status === activeStatus) : list);
+            announce(`月曆回到 ${viewYear} 年 ${viewMonth + 1} 月`);
+            return;
+          }
+          const dayBtn = e.target.closest("[data-cal-date]");
+          if (dayBtn) {
+            const iso = dayBtn.dataset.calDate;
+            selectedDate = selectedDate === iso ? "" : iso;
+            render(true);
+          }
+        });
+      }
+
+      if (clearDateBtn && !clearDateBtn.dataset.bound) {
+        clearDateBtn.dataset.bound = "1";
+        clearDateBtn.addEventListener("click", () => {
+          selectedDate = "";
+          render(true);
+        });
+      }
+
+      const handleIcsClick = (e) => {
+        const b = e.target.closest("[data-event-ics]");
+        if (!b) return;
+        const ev = bySlug[b.dataset.eventIcs];
+        if (!ev) return;
+        const blob = new Blob([makeSingleIcs(ev)], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${ev.slug}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        announce(`已下載「${ev.title}」的行事曆檔案`);
+      };
+      evEl.addEventListener("click", handleIcsClick);
+      if (pastListEl) pastListEl.addEventListener("click", handleIcsClick);
+
+      render();
+    }).catch(() => renderError(evEl, "行程清單", runEvents));
+    runEvents();
+  }
+
   /* ---------- 媒體與邀約頁：一鍵複製公開簡介 ---------- */
   document.querySelectorAll("[data-copy-target]").forEach((copyBtn) => {
     if (!navigator.clipboard) return;
@@ -411,5 +757,16 @@ const SITE = {
     const t = el.querySelector("[data-email-text]");
     if (SITE.email) { el.href = "mailto:" + SITE.email; if (t) t.textContent = SITE.email; }
     else { el.removeAttribute("href"); if (t) t.textContent = "（尚未設定）"; }
+  });
+
+  /* ---------- 通用說明彈窗（[data-dialog-open="<id>"]） ---------- */
+  document.querySelectorAll("[data-dialog-open]").forEach((btn) => {
+    const dlg = document.getElementById(btn.getAttribute("data-dialog-open"));
+    if (!dlg || typeof dlg.showModal !== "function") return;
+    btn.addEventListener("click", () => dlg.showModal());
+    if (!dlg.dataset.backdropBound) {
+      dlg.dataset.backdropBound = "1";
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    }
   });
 })();

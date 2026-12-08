@@ -99,6 +99,32 @@
     ]
   },
   {
+    "slug": "migrant-care-workers-labor-rights",
+    "title": "家務移工合理薪資與休假權益",
+    "status": "持續倡議",
+    "topic": "勞動權益",
+    "updated": "2026-12-08",
+    "summary": "家庭看護移工不適用《勞動基準法》，月薪自 2022 年起停留在 2 萬元，未能隨基本工資（2026 年 29,500 元）調整，且多數人實務上難以休假。主張調漲家務移工薪資並落實休假權保障，透過社群召集與跨團體聯合聲援，支持照顧勞動者的基本勞動權益。",
+    "milestones": [
+      "2026/12：於福爾摩沙自閉大公社召集聲援行動，與東海工學社、臺灣社會主義民主運動聯誼會聯合聲援台灣照顧勞動產業工會（SBIPT）主辦、台灣移工聯盟（MENT）協辦之 12/20 台北車站東一門外火車頭小廣場集會"
+    ],
+    "links": [
+      {
+        "label": "行動召集與活動資訊",
+        "url": "https://asdtw.org/articles/migrant-care-workers-rally.html",
+        "primary": true
+      },
+      {
+        "label": "公開行程（12/20 集會）",
+        "path": "events.html#event-2026-12-20-sbipt-rally"
+      },
+      {
+        "label": "SBIPT 採訪通知",
+        "url": "https://www.civilmedia.tw/event/%E3%80%90%E6%8E%A1%E8%A8%AA%E9%80%9A%E7%9F%A5%E3%80%91-102"
+      }
+    ]
+  },
+  {
     "slug": "disability-neurodiversity-and-politics",
     "title": "身心障礙、神經多樣性平權與無障礙政治參與",
     "status": "持續倡議",

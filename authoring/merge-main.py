@@ -15,7 +15,7 @@ def run(*a, check=True):
     return subprocess.run(a, capture_output=True, text=True, check=check)
 
 V = re.compile(r"\?v=[0-9a-f]{8}")
-GEN = {"sitemap.xml", "feed.xml"}
+GEN = {"sitemap.xml", "feed.xml", "events.ics"}
 MANIFEST = "images/og/.manifest.json"
 
 def resolve_html(path):

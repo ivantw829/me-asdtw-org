@@ -1,0 +1,54 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//me.asdtw.org//Events//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:賴奕帆｜公開行程
+X-WR-TIMEZONE:Asia/Taipei
+BEGIN:VTIMEZONE
+TZID:Asia/Taipei
+BEGIN:STANDARD
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:CST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2026-12-12-human-rights-market@me.asdtw.org
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Taipei:20261212T140000
+DTEND;TZID=Asia/Taipei:20261212T190000
+SUMMARY:臺障青人權市集擺攤（2026 人權辦桌暨人權市集）
+LOCATION:台北市中正區青島東路（中山南路至鎮江街之間，
+ 立法院旁）
+DESCRIPTION:出席狀態：擺攤駐點\n與社團法人臺灣障礙青年
+ 協會（臺障青）一起到第 11 屆「2026 人權辦桌暨人權市
+ 集」擺攤。市集免費入場（18:00–20:00 為「人權辦桌」，
+ 需持邀請卡入場）。\n現場交流：臺障青攤位編號尚未公
+ 布，最新動態可留意臺障青 Instagram；當天歡迎來攤位打
+ 招呼、聊聊天！\n行程頁：https://me.asdtw.org/events.html#event-
+ 2026-12-12-human-rights-market
+URL:https://me.asdtw.org/events.html#event-2026-12-12-human-rights-market
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20-sbipt-rally@me.asdtw.org
+DTSTAMP:20261220T000000Z
+DTSTART;TZID=Asia/Taipei:20261220T100000
+DTEND;TZID=Asia/Taipei:20261220T120000
+SUMMARY:台灣照顧勞動產業工會（SBIPT）台北車站抗議遊行
+LOCATION:台北車站東一門外火車頭小廣場
+DESCRIPTION:出席狀態：確定出席\n時間備註：10:00 集結（結
+ 束時間尚未公布）\n由在台印尼籍家務與家庭看護移工組
+ 成的工會發起之示威遊行／集結抗議，主要訴求為合理
+ 且公平地調漲家務移工／家庭看護工薪資（台灣最低工
+ 資 2027 年起將調升至 30\,900 元，家務移工目前仍為 20\,000
+  元），並確實落實與尊重休假權益。\n現場交流：目前
+ 正在福爾摩沙自閉大公社召集這場聲援行動，當天會到
+ 場參與（現場認明 SBIPT 旗幟）。歡迎自備中文聲援板、
+ 鍋碗瓢盆或攜帶團體旗幟、標語到場，也歡迎傳訊息約
+ 碰面或現場打聲招呼！\n行程頁：https://me.asdtw.org/events.ht
+ ml#event-2026-12-20-sbipt-rally
+URL:https://me.asdtw.org/events.html#event-2026-12-20-sbipt-rally
+END:VEVENT
+END:VCALENDAR
