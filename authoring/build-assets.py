@@ -23,7 +23,7 @@ def version(rel: str) -> str:
 
 def html_files():
     return sorted(ROOT.glob("*.html")) + sorted((ROOT / "articles").glob("*.html")) + \
-        [ROOT / "authoring" / "article-template.html"]
+        sorted((ROOT / "events").glob("*.html")) + [ROOT / "authoring" / "article-template.html"]
 
 
 def main() -> None:

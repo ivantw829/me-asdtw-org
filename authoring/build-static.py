@@ -20,6 +20,7 @@
 from __future__ import annotations
 from collections import Counter
 import datetime as dt
+import hashlib
 import json
 import pathlib
 import re
@@ -49,13 +50,13 @@ def link(item: dict, base: str) -> str:
     return f'<a href="{esc(item["href"])}" target="_blank" rel="noopener">{esc(item["label"])}</a>'
 
 
-def header(site: dict, base: str, current: str | None, is_article_detail: bool = False) -> str:
+def header(site: dict, base: str, current: str | None, is_detail: bool = False) -> str:
     nav_parts = []
     for n in site["nav"]:
         attr = ""
-        if not is_article_detail and n["path"] == current:
+        if not is_detail and n["path"] == current:
             attr = ' aria-current="page"'
-        elif (is_article_detail and n["path"] == "articles.html") or (current and current in n.get("children", [])):
+        elif (is_detail and n["path"] == current) or (current and current in n.get("children", [])):
             attr = ' class="is-section"'
         nav_parts.append(f'<a href="{base}{esc(n["path"])}"{attr}>{esc(n["label"])}</a>')
     nav = "".join(nav_parts)
@@ -193,10 +194,10 @@ def tag_index_html(articles: list) -> str:
     )
 
 
-def action_btn(lnk: dict) -> str:
+def action_btn(lnk: dict, base: str = "") -> str:
     cls = "btn btn-sm btn-primary" if lnk.get("primary") else "btn btn-sm"
     if lnk.get("path"):
-        return f'<a class="{cls}" href="{esc(lnk["path"])}">{esc(lnk["label"])}</a>'
+        return f'<a class="{cls}" href="{base}{esc(lnk["path"])}">{esc(lnk["label"])}</a>'
     return (f'<a class="{cls}" href="{esc(lnk["url"])}" target="_blank" rel="noopener">'
             f'{esc(lnk["label"])} <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>')
 
@@ -306,8 +307,7 @@ def event_card(ev: dict) -> str:
         meta_rows.append(f'<div><dt>主辦</dt><dd>{esc(ev["organizer"])}</dd></div>')
     meetup = f'<p class="event-meetup"><strong>現場交流：</strong>{esc(ev["meetupNote"])}</p>' if ev.get("meetupNote") else ""
     actions = "".join(action_btn(l) for l in ev.get("links", []))
-    anchor = f"event-{esc(ev['slug'])}"
-    share = (f'<a class="btn btn-sm" href="#{anchor}" data-event-share>分享連結'
+    share = (f'<a class="btn btn-sm" href="events/{esc(ev["slug"])}.html" data-event-share>分享連結'
              f'<span class="sr-only">：{esc(ev["title"])}</span></a>')
     return (f'<article class="panel-card event-card" id="event-{esc(ev["slug"])}" data-event-date="{esc(ev["date"])}">'
             f'<div class="event-date-box" aria-hidden="true">'
@@ -368,8 +368,8 @@ def build_ics(events: list, site_name: str, domain: str) -> str:
             desc_parts.insert(1, f"時間備註：{ev['timeNote']}")
         if ev.get("meetupNote"):
             desc_parts.append(f"現場交流：{ev['meetupNote']}")
-        url = f"https://{domain}/events.html#event-{ev['slug']}"
-        desc_parts.append(f"行程頁：{url}")
+        url = f"https://{domain}/events/{ev['slug']}.html"
+        desc_parts.append(f"活動頁：{url}")
         lines.extend([
             "BEGIN:VEVENT",
             f"UID:{ev['slug']}@{domain}",
@@ -397,6 +397,152 @@ def build_ics(events: list, site_name: str, domain: str) -> str:
         ])
     lines.append("END:VCALENDAR")
     return "\r\n".join(_ics_fold(l) for l in lines) + "\r\n"
+
+
+def _asset_ver(rel: str) -> str:
+    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:8]
+
+
+def _ld_json(obj: dict) -> str:
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ver: str) -> str:
+    d = _ev_date_obj(ev["date"])
+    w = WEEKDAYS[d.weekday()]
+    slug = ev["slug"]
+    title = ev["title"]
+    site_name = site["name"]
+    time_text = _ev_time_text(ev)
+    short_loc = ev.get("shortLocation") or ev["location"]
+    desc = f"{time_text}｜{short_loc}。{ev['summary']}"
+    url = f"https://{domain}/events/{slug}.html"
+    img = f"https://{domain}/images/og/events/{slug}.jpg"
+    img_alt = f"{title}｜{time_text}（{short_loc}）"
+
+    st = ev["status"]
+    st_cls = "chip chip-hot" if st in ("擺攤駐點", "確定出席") else ("chip chip-teal" if st == "講者／志工" else ("chip chip-neutral" if st == "非實體活動" else "chip"))
+    top = (f'<span class="{st_cls}">{esc(st)}</span>'
+           f'<span class="chip">{esc(ev["category"])}</span>'
+           f'<span class="card-date">{d.year}/{d.month:02d}/{d.day:02d}（{w}）</span>')
+    meta_rows = [
+        f'<div><dt>時間</dt><dd>{esc(time_text)}</dd></div>',
+        f'<div><dt>地點</dt><dd>{esc(ev["location"])}</dd></div>',
+    ]
+    if ev.get("organizer"):
+        meta_rows.append(f'<div><dt>主辦</dt><dd>{esc(ev["organizer"])}</dd></div>')
+    meetup = f'\n            <p class="event-meetup"><strong>現場交流：</strong>{esc(ev["meetupNote"])}</p>' if ev.get("meetupNote") else ""
+    actions = "".join(action_btn(l, "../") for l in ev.get("links", []))
+    share = (f'<a class="btn btn-sm" href="{esc(slug)}.html" data-event-share>複製分享連結'
+             f'<span class="sr-only">：{esc(title)}</span></a>')
+    back_btn = f'<a class="btn btn-sm" href="../events.html#event-{esc(slug)}">查看全部行程</a>'
+
+    ld_event: dict = {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": title,
+        "startDate": f"{ev['date']}T{ev['startTime']}:00+08:00" if ev.get("startTime") else ev["date"],
+        "description": ev["summary"],
+        "inLanguage": "zh-Hant-TW",
+        "url": url,
+        "image": [img],
+        "location": ({"@type": "VirtualLocation", "url": url}
+                     if st == "非實體活動" else {"@type": "Place", "name": ev["location"]}),
+    }
+    if ev.get("endTime"):
+        ld_event["endDate"] = f"{ev.get('endDate') or ev['date']}T{ev['endTime']}:00+08:00"
+    elif ev.get("endDate"):
+        ld_event["endDate"] = ev["endDate"]
+    if ev.get("organizer"):
+        ld_event["organizer"] = {"@type": "Organization", "name": ev["organizer"]}
+
+    ld_crumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"https://{domain}/"},
+            {"@type": "ListItem", "position": 2, "name": "公開行程", "item": f"https://{domain}/events.html"},
+            {"@type": "ListItem", "position": 3, "name": title},
+        ],
+    }
+
+    head_html = header(site, "../", "events.html", True)
+    foot_html = footer(site, "../", year)
+    return (
+        f'<!doctype html>\n'
+        f'<html lang="zh-Hant-TW">\n'
+        f'<head>\n'
+        f'  <meta charset="utf-8">\n'
+        f'  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f'  <title>{esc(title)}｜公開行程｜{esc(site_name)}</title>\n'
+        f'  <meta name="description" content="{esc(desc)}">\n'
+        f'  <link rel="canonical" href="{esc(url)}">\n'
+        f'  <meta name="author" content="{esc(site_name)}">\n'
+        f'  <meta name="robots" content="index, follow, max-image-preview:large">\n'
+        f'  <meta name="theme-color" content="#f8f6ec" media="(prefers-color-scheme: light)">\n'
+        f'  <meta name="theme-color" content="#1a1612" media="(prefers-color-scheme: dark)">\n'
+        f'  <meta property="og:site_name" content="{esc(site_name)}">\n'
+        f'  <meta property="og:locale" content="zh_TW">\n'
+        f'  <meta property="og:type" content="website">\n'
+        f'  <meta property="og:url" content="{esc(url)}">\n'
+        f'  <meta property="og:title" content="{esc(title)}">\n'
+        f'  <meta property="og:description" content="{esc(desc)}">\n'
+        f'  <meta property="og:image" content="{esc(img)}">\n'
+        f'  <meta property="og:image:type" content="image/jpeg">\n'
+        f'  <meta property="og:image:width" content="1200">\n'
+        f'  <meta property="og:image:height" content="630">\n'
+        f'  <meta property="og:image:alt" content="{esc(img_alt)}">\n'
+        f'  <meta name="twitter:card" content="summary_large_image">\n'
+        f'  <meta name="twitter:title" content="{esc(title)}">\n'
+        f'  <meta name="twitter:description" content="{esc(desc)}">\n'
+        f'  <meta name="twitter:image" content="{esc(img)}">\n'
+        f'  <meta name="twitter:image:alt" content="{esc(img_alt)}">\n'
+        f'  <script type="application/ld+json">{_ld_json(ld_event)}</script>\n'
+        f'  <script type="application/ld+json">{_ld_json(ld_crumb)}</script>\n'
+        f'  <link rel="alternate" type="application/atom+xml" title="{esc(site_name)}｜文章" href="https://{esc(domain)}/feed.xml">\n'
+        f'  <link rel="icon" href="../favicon.ico" sizes="48x48">\n'
+        f'  <link rel="icon" href="../assets/img/favicon.png">\n'
+        f'  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">\n'
+        f'  <link rel="preconnect" href="https://fonts.googleapis.com">\n'
+        f'  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+        f'  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">\n'
+        f'  <link rel="stylesheet" href="../assets/css/style.css?v={css_ver}">\n'
+        f'  <script>try{{var t=localStorage.getItem(\'theme\');if(t)document.documentElement.setAttribute(\'data-theme\',t)}}catch(e){{}}</script>\n'
+        f'</head>\n'
+        f'<body>\n'
+        f'  <a class="skip" href="#main">跳到主要內容</a>\n'
+        f'  {head_html}\n'
+        f'\n'
+        f'  <main id="main">\n'
+        f'    <div class="wrap">\n'
+        f'      <div class="page-head">\n'
+        f'        <p class="eyebrow">EVENT</p>\n'
+        f'        <h1 class="page-title">{esc(title)}</h1>\n'
+        f'      </div>\n'
+        f'\n'
+        f'      <section class="section section--tight" aria-label="活動詳情">\n'
+        f'        <article class="panel-card event-card" data-event-date="{esc(ev["date"])}">\n'
+        f'          <div class="event-date-box" aria-hidden="true">\n'
+        f'            <span class="event-date-month">{d.month} 月</span>\n'
+        f'            <span class="event-date-day">{d.day:02d}</span>\n'
+        f'            <span class="event-date-week">週{w}</span>\n'
+        f'          </div>\n'
+        f'          <div class="event-body">\n'
+        f'            <div class="card-top">{top}</div>\n'
+        f'            <dl class="event-meta">{"".join(meta_rows)}</dl>\n'
+        f'            <p>{esc(ev["summary"])}</p>{meetup}\n'
+        f'            <div class="card-actions">{actions}{share}{back_btn}</div>\n'
+        f'          </div>\n'
+        f'        </article>\n'
+        f'      </section>\n'
+        f'    </div>\n'
+        f'  </main>\n'
+        f'\n'
+        f'  {foot_html}\n'
+        f'  <script src="../assets/js/site.js?v={js_ver}"></script>\n'
+        f'</body>\n'
+        f'</html>\n'
+    )
 
 
 def apply_marker_block(text: str, attr: str, inner: str, start_m: str = START, end_m: str = END) -> str:
@@ -446,6 +592,32 @@ def main() -> None:
         if not check:
             ics_path.write_bytes(ics_new)
             print("events.ics")
+
+    # 單場公開行程頁（events/<slug>.html）：讓每場行程的分享連結都有專屬 meta 與 OG 圖
+    css_ver = _asset_ver("assets/css/style.css")
+    js_ver = _asset_ver("assets/js/site.js")
+    ev_dir = ROOT / "events"
+    valid_ev_files = {f"{ev['slug']}.html" for ev in events_sorted}
+    for ev in events_sorted:
+        rel = f"events/{ev['slug']}.html"
+        p = ROOT / rel
+        new = event_page(ev, site, domain, year, css_ver, js_ver)
+        old = p.read_text(encoding="utf-8") if p.exists() else ""
+        if new != old:
+            stale.append(rel)
+            if not check:
+                ev_dir.mkdir(parents=True, exist_ok=True)
+                p.write_text(new, encoding="utf-8")
+                print(rel)
+    if ev_dir.exists():
+        for existing in sorted(ev_dir.glob("*.html")):
+            if existing.name not in valid_ev_files:
+                rel = f"events/{existing.name}"
+                stale.append(rel)
+                if not check:
+                    existing.unlink()
+                    print(rel)
+
     for rel, base, current, is_art in shell_pages():
         p = ROOT / rel
         old = p.read_text(encoding="utf-8")

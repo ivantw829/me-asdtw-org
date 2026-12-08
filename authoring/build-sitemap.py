@@ -48,6 +48,11 @@ for a in sorted(articles, key=lambda a: a["date"], reverse=True):
         continue
     urls.append((f"{DOMAIN}/articles/{a['slug']}.html", a.get("updated") or a["date"], "0.7"))
 
+events = json.loads((root / "data" / "events.json").read_text(encoding="utf-8"))
+ev_mod = lastmod("data/events.json")
+for ev in sorted(events, key=lambda e: (e["date"], e.get("startTime") or ""), reverse=True):
+    urls.append((f"{DOMAIN}/events/{ev['slug']}.html", ev_mod, "0.6"))
+
 out = ['<?xml version="1.0" encoding="UTF-8"?>',
        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for loc, mod, pr in urls:

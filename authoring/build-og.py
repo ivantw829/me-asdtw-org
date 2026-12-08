@@ -6,6 +6,7 @@
   images/og/<頁面>.jpg         關於、經歷、文章列表、贊助
   images/og/<slug>.jpg         每篇已發布文章（標題、標籤、日期取自 data/articles.json；
                                articles.json 標 customOg 的文章用自備的圖，這裡不產生也不覆蓋）
+  images/og/events/<slug>.jpg  每場公開行程（標題、日期、地點、狀態與分類取自 data/events.json）
 
 用法：
   python3 authoring/build-og.py            補缺少或過期的圖（標題、標籤、日期或卡片設計改了就算過期；pre-commit 會自動執行）
@@ -13,6 +14,7 @@
   python3 authoring/build-og.py <slug>…    只重新產生指定文章
 環境變數 CHROME 可指定瀏覽器路徑。
 """
+import datetime as dt
 import hashlib
 import json
 import os
@@ -64,6 +66,23 @@ def fingerprint(params: dict, card_hash: str) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
+WEEKDAYS = "一二三四五六日"
+
+
+def _ev_date_label(ev: dict) -> str:
+    y, m, d = (int(x) for x in ev["date"].split("-"))
+    w = WEEKDAYS[dt.date(y, m, d).weekday()]
+    if ev.get("endDate") and ev["endDate"] != ev["date"]:
+        ey, em, ed = (int(x) for x in ev["endDate"].split("-"))
+        ew = WEEKDAYS[dt.date(ey, em, ed).weekday()]
+        if ey == y:
+            return f"{y}.{m:02d}.{d:02d}（{w}）–{em:02d}.{ed:02d}（{ew}）"
+        return f"{y}.{m:02d}.{d:02d}（{w}）–{ey}.{em:02d}.{ed:02d}（{ew}）"
+    if ev.get("startTime"):
+        return f"{y}.{m:02d}.{d:02d}（{w}）{ev['startTime']}"
+    return f"{y}.{m:02d}.{d:02d}（{w}）"
+
+
 def main() -> None:
     args = sys.argv[1:]
     force_all = "--all" in args
@@ -81,6 +100,15 @@ def main() -> None:
             continue
         jobs.append((ROOT / "images" / "og" / f"{a['slug']}.jpg",
                      dict(kind="article", title=a["title"], tags=",".join(a.get("tags", [])), date=a["date"])))
+
+    events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
+    for ev in events:
+        if only and ev["slug"] not in only:
+            continue
+        loc = ev.get("shortLocation") or ev["location"]
+        jobs.append((ROOT / "images" / "og" / "events" / f"{ev['slug']}.jpg",
+                     dict(kind="event", title=ev["title"], date=_ev_date_label(ev),
+                          sub=loc, tags=f"{ev['status']},{ev['category']}")))
 
     card_hash = hashlib.sha256(CARD.read_bytes()).hexdigest()
     seeding = not MANIFEST.exists()  # 第一次：把現有圖視為最新，只記錄不重產
@@ -101,6 +129,17 @@ def main() -> None:
         for out, p, fp in todo:
             render(p, out)
             manifest[key(out)] = fp
+
+    # 清理已刪除行程的分享圖與 manifest 紀錄
+    if not only:
+        ev_dir = ROOT / "images" / "og" / "events"
+        valid_ev = {f"{ev['slug']}.jpg" for ev in events}
+        if ev_dir.exists():
+            for stale in sorted(ev_dir.glob("*.jpg")):
+                if stale.name not in valid_ev:
+                    stale.unlink()
+                    manifest.pop(key(stale), None)
+                    print(f"  ✗ 移除過期分享圖 {key(stale)}")
     if not only or todo:
         MANIFEST.write_text(json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8")

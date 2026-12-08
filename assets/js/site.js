@@ -42,7 +42,7 @@ const SITE = {
 
   /* ---------- 無障礙輔助（常駐 live region 與橫向捲動鍵盤支援） ---------- */
   let status;
-  if (document.querySelector("[data-article-list], [data-timeline], [data-project-list], [data-advocacy-list], [data-events-list], [data-copy-target]")) {
+  if (document.querySelector("[data-article-list], [data-timeline], [data-project-list], [data-advocacy-list], [data-events-list], [data-event-share], [data-copy-target]")) {
     status = document.createElement("p");
     status.className = "sr-only";
     status.setAttribute("role", "status");
@@ -328,7 +328,7 @@ const SITE = {
       if (ev.organizer) metaRows.push(`<div><dt>主辦</dt><dd>${esc(ev.organizer)}</dd></div>`);
       const meetup = ev.meetupNote ? `<p class="event-meetup"><strong>現場交流：</strong>${esc(ev.meetupNote)}</p>` : "";
       const actions = (ev.links || []).map(actionBtn).join("");
-      const share = `<a class="btn btn-sm" href="#event-${esc(ev.slug)}" data-event-share>分享連結<span class="sr-only">：${esc(ev.title)}</span></a>`;
+      const share = `<a class="btn btn-sm" href="events/${esc(ev.slug)}.html" data-event-share>分享連結<span class="sr-only">：${esc(ev.title)}</span></a>`;
       return `<article class="panel-card event-card" id="event-${esc(ev.slug)}" data-event-date="${esc(ev.date)}"><div class="event-date-box" aria-hidden="true"><span class="event-date-month">${d.getMonth() + 1} 月</span><span class="event-date-day">${pad2(d.getDate())}</span><span class="event-date-week">週${w}</span></div><div class="event-body"><div class="card-top"><span class="${stCls}">${esc(ev.status)}</span><span class="chip">${esc(ev.category)}</span>${relBadge(ev)}</div><h3>${esc(ev.title)}</h3><dl class="event-meta">${metaRows.join("")}</dl><p>${esc(ev.summary)}</p>${meetup}<div class="card-actions">${actions}${share}</div></div></article>`;
     };
 
@@ -496,25 +496,8 @@ const SITE = {
         document.fonts && document.fonts.ready.then(() => card.scrollIntoView({ behavior: "instant" }));
       };
 
-      const copyShareLink = (e) => {
-        const a = e.target.closest("[data-event-share]");
-        if (!a || !navigator.clipboard || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault();
-        const url = new URL("events.html" + a.getAttribute("href"), BASE).href;
-        const orig = a.innerHTML;
-        if (a.dataset.copied) return;
-        navigator.clipboard.writeText(url).then(() => {
-          a.dataset.copied = "1";
-          a.textContent = "已複製連結 ✓";
-          announce("已複製這場活動的分享連結");
-          setTimeout(() => { a.innerHTML = orig; delete a.dataset.copied; }, 2000);
-        }).catch(() => { location.hash = a.getAttribute("href"); });
-      };
-
       if (!evEl.dataset.bound) {
         evEl.dataset.bound = "1";
-        evEl.addEventListener("click", copyShareLink);
-        if (pastListEl) pastListEl.addEventListener("click", copyShareLink);
         window.addEventListener("hashchange", showTarget);
       }
 
@@ -523,6 +506,22 @@ const SITE = {
     }).catch(() => renderError(evEl, "行程清單", runEvents));
     runEvents();
   }
+
+  /* ---------- 單場行程分享連結複製（列表頁與單場頁共用） ---------- */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-event-share]");
+    if (!a || !navigator.clipboard || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const url = new URL(a.getAttribute("href"), location.href).href;
+    const orig = a.innerHTML;
+    if (a.dataset.copied) return;
+    navigator.clipboard.writeText(url).then(() => {
+      a.dataset.copied = "1";
+      a.textContent = "已複製連結 ✓";
+      announce("已複製這場活動的分享連結");
+      setTimeout(() => { a.innerHTML = orig; delete a.dataset.copied; }, 2000);
+    }).catch(() => { location.href = url; });
+  });
 
   /* ---------- 媒體與邀約頁：一鍵複製公開簡介 ---------- */
   document.querySelectorAll("[data-copy-target]").forEach((copyBtn) => {
