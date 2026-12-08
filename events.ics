@@ -49,6 +49,18 @@ DESCRIPTION:出席狀態：擺攤駐點\n與社團法人臺灣障礙青年
 URL:https://me.asdtw.org/events.html#event-2026-12-12-human-rights-market
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-17-thu-sociology-results@me.asdtw.org
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:【學校】東海 社會系 放榜（預定）
+LOCATION:線上公告
+DESCRIPTION:出席狀態：預計前往\n東海大學社會學系放榜日
+ （預定）。\n行程頁：https://me.asdtw.org/events.html#event-2026-1
+ 2-17-thu-sociology-results
+URL:https://me.asdtw.org/events.html#event-2026-12-17-thu-sociology-results
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-20-sbipt-rally@me.asdtw.org
 DTSTAMP:20261220T000000Z
 DTSTART;TZID=Asia/Taipei:20261220T100000
@@ -67,5 +79,30 @@ DESCRIPTION:出席狀態：確定出席\n時間備註：10:00 集結（結
  碰面或現場打聲招呼！\n行程頁：https://me.asdtw.org/events.ht
  ml#event-2026-12-20-sbipt-rally
 URL:https://me.asdtw.org/events.html#event-2026-12-20-sbipt-rally
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-scu-social-work-results@me.asdtw.org
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:【學校】東吳 社工系 放榜
+LOCATION:線上公告
+DESCRIPTION:出席狀態：預計前往\n東吳大學社會工作學系放
+ 榜日。\n行程頁：https://me.asdtw.org/events.html#event-2026-12-22-s
+ cu-social-work-results
+URL:https://me.asdtw.org/events.html#event-2026-12-22-scu-social-work-resul
+ ts
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-scu-sociology-results@me.asdtw.org
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:【學校】東吳 社會系 放榜
+LOCATION:線上公告
+DESCRIPTION:出席狀態：預計前往\n東吳大學社會學系放榜日
+ 。\n行程頁：https://me.asdtw.org/events.html#event-2026-12-22-scu-soc
+ iology-results
+URL:https://me.asdtw.org/events.html#event-2026-12-22-scu-sociology-results
 END:VEVENT
 END:VCALENDAR

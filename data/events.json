@@ -50,6 +50,16 @@
     ]
   },
   {
+    "slug": "2026-12-17-thu-sociology-results",
+    "title": "【學校】東海 社會系 放榜（預定）",
+    "date": "2026-12-17",
+    "status": "預計前往",
+    "category": "其他活動",
+    "location": "線上公告",
+    "organizer": "東海大學社會學系",
+    "summary": "東海大學社會學系放榜日（預定）。"
+  },
+  {
     "slug": "2026-12-20-sbipt-rally",
     "title": "台灣照顧勞動產業工會（SBIPT）台北車站抗議遊行",
     "date": "2026-12-20",
@@ -70,5 +80,25 @@
         "primary": true
       }
     ]
+  },
+  {
+    "slug": "2026-12-22-scu-social-work-results",
+    "title": "【學校】東吳 社工系 放榜",
+    "date": "2026-12-22",
+    "status": "預計前往",
+    "category": "其他活動",
+    "location": "線上公告",
+    "organizer": "東吳大學社會工作學系",
+    "summary": "東吳大學社會工作學系放榜日。"
+  },
+  {
+    "slug": "2026-12-22-scu-sociology-results",
+    "title": "【學校】東吳 社會系 放榜",
+    "date": "2026-12-22",
+    "status": "預計前往",
+    "category": "其他活動",
+    "location": "線上公告",
+    "organizer": "東吳大學社會學系",
+    "summary": "東吳大學社會學系放榜日。"
   }
 ]
