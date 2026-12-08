@@ -129,6 +129,28 @@ URL:https://me.asdtw.org/events.html#event-2026-12-05-thu-sociology-intervi
  ew
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-10-walk-for-chiou-ho-shun@me.asdtw.org
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Asia/Taipei:20261210T120000
+DTEND;TZID=Asia/Taipei:20261210T160000
+SUMMARY:風調和順——為邱和順而走（第五天：土城看守所
+ 至總統府）
+LOCATION:台北土城看守所 → 總統府（全日路線：三峽長福
+ 巖清水祖師公－台北土城看守所－總統府，約 20 公里）
+DESCRIPTION:出席狀態：確定出席\n時間備註：08:00 三峽長福
+ 巖清水祖師公出發；12:00 台北土城看守所集合（從此段
+ 加入）；16:00 抵達總統府召開請求總統特赦記者會\n「風
+ 調和順——為邱和順而走，公義何時順？」五天徒步行
+ 動第五天（12 月 10 日世界人權日），隊伍上午 08:00 自三
+ 峽長福巖清水祖師公出發，12:00 停留台北土城看守所與
+ 台北參與者集合，16:00 抵達總統府召開請求總統特赦記
+ 者會。預計從 12:00 台北土城看守所段加入同行。\n行程
+ 頁：https://me.asdtw.org/events.html#event-2026-12-10-walk-for-chiou-ho-
+ shun
+URL:https://me.asdtw.org/events.html#event-2026-12-10-walk-for-chiou-ho-shu
+ n
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-12-palestine-solidarity-march@me.asdtw.org
 DTSTAMP:20261212T000000Z
 DTSTART;TZID=Asia/Taipei:20261212T133000
