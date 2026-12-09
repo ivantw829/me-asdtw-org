@@ -17,6 +17,9 @@ python3 authoring/build-sitemap.py >/dev/null && git add sitemap.xml
 python3 authoring/build-feed.py >/dev/null && git add feed.xml
 # 靜態頁首頁尾（authoring/site.json）、各頁預渲染清單與單場公開行程頁（events/*.html）
 python3 authoring/build-static.py | while read -r f; do git add -A "$f"; done
+# 文章出現新字時向 emfont 補字型子集（authoring/fonts.json、assets/fonts/fonts.css）；用字沒變就不連網。
+# 連不上時這裡只會印出提示，下面的 check.py 會擋下（急著發布：ALLOW_STALE_FONTS=1 git commit …）
+python3 authoring/build-fonts.py | while read -r f; do git add "$f"; done
 # CSS／JS 內容變了就更新各頁的 ?v= 版本碼，只 stage 被改寫的檔案
 python3 authoring/build-assets.py 2>/dev/null | while read -r f; do git add "$f"; done
 # 分享圖缺少或過期（標題、標籤、日期、卡片設計變了）時自動以 Chrome 產生並 stage（不需要時不會啟動 Chrome）

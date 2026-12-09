@@ -1,0 +1,22 @@
+name: Fonts
+
+# 字型子集放在 emfont（font.emtech.cc）的 CDN。檔案若被清掉，網站不會壞，只會悄悄退回系統字型，
+# 所以每週確認一次網址都還在；失敗時 GitHub 會寄信通知，照訊息執行 build-fonts.py --rebase 重新產生即可。
+on:
+  schedule:
+    - cron: "17 1 * * 1" # 每週一 09:17（台灣時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 確認字型檔都還能下載
+        run: python3 authoring/build-fonts.py --verify
