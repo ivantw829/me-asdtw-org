@@ -34,13 +34,21 @@ const SITE = {
   const isDark = () => root.getAttribute("data-theme") === "dark" ||
     (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
 
+  // 手動指定深淺色時，瀏覽器介面色（theme-color）跟著頁面背景，不再只看系統設定
+  const paintThemeColor = () => {
+    if (!root.getAttribute("data-theme")) return;
+    const bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+    if (bg) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", bg));
+  };
+  paintThemeColor();
+
   const btn = document.querySelector("[data-site-header] .theme-toggle");
   if (btn) {
     const paint = () => btn.setAttribute("aria-pressed", String(isDark()));
     paint();
     btn.addEventListener("click", () => {
       const next = isDark() ? "light" : "dark";
-      root.setAttribute("data-theme", next); setStored(next); paint();
+      root.setAttribute("data-theme", next); setStored(next); paint(); paintThemeColor();
       const g = document.querySelector("iframe.giscus-frame");
       if (g) g.contentWindow.postMessage({ giscus: { setConfig: { theme: next === "dark" ? "dark" : "light" } } }, "https://giscus.app");
     });
@@ -54,6 +62,24 @@ const SITE = {
     });
     document.addEventListener("click", (e) => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
     langMenu.addEventListener("focusout", (e) => { if (langMenu.open && e.relatedTarget && !langMenu.contains(e.relatedTarget)) langMenu.open = false; });
+  }
+
+  /* 預先載入：滑鼠停在站內連結上時先把下一頁準備好（Chrome／Edge 支援，其他瀏覽器略過）。
+     由 JS 插入而不寫在 HTML，文章頁的 <script> 數量維持不變（check.py 會數）。 */
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+    const rules = document.createElement("script");
+    rules.type = "speculationrules";
+    rules.textContent = JSON.stringify({
+      prerender: [{
+        where: { and: [
+          { href_matches: "/*" },
+          { not: { href_matches: ["/*.xml", "/*.ics", "/*.txt"] } },
+          { not: { selector_matches: '[href^="#"], [target="_blank"], [download], .card:has(.tag-adult) a' } },
+        ] },
+        eagerness: "moderate",
+      }],
+    });
+    document.head.appendChild(rules);
   }
 
   document.querySelectorAll("[data-site-footer] [data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
@@ -136,14 +162,7 @@ const SITE = {
       <div class="chips">${a.adult ? '<span class="tag tag-adult">18+</span>' : ""}${a.category ? `<a class="tag" href="${LBASE}articles?category=${encodeURIComponent(a.category)}">${esc(label(a.category))}</a>` : ""}</div>
     </article>`;
 
-    // 首頁：最新文章
-    const latest = document.querySelector("[data-latest-articles]");
-    if (latest) {
-      const run = () => loadArticles().then((list) => {
-        latest.innerHTML = list.length ? list.slice(0, 3).map(card).join("") : `<p class="empty">${esc(t("noArticles"))}</p>`;
-      }).catch(() => { cache = null; renderError(latest, "whatArticles", run); });
-      run();
-    }
+    // 首頁的最新文章（[data-latest-articles]）由 build-static.py 預渲染，這裡不重畫
 
     // 文章列表頁：分類篩選＋副標籤＋即時關鍵字搜尋
     const listEl = document.querySelector("[data-article-list]");
@@ -672,10 +691,17 @@ const SITE = {
 
   };
 
-  fetch(BASE + "data/i18n.json")
-    .then((r) => r.json())
-    .then((all) => { S = all[LANG] || all[ZH]; init(); })
-    .catch(() => {}); // 字串載入失敗時保留 build-static.py 預渲染的靜態內容
+  // 只有會用到介面字串的頁面才抓 i18n.json（清單、行程分享、簡介複製、404 建議）；首頁、文章頁等直接初始化
+  const needsStrings = document.querySelector("[data-article-list], [data-project-list], [data-advocacy-list], [data-events-list], [data-timeline], [data-event-share], [data-copy-target], [data-404-suggest]") ||
+    (!SITE.email && document.querySelector("[data-email]"));
+  if (needsStrings) {
+    fetch(BASE + "data/i18n.json")
+      .then((r) => r.json())
+      .then((all) => { S = all[LANG] || all[ZH]; init(); })
+      .catch(() => {}); // 字串載入失敗時保留 build-static.py 預渲染的靜態內容
+  } else {
+    init();
+  }
 
   /* ---------- 文章頁：giscus 留言與成年確認 ---------- */
   const gc = document.querySelector("[data-giscus]");
@@ -693,6 +719,15 @@ const SITE = {
     Object.entries(set).forEach(([k, v]) => s.setAttribute("data-" + k, v));
     gc.appendChild(s);
   };
+  // 捲到留言區附近才載入 giscus，文章一開頁不必先連第三方
+  const lazyComments = () => {
+    if (!gc || gc.dataset.loaded) return;
+    if (!("IntersectionObserver" in window)) { loadComments(); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); loadComments(); }
+    }, { rootMargin: "600px 0px" });
+    io.observe(gc);
+  };
 
   const gated = document.querySelector("article[data-age-gate]");
   if (gated) {
@@ -704,7 +739,7 @@ const SITE = {
     };
     const unlock = () => {
       gated.classList.add("age-ok");
-      loadComments();
+      lazyComments();
       const h1 = gated.querySelector("h1");
       if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
     };
@@ -738,7 +773,7 @@ const SITE = {
       dlg.querySelector("[data-no]").focus();
     }
   } else {
-    loadComments();
+    lazyComments();
   }
 
   /* ---------- 通用說明彈窗（[data-dialog-open="<id>"]） ---------- */
