@@ -256,15 +256,20 @@ def article_nav(slug: str, local: list) -> str:
     return f'<nav class="article-nav" data-article-nav aria-label="上一篇與下一篇">{links}</nav>'
 
 
-# ---------- 卡片與清單渲染（與 site.js 結構一致） ----------
+# ---------- 卡片與清單渲染 ----------
+# 文章、專案、倡議、時間軸的標記只在這裡產生；site.js 依 data-category／data-tags／data-search 切換顯示，不再重畫。
+# 例外：行程卡片（event_card）在 site.js 另有一份，月曆互動會重畫，兩邊要一起改。
 
 def card(a: dict, c: Ctx) -> str:
+    """文章卡片。文章內文只有中文，所以外語版的標題與簡介維持中文（包 lang），不顯示 i18n 譯文；
+    譯文放在 data-search，讓外語讀者仍搜尋得到。"""
     lang = c.lang
     cover = (f'<img class="card-cover" src="{esc(c.rbase + a["cover"])}" alt="" aria-hidden="true" loading="lazy">'
              if a.get("cover") and not a.get("adult") else "")
     rt = f' · {esc(t(lang, "readingTime", n=a["readingTime"]))}' if a.get("readingTime") else ""
     site = f' · {tr_html(a, "externalSite", lang)}' if a.get("externalSite") else ""
-    summary = esc(t(lang, "adultSummary")) if a.get("adult") else tr_html(a, "summary", lang)
+    zh_text = (lambda v: zh_span(v)) if c.foreign else esc
+    summary = esc(t(lang, "adultSummary")) if a.get("adult") else zh_text(a.get("summary") or "")
     chips = ""
     if a.get("adult"):
         chips += '<span class="tag tag-adult">18+</span>'
@@ -272,13 +277,19 @@ def card(a: dict, c: Ctx) -> str:
         chips += (f'<a class="tag" href="{esc(c.lbase)}articles?category={urllib.parse.quote(a["category"], safe="")}">'
                   f'{esc(label(lang, a["category"]))}</a>')
     cover = f"\n    {cover}" if cover else ""
-    title = tr_html(a, "title", lang)
+    title = zh_text(a["title"])
     note = c.zh_note(c.foreign)
+    data = f' data-category="{esc(a.get("category") or "")}" data-tags="{esc("|".join(a.get("tags") or []))}"'
+    if c.foreign:
+        tx = (a.get("i18n") or {}).get(lang) or {}
+        hidden = " ".join(v for v in (tx.get("title"), None if a.get("adult") else tx.get("summary")) if v)
+        if hidden:
+            data += f' data-search="{esc(hidden)}"'
     if a.get("externalUrl"):
         title_link = f'<a href="{esc(a["externalUrl"])}" target="_blank" rel="noopener"{c.zh_attr(c.foreign)}>{title}{note}{c.ext()}</a>'
     else:
         title_link = f'<a href="{esc(c.rbase)}articles/{esc(a["slug"])}"{c.zh_attr(c.foreign)}>{title}{note}</a>'
-    return (f'<article class="card">{cover}\n    <div class="meta">{fmt_date(lang, a["date"])}{rt}{site}</div>\n'
+    return (f'<article class="card"{data}>{cover}\n    <div class="meta">{fmt_date(lang, a["date"])}{rt}{site}</div>\n'
             f'    <h3>{title_link}</h3>\n    <p>{summary}</p>\n'
             f'    <div class="chips">{chips}</div>\n  </article>')
 
@@ -333,7 +344,7 @@ def project_card(p: dict, c: Ctx) -> str:
     badges += "".join(list_html(p, "badges", c, "span", "chip"))
     actions = actions_of(p, c)
     actions_html = f'<div class="card-actions">{actions}</div>' if actions else ""
-    return (f'<article class="panel-card">'
+    return (f'<article class="panel-card" data-category="{esc(p["category"])}">'
             f'<div class="card-top">{badges}</div>'
             f'<h3>{tr_html(p, "title", c.lang)}</h3>'
             f'<p>{tr_html(p, "summary", c.lang)}</p>'
@@ -349,7 +360,7 @@ def advocacy_card(item: dict, c: Ctx) -> str:
            f'<span class="chip">{tr_html(item, "topic", c.lang)}</span>'
            f'<span class="card-date">{esc(t(c.lang, "updated"))}{esc(upd)}</span>')
     ms = "".join(list_html(item, "milestones", c, "li"))
-    return (f'<article class="panel-card">'
+    return (f'<article class="panel-card" data-category="{esc(st)}">'
             f'<div class="card-top">{top}</div>'
             f'<h3>{tr_html(item, "title", c.lang)}</h3>'
             f'<p>{tr_html(item, "summary", c.lang)}</p>'
@@ -373,7 +384,7 @@ def timeline_html(items: list, c: Ctx) -> str:
                 title = f'<a href="{esc(url)}" target="_blank" rel="noopener">{title}{c.ext()}</a>'
             role = f'\n            <div class="tl-role">{tr_html(i, "role", c.lang)}</div>' if i.get("role") else ""
             lis.append(
-                f'<li class="tl-item">\n'
+                f'<li class="tl-item" data-category="{esc(i["category"])}">\n'
                 f'            <div class="tl-meta"><span>{esc(i["display"])}</span><span class="chip">{esc(label(c.lang, i["category"]))}</span></div>\n'
                 f'            <div class="tl-title">{title}</div>{role}\n'
                 f'          </li>'
