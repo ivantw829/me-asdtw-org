@@ -108,8 +108,9 @@ def lang_switch(rel: str, c: Ctx) -> str:
             href = clean(os.path.relpath(target, os.path.dirname(rel) or ".").replace(os.sep, "/"))
             if href == "index.html" or href == ".":
                 href = "./"
-        here = ' aria-current="true"' if lg == c.lang else ""
-        parts.append(f'<a href="{esc(href)}" lang="{lg}" hreflang="{lg}"{here}>{esc(t(lg, "langName"))}</a>')
+        # 目前語言與頁面同語系，不重複標 lang（Freego HM2310200C：語系宣告值不可與網頁相同）
+        attrs = ' aria-current="true"' if lg == c.lang else f' lang="{lg}" hreflang="{lg}"'
+        parts.append(f'<a href="{esc(href)}"{attrs}>{esc(t(lg, "langName"))}</a>')
     globe = ('<svg class="lang-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
              '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
     # 收合在頁首右側的小按鈕裡，不佔導覽列；<details> 不需 JS 也能開合
