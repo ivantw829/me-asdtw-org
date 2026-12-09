@@ -67,7 +67,7 @@
       </header>
 
       <figure class="article-cover">
-        <img src="../images/articles/subtitle-proofreader-guide/cover.webp" alt="封面：字幕校對 Subtitle Proofreader 介面示意圖，左側為時間軸標記、單句循環播放與候選詞編輯器，右側為標示狀態色條的字幕清單" width="1600" height="900">
+        <img src="../images/articles/subtitle-proofreader-guide/cover.webp" srcset="../images/articles/subtitle-proofreader-guide/cover-800.webp 800w, ../images/articles/subtitle-proofreader-guide/cover.webp 1600w" sizes="(max-width: 864px) calc(100vw - 32px), 832px" alt="封面：字幕校對 Subtitle Proofreader 介面示意圖，左側為時間軸標記、單句循環播放與候選詞編輯器，右側為標示狀態色條的字幕清單" width="1600" height="900">
         <figcaption>封面：字幕校對 Subtitle Proofreader 介面示意圖，左側為時間軸標記、單句循環播放與候選詞編輯器，右側為標示狀態色條的字幕清單</figcaption>
       </figure>
 
@@ -104,7 +104,7 @@
         <p>如果整支音檔從頭到尾重聽一遍太花時間，比較省力的做法是先交給 AI 挑出「可能有問題的句子」，人類只聽這幾十句就好。但實際動手校對時，真正的瓶頸往往卡在 <strong>操作工具的瑣碎動作</strong>：看著 AI 列出的第幾句與幾分幾秒，去播放器手動拉時間軸、沒聽清楚按倒退、改完再找下一句。</p>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/01-pain-vs-solution.webp" alt="示意圖 01：對比傳統手動對照與「字幕校對」工具。左側以往手動對照需看時間碼拖動播放器進度條、反覆按倒退鍵找開頭、再切回文字編輯器搜尋行號改字，視窗切來切去容易看錯行或漏改；右側使用「字幕校對」將影音、SRT、待確認清單三合一，一鍵跳到待確認句並自動加前後留白循環播放，紅綠差異標色一鍵套用建議或候選詞，按快捷鍵即可完成並跳下一句。" loading="lazy" width="1600" height="820">
+          <img src="../images/articles/subtitle-proofreader-guide/01-pain-vs-solution.webp" srcset="../images/articles/subtitle-proofreader-guide/01-pain-vs-solution-800.webp 800w, ../images/articles/subtitle-proofreader-guide/01-pain-vs-solution.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 01：對比傳統手動對照與「字幕校對」工具。左側以往手動對照需看時間碼拖動播放器進度條、反覆按倒退鍵找開頭、再切回文字編輯器搜尋行號改字，視窗切來切去容易看錯行或漏改；右側使用「字幕校對」將影音、SRT、待確認清單三合一，一鍵跳到待確認句並自動加前後留白循環播放，紅綠差異標色一鍵套用建議或候選詞，按快捷鍵即可完成並跳下一句。" loading="lazy" width="1600" height="820">
           <figcaption>示意圖 01：對比傳統手動對照與「字幕校對」工具。左側以往手動對照需看時間碼拖動播放器進度條、反覆按倒退鍵找開頭、再切回文字編輯器搜尋行號改字，視窗切來切去容易看錯行或漏改；右側使用「字幕校對」將影音、SRT、待確認清單三合一，一鍵跳到待確認句並自動加前後留白循環播放，紅綠差異標色一鍵套用建議或候選詞，按快捷鍵即可完成並跳下一句。</figcaption>
         </figure>
 
@@ -122,7 +122,7 @@
         </ol>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/02-workflow.webp" alt="示意圖 02：四步驟工作流程圖。步驟一「Whisper 轉錄」在本機將影片或錄音檔轉成原始 .srt 字幕初稿；步驟二「AI 挑出可疑句」用網頁內建提示詞請 Claude 或 Gemini 輸出待確認 .json；步驟三「逐句循環聽寫」把影音、SRT、JSON 拖進本工具逐句聽音訊、選詞或調時間；步驟四「匯出修正字幕」下載重新編號好的 .corrected.srt。" loading="lazy" width="1600" height="780">
+          <img src="../images/articles/subtitle-proofreader-guide/02-workflow.webp" srcset="../images/articles/subtitle-proofreader-guide/02-workflow-800.webp 800w, ../images/articles/subtitle-proofreader-guide/02-workflow.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 02：四步驟工作流程圖。步驟一「Whisper 轉錄」在本機將影片或錄音檔轉成原始 .srt 字幕初稿；步驟二「AI 挑出可疑句」用網頁內建提示詞請 Claude 或 Gemini 輸出待確認 .json；步驟三「逐句循環聽寫」把影音、SRT、JSON 拖進本工具逐句聽音訊、選詞或調時間；步驟四「匯出修正字幕」下載重新編號好的 .corrected.srt。" loading="lazy" width="1600" height="780">
           <figcaption>示意圖 02：四步驟工作流程圖。步驟一「Whisper 轉錄」在本機將影片或錄音檔轉成原始 .srt 字幕初稿；步驟二「AI 挑出可疑句」用網頁內建提示詞請 Claude 或 Gemini 輸出待確認 .json；步驟三「逐句循環聽寫」把影音、SRT、JSON 拖進本工具逐句聽音訊、選詞或調時間；步驟四「匯出修正字幕」下載重新編號好的 .corrected.srt。</figcaption>
         </figure>
 
@@ -135,7 +135,7 @@
         <p>在隱私設計上，你載入的影片、錄音與字幕 <strong>只會在你自己的瀏覽器裡讀取與播放</strong>，不會上傳到任何伺服器；校對進度也只存在同一台電腦的瀏覽器 <code>localStorage</code> 裡，處理尚未公開的訪談錄音或剪輯毛片時不必擔心外流。</p>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/03-privacy-offline.webp" alt="示意圖 03：單檔免安裝與本機隱私架構圖。左側為你的電腦瀏覽器（Chrome、Edge、Safari、Firefox），影音播放透過本機 Object URL 直接解碼、字幕比對與修改於記憶體內即時運算、進度寫入本機 localStorage；中間以紅色叉號標示零網路傳輸；右側外部伺服器無後端、不收資料，斷開網路也能打開 index.html 離線校對。" loading="lazy" width="1600" height="800">
+          <img src="../images/articles/subtitle-proofreader-guide/03-privacy-offline.webp" srcset="../images/articles/subtitle-proofreader-guide/03-privacy-offline-800.webp 800w, ../images/articles/subtitle-proofreader-guide/03-privacy-offline.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 03：單檔免安裝與本機隱私架構圖。左側為你的電腦瀏覽器（Chrome、Edge、Safari、Firefox），影音播放透過本機 Object URL 直接解碼、字幕比對與修改於記憶體內即時運算、進度寫入本機 localStorage；中間以紅色叉號標示零網路傳輸；右側外部伺服器無後端、不收資料，斷開網路也能打開 index.html 離線校對。" loading="lazy" width="1600" height="800">
           <figcaption>示意圖 03：單檔免安裝與本機隱私架構圖。左側為你的電腦瀏覽器（Chrome、Edge、Safari、Firefox），影音播放透過本機 Object URL 直接解碼、字幕比對與修改於記憶體內即時運算、進度寫入本機 localStorage；中間以紅色叉號標示零網路傳輸；右側外部伺服器無後端、不收資料，斷開網路也能打開 index.html 離線校對。</figcaption>
         </figure>
 
@@ -157,7 +157,7 @@
         </ul>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/04-interface-overview.webp" alt="示意圖 04：介面總覽圖，標示五大工作區域。區域 1 為頂端工具列（載入三個檔案、複製或下載 AI 提示詞、查看進度條與匯出按鈕）；區域 2 為左欄上方的影音播放與即時字幕區；區域 3 為彩色標記時間軸與播放控制列（標示橘、紅、綠狀態點與留白、倍速設定）；區域 4 為左欄下方的單句校對編輯器；區域 5 為右欄的字幕清單與四種篩選、關鍵字搜尋列，右下角另有問號按鈕可查看快捷鍵。" loading="lazy" width="1600" height="980">
+          <img src="../images/articles/subtitle-proofreader-guide/04-interface-overview.webp" srcset="../images/articles/subtitle-proofreader-guide/04-interface-overview-800.webp 800w, ../images/articles/subtitle-proofreader-guide/04-interface-overview.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 04：介面總覽圖，標示五大工作區域。區域 1 為頂端工具列（載入三個檔案、複製或下載 AI 提示詞、查看進度條與匯出按鈕）；區域 2 為左欄上方的影音播放與即時字幕區；區域 3 為彩色標記時間軸與播放控制列（標示橘、紅、綠狀態點與留白、倍速設定）；區域 4 為左欄下方的單句校對編輯器；區域 5 為右欄的字幕清單與四種篩選、關鍵字搜尋列，右下角另有問號按鈕可查看快捷鍵。" loading="lazy" width="1600" height="980">
           <figcaption>示意圖 04：介面總覽圖，標示五大工作區域。區域 1 為頂端工具列（載入三個檔案、複製或下載 AI 提示詞、查看進度條與匯出按鈕）；區域 2 為左欄上方的影音播放與即時字幕區；區域 3 為彩色標記時間軸與播放控制列（標示橘、紅、綠狀態點與留白、倍速設定）；區域 4 為左欄下方的單句校對編輯器；區域 5 為右欄的字幕清單與四種篩選、關鍵字搜尋列，右下角另有問號按鈕可查看快捷鍵。</figcaption>
         </figure>
 
@@ -166,7 +166,7 @@
         <p>拿到 Whisper 產出的 <code>.srt</code> 後，先打開「字幕校對」網頁，點頂端工具列的 <strong>「複製 AI 提示詞」</strong>（或點旁邊的「下載」存成 <code>字幕待確認-AI提示詞.txt</code>），把提示詞貼給 Claude 或 Gemini，並附上你的 <code>.srt</code> 檔案。如果使用的模型支援直接聽音訊，也可以把音檔一併附上去。</p>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/05-ai-prompt-flow.webp" alt="示意圖 05：產生待確認 JSON 三步驟流程圖。步驟一在工具列點「複製 AI 提示詞」或下載 .txt；步驟二把提示詞貼給 Claude 或 Gemini 並附上 .srt（及選附音檔）；步驟三將 AI 回覆存成 .json 或 .txt 即可載入，即使前後包著程式碼區塊或說明文字也能自動擷取。下方補充雙模型交叉檢查技巧：可合併 Claude 與 Gemini 兩份 items 陣列一起載入。" loading="lazy" width="1600" height="820">
+          <img src="../images/articles/subtitle-proofreader-guide/05-ai-prompt-flow.webp" srcset="../images/articles/subtitle-proofreader-guide/05-ai-prompt-flow-800.webp 800w, ../images/articles/subtitle-proofreader-guide/05-ai-prompt-flow.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 05：產生待確認 JSON 三步驟流程圖。步驟一在工具列點「複製 AI 提示詞」或下載 .txt；步驟二把提示詞貼給 Claude 或 Gemini 並附上 .srt（及選附音檔）；步驟三將 AI 回覆存成 .json 或 .txt 即可載入，即使前後包著程式碼區塊或說明文字也能自動擷取。下方補充雙模型交叉檢查技巧：可合併 Claude 與 Gemini 兩份 items 陣列一起載入。" loading="lazy" width="1600" height="820">
           <figcaption>示意圖 05：產生待確認 JSON 三步驟流程圖。步驟一在工具列點「複製 AI 提示詞」或下載 .txt；步驟二把提示詞貼給 Claude 或 Gemini 並附上 .srt（及選附音檔）；步驟三將 AI 回覆存成 .json 或 .txt 即可載入，即使前後包著程式碼區塊或說明文字也能自動擷取。下方補充雙模型交叉檢查技巧：可合併 Claude 與 Gemini 兩份 items 陣列一起載入。</figcaption>
         </figure>
 
@@ -210,7 +210,7 @@
         </ul>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/06-json-types.webp" alt="示意圖 06：對照兩種待確認標記類型。左側橘色標籤為「疑似錯字（type: typo）」，AI 確定同音錯字或專有名詞誤植並給出完整建議句（如將「大公舍」改為「大公社」），按 Option+A 或 Alt+A 即可一鍵採用整句；右側紅色標籤為「需要聽（type: unclear）」，AI 沒把握時標出可疑處「內群」並提供「類群」「光譜」候選詞按鈕，聽清楚後按 Option+1 到 9 秒換候選詞。" loading="lazy" width="1600" height="860">
+          <img src="../images/articles/subtitle-proofreader-guide/06-json-types.webp" srcset="../images/articles/subtitle-proofreader-guide/06-json-types-800.webp 800w, ../images/articles/subtitle-proofreader-guide/06-json-types.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 06：對照兩種待確認標記類型。左側橘色標籤為「疑似錯字（type: typo）」，AI 確定同音錯字或專有名詞誤植並給出完整建議句（如將「大公舍」改為「大公社」），按 Option+A 或 Alt+A 即可一鍵採用整句；右側紅色標籤為「需要聽（type: unclear）」，AI 沒把握時標出可疑處「內群」並提供「類群」「光譜」候選詞按鈕，聽清楚後按 Option+1 到 9 秒換候選詞。" loading="lazy" width="1600" height="860">
           <figcaption>示意圖 06：對照兩種待確認標記類型。左側橘色標籤為「疑似錯字（type: typo）」，AI 確定同音錯字或專有名詞誤植並給出完整建議句（如將「大公舍」改為「大公社」），按 Option+A 或 Alt+A 即可一鍵採用整句；右側紅色標籤為「需要聽（type: unclear）」，AI 沒把握時標出可疑處「內群」並提供「類群」「光譜」候選詞按鈕，聽清楚後按 Option+1 到 9 秒換候選詞。</figcaption>
         </figure>
 
@@ -248,7 +248,7 @@
         <p>如果三層都找不到相符的句子（例如 AI 自己編造了一句不存在的台詞），工具 <strong>不會默默把這筆提醒吃掉</strong>，而是會在右側清單頂端展開一塊橘色提示區，把對不上的項目全部列出來讓你人工確認。</p>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/07-drag-drop-matching.webp" alt="示意圖 07：拖放載入與三層自動對應流程圖。左側將影片或音訊、Whisper .srt、待確認 .json 一次拖進視窗；中間進入三層依序比對引擎：第一層比對 index 序號並核對原文相似度達 50% 以上，第二層在序號錯誤時改找 start 與 end 時間重疊最多的字幕，第三層全文搜尋 original 原文相似度達 60% 以上的句子；右側分為對應成功（掛到該句並合併同句提醒）與完全對不上（集中列在右側清單上方摺疊提示區，絕不丟失）。" loading="lazy" width="1600" height="860">
+          <img src="../images/articles/subtitle-proofreader-guide/07-drag-drop-matching.webp" srcset="../images/articles/subtitle-proofreader-guide/07-drag-drop-matching-800.webp 800w, ../images/articles/subtitle-proofreader-guide/07-drag-drop-matching.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 07：拖放載入與三層自動對應流程圖。左側將影片或音訊、Whisper .srt、待確認 .json 一次拖進視窗；中間進入三層依序比對引擎：第一層比對 index 序號並核對原文相似度達 50% 以上，第二層在序號錯誤時改找 start 與 end 時間重疊最多的字幕，第三層全文搜尋 original 原文相似度達 60% 以上的句子；右側分為對應成功（掛到該句並合併同句提醒）與完全對不上（集中列在右側清單上方摺疊提示區，絕不丟失）。" loading="lazy" width="1600" height="860">
           <figcaption>示意圖 07：拖放載入與三層自動對應流程圖。左側將影片或音訊、Whisper .srt、待確認 .json 一次拖進視窗；中間進入三層依序比對引擎：第一層比對 index 序號並核對原文相似度達 50% 以上，第二層在序號錯誤時改找 start 與 end 時間重疊最多的字幕，第三層全文搜尋 original 原文相似度達 60% 以上的句子；右側分為對應成功（掛到該句並合併同句提醒）與完全對不上（集中列在右側清單上方摺疊提示區，絕不丟失）。</figcaption>
         </figure>
 
@@ -263,7 +263,7 @@
         <p>如果講者語速很快或口齒不清，可以在播放控制列調整前留白、後留白秒數，或把播放速度調慢到 <code>0.75×</code>、<code>0.5×</code>（熟悉內容想快速掃過時也能加速到 <code>1.25×</code>、<code>1.5×</code>、<code>2×</code>）。這些播放偏好都會自動記在瀏覽器裡。</p>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/08-loop-playback.webp" alt="示意圖 08：單句循環播放與前後留白時間軸示意圖。中間實線區塊為字幕本身的時間區間（00:00:04,432 至 00:00:08,454），左側虛線區塊為「前留白 0.5 秒」用來聽清楚第一個字有沒有被切掉，右側虛線區塊為「後留白 0.3 秒」用來確認尾音是否收完；播到後留白結束時會自動跳回前留白開頭無限循環，並支援 0.5 倍至 2 倍變速。" loading="lazy" width="1600" height="820">
+          <img src="../images/articles/subtitle-proofreader-guide/08-loop-playback.webp" srcset="../images/articles/subtitle-proofreader-guide/08-loop-playback-800.webp 800w, ../images/articles/subtitle-proofreader-guide/08-loop-playback.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 08：單句循環播放與前後留白時間軸示意圖。中間實線區塊為字幕本身的時間區間（00:00:04,432 至 00:00:08,454），左側虛線區塊為「前留白 0.5 秒」用來聽清楚第一個字有沒有被切掉，右側虛線區塊為「後留白 0.3 秒」用來確認尾音是否收完；播到後留白結束時會自動跳回前留白開頭無限循環，並支援 0.5 倍至 2 倍變速。" loading="lazy" width="1600" height="820">
           <figcaption>示意圖 08：單句循環播放與前後留白時間軸示意圖。中間實線區塊為字幕本身的時間區間（00:00:04,432 至 00:00:08,454），左側虛線區塊為「前留白 0.5 秒」用來聽清楚第一個字有沒有被切掉，右側虛線區塊為「後留白 0.3 秒」用來確認尾音是否收完；播到後留白結束時會自動跳回前留白開頭無限循環，並支援 0.5 倍至 2 倍變速。</figcaption>
         </figure>
 
@@ -282,7 +282,7 @@
         <p>確認這一句沒問題後，按右下角的「完成，下一個」或鍵盤 <code>⌘↵</code>（Windows 按 <code>Ctrl+Enter</code>），這一句就會標成綠色的「已處理」，並立刻跳到下一個還沒處理的待確認句繼續播放。另外，右側清單裡的 <strong>任何一句字幕都能隨時點開修改</strong>，就算當初 AI 沒標到，你聽到順手想改也完全沒問題。</p>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/09-editor-diff-chips.webp" alt="示意圖 09：校對編輯器細部構造示意圖。卡片上方顯示句號 #5、疑似錯字與已修改標籤、時間碼與進度「待確認 3 / 4」；中間夾著上下句灰色脈絡，並以紅綠差異標色對比原句「大公舍」與建議「大公社」，附「採用 Option+A」與「Option+1 大公社」候選詞按鈕；下方為文字輸入框與「還原原句 Option+Z」「重播本句 Option+R」「完成，下一個 Command+Enter」按鈕。右側拉出三個重點說明：上下句脈絡並列、候選詞可反覆切換、一鍵還原原始紀錄。" loading="lazy" width="1600" height="960">
+          <img src="../images/articles/subtitle-proofreader-guide/09-editor-diff-chips.webp" srcset="../images/articles/subtitle-proofreader-guide/09-editor-diff-chips-800.webp 800w, ../images/articles/subtitle-proofreader-guide/09-editor-diff-chips.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 09：校對編輯器細部構造示意圖。卡片上方顯示句號 #5、疑似錯字與已修改標籤、時間碼與進度「待確認 3 / 4」；中間夾著上下句灰色脈絡，並以紅綠差異標色對比原句「大公舍」與建議「大公社」，附「採用 Option+A」與「Option+1 大公社」候選詞按鈕；下方為文字輸入框與「還原原句 Option+Z」「重播本句 Option+R」「完成，下一個 Command+Enter」按鈕。右側拉出三個重點說明：上下句脈絡並列、候選詞可反覆切換、一鍵還原原始紀錄。" loading="lazy" width="1600" height="960">
           <figcaption>示意圖 09：校對編輯器細部構造示意圖。卡片上方顯示句號 #5、疑似錯字與已修改標籤、時間碼與進度「待確認 3 / 4」；中間夾著上下句灰色脈絡，並以紅綠差異標色對比原句「大公舍」與建議「大公社」，附「採用 Option+A」與「Option+1 大公社」候選詞按鈕；下方為文字輸入框與「還原原句 Option+Z」「重播本句 Option+R」「完成，下一個 Command+Enter」按鈕。右側拉出三個重點說明：上下句脈絡並列、候選詞可反覆切換、一鍵還原原始紀錄。</figcaption>
         </figure>
 
@@ -308,7 +308,7 @@
         <p>只要花幾秒鐘轉成 <code>.m4a</code> 再重新拖進視窗，跳轉就會完全精準，音質也幾乎沒有差別。</p>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/10-timeline-nudge.webp" alt="示意圖 10：時間軸微調與 VBR MP3 偵測示意圖。上方卡片展示開始與結束時間輸入框、正負 0.1 秒按鈕與「設為播放點」快捷鍵，說明微調開始會從新起點試播、微調結束會從結尾前 1.2 秒試播；下方橘底卡片說明可變位元率（VBR）MP3 在瀏覽器跳轉會產生數秒誤差，工具會自動偵測檔頭並顯示 ffmpeg 轉成 m4a 的指令。" loading="lazy" width="1600" height="880">
+          <img src="../images/articles/subtitle-proofreader-guide/10-timeline-nudge.webp" srcset="../images/articles/subtitle-proofreader-guide/10-timeline-nudge-800.webp 800w, ../images/articles/subtitle-proofreader-guide/10-timeline-nudge.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 10：時間軸微調與 VBR MP3 偵測示意圖。上方卡片展示開始與結束時間輸入框、正負 0.1 秒按鈕與「設為播放點」快捷鍵，說明微調開始會從新起點試播、微調結束會從結尾前 1.2 秒試播；下方橘底卡片說明可變位元率（VBR）MP3 在瀏覽器跳轉會產生數秒誤差，工具會自動偵測檔頭並顯示 ffmpeg 轉成 m4a 的指令。" loading="lazy" width="1600" height="880">
           <figcaption>示意圖 10：時間軸微調與 VBR MP3 偵測示意圖。上方卡片展示開始與結束時間輸入框、正負 0.1 秒按鈕與「設為播放點」快捷鍵，說明微調開始會從新起點試播、微調結束會從結尾前 1.2 秒試播；下方橘底卡片說明可變位元率（VBR）MP3 在瀏覽器跳轉會產生數秒誤差，工具會自動偵測檔頭並顯示 ffmpeg 轉成 m4a 的指令。</figcaption>
         </figure>
 
@@ -324,7 +324,7 @@
         <p>忘記快捷鍵時，隨時點畫面右下角的 <code>?</code> 按鈕（或不在輸入框時按鍵盤 <code>?</code>），就能叫出完整的快捷鍵小抄。</p>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/11-shortcuts-map.webp" alt="示意圖 11：快捷鍵速查圖，分為三欄卡片。左欄「聽寫與推進」包含 Esc 播放暫停、Command+Enter（Ctrl+Enter）完成並跳下一待確認、Option+上下鍵跳待確認句、Option+R 重播本句、Option+L 循環開關；中欄「快速改字與還原」包含 Option+A 採用 AI 整句建議、Option+1 至 9 套用並切換候選詞、Option+Z 還原原始文字與時間；右欄「時間微調與倍速」包含 Option+左右鍵微調開始時間、Option+Shift+左右鍵微調結束時間、Option+左右中括號設為播放點、Option+逗號與句號調整倍速。" loading="lazy" width="1600" height="950">
+          <img src="../images/articles/subtitle-proofreader-guide/11-shortcuts-map.webp" srcset="../images/articles/subtitle-proofreader-guide/11-shortcuts-map-800.webp 800w, ../images/articles/subtitle-proofreader-guide/11-shortcuts-map.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 11：快捷鍵速查圖，分為三欄卡片。左欄「聽寫與推進」包含 Esc 播放暫停、Command+Enter（Ctrl+Enter）完成並跳下一待確認、Option+上下鍵跳待確認句、Option+R 重播本句、Option+L 循環開關；中欄「快速改字與還原」包含 Option+A 採用 AI 整句建議、Option+1 至 9 套用並切換候選詞、Option+Z 還原原始文字與時間；右欄「時間微調與倍速」包含 Option+左右鍵微調開始時間、Option+Shift+左右鍵微調結束時間、Option+左右中括號設為播放點、Option+逗號與句號調整倍速。" loading="lazy" width="1600" height="950">
           <figcaption>示意圖 11：快捷鍵速查圖，分為三欄卡片。左欄「聽寫與推進」包含 Esc 播放暫停、Command+Enter（Ctrl+Enter）完成並跳下一待確認、Option+上下鍵跳待確認句、Option+R 重播本句、Option+L 循環開關；中欄「快速改字與還原」包含 Option+A 採用 AI 整句建議、Option+1 至 9 套用並切換候選詞、Option+Z 還原原始文字與時間；右欄「時間微調與倍速」包含 Option+左右鍵微調開始時間、Option+Shift+左右鍵微調結束時間、Option+左右中括號設為播放點、Option+逗號與句號調整倍速。</figcaption>
         </figure>
 
@@ -354,7 +354,7 @@
         <p>一集一小時的節目不一定能一次校對完。你在工具裡做的每一次文字修改、時間調整與「已完成」標記，都會自動以「檔名 ＋ 原始 SRT 內容雜湊值」為識別碼存進瀏覽器。就算中途關掉分頁或重開機，下次再把 <strong>同一份原始 SRT 檔</strong> 拖進來時，畫面會跳出詢問視窗，讓你選擇要接著上次的進度繼續，還是從頭重新開始。</p>
 
         <figure>
-          <img src="../images/articles/subtitle-proofreader-guide/12-autosave-export.webp" alt="示意圖 12：自動存檔與兩種匯出格式說明圖。左欄「自動存檔」依檔名與 SRT 雜湊存入瀏覽器，下次載入同一份 SRT 會詢問是否接續進度；中欄「匯出 SRT」輸出原檔名.corrected.srt，會自動從 1 重新連續編號，並自動刪除文字清空的空白句，匯出前也會檢查是否有未處理句或時間顛倒；右欄「匯出未處理」輸出原檔名.remaining.json，保留尚未完成的項目供分批校對、多人交棒或再交給 AI 複查。" loading="lazy" width="1600" height="830">
+          <img src="../images/articles/subtitle-proofreader-guide/12-autosave-export.webp" srcset="../images/articles/subtitle-proofreader-guide/12-autosave-export-800.webp 800w, ../images/articles/subtitle-proofreader-guide/12-autosave-export.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 12：自動存檔與兩種匯出格式說明圖。左欄「自動存檔」依檔名與 SRT 雜湊存入瀏覽器，下次載入同一份 SRT 會詢問是否接續進度；中欄「匯出 SRT」輸出原檔名.corrected.srt，會自動從 1 重新連續編號，並自動刪除文字清空的空白句，匯出前也會檢查是否有未處理句或時間顛倒；右欄「匯出未處理」輸出原檔名.remaining.json，保留尚未完成的項目供分批校對、多人交棒或再交給 AI 複查。" loading="lazy" width="1600" height="830">
           <figcaption>示意圖 12：自動存檔與兩種匯出格式說明圖。左欄「自動存檔」依檔名與 SRT 雜湊存入瀏覽器，下次載入同一份 SRT 會詢問是否接續進度；中欄「匯出 SRT」輸出原檔名.corrected.srt，會自動從 1 重新連續編號，並自動刪除文字清空的空白句，匯出前也會檢查是否有未處理句或時間顛倒；右欄「匯出未處理」輸出原檔名.remaining.json，保留尚未完成的項目供分批校對、多人交棒或再交給 AI 複查。</figcaption>
         </figure>
 

@@ -381,6 +381,17 @@ for rel, pat in (("assets/css/style.css", r'href="[^"?#]*assets/css/style\.css(\
             if m.group(1) != f"?v={ver}":
                 err(f"{page.relative_to(ROOT).as_posix()}：{rel} 的版本碼不是最新（應為 ?v={ver}），請執行 python3 authoring/build-assets.py")
 
+# ---------- 3.55 文章圖片的響應式版本（srcset） ----------
+_r = subprocess.run([sys.executable, str(ROOT / "authoring" / "build-srcset.py"), "--check"], capture_output=True, text=True)
+if _r.returncode != 0:
+    err(_r.stderr.strip() or _r.stdout.strip() or "build-srcset.py --check 失敗")
+for page in sorted((ROOT / "articles").glob("*.html")):
+    for _set in re.findall(r'\bsrcset="([^"]*)"', page.read_text(encoding="utf-8")):
+        for _cand in _set.split(","):
+            _url = _cand.strip().split(" ")[0]
+            if _url and not _url.startswith(SKIP) and not (page.parent / _url).resolve().is_file():
+                err(f"articles/{page.name}：找不到 srcset 指到的圖片「{_url}」")
+
 # ---------- 3.6 字型子集（emfont） ----------
 # 中文、英文頁與文章、行程頁的思源黑體／宋體由 emfont 依全站用字切出（authoring/build-fonts.py）；日文頁維持 Google Fonts。
 import os

@@ -13,6 +13,8 @@ if [ "$branch" = "main" ] && [ -z "$ALLOW_MAIN_COMMIT" ]; then
     exit 1
   fi
 fi
+# 文章圖片：寬度超過 800px 的補上 800px 版本與 srcset／sizes（手動複製範本寫的文章也會被補上；缺小圖時才需要 cwebp）
+python3 authoring/build-srcset.py | while read -r f; do git add "$f"; done
 python3 authoring/build-sitemap.py >/dev/null && git add sitemap.xml
 python3 authoring/build-feed.py >/dev/null && git add feed.xml
 # 靜態頁首頁尾（authoring/site.json）、各頁預渲染清單與單場公開行程頁（events/*.html）

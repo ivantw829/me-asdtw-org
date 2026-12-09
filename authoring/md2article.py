@@ -513,6 +513,8 @@ def main() -> None:
     py = sys.executable
     if adult:
         subprocess.run([py, str(ROOT / "authoring" / "mark-adult.py"), slug], check=True)
+    # 寬度超過 800px 的圖另存 800px 版本並補上 srcset／sizes（重跑同一篇時連小圖一起重產）
+    subprocess.run([py, str(ROOT / "authoring" / "build-srcset.py"), "--force", slug], check=True, stdout=subprocess.DEVNULL)
     subprocess.run([py, str(ROOT / "authoring" / "build-og.py"), slug], check=True)
     subprocess.run([py, str(ROOT / "authoring" / "build-sitemap.py")], check=True)
     subprocess.run([py, str(ROOT / "authoring" / "build-feed.py")], check=True)

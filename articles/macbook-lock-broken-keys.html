@@ -67,7 +67,7 @@
       </header>
 
       <figure class="article-cover">
-        <img src="../images/articles/macbook-lock-broken-keys/cover.webp" alt="封面：MacBook 鍵盤示意圖，F 鍵與四個方向鍵以黃色標示並加上鎖頭，標題為「鎖住 MacBook 壞掉的鍵」" width="1600" height="900">
+        <img src="../images/articles/macbook-lock-broken-keys/cover.webp" srcset="../images/articles/macbook-lock-broken-keys/cover-800.webp 800w, ../images/articles/macbook-lock-broken-keys/cover.webp 1600w" sizes="(max-width: 864px) calc(100vw - 32px), 832px" alt="封面：MacBook 鍵盤示意圖，F 鍵與四個方向鍵以黃色標示並加上鎖頭，標題為「鎖住 MacBook 壞掉的鍵」" width="1600" height="900">
         <figcaption>封面：MacBook 鍵盤示意圖，F 鍵與四個方向鍵以黃色標示並加上鎖頭，標題為「鎖住 MacBook 壞掉的鍵」</figcaption>
       </figure>
 
@@ -110,7 +110,7 @@
         <p>動手之前，先列出要封鎖的鍵。常見的故障有三種：按一次觸發兩次、按了沒反應、沒按卻自己觸發。會自己觸發的鍵最需要封鎖，因為它會在你打字時插進多餘的字元，或讓游標亂跳。</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/01-symptoms-zh.webp" alt="示意圖 01：MacBook 鍵盤上，F 鍵與上下左右四個方向鍵以黃色標示並打上紅色 ×，代表會自己觸發、有時按不動，是需要處理的鍵。" loading="lazy" width="1600" height="761">
+          <img src="../images/articles/macbook-lock-broken-keys/01-symptoms-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/01-symptoms-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/01-symptoms-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 01：MacBook 鍵盤上，F 鍵與上下左右四個方向鍵以黃色標示並打上紅色 ×，代表會自己觸發、有時按不動，是需要處理的鍵。" loading="lazy" width="1600" height="761">
           <figcaption>示意圖 01：MacBook 鍵盤上，F 鍵與上下左右四個方向鍵以黃色標示並打上紅色 ×，代表會自己觸發、有時按不動，是需要處理的鍵。</figcaption>
         </figure>
 
@@ -121,7 +121,7 @@
         <p>Karabiner-Elements 是 macOS 上免費、開源的改鍵軟體。它位在鍵盤和 macOS 之間，可以「依裝置」決定要不要改：只對內建鍵盤把壞鍵改成 <code>vk_none</code>，外接鍵盤則原封不動放行。</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/02-how-it-works-zh.webp" alt="示意圖 02：流程圖。內建鍵盤與外接鍵盤的訊號都先進入 Karabiner-Elements。來自內建鍵盤的 F 鍵與四個方向鍵被改成 vk_none，外接鍵盤的訊號原封不動放行，最後才送到 macOS，所以 macOS 收不到壞鍵的訊號，外接鍵盤一切照常。" loading="lazy" width="1600" height="732">
+          <img src="../images/articles/macbook-lock-broken-keys/02-how-it-works-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/02-how-it-works-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/02-how-it-works-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 02：流程圖。內建鍵盤與外接鍵盤的訊號都先進入 Karabiner-Elements。來自內建鍵盤的 F 鍵與四個方向鍵被改成 vk_none，外接鍵盤的訊號原封不動放行，最後才送到 macOS，所以 macOS 收不到壞鍵的訊號，外接鍵盤一切照常。" loading="lazy" width="1600" height="732">
           <figcaption>示意圖 02：流程圖。內建鍵盤與外接鍵盤的訊號都先進入 Karabiner-Elements。來自內建鍵盤的 F 鍵與四個方向鍵被改成 vk_none，外接鍵盤的訊號原封不動放行，最後才送到 macOS，所以 macOS 收不到壞鍵的訊號，外接鍵盤一切照常。</figcaption>
         </figure>
 
@@ -139,7 +139,7 @@
         </ol>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/03-install-zh.webp" alt="示意圖 03：安裝流程四步驟。一、到 karabiner-elements.pqrs.org 下載 .dmg；二、打開裡面的 Karabiner-Elements.pkg 並完成安裝；三、開啟 App，依畫面指示到系統設定逐項允許；四、選擇和自己鍵盤相同的虛擬鍵盤類型。" loading="lazy" width="1600" height="681">
+          <img src="../images/articles/macbook-lock-broken-keys/03-install-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/03-install-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/03-install-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 03：安裝流程四步驟。一、到 karabiner-elements.pqrs.org 下載 .dmg；二、打開裡面的 Karabiner-Elements.pkg 並完成安裝；三、開啟 App，依畫面指示到系統設定逐項允許；四、選擇和自己鍵盤相同的虛擬鍵盤類型。" loading="lazy" width="1600" height="681">
           <figcaption>示意圖 03：安裝流程四步驟。一、到 karabiner-elements.pqrs.org 下載 .dmg；二、打開裡面的 Karabiner-Elements.pkg 並完成安裝；三、開啟 App，依畫面指示到系統設定逐項允許；四、選擇和自己鍵盤相同的虛擬鍵盤類型。</figcaption>
         </figure>
 
@@ -157,7 +157,7 @@
         </ul>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/04-permissions-zh.webp" alt="示意圖 04：第一次開啟要允許的四項權限清單：背景服務、輔助使用、輸入監控、驅動程式延伸功能，全部打勾。" loading="lazy" width="1600" height="647">
+          <img src="../images/articles/macbook-lock-broken-keys/04-permissions-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/04-permissions-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/04-permissions-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 04：第一次開啟要允許的四項權限清單：背景服務、輔助使用、輸入監控、驅動程式延伸功能，全部打勾。" loading="lazy" width="1600" height="647">
           <figcaption>示意圖 04：第一次開啟要允許的四項權限清單：背景服務、輔助使用、輸入監控、驅動程式延伸功能，全部打勾。</figcaption>
         </figure>
 
@@ -168,7 +168,7 @@
         <p>這是整篇最重要的一步。Karabiner-Elements 的「Simple Modifications」分頁上方有一個裝置選單，預設是「For all devices」（所有裝置）。如果沒切換就直接改，外接鍵盤的同一個鍵也會一起被封鎖。</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/05-pick-device-zh.webp" alt="示意圖 05：左右對照。左邊是錯誤做法，目標裝置選「For all devices」時把 f 改成 vk_none，連外接鍵盤的 F 都打不出來；右邊是正確做法，目標裝置選「Apple Internal Keyboard / Trackpad」，只有內建鍵盤的 F 失效，外接鍵盤的 F 照常。" loading="lazy" width="1600" height="694">
+          <img src="../images/articles/macbook-lock-broken-keys/05-pick-device-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/05-pick-device-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/05-pick-device-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 05：左右對照。左邊是錯誤做法，目標裝置選「For all devices」時把 f 改成 vk_none，連外接鍵盤的 F 都打不出來；右邊是正確做法，目標裝置選「Apple Internal Keyboard / Trackpad」，只有內建鍵盤的 F 失效，外接鍵盤的 F 照常。" loading="lazy" width="1600" height="694">
           <figcaption>示意圖 05：左右對照。左邊是錯誤做法，目標裝置選「For all devices」時把 f 改成 vk_none，連外接鍵盤的 F 都打不出來；右邊是正確做法，目標裝置選「Apple Internal Keyboard / Trackpad」，只有內建鍵盤的 F 失效，外接鍵盤的 F 照常。</figcaption>
         </figure>
 
@@ -182,7 +182,7 @@
         </ol>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/06-simple-modifications-zh.webp" alt="示意圖 06：Karabiner-Elements 設定視窗的 Simple Modifications 分頁示意。上方裝置選單選了 Apple Internal Keyboard / Trackpad，底下五列分別把 f、left_arrow、right_arrow、up_arrow、down_arrow 對應到 vk_none，最下方是 Add item 按鈕。" loading="lazy" width="1600" height="956">
+          <img src="../images/articles/macbook-lock-broken-keys/06-simple-modifications-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/06-simple-modifications-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/06-simple-modifications-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 06：Karabiner-Elements 設定視窗的 Simple Modifications 分頁示意。上方裝置選單選了 Apple Internal Keyboard / Trackpad，底下五列分別把 f、left_arrow、right_arrow、up_arrow、down_arrow 對應到 vk_none，最下方是 Add item 按鈕。" loading="lazy" width="1600" height="956">
           <figcaption>示意圖 06：Karabiner-Elements 設定視窗的 Simple Modifications 分頁示意。上方裝置選單選了 Apple Internal Keyboard / Trackpad，底下五列分別把 f、left_arrow、right_arrow、up_arrow、down_arrow 對應到 vk_none，最下方是 Add item 按鈕。</figcaption>
         </figure>
 
@@ -193,12 +193,12 @@
         <p>Karabiner-Elements 附帶一個叫 Karabiner-EventViewer 的小工具，會即時列出每一次按鍵事件。打開它，分別按內建鍵盤和外接鍵盤的同一個鍵：內建鍵盤被封鎖的鍵不會出現任何事件，外接鍵盤則會正常出現。</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/11-test-zh.webp" alt="示意圖 11：用 Karabiner-EventViewer 測試的結果。按內建鍵盤的 F 與左方向鍵都沒有事件；按外接鍵盤的 F 顯示 key_code: f；按內建鍵盤的 G 顯示 key_code: g。右側列出壞鍵仍出現時的檢查重點：對應是否建在內建鍵盤底下、Devices 分頁裡內建鍵盤是否開啟、四項權限是否都允許、鍵名是否以 EventViewer 顯示的為準。" loading="lazy" width="1600" height="633">
+          <img src="../images/articles/macbook-lock-broken-keys/11-test-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/11-test-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/11-test-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 11：用 Karabiner-EventViewer 測試的結果。按內建鍵盤的 F 與左方向鍵都沒有事件；按外接鍵盤的 F 顯示 key_code: f；按內建鍵盤的 G 顯示 key_code: g。右側列出壞鍵仍出現時的檢查重點：對應是否建在內建鍵盤底下、Devices 分頁裡內建鍵盤是否開啟、四項權限是否都允許、鍵名是否以 EventViewer 顯示的為準。" loading="lazy" width="1600" height="633">
           <figcaption>示意圖 11：用 Karabiner-EventViewer 測試的結果。按內建鍵盤的 F 與左方向鍵都沒有事件；按外接鍵盤的 F 顯示 key_code: f；按內建鍵盤的 G 顯示 key_code: g。右側列出壞鍵仍出現時的檢查重點：對應是否建在內建鍵盤底下、Devices 分頁裡內建鍵盤是否開啟、四項權限是否都允許、鍵名是否以 EventViewer 顯示的為準。</figcaption>
         </figure>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/07-after-zh.webp" alt="示意圖 07：設定完成後的鍵盤。F 鍵與四個方向鍵變成灰色並加上鎖頭，代表已封鎖；其他鍵維持正常。" loading="lazy" width="1600" height="761">
+          <img src="../images/articles/macbook-lock-broken-keys/07-after-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/07-after-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/07-after-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 07：設定完成後的鍵盤。F 鍵與四個方向鍵變成灰色並加上鎖頭，代表已封鎖；其他鍵維持正常。" loading="lazy" width="1600" height="761">
           <figcaption>示意圖 07：設定完成後的鍵盤。F 鍵與四個方向鍵變成灰色並加上鎖頭，代表已封鎖；其他鍵維持正常。</figcaption>
         </figure>
 
@@ -207,7 +207,7 @@
         <p>Karabiner-Elements 的設定預設只在你登入之後生效。也就是說，在登入畫面輸入密碼時，壞鍵還是可能亂入，讓密碼一直打錯。要讓登入畫面也套用，請到「Misc」分頁，按「Copy the current configuration to the system default configuration」。</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/09-login-window-zh.webp" alt="示意圖 09：Karabiner-Elements 設定視窗的 Misc 分頁示意，標示「Copy the current configuration to the system default configuration」按鈕。複製過去的設定會在任何人登入之前就套用；這是複製一份，之後改了按鍵設定要再按一次。" loading="lazy" width="1600" height="815">
+          <img src="../images/articles/macbook-lock-broken-keys/09-login-window-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/09-login-window-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/09-login-window-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 09：Karabiner-Elements 設定視窗的 Misc 分頁示意，標示「Copy the current configuration to the system default configuration」按鈕。複製過去的設定會在任何人登入之前就套用；這是複製一份，之後改了按鍵設定要再按一次。" loading="lazy" width="1600" height="815">
           <figcaption>示意圖 09：Karabiner-Elements 設定視窗的 Misc 分頁示意，標示「Copy the current configuration to the system default configuration」按鈕。複製過去的設定會在任何人登入之前就套用；這是複製一份，之後改了按鍵設定要再按一次。</figcaption>
         </figure>
 
@@ -224,7 +224,7 @@
         </ul>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/10-coverage-zh.webp" alt="示意圖 10：生效範圍。開機解鎖（開啟 FileVault 時開機後第一個密碼畫面）與復原模式無效；登入畫面要做第 09 步的設定才有效；登入之後日常使用全程有效。無效的階段請用外接鍵盤操作。" loading="lazy" width="1600" height="634">
+          <img src="../images/articles/macbook-lock-broken-keys/10-coverage-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/10-coverage-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/10-coverage-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 10：生效範圍。開機解鎖（開啟 FileVault 時開機後第一個密碼畫面）與復原模式無效；登入畫面要做第 09 步的設定才有效；登入之後日常使用全程有效。無效的階段請用外接鍵盤操作。" loading="lazy" width="1600" height="634">
           <figcaption>示意圖 10：生效範圍。開機解鎖（開啟 FileVault 時開機後第一個密碼畫面）與復原模式無效；登入畫面要做第 09 步的設定才有效；登入之後日常使用全程有效。無效的階段請用外接鍵盤操作。</figcaption>
         </figure>
 
@@ -233,7 +233,7 @@
         <p>如果壞掉的鍵太多，或你習慣把外接鍵盤直接放在內建鍵盤上面，可以改用整把停用的方式。到「Devices」分頁，在外接鍵盤那一列開啟「Disable the built-in keyboard while this device is connected」：只要這把外接鍵盤連著，內建鍵盤就整把停用。</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/08-disable-whole-zh.webp" alt="示意圖 08：Karabiner-Elements 設定視窗的 Devices 分頁示意。在外接鍵盤（例如藍牙鍵盤）那一列，勾選 Disable the built-in keyboard while this device is connected；觸控板不受影響，只停用鍵盤。" loading="lazy" width="1600" height="815">
+          <img src="../images/articles/macbook-lock-broken-keys/08-disable-whole-zh.webp" srcset="../images/articles/macbook-lock-broken-keys/08-disable-whole-zh-800.webp 800w, ../images/articles/macbook-lock-broken-keys/08-disable-whole-zh.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="示意圖 08：Karabiner-Elements 設定視窗的 Devices 分頁示意。在外接鍵盤（例如藍牙鍵盤）那一列，勾選 Disable the built-in keyboard while this device is connected；觸控板不受影響，只停用鍵盤。" loading="lazy" width="1600" height="815">
           <figcaption>示意圖 08：Karabiner-Elements 設定視窗的 Devices 分頁示意。在外接鍵盤（例如藍牙鍵盤）那一列，勾選 Disable the built-in keyboard while this device is connected；觸控板不受影響，只停用鍵盤。</figcaption>
         </figure>
 
@@ -264,7 +264,7 @@
         <p>Before you start, list the keys you want to lock. Faulty keys usually fail in one of three ways: one press registers twice, a press does nothing, or the key fires by itself. Keys that fire by themselves need locking the most, because they insert stray characters or make the cursor jump while you type.</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/01-symptoms-en.webp" alt="Diagram 01: A MacBook keyboard with the F key and the four arrow keys highlighted in yellow and marked with a red ×, meaning they fire by themselves or won&#x27;t press, and need to be dealt with." loading="lazy" width="1600" height="761">
+          <img src="../images/articles/macbook-lock-broken-keys/01-symptoms-en.webp" srcset="../images/articles/macbook-lock-broken-keys/01-symptoms-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/01-symptoms-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 01: A MacBook keyboard with the F key and the four arrow keys highlighted in yellow and marked with a red ×, meaning they fire by themselves or won&#x27;t press, and need to be dealt with." loading="lazy" width="1600" height="761">
           <figcaption>Diagram 01: A MacBook keyboard with the F key and the four arrow keys highlighted in yellow and marked with a red ×, meaning they fire by themselves or won&#x27;t press, and need to be dealt with.</figcaption>
         </figure>
 
@@ -275,7 +275,7 @@
         <p>Karabiner-Elements is a free, open-source key remapper for macOS. It sits between your keyboards and macOS and can filter per device: on the built-in keyboard only, it maps the broken keys to <code>vk_none</code>, while everything from the external keyboard passes through untouched.</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/02-how-it-works-en.webp" alt="Diagram 02: Flowchart. Signals from both the built-in and external keyboards go into Karabiner-Elements first. The F key and four arrow keys from the built-in keyboard are mapped to vk_none, the external keyboard passes through untouched, and only then do the signals reach macOS, so macOS never sees the broken keys and the external keyboard works as usual." loading="lazy" width="1600" height="858">
+          <img src="../images/articles/macbook-lock-broken-keys/02-how-it-works-en.webp" srcset="../images/articles/macbook-lock-broken-keys/02-how-it-works-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/02-how-it-works-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 02: Flowchart. Signals from both the built-in and external keyboards go into Karabiner-Elements first. The F key and four arrow keys from the built-in keyboard are mapped to vk_none, the external keyboard passes through untouched, and only then do the signals reach macOS, so macOS never sees the broken keys and the external keyboard works as usual." loading="lazy" width="1600" height="858">
           <figcaption>Diagram 02: Flowchart. Signals from both the built-in and external keyboards go into Karabiner-Elements first. The F key and four arrow keys from the built-in keyboard are mapped to vk_none, the external keyboard passes through untouched, and only then do the signals reach macOS, so macOS never sees the broken keys and the external keyboard works as usual.</figcaption>
         </figure>
 
@@ -290,7 +290,7 @@
         </ol>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/03-install-en.webp" alt="Diagram 03: Four installation steps. One, download the .dmg from karabiner-elements.pqrs.org. Two, open Karabiner-Elements.pkg inside and finish the installer. Three, launch the app and allow each item in System Settings. Four, choose the virtual keyboard type that matches your keyboard." loading="lazy" width="1600" height="691">
+          <img src="../images/articles/macbook-lock-broken-keys/03-install-en.webp" srcset="../images/articles/macbook-lock-broken-keys/03-install-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/03-install-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 03: Four installation steps. One, download the .dmg from karabiner-elements.pqrs.org. Two, open Karabiner-Elements.pkg inside and finish the installer. Three, launch the app and allow each item in System Settings. Four, choose the virtual keyboard type that matches your keyboard." loading="lazy" width="1600" height="691">
           <figcaption>Diagram 03: Four installation steps. One, download the .dmg from karabiner-elements.pqrs.org. Two, open Karabiner-Elements.pkg inside and finish the installer. Three, launch the app and allow each item in System Settings. Four, choose the virtual keyboard type that matches your keyboard.</figcaption>
         </figure>
 
@@ -308,7 +308,7 @@
         </ul>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/04-permissions-en.webp" alt="Diagram 04: Checklist of the four permissions to allow on first launch, all ticked: background services, Accessibility, Input Monitoring, and the Driver Extension." loading="lazy" width="1600" height="647">
+          <img src="../images/articles/macbook-lock-broken-keys/04-permissions-en.webp" srcset="../images/articles/macbook-lock-broken-keys/04-permissions-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/04-permissions-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 04: Checklist of the four permissions to allow on first launch, all ticked: background services, Accessibility, Input Monitoring, and the Driver Extension." loading="lazy" width="1600" height="647">
           <figcaption>Diagram 04: Checklist of the four permissions to allow on first launch, all ticked: background services, Accessibility, Input Monitoring, and the Driver Extension.</figcaption>
         </figure>
 
@@ -319,7 +319,7 @@
         <p>This is the most important step. The Simple Modifications tab has a device menu at the top, which defaults to "For all devices". If you remap without switching it, the same key on your external keyboard gets locked too.</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/05-pick-device-en.webp" alt="Diagram 05: Side-by-side comparison. Left, wrong: with the target device set to For all devices, mapping f to vk_none also stops F on the external keyboard. Right, correct: with the target device set to Apple Internal Keyboard / Trackpad, only the built-in F is dead and the external F still works." loading="lazy" width="1600" height="694">
+          <img src="../images/articles/macbook-lock-broken-keys/05-pick-device-en.webp" srcset="../images/articles/macbook-lock-broken-keys/05-pick-device-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/05-pick-device-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 05: Side-by-side comparison. Left, wrong: with the target device set to For all devices, mapping f to vk_none also stops F on the external keyboard. Right, correct: with the target device set to Apple Internal Keyboard / Trackpad, only the built-in F is dead and the external F still works." loading="lazy" width="1600" height="694">
           <figcaption>Diagram 05: Side-by-side comparison. Left, wrong: with the target device set to For all devices, mapping f to vk_none also stops F on the external keyboard. Right, correct: with the target device set to Apple Internal Keyboard / Trackpad, only the built-in F is dead and the external F still works.</figcaption>
         </figure>
 
@@ -333,7 +333,7 @@
         </ol>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/06-simple-modifications-en.webp" alt="Diagram 06: Mock-up of the Simple Modifications tab in the Karabiner-Elements settings window. The device menu at the top is set to Apple Internal Keyboard / Trackpad, and five rows map f, left_arrow, right_arrow, up_arrow and down_arrow to vk_none, with an Add item button below." loading="lazy" width="1600" height="1029">
+          <img src="../images/articles/macbook-lock-broken-keys/06-simple-modifications-en.webp" srcset="../images/articles/macbook-lock-broken-keys/06-simple-modifications-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/06-simple-modifications-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 06: Mock-up of the Simple Modifications tab in the Karabiner-Elements settings window. The device menu at the top is set to Apple Internal Keyboard / Trackpad, and five rows map f, left_arrow, right_arrow, up_arrow and down_arrow to vk_none, with an Add item button below." loading="lazy" width="1600" height="1029">
           <figcaption>Diagram 06: Mock-up of the Simple Modifications tab in the Karabiner-Elements settings window. The device menu at the top is set to Apple Internal Keyboard / Trackpad, and five rows map f, left_arrow, right_arrow, up_arrow and down_arrow to vk_none, with an Add item button below.</figcaption>
         </figure>
 
@@ -344,12 +344,12 @@
         <p>Karabiner-Elements comes with a small tool called Karabiner-EventViewer that lists every key event in real time. Open it and press the same key on both keyboards: a locked key on the built-in keyboard produces no event, while the external keyboard shows up normally.</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/11-test-en.webp" alt="Diagram 11: Testing with Karabiner-EventViewer. Pressing F and the left arrow on the built-in keyboard shows no event; F on the external keyboard shows key_code: f; G on the built-in keyboard shows key_code: g. On the right, a checklist for when a locked key still shows up: the mapping is under the built-in keyboard, the built-in keyboard is enabled in the Devices tab, all four permissions are allowed, and the key name matches what EventViewer shows." loading="lazy" width="1600" height="661">
+          <img src="../images/articles/macbook-lock-broken-keys/11-test-en.webp" srcset="../images/articles/macbook-lock-broken-keys/11-test-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/11-test-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 11: Testing with Karabiner-EventViewer. Pressing F and the left arrow on the built-in keyboard shows no event; F on the external keyboard shows key_code: f; G on the built-in keyboard shows key_code: g. On the right, a checklist for when a locked key still shows up: the mapping is under the built-in keyboard, the built-in keyboard is enabled in the Devices tab, all four permissions are allowed, and the key name matches what EventViewer shows." loading="lazy" width="1600" height="661">
           <figcaption>Diagram 11: Testing with Karabiner-EventViewer. Pressing F and the left arrow on the built-in keyboard shows no event; F on the external keyboard shows key_code: f; G on the built-in keyboard shows key_code: g. On the right, a checklist for when a locked key still shows up: the mapping is under the built-in keyboard, the built-in keyboard is enabled in the Devices tab, all four permissions are allowed, and the key name matches what EventViewer shows.</figcaption>
         </figure>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/07-after-en.webp" alt="Diagram 07: The keyboard after setup. The F key and the four arrow keys are greyed out with a padlock, meaning they are locked; all other keys work normally." loading="lazy" width="1600" height="761">
+          <img src="../images/articles/macbook-lock-broken-keys/07-after-en.webp" srcset="../images/articles/macbook-lock-broken-keys/07-after-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/07-after-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 07: The keyboard after setup. The F key and the four arrow keys are greyed out with a padlock, meaning they are locked; all other keys work normally." loading="lazy" width="1600" height="761">
           <figcaption>Diagram 07: The keyboard after setup. The F key and the four arrow keys are greyed out with a padlock, meaning they are locked; all other keys work normally.</figcaption>
         </figure>
 
@@ -358,7 +358,7 @@
         <p>By default, Karabiner-Elements only applies after you log in. At the login window, a broken key can still sneak into your password. To cover the login window, go to the Misc tab and click "Copy the current configuration to the system default configuration".</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/09-login-window-en.webp" alt="Diagram 09: Mock-up of the Misc tab in the Karabiner-Elements settings window, highlighting the Copy the current configuration to the system default configuration button. The copied configuration applies before anyone logs in. It is a one-time copy, so press it again whenever you change your remaps." loading="lazy" width="1600" height="815">
+          <img src="../images/articles/macbook-lock-broken-keys/09-login-window-en.webp" srcset="../images/articles/macbook-lock-broken-keys/09-login-window-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/09-login-window-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 09: Mock-up of the Misc tab in the Karabiner-Elements settings window, highlighting the Copy the current configuration to the system default configuration button. The copied configuration applies before anyone logs in. It is a one-time copy, so press it again whenever you change your remaps." loading="lazy" width="1600" height="815">
           <figcaption>Diagram 09: Mock-up of the Misc tab in the Karabiner-Elements settings window, highlighting the Copy the current configuration to the system default configuration button. The copied configuration applies before anyone logs in. It is a one-time copy, so press it again whenever you change your remaps.</figcaption>
         </figure>
 
@@ -375,7 +375,7 @@
         </ul>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/10-coverage-en.webp" alt="Diagram 10: When the lock works. It doesn&#x27;t work at the startup unlock screen with FileVault on, or in Recovery. The login window works only after the step in diagram 09. After login, everyday use is covered. Use the external keyboard in the uncovered stages." loading="lazy" width="1600" height="634">
+          <img src="../images/articles/macbook-lock-broken-keys/10-coverage-en.webp" srcset="../images/articles/macbook-lock-broken-keys/10-coverage-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/10-coverage-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 10: When the lock works. It doesn&#x27;t work at the startup unlock screen with FileVault on, or in Recovery. The login window works only after the step in diagram 09. After login, everyday use is covered. Use the external keyboard in the uncovered stages." loading="lazy" width="1600" height="634">
           <figcaption>Diagram 10: When the lock works. It doesn&#x27;t work at the startup unlock screen with FileVault on, or in Recovery. The login window works only after the step in diagram 09. After login, everyday use is covered. Use the external keyboard in the uncovered stages.</figcaption>
         </figure>
 
@@ -384,7 +384,7 @@
         <p>If too many keys are broken, or you rest the external keyboard on top of the built-in one, you can disable the built-in keyboard entirely. In the Devices tab, on your external keyboard's row, turn on "Disable the built-in keyboard while this device is connected". As long as that external keyboard is connected, the built-in keyboard is off.</p>
 
         <figure>
-          <img src="../images/articles/macbook-lock-broken-keys/08-disable-whole-en.webp" alt="Diagram 08: Mock-up of the Devices tab in the Karabiner-Elements settings window. On the row for the external keyboard (for example a Bluetooth keyboard), Disable the built-in keyboard while this device is connected is ticked. The trackpad keeps working; only the keyboard is disabled." loading="lazy" width="1600" height="888">
+          <img src="../images/articles/macbook-lock-broken-keys/08-disable-whole-en.webp" srcset="../images/articles/macbook-lock-broken-keys/08-disable-whole-en-800.webp 800w, ../images/articles/macbook-lock-broken-keys/08-disable-whole-en.webp 1600w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" alt="Diagram 08: Mock-up of the Devices tab in the Karabiner-Elements settings window. On the row for the external keyboard (for example a Bluetooth keyboard), Disable the built-in keyboard while this device is connected is ticked. The trackpad keeps working; only the keyboard is disabled." loading="lazy" width="1600" height="888">
           <figcaption>Diagram 08: Mock-up of the Devices tab in the Karabiner-Elements settings window. On the row for the external keyboard (for example a Bluetooth keyboard), Disable the built-in keyboard while this device is connected is ticked. The trackpad keeps working; only the keyboard is disabled.</figcaption>
         </figure>
 
