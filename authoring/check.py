@@ -312,6 +312,9 @@ for page in sorted(pages):
         err(f"{rel}：缺少 <html lang=\"{want_lang}\">（WCAG 3.1.1）")
     if 'class="lang-switch"' not in text:
         err(f"{rel}：缺少語言切換（請執行 python3 authoring/build-static.py）")
+    body = text[text.find("<html"):].split(">", 1)[-1]
+    if m := re.search(rf'<[a-z][^>]*\slang="{re.escape(want_lang)}"[^>]*>', body):
+        err(f"{rel}：內文元素的 lang 與網頁相同（Freego HM2310200C，同語系不要另標）：{m.group(0)[:90]}")
     if want_lang != ZH:
         # 外語頁連到只有中文的文章或行程時，連結要標 hreflang，讓使用者事先知道（WCAG 2.4.4）
         for m in re.finditer(r'<a\b[^>]*\bhref="(?:\.\./|/)(?:articles|events)/[^"]+"[^>]*>', text):
