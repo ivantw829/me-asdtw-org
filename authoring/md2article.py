@@ -33,6 +33,7 @@
     ![圖說](檔名.png)         # 圖說同時當 alt；png／jpg／webp 都可，輸出一律 .webp；cover 開頭的檔名（cover.png 等）當作封面
     [[提示框：標題]] 下一段文字（到空行為止）
     [[金句：一句話]]
+    [[影片：https://youtu.be/影片ID｜影片標題]]  # 嵌入 YouTube（youtube-nocookie），下方附「在 YouTube 觀看」連結
     [[表格標題：…]]           # 放在表格前一行，成為表格的 <caption>（建議每張表都給）
     [[目錄]]                  # 在第一個大標前產生目錄
     [[語言：en]] … [[語言：結束]]  # 包成 <div lang="en" id="en">，同頁雙語時給另一種語言的段落用（id 可當錨點 #en）
@@ -218,6 +219,12 @@ def inline(t: str) -> str:
     return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], t)
 
 
+def youtube_id(url: str):
+    """youtu.be/ID、youtube.com/watch?v=ID、youtube.com/embed/ID → ID；不是 YouTube 回傳 None。"""
+    m = re.match(r"https://(?:www\.)?(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})(?:[?&#].*)?$", url)
+    return m.group(1) if m else None
+
+
 def convert(body: str, slug: str, dims=None):
     """回傳 (內文 HTML, 封面圖說, 參考資料清單, 圖片檔名集合)"""
     lines = body.strip("\n").split("\n")
@@ -286,6 +293,20 @@ def convert(body: str, slug: str, dims=None):
         m = re.match(r"\[\[表格標題：(.*?)\]\]$", s)
         if m:
             caption = m.group(1)
+            i += 1
+            continue
+        m = re.match(r"\[\[影片：(.*?)｜(.*?)\]\]$", s)
+        if m:
+            vid = youtube_id(m.group(1).strip())
+            if not vid:
+                die(f"[[影片：…]] 只支援 YouTube 網址：{m.group(1)}")
+            t = html.escape(m.group(2).strip())
+            out.append(f'<figure class="video">\n  <iframe src="https://www.youtube-nocookie.com/embed/{vid}" '
+                       f'title="YouTube 影片：{t}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; '
+                       f'encrypted-media; gyroscope; picture-in-picture; web-share" '
+                       f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n'
+                       f'  <figcaption><a href="https://youtu.be/{vid}" target="_blank" rel="noopener">'
+                       f'在 YouTube 觀看：{t}</a></figcaption>\n</figure>')
             i += 1
             continue
         m = re.match(r"\[\[金句：(.*?)\]\]$", s)

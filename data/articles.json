@@ -463,5 +463,27 @@
         "summary": "政府の政策参加プラットフォームに出された「移住労働者管理特別法」の提案は、賃金の天引きによる保証金、労働保険と健康保険からの除外、所在不明になれば集中収容することを求めています。提案の事実関係を検証し、左派と批判的社会学の視点から移住労働者、台湾の労働者、障害者のいる家庭への影響を分析して、代替案を示します。"
       }
     }
+  },
+  {
+    "slug": "minor-psychiatry-guardian-podcast",
+    "title": "未成年看身心科，家長一定要陪嗎？我上《不是社工的社工》聊這件事",
+    "date": "2026-12-09",
+    "category": "Podcast",
+    "tags": [
+      "精神疾病",
+      "公共政策"
+    ],
+    "summary": "我到《不是社工的社工》的社工會客室當來賓，和馬尾聊未成年人看身心科要監護人陪同的規定：家長坐在診間時哪些話講不出口、用年齡劃分行為能力為什麼不準、社工的責任通報和案主自決怎麼拉扯，還有我自己一個人去看醫生的經過。文末附各段時間點。",
+    "readingTime": 6,
+    "i18n": {
+      "en": {
+        "title": "Do minors need a parent to see a psychiatrist? I talked about it on a podcast",
+        "summary": "I was a guest on the podcast 不是社工的社工, talking with 馬尾 about the rule that minors need a guardian with them at psychiatric visits: what teens can't say with a parent in the room, why age is a poor measure of capacity, the clash between social workers' duty to report and client self-determination, and my own first visit alone. Timestamps at the end."
+      },
+      "ja": {
+        "title": "未成年の精神科受診に保護者の同伴は必要？ポッドキャストで話しました",
+        "summary": "ポッドキャスト《不是社工的社工》にゲスト出演し、馬尾と未成年者の精神科受診に保護者の同伴が求められる問題について話しました。保護者が診察室にいると言えないこと、年齢で行為能力を区切る難しさ、ソーシャルワーカーの通報義務と自己決定のせめぎ合い、そして私がひとりで受診したときのこと。末尾に各パートの時間を載せています。"
+      }
+    }
   }
 ]

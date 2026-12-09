@@ -72,6 +72,16 @@
 - 寬版圖片：`<figure class="wide">`（比內文欄寬，一篇最多 1～2 張）。
 - 必須有 `alt` 與 `figcaption`；`width`／`height` 填實際像素以避免版面跳動。
 
+### 影片
+```html
+<figure class="video">
+  <iframe src="https://www.youtube-nocookie.com/embed/影片ID" title="YouTube 影片：標題" loading="lazy" allow="…" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <figcaption><a href="https://youtu.be/影片ID" target="_blank" rel="noopener">在 YouTube 觀看：標題</a></figcaption>
+</figure>
+```
+- 由 Markdown 的 `[[影片：https://youtu.be/影片ID｜標題]]` 產生，不要手寫。16:9、寬度同內文欄。
+- `title` 必填（無障礙）；`figcaption` 的連結讓訂閱器與擋 iframe 的環境也能找到影片。
+
 ### 提示框
 ```html
 <div class="callout">
