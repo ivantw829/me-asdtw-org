@@ -46,6 +46,16 @@ const SITE = {
     });
   }
 
+  /* 語言選單：Esc 或點選單外即收合（無 JS 時 <details> 照樣可開合） */
+  const langMenu = document.querySelector("[data-site-header] .lang-menu");
+  if (langMenu) {
+    langMenu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); }
+    });
+    document.addEventListener("click", (e) => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
+    langMenu.addEventListener("focusout", (e) => { if (langMenu.open && e.relatedTarget && !langMenu.contains(e.relatedTarget)) langMenu.open = false; });
+  }
+
   document.querySelectorAll("[data-site-footer] [data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   /* ---------- 無障礙輔助（常駐 live region 與橫向捲動鍵盤支援） ---------- */
