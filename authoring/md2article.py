@@ -25,6 +25,8 @@
   draft: true                 # 選填：草稿。不進列表／sitemap／feed，頁面 noindex；拿掉後重跑就是正式發布
   adult: true                 # 選填：18+ 文章，自動套用 mark-adult.py
   customOg: true              # 選填：自備分享圖。自行放 images/og/<slug>.jpg（1200×630），build-og.py 不會覆蓋
+  title_en: …／summary_en: …   # 選填：英文版列表（/en/）顯示的標題與摘要；沒填就顯示中文並標 lang
+  title_ja: …／summary_ja: …   # 選填：日文版列表（/ja/）用，同上。文章本文只有中文
   ---
   內文 Markdown。支援：
     ## 大標、### 小標、#### 更小的標、段落、- 清單、1. 清單、| 表格 |、> 引言、--- 分隔線、```程式碼區塊```
@@ -492,6 +494,14 @@ def main() -> None:
         entry["adult"] = True
     if truthy("customOg") or old.get("customOg"):  # 自備分享圖；重跑時保留
         entry["customOg"] = True
+    # 列表用的英文／日文標題與摘要（data/articles.json 的 i18n；沒在原稿寫就保留既有翻譯）
+    i18n = dict(old.get("i18n") or {})
+    for lg in ("en", "ja"):
+        tx = {k: fm[f"{k}_{lg}"] for k in ("title", "summary") if fm.get(f"{k}_{lg}")}
+        if tx:
+            i18n[lg] = {**i18n.get(lg, {}), **tx}
+    if i18n:
+        entry["i18n"] = i18n
     for k, a in enumerate(data):
         if a["slug"] == slug:
             data[k] = entry

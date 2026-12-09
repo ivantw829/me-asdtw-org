@@ -23,6 +23,9 @@ def main() -> None:
     p.add_argument("--title", required=True)
     p.add_argument("--summary", required=True)
     p.add_argument("--date", default=datetime.date.today().isoformat(), help="上架日期，預設今天")
+    for lg, name in (("en", "英文"), ("ja", "日文")):
+        p.add_argument(f"--title-{lg}", help=f"選填：{name}版列表顯示的標題")
+        p.add_argument(f"--summary-{lg}", help=f"選填：{name}版列表顯示的摘要")
     args = p.parse_args()
     if not args.url.startswith("https://"):
         sys.exit("網址必須以 https:// 開頭")
@@ -40,6 +43,13 @@ def main() -> None:
         slug, n = f"{base}-{n}", n + 1
     entry = {"slug": old["slug"] if old else slug, "title": args.title, "date": args.date, "category": "Podcast",
              "tags": ["Podcast"], "summary": args.summary, "externalUrl": args.url, "externalSite": SHOW}
+    i18n = dict((old or {}).get("i18n") or {})
+    for lg in ("en", "ja"):
+        tx = {k: v for k, v in (("title", getattr(args, f"title_{lg}")), ("summary", getattr(args, f"summary_{lg}"))) if v}
+        if tx:
+            i18n[lg] = {**i18n.get(lg, {}), **tx}
+    if i18n:
+        entry["i18n"] = i18n
     if old:
         data[data.index(old)] = entry
     else:

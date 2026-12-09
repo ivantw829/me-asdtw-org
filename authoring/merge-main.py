@@ -30,7 +30,7 @@ def resolve_html(path):
         while not lines[k].startswith(">>>>>>> "): theirs.append(lines[k]); k += 1
         norm = lambda ls: [V.sub("?v=X", l) for l in ls]
         # 靜態頁首、次導覽、頁尾與各頁預渲染清單（build-static.py 的產物）：兩邊改動時必衝突 → 取目前分支，之後重新產生
-        generated = any(m in l for l in ours + theirs for m in ('class="card"', 'class="panel-card"', 'class="tl-list"', "<!--lists:", "<!--tags:", "data-site-header", "data-site-subnav", "data-site-footer", "data-article-nav"))
+        generated = any(m in l for l in ours + theirs for m in ('class="card"', 'class="panel-card"', 'class="tl-list"', "<!--lists:", "<!--tags:", "data-site-header", "data-site-subnav", "data-site-footer", "data-article-nav", "<!--hreflang:"))
         if norm(ours) != norm(theirs) and not generated:
             return False
         out.extend(ours); i = k + 1

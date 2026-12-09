@@ -15,6 +15,12 @@ const SITE = {
   const script = document.currentScript;
   const BASE = new URL("../../", script.src).href;
   const here = location.pathname;
+  // 多語：中文在根目錄、英文 en/、日文 ja/；介面字串來自 data/i18n.json（authoring/build-static.py 讀同一份）
+  const ZH = "zh-Hant-TW";
+  const htmlLang = document.documentElement.getAttribute("lang");
+  const LANG = htmlLang === "en" || htmlLang === "ja" ? htmlLang : ZH;
+  const FOREIGN = LANG !== ZH;
+  const LBASE = BASE + (FOREIGN ? LANG + "/" : "");
   // 站內網址不帶 .html（規則同 authoring/siteurl.py）
   const clean = (u) => u.replace(/^([^?#]*\/)?index\.html(?=[?#]|$)/, (m, dir) => dir || "./").replace(/^([^?#]*)\.html(?=[?#]|$)/, "$1");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -72,474 +78,594 @@ const SITE = {
     document.querySelectorAll(".prose pre").forEach((el, i) => watch(el, `程式碼 ${i + 1}`));
   }
 
-  const renderError = (el, what, retry) => {
-    const dev = location.protocol === "file:";
-    el.innerHTML = `<div class="empty empty--error" role="alert"><p>${esc(what)}載入失敗。${dev ? "你似乎是直接開啟檔案，請改用 <code>python3 -m http.server</code> 預覽。" : "請檢查網路連線後再試一次。"}</p><button type="button" class="btn" data-retry>重新載入</button></div>`;
-    el.querySelector("[data-retry]").addEventListener("click", () => { el.innerHTML = ""; retry(); });
+  /* ---------- 介面字串與多語輔助（結構與 authoring/build-static.py、authoring/i18n.py 相同） ---------- */
+  let S = {};
+  const t = (k, o = {}) => String(S[k] == null ? k : S[k]).replace(/\{(\w+)\}/g, (m, x) => (x in o ? o[x] : m));
+  const label = (v) => (S.labels || {})[v] || v;
+  const zhSpan = (v) => `<span lang="${ZH}">${esc(v)}</span>`;
+  const tr = (it, f) => {
+    if (FOREIGN) {
+      const v = ((it.i18n || {})[LANG] || {})[f];
+      if (v && v.length) return [v, false];
+      return [it[f], Boolean(it[f])];
+    }
+    return [it[f], false];
   };
+  const trH = (it, f) => { const [v, fb] = tr(it, f); return fb ? zhSpan(v) : esc(v || ""); };
+  const trList = (it, f, tag, cls) => { const [v, fb] = tr(it, f); return (v || []).map((x) => `<${tag}${cls ? ` class="${cls}"` : ""}>${fb ? zhSpan(x) : esc(x)}</${tag}>`).join(""); };
+  const zhAttr = (b) => (b ? ` hreflang="${ZH}"` : "");
+  const zhNote = (b) => (b ? `<span class="lang-note">${esc(t("inChinese"))}</span>` : "");
+  const ext = () => ` <span aria-hidden="true">↗</span><span class="sr-only">${esc(t("newWindow"))}</span>`;
+  const siteHref = (path) => {
+    const p = path.split(/[?#]/)[0];
+    const localized = !p.includes("/") && p.endsWith(".html") && p !== "404.html";
+    return [clean((localized ? LBASE : BASE) + path), FOREIGN && (p.startsWith("articles/") || p.startsWith("events/"))];
+  };
+  const dp = (d) => ({ y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), mm: String(d.getMonth() + 1).padStart(2, "0"), dd: String(d.getDate()).padStart(2, "0"), mon: S.months[d.getMonth()], w: S.weekdays[d.getDay()] });
+  const parseIso = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+  const fmtDate = (iso) => t("dateFull", dp(parseIso(iso)));
 
-  /* ---------- 文章資料與卡片（結構與 build-static.py 完全相同） ---------- */
-  const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return `${y} 年 ${+m} 月 ${+d} 日`; };
-  const extMark = ' <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span>';
-  let cache;
-  const loadArticles = () => cache || (cache = fetch(BASE + "data/articles.json")
-    .then((r) => r.json())
-    .then((list) => list.filter((a) => !a.draft).sort((a, b) => (a.date < b.date ? 1 : -1))));
-
-  const card = (a) => `<article class="card">
-    ${a.cover && !a.adult ? `<img class="card-cover" src="${BASE}${esc(a.cover)}" alt="" aria-hidden="true" loading="lazy">` : ""}
-    <div class="meta">${fmtDate(a.date)}${a.readingTime ? ` · 約 ${a.readingTime} 分鐘` : ""}${a.externalSite ? ` · ${esc(a.externalSite)}` : ""}</div>
-    <h3>${a.externalUrl ? `<a href="${esc(a.externalUrl)}" target="_blank" rel="noopener">${esc(a.title)}${extMark}</a>` : `<a href="${BASE}articles/${esc(a.slug)}">${esc(a.title)}</a>`}</h3>
-    <p>${a.adult ? "此文章含成人內容，需年滿 18 歲才能閱讀。" : esc(a.summary || "")}</p>
-    <div class="chips">${a.adult ? '<span class="tag tag-adult">18+</span>' : ""}${a.category ? `<a class="tag" href="${BASE}articles?category=${encodeURIComponent(a.category)}">${esc(a.category)}</a>` : ""}</div>
-  </article>`;
-
-  // 首頁：最新文章
-  const latest = document.querySelector("[data-latest-articles]");
-  if (latest) {
-    const run = () => loadArticles().then((list) => {
-      latest.innerHTML = list.length ? list.slice(0, 3).map(card).join("") : '<p class="empty">還沒有文章，敬請期待。</p>';
-    }).catch(() => { cache = null; renderError(latest, "文章清單", run); });
-    run();
-  }
-
-  // 文章列表頁：分類篩選＋副標籤＋即時關鍵字搜尋
-  const listEl = document.querySelector("[data-article-list]");
-  if (listEl) {
-    const filterEl = document.querySelector("[data-category-filter]");
-    const searchWrap = document.querySelector("[data-article-search-wrap]");
-    const searchInput = document.querySelector("#article-search");
-    const tagDrawer = document.querySelector("[data-tag-drawer]");
-    if (searchWrap) searchWrap.hidden = false;
-    const qs = new URLSearchParams(location.search);
-    let active = qs.get("category") || "";
-    let activeTag = qs.get("tag") || "";
-    let query = qs.get("q") || "";
-    if (searchInput && query) searchInput.value = query;
-
-    const focusAll = () => { const b = filterEl && filterEl.querySelector("button"); if (b) b.focus(); };
-    const syncUrl = () => {
-      const p = new URLSearchParams();
-      if (active) p.set("category", active);
-      if (activeTag) p.set("tag", activeTag);
-      if (query) p.set("q", query);
-      const next = location.pathname + (p.toString() ? "?" + p.toString() : "");
-      try { history.replaceState(null, "", next); } catch (e) {}
+  const init = () => {
+    const renderError = (el, what, retry) => {
+      const dev = location.protocol === "file:";
+      el.innerHTML = `<div class="empty empty--error" role="alert"><p>${esc(t("loadFailed", { what: t(what) }))}${t(dev ? "loadFailedFile" : "loadFailedNet")}</p><button type="button" class="btn" data-retry>${esc(t("retry"))}</button></div>`;
+      el.querySelector("[data-retry]").addEventListener("click", () => { el.innerHTML = ""; retry(); });
     };
 
-    const run = () => loadArticles().then((list) => {
-      let searchTimer;
-      const render = (byUser) => {
-        const q = query.trim().toLowerCase();
-        const shown = list.filter((a) => {
-          if (active && a.category !== active) return false;
-          if (activeTag && !(a.tags || []).includes(activeTag)) return false;
-          if (q) {
-            const hay = [a.title, a.adult ? "" : a.summary, a.category, a.externalSite, ...(a.tags || [])].filter(Boolean).join(" ").toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-        listEl.innerHTML = shown.length ? shown.map(card).join("") : '<div class="empty"><p>目前沒有符合條件的文章。</p><button type="button" class="btn" data-clear>清除篩選與搜尋</button></div>';
-        const clear = listEl.querySelector("[data-clear]");
-        if (clear) clear.addEventListener("click", () => {
-          active = ""; activeTag = ""; query = "";
-          if (searchInput) searchInput.value = "";
-          syncUrl(); render(true); focusAll();
-        });
-        filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(!b.dataset.tagchip && (b.dataset.cat || "") === active && !activeTag)));
-        const old = filterEl && filterEl.querySelector("[data-tagchip]");
-        if (old) old.remove();
-        if (filterEl && activeTag) filterEl.insertAdjacentHTML("beforeend", `<button type="button" class="tag" data-tagchip="1" aria-pressed="true">標籤：${esc(activeTag)} <span aria-hidden="true">✕</span></button>`);
-        if (byUser) announce(shown.length ? `顯示 ${shown.length} 篇文章` : "目前沒有符合條件的文章");
+    /* ---------- 文章資料與卡片（結構與 build-static.py 完全相同） ---------- */
+    let cache;
+    const loadArticles = () => cache || (cache = fetch(BASE + "data/articles.json")
+      .then((r) => r.json())
+      .then((list) => list.filter((a) => !a.draft).sort((a, b) => (a.date < b.date ? 1 : -1))));
+
+    const card = (a) => `<article class="card">
+      ${a.cover && !a.adult ? `<img class="card-cover" src="${BASE}${esc(a.cover)}" alt="" aria-hidden="true" loading="lazy">` : ""}
+      <div class="meta">${fmtDate(a.date)}${a.readingTime ? ` · ${esc(t("readingTime", { n: a.readingTime }))}` : ""}${a.externalSite ? ` · ${trH(a, "externalSite")}` : ""}</div>
+      <h3>${a.externalUrl ? `<a href="${esc(a.externalUrl)}" target="_blank" rel="noopener"${zhAttr(FOREIGN)}>${trH(a, "title")}${zhNote(FOREIGN)}${ext()}</a>` : `<a href="${BASE}articles/${esc(a.slug)}"${zhAttr(FOREIGN)}>${trH(a, "title")}${zhNote(FOREIGN)}</a>`}</h3>
+      <p>${a.adult ? esc(t("adultSummary")) : trH(a, "summary")}</p>
+      <div class="chips">${a.adult ? '<span class="tag tag-adult">18+</span>' : ""}${a.category ? `<a class="tag" href="${LBASE}articles?category=${encodeURIComponent(a.category)}">${esc(label(a.category))}</a>` : ""}</div>
+    </article>`;
+
+    // 首頁：最新文章
+    const latest = document.querySelector("[data-latest-articles]");
+    if (latest) {
+      const run = () => loadArticles().then((list) => {
+        latest.innerHTML = list.length ? list.slice(0, 3).map(card).join("") : `<p class="empty">${esc(t("noArticles"))}</p>`;
+      }).catch(() => { cache = null; renderError(latest, "whatArticles", run); });
+      run();
+    }
+
+    // 文章列表頁：分類篩選＋副標籤＋即時關鍵字搜尋
+    const listEl = document.querySelector("[data-article-list]");
+    if (listEl) {
+      const filterEl = document.querySelector("[data-category-filter]");
+      const searchWrap = document.querySelector("[data-article-search-wrap]");
+      const searchInput = document.querySelector("#article-search");
+      const tagDrawer = document.querySelector("[data-tag-drawer]");
+      if (searchWrap) searchWrap.hidden = false;
+      const qs = new URLSearchParams(location.search);
+      let active = qs.get("category") || "";
+      let activeTag = qs.get("tag") || "";
+      let query = qs.get("q") || "";
+      if (searchInput && query) searchInput.value = query;
+
+      const focusAll = () => { const b = filterEl && filterEl.querySelector("button"); if (b) b.focus(); };
+      const syncUrl = () => {
+        const p = new URLSearchParams();
+        if (active) p.set("category", active);
+        if (activeTag) p.set("tag", activeTag);
+        if (query) p.set("q", query);
+        const next = location.pathname + (p.toString() ? "?" + p.toString() : "");
+        try { history.replaceState(null, "", next); } catch (e) {}
       };
 
-      if (filterEl) {
-        const order = ["心得分享", "技術教學", "Podcast"];
-        const counts = list.reduce((m, a) => {
-          if (a.category) m[a.category] = (m[a.category] || 0) + 1;
-          return m;
-        }, {});
-        const cats = Object.keys(counts).sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
-        filterEl.innerHTML = [""].concat(cats).map((t) => `<button type="button" class="tag" data-cat="${esc(t)}">${t ? esc(t) : "全部"} (${t ? counts[t] : list.length})</button>`).join("");
-        if (!filterEl.dataset.bound) {
-          filterEl.dataset.bound = "1";
-          filterEl.addEventListener("click", (e) => {
-            const b = e.target.closest("button");
-            if (!b) return;
-            const wasTagChip = Boolean(b.dataset.tagchip);
-            active = wasTagChip ? "" : (b.dataset.cat || "");
-            activeTag = "";
+      const run = () => loadArticles().then((list) => {
+        let searchTimer;
+        const render = (byUser) => {
+          const q = query.trim().toLowerCase();
+          const shown = list.filter((a) => {
+            if (active && a.category !== active) return false;
+            if (activeTag && !(a.tags || []).includes(activeTag)) return false;
+            if (q) {
+              const tx = ((a.i18n || {})[LANG]) || {};
+              const hay = [a.title, tx.title, a.adult ? "" : a.summary, a.adult ? "" : tx.summary, a.category, label(a.category), a.externalSite, ...(a.tags || [])].filter(Boolean).join(" ").toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+          listEl.innerHTML = shown.length ? shown.map(card).join("") : `<div class="empty"><p>${esc(t("noMatchArticles"))}</p><button type="button" class="btn" data-clear>${esc(t("clearFilters"))}</button></div>`;
+          const clear = listEl.querySelector("[data-clear]");
+          if (clear) clear.addEventListener("click", () => {
+            active = ""; activeTag = ""; query = "";
+            if (searchInput) searchInput.value = "";
+            syncUrl(); render(true); focusAll();
+          });
+          filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(!b.dataset.tagchip && (b.dataset.cat || "") === active && !activeTag)));
+          const old = filterEl && filterEl.querySelector("[data-tagchip]");
+          if (old) old.remove();
+          if (filterEl && activeTag) filterEl.insertAdjacentHTML("beforeend", `<button type="button" class="tag" data-tagchip="1" aria-pressed="true">${esc(t("tagChip", { t: "" }))}${FOREIGN ? zhSpan(activeTag) : esc(activeTag)} <span aria-hidden="true">✕</span></button>`);
+          if (byUser) announce(shown.length ? t("announceArticles", { n: shown.length }) : t("announceNoArticles"));
+        };
+
+        if (filterEl) {
+          const order = ["心得分享", "技術教學", "Podcast"];
+          const counts = list.reduce((m, a) => {
+            if (a.category) m[a.category] = (m[a.category] || 0) + 1;
+            return m;
+          }, {});
+          const cats = Object.keys(counts).sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
+          filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))} (${c ? counts[c] : list.length})</button>`).join("");
+          if (!filterEl.dataset.bound) {
+            filterEl.dataset.bound = "1";
+            filterEl.addEventListener("click", (e) => {
+              const b = e.target.closest("button");
+              if (!b) return;
+              const wasTagChip = Boolean(b.dataset.tagchip);
+              active = wasTagChip ? "" : (b.dataset.cat || "");
+              activeTag = "";
+              syncUrl(); render(true);
+              if (wasTagChip) focusAll();
+            });
+          }
+        }
+        if (searchInput && !searchInput.dataset.bound) {
+          searchInput.dataset.bound = "1";
+          searchInput.addEventListener("input", () => {
+            query = searchInput.value;
+            syncUrl();
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => render(true), 120);
+          });
+        }
+        if (tagDrawer && !tagDrawer.dataset.bound) {
+          tagDrawer.dataset.bound = "1";
+          tagDrawer.addEventListener("click", (e) => {
+            const a = e.target.closest("a.tag");
+            if (!a) return;
+            const u = new URL(a.href, location.href);
+            const tg = u.searchParams.get("tag");
+            if (!tg) return;
+            e.preventDefault();
+            active = ""; activeTag = tg;
+            tagDrawer.open = false;
             syncUrl(); render(true);
-            if (wasTagChip) focusAll();
+            const chip = filterEl && filterEl.querySelector("[data-tagchip]");
+            if (chip) chip.focus();
           });
         }
-      }
-      if (searchInput && !searchInput.dataset.bound) {
-        searchInput.dataset.bound = "1";
-        searchInput.addEventListener("input", () => {
-          query = searchInput.value;
-          syncUrl();
-          clearTimeout(searchTimer);
-          searchTimer = setTimeout(() => render(true), 120);
-        });
-      }
-      if (tagDrawer && !tagDrawer.dataset.bound) {
-        tagDrawer.dataset.bound = "1";
-        tagDrawer.addEventListener("click", (e) => {
-          const a = e.target.closest("a.tag");
-          if (!a) return;
-          const u = new URL(a.href, location.href);
-          const t = u.searchParams.get("tag");
-          if (!t) return;
-          e.preventDefault();
-          active = ""; activeTag = t;
-          tagDrawer.open = false;
-          syncUrl(); render(true);
-          const chip = filterEl && filterEl.querySelector("[data-tagchip]");
-          if (chip) chip.focus();
-        });
-      }
-      render();
-    }).catch(() => { cache = null; renderError(listEl, "文章清單", run); });
-    run();
-  }
+        render();
+      }).catch(() => { cache = null; renderError(listEl, "whatArticles", run); });
+      run();
+    }
 
-  /* ---------- 專案與作品頁：分類篩選 ---------- */
-  const actionBtn = (l) => {
-    const cls = l.primary ? "btn btn-sm btn-primary" : "btn btn-sm";
-    return l.path
-      ? `<a class="${cls}" href="${esc(clean(BASE + l.path))}">${esc(l.label)}</a>`
-      : `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}${extMark}</a>`;
-  };
-
-  const projEl = document.querySelector("[data-project-list]");
-  if (projEl) {
-    const filterEl = document.querySelector("[data-project-filter]");
-    let active = "";
-    const projectCard = (p) => {
-      const actions = (p.links || []).map(actionBtn).join("");
-      return `<article class="panel-card"><div class="card-top"><span class="chip chip-neutral">${esc(p.category)}</span>${p.highlight ? `<span class="chip chip-hot">${esc(p.highlight)}</span>` : ""}${(p.badges || []).map((b) => `<span class="chip">${esc(b)}</span>`).join("")}</div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${actions ? `<div class="card-actions">${actions}</div>` : ""}</article>`;
+    /* ---------- 專案與作品頁：分類篩選 ---------- */
+    // links[j].label 的翻譯：i18n.<lang>.links 是與 links 對齊的字串陣列（null 沿用原文）
+    const linkLabel = (it, j) => {
+      const l = it.links[j];
+      if (FOREIGN) {
+        const arr = ((it.i18n || {})[LANG] || {}).links || [];
+        if (arr[j]) return esc(arr[j]);
+        if (/[\u3400-\u9fff]/.test(l.label)) return zhSpan(l.label);
+      }
+      return esc(l.label);
     };
-    const runProj = () => fetch(BASE + "data/projects.json").then((r) => r.json()).then((list) => {
-      const render = (byUser) => {
-        const shown = active ? list.filter((p) => p.category === active) : list;
-        projEl.innerHTML = shown.length ? shown.map(projectCard).join("") : '<p class="empty">目前沒有符合的作品。</p>';
-        filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
-        if (byUser) announce(shown.length ? `共 ${shown.length} 項作品` : "目前沒有符合的作品");
+    const actionBtn = (it, j) => {
+      const l = it.links[j];
+      const cls = l.primary ? "btn btn-sm btn-primary" : "btn btn-sm";
+      if (l.path) {
+        const [h, zhOnly] = siteHref(l.path);
+        return `<a class="${cls}" href="${esc(h)}"${zhAttr(zhOnly)}>${linkLabel(it, j)}${zhNote(zhOnly)}</a>`;
+      }
+      return `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${linkLabel(it, j)}${ext()}</a>`;
+    };
+    const actionsOf = (it) => (it.links || []).map((_, j) => actionBtn(it, j)).join("");
+
+    const projEl = document.querySelector("[data-project-list]");
+    if (projEl) {
+      const filterEl = document.querySelector("[data-project-filter]");
+      let active = "";
+      const projectCard = (p) => {
+        const actions = actionsOf(p);
+        return `<article class="panel-card"><div class="card-top"><span class="chip chip-neutral">${esc(label(p.category))}</span>${p.highlight ? `<span class="chip chip-hot">${trH(p, "highlight")}</span>` : ""}${trList(p, "badges", "span", "chip")}</div><h3>${trH(p, "title")}</h3><p>${trH(p, "summary")}</p>${actions ? `<div class="card-actions">${actions}</div>` : ""}</article>`;
       };
-      if (filterEl) {
-        const order = ["開源工具", "社群與機器人", "網站建置"];
-        const cats = [...new Set(list.map((p) => p.category))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
-        filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(c) : "全部"}</button>`).join("");
-        filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
-      }
-      render();
-    }).catch(() => renderError(projEl, "專案清單", runProj));
-    runProj();
-  }
-
-  /* ---------- 倡議議題追蹤頁：狀態篩選 ---------- */
-  const advEl = document.querySelector("[data-advocacy-list]");
-  if (advEl) {
-    const filterEl = document.querySelector("[data-advocacy-filter]");
-    let active = "";
-    const advocacyCard = (it) => {
-      const stCls = it.status === "附議進行中" ? "chip chip-hot" : (it.status === "政策研商" ? "chip" : "chip chip-neutral");
-      const upd = String(it.updated || "").replace(/-/g, "/");
-      return `<article class="panel-card"><div class="card-top"><span class="${stCls}">${esc(it.status)}</span><span class="chip">${esc(it.topic)}</span><span class="card-date">更新：${esc(upd)}</span></div><h3>${esc(it.title)}</h3><p>${esc(it.summary)}</p><ul class="milestone-list">${(it.milestones || []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul><div class="card-actions">${(it.links || []).map(actionBtn).join("")}</div></article>`;
-    };
-    const runAdv = () => fetch(BASE + "data/advocacy.json").then((r) => r.json()).then((list) => {
-      const render = (byUser) => {
-        const shown = active ? list.filter((i) => i.status === active) : list;
-        advEl.innerHTML = shown.length ? shown.map(advocacyCard).join("") : '<p class="empty">目前沒有符合的議題。</p>';
-        filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
-        if (byUser) announce(shown.length ? `共 ${shown.length} 項倡議議題` : "目前沒有符合的議題");
-      };
-      if (filterEl) {
-        const order = ["附議進行中", "政策研商", "持續倡議"];
-        const cats = [...new Set(list.map((i) => i.status))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
-        filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(c) : "全部"}</button>`).join("");
-        filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
-      }
-      render();
-    }).catch(() => renderError(advEl, "倡議清單", runAdv));
-    runAdv();
-  }
-
-  /* ---------- 公開行程頁：互動月曆、狀態篩選與單場分享連結 ---------- */
-  const evEl = document.querySelector("[data-events-list]");
-  if (evEl) {
-    const calEl = document.querySelector("[data-events-calendar]");
-    const filterEl = document.querySelector("[data-events-filter]");
-    const headingEl = document.querySelector("[data-events-heading]");
-    const clearDateBtn = document.querySelector("[data-events-clear-date]");
-    const pastWrap = document.querySelector("[data-events-past]");
-    const pastLabel = document.querySelector("[data-events-past-label]");
-    const pastListEl = document.querySelector("[data-events-past-list]");
-    const WD = ["日", "一", "二", "三", "四", "五", "六"];
-    const pad2 = (n) => String(n).padStart(2, "0");
-    const parseIso = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
-    const toIso = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    const todayDate = new Date();
-    const todayMid = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate());
-    const todayIso = toIso(todayMid);
-
-    const expandDates = (ev) => {
-      const out = [];
-      const cur = parseIso(ev.date);
-      const end = parseIso(ev.endDate || ev.date);
-      for (let d = new Date(cur); d <= end; d.setDate(d.getDate() + 1)) out.push(toIso(d));
-      return out;
-    };
-
-    const fmtEventTime = (ev) => {
-      const d = parseIso(ev.date);
-      let base = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）`;
-      if (ev.endDate && ev.endDate !== ev.date) {
-        const ed = parseIso(ev.endDate);
-        base += ed.getFullYear() === d.getFullYear()
-          ? `–${ed.getMonth() + 1} 月 ${ed.getDate()} 日（${WD[ed.getDay()]}）`
-          : `–${ed.getFullYear()} 年 ${ed.getMonth() + 1} 月 ${ed.getDate()} 日（${WD[ed.getDay()]}）`;
-      }
-      if (ev.timeNote) return `${base}${ev.timeNote}`;
-      if (ev.startTime && ev.endTime) return `${base}${ev.startTime}–${ev.endTime}`;
-      if (ev.startTime) return `${base}${ev.startTime} 開始`;
-      return base;
-    };
-
-    const relBadge = (ev) => {
-      const start = parseIso(ev.date);
-      const end = parseIso(ev.endDate || ev.date);
-      if (end < todayMid) return '<span class="card-date">已結束</span>';
-      if (start <= todayMid && todayMid <= end) return '<span class="card-date is-soon">進行中／今天</span>';
-      const diff = Math.round((start - todayMid) / 864e5);
-      if (diff === 1) return '<span class="card-date is-soon">明天</span>';
-      if (diff <= 14) return `<span class="card-date is-soon">${diff} 天後</span>`;
-      return `<span class="card-date">${start.getFullYear()}/${pad2(start.getMonth() + 1)}/${pad2(start.getDate())}（${WD[start.getDay()]}）</span>`;
-    };
-
-    const eventCard = (ev) => {
-      const d = parseIso(ev.date);
-      const w = WD[d.getDay()];
-      const stCls = ev.status === "擺攤駐點" || ev.status === "確定出席" ? "chip chip-hot" : (ev.status === "講者／志工" ? "chip chip-teal" : (ev.status === "非實體活動" ? "chip chip-neutral" : "chip"));
-      const metaRows = [
-        `<div><dt>時間</dt><dd>${esc(fmtEventTime(ev))}</dd></div>`,
-        `<div><dt>地點</dt><dd>${esc(ev.location)}</dd></div>`,
-      ];
-      if (ev.organizer) metaRows.push(`<div><dt>主辦</dt><dd>${esc(ev.organizer)}</dd></div>`);
-      const meetup = ev.meetupNote ? `<p class="event-meetup"><strong>現場交流：</strong>${esc(ev.meetupNote)}</p>` : "";
-      const actions = (ev.links || []).map(actionBtn).join("");
-      const share = `<a class="btn btn-sm" href="events/${esc(ev.slug)}" data-event-share>分享連結<span class="sr-only">：${esc(ev.title)}</span></a>`;
-      return `<article class="panel-card event-card" id="event-${esc(ev.slug)}" data-event-date="${esc(ev.date)}"><div class="event-date-box" aria-hidden="true"><span class="event-date-month">${d.getMonth() + 1} 月</span><span class="event-date-day">${pad2(d.getDate())}</span><span class="event-date-week">週${w}</span></div><div class="event-body"><div class="card-top"><span class="${stCls}">${esc(ev.status)}</span><span class="chip">${esc(ev.category)}</span>${relBadge(ev)}</div><h3>${esc(ev.title)}</h3><dl class="event-meta">${metaRows.join("")}</dl><p>${esc(ev.summary)}</p>${meetup}<div class="card-actions">${actions}${share}</div></div></article>`;
-    };
-
-    let activeStatus = "";
-    let selectedDate = "";
-    let viewYear = todayMid.getFullYear();
-    let viewMonth = todayMid.getMonth();
-
-    const runEvents = () => fetch(BASE + "data/events.json").then((r) => r.json()).then((list) => {
-      const upcomingAll = list.filter((ev) => (ev.endDate || ev.date) >= todayIso)
-        .sort((a, b) => (a.date + (a.startTime || "")).localeCompare(b.date + (b.startTime || "")));
-      if (upcomingAll.length) {
-        const first = parseIso(upcomingAll[0].date);
-        viewYear = first.getFullYear();
-        viewMonth = first.getMonth();
-      }
-
-      const renderCal = (filtered) => {
-        if (!calEl) return;
-        calEl.hidden = false;
-        const byDate = {};
-        filtered.forEach((ev) => {
-          expandDates(ev).forEach((iso) => {
-            if (!byDate[iso]) byDate[iso] = [];
-            byDate[iso].push(ev);
-          });
-        });
-        const firstDay = new Date(viewYear, viewMonth, 1).getDay();
-        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-        const cells = [];
-        for (let i = 0; i < firstDay; i++) cells.push('<span class="cal-cell is-pad" aria-hidden="true"></span>');
-        for (let day = 1; day <= daysInMonth; day++) {
-          const iso = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
-          const evs = byDate[iso] || [];
-          const isToday = iso === todayIso;
-          const isSel = iso === selectedDate;
-          if (evs.length) {
-            const titles = evs.map((e) => e.title).join("、");
-            cells.push(`<button type="button" class="cal-cell cal-day has-event${isToday ? " is-today" : ""}${isSel ? " is-selected" : ""}" data-cal-date="${iso}" aria-pressed="${isSel}" aria-label="${viewYear} 年 ${viewMonth + 1} 月 ${day} 日，${evs.length} 場活動：${esc(titles)}" title="${esc(titles)}"><span>${day}</span><span class="cal-dot" aria-hidden="true"></span></button>`);
-          } else {
-            cells.push(`<span class="cal-cell cal-day${isToday ? " is-today" : ""}"${isToday ? ' aria-label="今天"' : ""}>${day}</span>`);
-          }
+      const runProj = () => fetch(BASE + "data/projects.json").then((r) => r.json()).then((list) => {
+        const render = (byUser) => {
+          const shown = active ? list.filter((p) => p.category === active) : list;
+          projEl.innerHTML = shown.length ? shown.map(projectCard).join("") : `<p class="empty">${esc(t("noMatchProjects"))}</p>`;
+          filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
+          if (byUser) announce(shown.length ? t("announceProjects", { n: shown.length }) : t("announceNoProjects"));
+        };
+        if (filterEl) {
+          const order = ["開源工具", "社群與機器人", "網站建置"];
+          const cats = [...new Set(list.map((p) => p.category))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
+          filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))}</button>`).join("");
+          filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
         }
-        const isCurrentMonth = viewYear === todayMid.getFullYear() && viewMonth === todayMid.getMonth();
-        calEl.innerHTML = `<div class="cal-head">
-          <button type="button" class="cal-nav" data-cal-dir="-1" aria-label="上個月">‹</button>
-          <p class="cal-title">${viewYear} 年 ${viewMonth + 1} 月</p>
-          <button type="button" class="cal-nav" data-cal-dir="1" aria-label="下個月">›</button>
-        </div>
-        <div class="cal-weekdays" aria-hidden="true">${WD.map((w) => `<span>${w}</span>`).join("")}</div>
-        <div class="cal-grid">${cells.join("")}</div>
-        <div class="cal-foot">
-          <span class="cal-legend"><span class="cal-legend-dot" aria-hidden="true"></span>有公開活動（點擊篩選）</span>
-          ${isCurrentMonth ? "" : '<button type="button" class="cal-today-btn" data-cal-today>回到本月</button>'}
-        </div>`;
+        render();
+      }).catch(() => renderError(projEl, "whatProjects", runProj));
+      runProj();
+    }
+
+    /* ---------- 倡議議題追蹤頁：狀態篩選 ---------- */
+    const advEl = document.querySelector("[data-advocacy-list]");
+    if (advEl) {
+      const filterEl = document.querySelector("[data-advocacy-filter]");
+      let active = "";
+      const advocacyCard = (it) => {
+        const stCls = it.status === "附議進行中" ? "chip chip-hot" : (it.status === "政策研商" ? "chip" : "chip chip-neutral");
+        const upd = String(it.updated || "").replace(/-/g, "/");
+        return `<article class="panel-card"><div class="card-top"><span class="${stCls}">${esc(label(it.status))}</span><span class="chip">${trH(it, "topic")}</span><span class="card-date">${esc(t("updated"))}${esc(upd)}</span></div><h3>${trH(it, "title")}</h3><p>${trH(it, "summary")}</p><ul class="milestone-list">${trList(it, "milestones", "li")}</ul><div class="card-actions">${actionsOf(it)}</div></article>`;
+      };
+      const runAdv = () => fetch(BASE + "data/advocacy.json").then((r) => r.json()).then((list) => {
+        const render = (byUser) => {
+          const shown = active ? list.filter((i) => i.status === active) : list;
+          advEl.innerHTML = shown.length ? shown.map(advocacyCard).join("") : `<p class="empty">${esc(t("noMatchAdvocacy"))}</p>`;
+          filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
+          if (byUser) announce(shown.length ? t("announceAdvocacy", { n: shown.length }) : t("announceNoAdvocacy"));
+        };
+        if (filterEl) {
+          const order = ["附議進行中", "政策研商", "持續倡議"];
+          const cats = [...new Set(list.map((i) => i.status))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
+          filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))}</button>`).join("");
+          filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
+        }
+        render();
+      }).catch(() => renderError(advEl, "whatAdvocacy", runAdv));
+      runAdv();
+    }
+
+    /* ---------- 公開行程頁：互動月曆、狀態篩選與單場分享連結 ---------- */
+    const evEl = document.querySelector("[data-events-list]");
+    if (evEl) {
+      const calEl = document.querySelector("[data-events-calendar]");
+      const filterEl = document.querySelector("[data-events-filter]");
+      const headingEl = document.querySelector("[data-events-heading]");
+      const clearDateBtn = document.querySelector("[data-events-clear-date]");
+      const pastWrap = document.querySelector("[data-events-past]");
+      const pastLabel = document.querySelector("[data-events-past-label]");
+      const pastListEl = document.querySelector("[data-events-past-list]");
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const toIso = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      const todayDate = new Date();
+      const todayMid = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate());
+      const todayIso = toIso(todayMid);
+
+      const expandDates = (ev) => {
+        const out = [];
+        const cur = parseIso(ev.date);
+        const end = parseIso(ev.endDate || ev.date);
+        for (let d = new Date(cur); d <= end; d.setDate(d.getDate() + 1)) out.push(toIso(d));
+        return out;
       };
 
-      const render = (byUser) => {
-        const filtered = activeStatus ? list.filter((ev) => ev.status === activeStatus) : list;
-        renderCal(filtered);
+      const dayLabel = (d) => t("dateWeek", { date: t("dateFull", dp(d)), w: dp(d).w });
+      // 回傳 HTML（timeNote 沒翻譯時包 lang）；結構同 build-static.py 的 _ev_time_html()
+      const fmtEventTime = (ev) => {
+        const d = parseIso(ev.date);
+        let base = esc(dayLabel(d));
+        if (ev.endDate && ev.endDate !== ev.date) {
+          const ed = parseIso(ev.endDate);
+          base += "–" + esc(t("dateWeek", { date: t(ed.getFullYear() === d.getFullYear() ? "dateMonthDay" : "dateFull", dp(ed)), w: dp(ed).w }));
+        }
+        const sep = esc(t("timeSep"));
+        if (ev.timeNote) return `${base}${sep}${trH(ev, "timeNote")}`;
+        if (ev.startTime && ev.endTime) return `${base}${sep}${esc(ev.startTime)}–${esc(ev.endTime)}`;
+        if (ev.startTime) return `${base}${sep}${esc(t("timeStart", { t: ev.startTime }))}`;
+        return base;
+      };
 
-        if (selectedDate) {
-          const d = parseIso(selectedDate);
-          const matched = filtered.filter((ev) => expandDates(ev).includes(selectedDate))
-            .sort((a, b) => (a.startTime || "").localeCompare(b.startTime || ""));
-          if (headingEl) headingEl.textContent = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）的活動`;
-          if (clearDateBtn) clearDateBtn.hidden = false;
-          evEl.innerHTML = matched.length ? matched.map(eventCard).join("") : '<p class="empty">這一天沒有符合條件的公開活動。</p>';
-          if (pastWrap) pastWrap.hidden = true;
-          if (byUser) announce(matched.length ? `${d.getMonth() + 1} 月 ${d.getDate()} 日有 ${matched.length} 場公開活動` : "這一天沒有符合條件的公開活動");
-        } else {
-          const upcoming = filtered.filter((ev) => (ev.endDate || ev.date) >= todayIso)
-            .sort((a, b) => (a.date + (a.startTime || "")).localeCompare(b.date + (b.startTime || "")));
-          const past = filtered.filter((ev) => (ev.endDate || ev.date) < todayIso)
-            .sort((a, b) => (b.date + (b.startTime || "")).localeCompare(a.date + (a.startTime || "")));
-          if (headingEl) headingEl.textContent = activeStatus ? `近期活動：${activeStatus}` : "近期公開活動";
-          if (clearDateBtn) clearDateBtn.hidden = true;
-          evEl.innerHTML = upcoming.length
-            ? upcoming.map(eventCard).join("")
-            : '<p class="empty">目前沒有排定的公開線下活動，歡迎先追蹤 Threads 或 Instagram 接收最新動態！</p>';
-          if (pastWrap && pastListEl) {
-            if (past.length) {
-              pastWrap.hidden = false;
-              if (pastLabel) pastLabel.textContent = `已結束的公開行程（${past.length} 場）`;
-              pastListEl.innerHTML = past.map(eventCard).join("");
+      const relBadge = (ev) => {
+        const start = parseIso(ev.date);
+        const end = parseIso(ev.endDate || ev.date);
+        if (end < todayMid) return `<span class="card-date">${esc(t("evEnded"))}</span>`;
+        if (start <= todayMid && todayMid <= end) return `<span class="card-date is-soon">${esc(t("evOngoing"))}</span>`;
+        const diff = Math.round((start - todayMid) / 864e5);
+        if (diff === 1) return `<span class="card-date is-soon">${esc(t("evTomorrow"))}</span>`;
+        if (diff <= 14) return `<span class="card-date is-soon">${esc(t("evInDays", { n: diff }))}</span>`;
+        return `<span class="card-date">${esc(t("dateSlash", dp(start)))}</span>`;
+      };
+
+      const eventCard = (ev) => {
+        const d = parseIso(ev.date);
+        const stCls = ev.status === "擺攤駐點" || ev.status === "確定出席" ? "chip chip-hot" : (ev.status === "講者／志工" ? "chip chip-teal" : (ev.status === "非實體活動" ? "chip chip-neutral" : "chip"));
+        const metaRows = [
+          `<div><dt>${esc(t("evTime"))}</dt><dd>${fmtEventTime(ev)}</dd></div>`,
+          `<div><dt>${esc(t("evPlace"))}</dt><dd>${trH(ev, "location")}</dd></div>`,
+        ];
+        if (ev.organizer) metaRows.push(`<div><dt>${esc(t("evOrganizer"))}</dt><dd>${trH(ev, "organizer")}</dd></div>`);
+        const meetup = ev.meetupNote ? `<p class="event-meetup"><strong>${esc(t("evMeetup"))}</strong>${trH(ev, "meetupNote")}</p>` : "";
+        const share = `<a class="btn btn-sm" href="${BASE}events/${esc(ev.slug)}"${zhAttr(FOREIGN)} data-event-share>${esc(t("evShare"))}${zhNote(FOREIGN)}<span class="sr-only">${esc(t("srSep"))}${trH(ev, "title")}</span></a>`;
+        const p = dp(d);
+        return `<article class="panel-card event-card" id="event-${esc(ev.slug)}" data-event-date="${esc(ev.date)}"><div class="event-date-box" aria-hidden="true"><span class="event-date-month">${esc(t("boxMonth", p))}</span><span class="event-date-day">${pad2(d.getDate())}</span><span class="event-date-week">${esc(t("boxWeek", p))}</span></div><div class="event-body"><div class="card-top"><span class="${stCls}">${esc(label(ev.status))}</span><span class="chip">${esc(label(ev.category))}</span>${relBadge(ev)}</div><h3>${trH(ev, "title")}</h3><dl class="event-meta">${metaRows.join("")}</dl><p>${trH(ev, "summary")}</p>${meetup}<div class="card-actions">${actionsOf(ev)}${share}</div></div></article>`;
+      };
+
+      let activeStatus = "";
+      let selectedDate = "";
+      let viewYear = todayMid.getFullYear();
+      let viewMonth = todayMid.getMonth();
+      const monthTitle = () => t("dateMonthYear", dp(new Date(viewYear, viewMonth, 1)));
+
+      const runEvents = () => fetch(BASE + "data/events.json").then((r) => r.json()).then((list) => {
+        const upcomingAll = list.filter((ev) => (ev.endDate || ev.date) >= todayIso)
+          .sort((a, b) => (a.date + (a.startTime || "")).localeCompare(b.date + (b.startTime || "")));
+        if (upcomingAll.length) {
+          const first = parseIso(upcomingAll[0].date);
+          viewYear = first.getFullYear();
+          viewMonth = first.getMonth();
+        }
+
+        const renderCal = (filtered) => {
+          if (!calEl) return;
+          calEl.hidden = false;
+          const byDate = {};
+          filtered.forEach((ev) => {
+            expandDates(ev).forEach((iso) => {
+              if (!byDate[iso]) byDate[iso] = [];
+              byDate[iso].push(ev);
+            });
+          });
+          const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+          const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+          const cells = [];
+          for (let i = 0; i < firstDay; i++) cells.push('<span class="cal-cell is-pad" aria-hidden="true"></span>');
+          for (let day = 1; day <= daysInMonth; day++) {
+            const iso = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
+            const evs = byDate[iso] || [];
+            const isToday = iso === todayIso;
+            const isSel = iso === selectedDate;
+            if (evs.length) {
+              const titles = evs.map((e) => tr(e, "title")[0]).join(t("listSep"));
+              const dLabel = t("calDay", { date: t("dateFull", dp(new Date(viewYear, viewMonth, day))), n: evs.length, titles });
+              cells.push(`<button type="button" class="cal-cell cal-day has-event${isToday ? " is-today" : ""}${isSel ? " is-selected" : ""}" data-cal-date="${iso}" aria-pressed="${isSel}" aria-label="${esc(dLabel)}" title="${esc(titles)}"><span>${day}</span><span class="cal-dot" aria-hidden="true"></span></button>`);
             } else {
-              pastWrap.hidden = true;
-              pastListEl.innerHTML = "";
+              cells.push(`<span class="cal-cell cal-day${isToday ? " is-today" : ""}"${isToday ? ` aria-label="${esc(t("calToday"))}"` : ""}>${day}</span>`);
             }
           }
-          if (byUser) announce(upcoming.length ? `目前顯示 ${upcoming.length} 場近期公開活動` : "目前沒有符合條件的近期公開活動");
+          const isCurrentMonth = viewYear === todayMid.getFullYear() && viewMonth === todayMid.getMonth();
+          calEl.innerHTML = `<div class="cal-head">
+            <button type="button" class="cal-nav" data-cal-dir="-1" aria-label="${esc(t("calPrev"))}">‹</button>
+            <p class="cal-title">${esc(monthTitle())}</p>
+            <button type="button" class="cal-nav" data-cal-dir="1" aria-label="${esc(t("calNext"))}">›</button>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">${S.weekdays.map((w) => `<span>${esc(w)}</span>`).join("")}</div>
+          <div class="cal-grid">${cells.join("")}</div>
+          <div class="cal-foot">
+            <span class="cal-legend"><span class="cal-legend-dot" aria-hidden="true"></span>${esc(t("calLegend"))}</span>
+            ${isCurrentMonth ? "" : `<button type="button" class="cal-today-btn" data-cal-today>${esc(t("calBack"))}</button>`}
+          </div>`;
+        };
+
+        const render = (byUser) => {
+          const filtered = activeStatus ? list.filter((ev) => ev.status === activeStatus) : list;
+          renderCal(filtered);
+
+          if (selectedDate) {
+            const d = parseIso(selectedDate);
+            const matched = filtered.filter((ev) => expandDates(ev).includes(selectedDate))
+              .sort((a, b) => (a.startTime || "").localeCompare(b.startTime || ""));
+            if (headingEl) headingEl.textContent = t("evDayHeading", { date: dayLabel(d) });
+            if (clearDateBtn) clearDateBtn.hidden = false;
+            evEl.innerHTML = matched.length ? matched.map(eventCard).join("") : `<p class="empty">${esc(t("evDayEmpty"))}</p>`;
+            if (pastWrap) pastWrap.hidden = true;
+            if (byUser) announce(matched.length ? t("announceDay", { date: t("dateMonthDay", dp(d)), n: matched.length }) : t("announceDayEmpty"));
+          } else {
+            const upcoming = filtered.filter((ev) => (ev.endDate || ev.date) >= todayIso)
+              .sort((a, b) => (a.date + (a.startTime || "")).localeCompare(b.date + (b.startTime || "")));
+            const past = filtered.filter((ev) => (ev.endDate || ev.date) < todayIso)
+              .sort((a, b) => (b.date + (b.startTime || "")).localeCompare(a.date + (a.startTime || "")));
+            if (headingEl) headingEl.textContent = activeStatus ? t("evHeadingStatus", { s: label(activeStatus) }) : t("evHeading");
+            if (clearDateBtn) clearDateBtn.hidden = true;
+            evEl.innerHTML = upcoming.length
+              ? upcoming.map(eventCard).join("")
+              : `<p class="empty">${esc(t("evEmpty"))}</p>`;
+            if (pastWrap && pastListEl) {
+              if (past.length) {
+                pastWrap.hidden = false;
+                if (pastLabel) pastLabel.textContent = t("evPast", { n: past.length });
+                pastListEl.innerHTML = past.map(eventCard).join("");
+              } else {
+                pastWrap.hidden = true;
+                pastListEl.innerHTML = "";
+              }
+            }
+            if (byUser) announce(upcoming.length ? t("announceUpcoming", { n: upcoming.length }) : t("announceNoUpcoming"));
+          }
+
+          filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === activeStatus)));
+        };
+
+        if (filterEl) {
+          const order = ["擺攤駐點", "確定出席", "預計前往", "講者／志工", "非實體活動"];
+          const statuses = [...new Set(list.map((ev) => ev.status))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
+          if (statuses.length > 1) {
+            filterEl.innerHTML = [""].concat(statuses).map((s) => `<button type="button" class="tag" data-cat="${esc(s)}">${s ? esc(label(s)) : esc(t("all"))}</button>`).join("");
+            filterEl.addEventListener("click", (e) => {
+              const b = e.target.closest("button");
+              if (!b) return;
+              activeStatus = b.dataset.cat;
+              selectedDate = "";
+              render(true);
+            });
+          }
         }
 
-        filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === activeStatus)));
-      };
+        if (calEl && !calEl.dataset.bound) {
+          calEl.dataset.bound = "1";
+          calEl.addEventListener("click", (e) => {
+            const nav = e.target.closest("[data-cal-dir]");
+            if (nav) {
+              const delta = Number(nav.dataset.calDir);
+              viewMonth += delta;
+              if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+              if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+              renderCal(activeStatus ? list.filter((ev) => ev.status === activeStatus) : list);
+              announce(t("announceCalMove", { date: monthTitle() }));
+              return;
+            }
+            if (e.target.closest("[data-cal-today]")) {
+              viewYear = todayMid.getFullYear();
+              viewMonth = todayMid.getMonth();
+              renderCal(activeStatus ? list.filter((ev) => ev.status === activeStatus) : list);
+              announce(t("announceCalBack", { date: monthTitle() }));
+              return;
+            }
+            const dayBtn = e.target.closest("[data-cal-date]");
+            if (dayBtn) {
+              const iso = dayBtn.dataset.calDate;
+              selectedDate = selectedDate === iso ? "" : iso;
+              render(true);
+            }
+          });
+        }
 
-      if (filterEl) {
-        const order = ["擺攤駐點", "確定出席", "預計前往", "講者／志工", "非實體活動"];
-        const statuses = [...new Set(list.map((ev) => ev.status))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
-        if (statuses.length > 1) {
-          filterEl.innerHTML = [""].concat(statuses).map((s) => `<button type="button" class="tag" data-cat="${esc(s)}">${s ? esc(s) : "全部"}</button>`).join("");
-          filterEl.addEventListener("click", (e) => {
-            const b = e.target.closest("button");
-            if (!b) return;
-            activeStatus = b.dataset.cat;
+        if (clearDateBtn && !clearDateBtn.dataset.bound) {
+          clearDateBtn.dataset.bound = "1";
+          clearDateBtn.addEventListener("click", () => {
             selectedDate = "";
             render(true);
           });
         }
-      }
 
-      if (calEl && !calEl.dataset.bound) {
-        calEl.dataset.bound = "1";
-        calEl.addEventListener("click", (e) => {
-          const nav = e.target.closest("[data-cal-dir]");
-          if (nav) {
-            const delta = Number(nav.dataset.calDir);
-            viewMonth += delta;
-            if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-            if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-            renderCal(activeStatus ? list.filter((ev) => ev.status === activeStatus) : list);
-            announce(`月曆切換到 ${viewYear} 年 ${viewMonth + 1} 月`);
-            return;
-          }
-          if (e.target.closest("[data-cal-today]")) {
-            viewYear = todayMid.getFullYear();
-            viewMonth = todayMid.getMonth();
-            renderCal(activeStatus ? list.filter((ev) => ev.status === activeStatus) : list);
-            announce(`月曆回到 ${viewYear} 年 ${viewMonth + 1} 月`);
-            return;
-          }
-          const dayBtn = e.target.closest("[data-cal-date]");
-          if (dayBtn) {
-            const iso = dayBtn.dataset.calDate;
-            selectedDate = selectedDate === iso ? "" : iso;
-            render(true);
-          }
-        });
-      }
-
-      if (clearDateBtn && !clearDateBtn.dataset.bound) {
-        clearDateBtn.dataset.bound = "1";
-        clearDateBtn.addEventListener("click", () => {
+        const showTarget = () => {
+          const ev = list.find((x) => location.hash === `#event-${x.slug}`);
+          if (!ev) return;
+          activeStatus = "";
           selectedDate = "";
-          render(true);
-        });
-      }
+          const d = parseIso(ev.date);
+          viewYear = d.getFullYear();
+          viewMonth = d.getMonth();
+          render();
+          const card = document.getElementById(`event-${ev.slug}`);
+          if (!card) return;
+          if (pastWrap && pastWrap.contains(card)) pastWrap.open = true;
+          card.classList.add("is-target");
+          card.setAttribute("tabindex", "-1");
+          card.focus({ preventScroll: true });
+          card.scrollIntoView({ behavior: "instant" });
+          document.fonts && document.fonts.ready.then(() => card.scrollIntoView({ behavior: "instant" }));
+        };
 
-      const showTarget = () => {
-        const ev = list.find((x) => location.hash === `#event-${x.slug}`);
-        if (!ev) return;
-        activeStatus = "";
-        selectedDate = "";
-        const d = parseIso(ev.date);
-        viewYear = d.getFullYear();
-        viewMonth = d.getMonth();
+        if (!evEl.dataset.bound) {
+          evEl.dataset.bound = "1";
+          window.addEventListener("hashchange", showTarget);
+        }
+
         render();
-        const card = document.getElementById(`event-${ev.slug}`);
-        if (!card) return;
-        if (pastWrap && pastWrap.contains(card)) pastWrap.open = true;
-        card.classList.add("is-target");
-        card.setAttribute("tabindex", "-1");
-        card.focus({ preventScroll: true });
-        card.scrollIntoView({ behavior: "instant" });
-        document.fonts && document.fonts.ready.then(() => card.scrollIntoView({ behavior: "instant" }));
-      };
+        showTarget();
+      }).catch(() => renderError(evEl, "whatEvents", runEvents));
+      runEvents();
+    }
 
-      if (!evEl.dataset.bound) {
-        evEl.dataset.bound = "1";
-        window.addEventListener("hashchange", showTarget);
-      }
-
-      render();
-      showTarget();
-    }).catch(() => renderError(evEl, "行程清單", runEvents));
-    runEvents();
-  }
-
-  /* ---------- 單場行程分享連結複製（列表頁與單場頁共用） ---------- */
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("[data-event-share]");
-    if (!a || !navigator.clipboard || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    const url = new URL(a.getAttribute("href"), location.href).href;
-    const orig = a.innerHTML;
-    if (a.dataset.copied) return;
-    navigator.clipboard.writeText(url).then(() => {
-      a.dataset.copied = "1";
-      a.textContent = "已複製連結 ✓";
-      announce("已複製這場活動的分享連結");
-      setTimeout(() => { a.innerHTML = orig; delete a.dataset.copied; }, 2000);
-    }).catch(() => { location.href = url; });
-  });
-
-  /* ---------- 媒體與邀約頁：一鍵複製公開簡介 ---------- */
-  document.querySelectorAll("[data-copy-target]").forEach((copyBtn) => {
-    if (!navigator.clipboard) return;
-    copyBtn.hidden = false;
-    const orig = copyBtn.textContent;
-    copyBtn.addEventListener("click", () => {
-      const target = document.getElementById(copyBtn.dataset.copyTarget);
-      if (!target) return;
-      navigator.clipboard.writeText(target.textContent.trim()).then(() => {
-        copyBtn.textContent = "已複製 ✓";
-        announce("已複製簡介文字到剪貼簿");
-        setTimeout(() => { copyBtn.textContent = orig; }, 2000);
-      }).catch(() => {});
+    /* ---------- 單場行程分享連結複製（列表頁與單場頁共用） ---------- */
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-event-share]");
+      if (!a || !navigator.clipboard || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const url = new URL(a.getAttribute("href"), location.href).href;
+      const orig = a.innerHTML;
+      if (a.dataset.copied) return;
+      navigator.clipboard.writeText(url).then(() => {
+        a.dataset.copied = "1";
+        a.textContent = t("copiedLink");
+        announce(t("announceCopiedEvent"));
+        setTimeout(() => { a.innerHTML = orig; delete a.dataset.copied; }, 2000);
+      }).catch(() => { location.href = url; });
     });
-  });
+
+    /* ---------- 媒體與邀約頁：一鍵複製公開簡介 ---------- */
+    document.querySelectorAll("[data-copy-target]").forEach((copyBtn) => {
+      if (!navigator.clipboard) return;
+      copyBtn.hidden = false;
+      const orig = copyBtn.textContent;
+      copyBtn.addEventListener("click", () => {
+        const target = document.getElementById(copyBtn.dataset.copyTarget);
+        if (!target) return;
+        navigator.clipboard.writeText(target.textContent.trim()).then(() => {
+          copyBtn.textContent = t("copied");
+          announce(t("announceCopiedBio"));
+          setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+        }).catch(() => {});
+      });
+    });
+
+    /* ---------- 經歷頁：依年份分組的時間軸，可依類別篩選 ---------- */
+    const tlEl = document.querySelector("[data-timeline]");
+    if (tlEl) {
+      const filterEl = document.querySelector("[data-timeline-filter]");
+      let active = "";
+      const runTl = () => fetch(BASE + "data/timeline.json").then((r) => r.json()).then((list) => {
+        list.sort((a, b) => (a.date < b.date ? 1 : -1));
+        const render = (byUser) => {
+          const shown = active ? list.filter((i) => i.category === active) : list;
+          const years = [...new Set(shown.map((i) => i.date.slice(0, 4)))];
+          tlEl.innerHTML = years.map((y) => `<h2 class="tl-year">${y}</h2><ol class="tl-list">` +
+            shown.filter((i) => i.date.startsWith(y)).map((i) => `<li class="tl-item">
+              <div class="tl-meta"><span>${esc(i.display)}</span><span class="chip">${esc(label(i.category))}</span></div>
+              <div class="tl-title">${/^https:\/\//.test(i.url || "") ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${trH(i, "title")}${ext()}</a>` : trH(i, "title")}</div>
+              ${i.role ? `<div class="tl-role">${trH(i, "role")}</div>` : ""}
+            </li>`).join("") + "</ol>").join("") || `<p class="empty">${esc(t("noMatchTimeline"))}</p>`;
+          filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
+          if (byUser) announce(shown.length ? t("announceTimeline", { n: shown.length }) : t("announceNoTimeline"));
+        };
+        if (filterEl) {
+          const order = ["社會倡議", "政策參與", "社會服務", "研習", "研究", "組織參與"];
+          const cats = [...new Set(list.map((i) => i.category))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
+          filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))}</button>`).join("");
+          filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
+        }
+        render();
+      }).catch(() => renderError(tlEl, "whatTimeline", runTl));
+      runTl();
+    }
+
+    /* ---------- 404 頁：依網址猜使用者想找的文章 ---------- */
+    const nf = document.querySelector("[data-404-suggest]");
+    if (nf) {
+      const norm = (t) => t.toLowerCase().replace(/\.html?$/, "").replace(/[^\p{L}\p{N}]+/g, "");
+      const dist = (a, b) => {
+        let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+        for (let i = 1; i <= a.length; i++) {
+          const cur = [i];
+          for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          prev = cur;
+        }
+        return prev[b.length];
+      };
+      const inArt = here.includes("/articles/");
+      const want = norm(decodeURIComponent(here.split("/").filter(Boolean).pop() || ""));
+      if (inArt) {
+        const lead = document.querySelector("[data-404-lead]");
+        if (lead) lead.textContent = t("nfArticle");
+      }
+      loadArticles().then((list) => {
+        let hits = [];
+        if (want.length >= 3) {
+          hits = list.map((a) => {
+            const slug = norm(a.slug);
+            const near = slug.includes(want) || want.includes(slug) || dist(want, slug) <= Math.max(2, Math.floor(slug.length / 4));
+            return { a, near };
+          }).filter((x) => x.near).map((x) => x.a).slice(0, 3);
+        }
+        const shown = hits.length ? hits : list.slice(0, 3);
+        if (!shown.length) return;
+        nf.querySelector("[data-404-suggest-title]").textContent = hits.length ? t("nfDidYouMean") : t("nfLatest");
+        nf.querySelector("[data-404-list]").innerHTML = shown.map(card).join("");
+        nf.hidden = false;
+      }).catch(() => {});
+    }
+
+    document.querySelectorAll("[data-email]").forEach((el) => {
+      const txt = el.querySelector("[data-email-text]");
+      if (SITE.email) { el.href = "mailto:" + SITE.email; if (txt) txt.textContent = SITE.email; }
+      else { el.removeAttribute("href"); if (txt) txt.textContent = t("emailUnset"); }
+    });
+
+  };
+
+  fetch(BASE + "data/i18n.json")
+    .then((r) => r.json())
+    .then((all) => { S = all[LANG] || all[ZH]; init(); })
+    .catch(() => {}); // 字串載入失敗時保留 build-static.py 預渲染的靜態內容
 
   /* ---------- 文章頁：giscus 留言與成年確認 ---------- */
   const gc = document.querySelector("[data-giscus]");
@@ -604,78 +730,6 @@ const SITE = {
   } else {
     loadComments();
   }
-
-  /* ---------- 經歷頁：依年份分組的時間軸，可依類別篩選 ---------- */
-  const tlEl = document.querySelector("[data-timeline]");
-  if (tlEl) {
-    const filterEl = document.querySelector("[data-timeline-filter]");
-    let active = "";
-    const runTl = () => fetch(BASE + "data/timeline.json").then((r) => r.json()).then((list) => {
-      list.sort((a, b) => (a.date < b.date ? 1 : -1));
-      const render = (byUser) => {
-        const shown = active ? list.filter((i) => i.category === active) : list;
-        const years = [...new Set(shown.map((i) => i.date.slice(0, 4)))];
-        tlEl.innerHTML = years.map((y) => `<h2 class="tl-year">${y}</h2><ol class="tl-list">` +
-          shown.filter((i) => i.date.startsWith(y)).map((i) => `<li class="tl-item">
-            <div class="tl-meta"><span>${esc(i.display)}</span><span class="chip">${esc(i.category)}</span></div>
-            <div class="tl-title">${/^https:\/\//.test(i.url || "") ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}${extMark}</a>` : esc(i.title)}</div>
-            ${i.role ? `<div class="tl-role">${esc(i.role)}</div>` : ""}
-          </li>`).join("") + "</ol>").join("") || '<p class="empty">沒有符合的項目。</p>';
-        filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
-        if (byUser) announce(shown.length ? `共 ${shown.length} 筆經歷` : "沒有符合的項目");
-      };
-      if (filterEl) {
-        const order = ["社會倡議", "政策參與", "社會服務", "研習", "研究", "組織參與"];
-        const cats = [...new Set(list.map((i) => i.category))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
-        filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(c) : "全部"}</button>`).join("");
-        filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
-      }
-      render();
-    }).catch(() => renderError(tlEl, "時間軸", runTl));
-    runTl();
-  }
-
-  /* ---------- 404 頁：依網址猜使用者想找的文章 ---------- */
-  const nf = document.querySelector("[data-404-suggest]");
-  if (nf) {
-    const norm = (t) => t.toLowerCase().replace(/\.html?$/, "").replace(/[^\p{L}\p{N}]+/g, "");
-    const dist = (a, b) => {
-      let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-      for (let i = 1; i <= a.length; i++) {
-        const cur = [i];
-        for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-        prev = cur;
-      }
-      return prev[b.length];
-    };
-    const inArt = here.includes("/articles/");
-    const want = norm(decodeURIComponent(here.split("/").filter(Boolean).pop() || ""));
-    if (inArt) {
-      const lead = document.querySelector("[data-404-lead]");
-      if (lead) lead.textContent = "這篇文章可能已經改名或下架了。";
-    }
-    loadArticles().then((list) => {
-      let hits = [];
-      if (want.length >= 3) {
-        hits = list.map((a) => {
-          const slug = norm(a.slug);
-          const near = slug.includes(want) || want.includes(slug) || dist(want, slug) <= Math.max(2, Math.floor(slug.length / 4));
-          return { a, near };
-        }).filter((x) => x.near).map((x) => x.a).slice(0, 3);
-      }
-      const shown = hits.length ? hits : list.slice(0, 3);
-      if (!shown.length) return;
-      nf.querySelector("[data-404-suggest-title]").textContent = hits.length ? "你是不是要找" : "最新文章";
-      nf.querySelector("[data-404-list]").innerHTML = shown.map(card).join("");
-      nf.hidden = false;
-    }).catch(() => {});
-  }
-
-  document.querySelectorAll("[data-email]").forEach((el) => {
-    const t = el.querySelector("[data-email-text]");
-    if (SITE.email) { el.href = "mailto:" + SITE.email; if (t) t.textContent = SITE.email; }
-    else { el.removeAttribute("href"); if (t) t.textContent = "（尚未設定）"; }
-  });
 
   /* ---------- 通用說明彈窗（[data-dialog-open="<id>"]） ---------- */
   document.querySelectorAll("[data-dialog-open]").forEach((btn) => {

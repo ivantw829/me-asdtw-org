@@ -1,87 +1,377 @@
 {
   "name": "賴奕帆",
-  "tagline": "多元平權倡議者・開源工具開發者",
+  "tagline": {
+    "zh-Hant-TW": "多元平權倡議者・開源工具開發者",
+    "en": "Diversity & equal-rights advocate · Open-source tool developer",
+    "ja": "多様性と平等を訴えるアドボケイト・オープンソースツール開発者"
+  },
   "email": "ouob@duck.com",
   "nav": [
-    { "label": "首頁", "path": "index.html" },
-    { "label": "關於", "path": "about.html", "children": ["now.html", "press.html", "sponsor.html"] },
-    { "label": "文章", "path": "articles.html" },
-    { "label": "倡議", "path": "advocacy.html", "children": ["timeline.html"] },
-    { "label": "行程", "path": "events.html" },
-    { "label": "作品", "path": "projects.html", "children": ["uses.html"] }
+    {
+      "label": {
+        "zh-Hant-TW": "首頁",
+        "en": "Home",
+        "ja": "ホーム"
+      },
+      "path": "index.html"
+    },
+    {
+      "label": {
+        "zh-Hant-TW": "關於",
+        "en": "About",
+        "ja": "プロフィール"
+      },
+      "path": "about.html",
+      "children": [
+        "now.html",
+        "press.html",
+        "sponsor.html"
+      ]
+    },
+    {
+      "label": {
+        "zh-Hant-TW": "文章",
+        "en": "Articles",
+        "ja": "記事"
+      },
+      "path": "articles.html"
+    },
+    {
+      "label": {
+        "zh-Hant-TW": "倡議",
+        "en": "Advocacy",
+        "ja": "アドボカシー"
+      },
+      "path": "advocacy.html",
+      "children": [
+        "timeline.html"
+      ]
+    },
+    {
+      "label": {
+        "zh-Hant-TW": "行程",
+        "en": "Events",
+        "ja": "イベント"
+      },
+      "path": "events.html"
+    },
+    {
+      "label": {
+        "zh-Hant-TW": "作品",
+        "en": "Projects",
+        "ja": "作品"
+      },
+      "path": "projects.html",
+      "children": [
+        "uses.html"
+      ]
+    }
   ],
   "subnavs": [
     {
-      "label": "認識與合作頁面",
+      "label": {
+        "zh-Hant-TW": "認識與合作頁面",
+        "en": "About and collaboration pages",
+        "ja": "プロフィールと依頼のページ"
+      },
       "items": [
-        { "label": "關於我", "path": "about.html" },
-        { "label": "近況", "path": "now.html" },
-        { "label": "媒體與邀約", "path": "press.html" },
-        { "label": "贊助行動", "path": "sponsor.html" }
+        {
+          "label": {
+            "zh-Hant-TW": "關於我",
+            "en": "About me",
+            "ja": "プロフィール"
+          },
+          "path": "about.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "近況",
+            "en": "Now",
+            "ja": "近況"
+          },
+          "path": "now.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "媒體與邀約",
+            "en": "Press & speaking",
+            "ja": "取材・登壇依頼"
+          },
+          "path": "press.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "贊助行動",
+            "en": "Support",
+            "ja": "活動支援"
+          },
+          "path": "sponsor.html"
+        }
       ]
     },
     {
-      "label": "倡議與經歷頁面",
+      "label": {
+        "zh-Hant-TW": "倡議與經歷頁面",
+        "en": "Advocacy and experience pages",
+        "ja": "アドボカシーと経歴のページ"
+      },
       "items": [
-        { "label": "議題追蹤", "path": "advocacy.html" },
-        { "label": "經歷時間軸", "path": "timeline.html" }
+        {
+          "label": {
+            "zh-Hant-TW": "議題追蹤",
+            "en": "Issue tracker",
+            "ja": "提言テーマ"
+          },
+          "path": "advocacy.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "經歷時間軸",
+            "en": "Timeline",
+            "ja": "経歴"
+          },
+          "path": "timeline.html"
+        }
       ]
     },
     {
-      "label": "作品與工具頁面",
+      "label": {
+        "zh-Hant-TW": "作品與工具頁面",
+        "en": "Projects and tools pages",
+        "ja": "作品とツールのページ"
+      },
       "items": [
-        { "label": "專案與作品", "path": "projects.html" },
-        { "label": "數位工具箱", "path": "uses.html" }
+        {
+          "label": {
+            "zh-Hant-TW": "專案與作品",
+            "en": "Projects",
+            "ja": "作品・プロジェクト"
+          },
+          "path": "projects.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "數位工具箱",
+            "en": "Uses",
+            "ja": "愛用ツール"
+          },
+          "path": "uses.html"
+        }
       ]
     }
   ],
   "footerNav": [
     {
-      "title": "認識與合作",
+      "title": {
+        "zh-Hant-TW": "認識與合作",
+        "en": "About & collaboration",
+        "ja": "プロフィールと依頼"
+      },
       "items": [
-        { "label": "首頁", "path": "index.html" },
-        { "label": "關於我", "path": "about.html" },
-        { "label": "近況（/now）", "path": "now.html" },
-        { "label": "公開行程", "path": "events.html" },
-        { "label": "媒體與邀約", "path": "press.html" },
-        { "label": "贊助行動", "path": "sponsor.html" }
+        {
+          "label": {
+            "zh-Hant-TW": "首頁",
+            "en": "Home",
+            "ja": "ホーム"
+          },
+          "path": "index.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "關於我",
+            "en": "About me",
+            "ja": "プロフィール"
+          },
+          "path": "about.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "近況（/now）",
+            "en": "Now (/now)",
+            "ja": "近況（/now）"
+          },
+          "path": "now.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "公開行程",
+            "en": "Events",
+            "ja": "公開イベント"
+          },
+          "path": "events.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "媒體與邀約",
+            "en": "Press & speaking",
+            "ja": "取材・登壇依頼"
+          },
+          "path": "press.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "贊助行動",
+            "en": "Support",
+            "ja": "活動支援"
+          },
+          "path": "sponsor.html"
+        }
       ]
     },
     {
-      "title": "倡議與創作",
+      "title": {
+        "zh-Hant-TW": "倡議與創作",
+        "en": "Advocacy & work",
+        "ja": "アドボカシーと制作"
+      },
       "items": [
-        { "label": "議題追蹤", "path": "advocacy.html" },
-        { "label": "經歷時間軸", "path": "timeline.html" },
-        { "label": "專案與作品", "path": "projects.html" },
-        { "label": "數位工具箱（/uses）", "path": "uses.html" },
-        { "label": "全部文章", "path": "articles.html" }
+        {
+          "label": {
+            "zh-Hant-TW": "議題追蹤",
+            "en": "Issue tracker",
+            "ja": "提言テーマ"
+          },
+          "path": "advocacy.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "經歷時間軸",
+            "en": "Timeline",
+            "ja": "経歴"
+          },
+          "path": "timeline.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "專案與作品",
+            "en": "Projects",
+            "ja": "作品・プロジェクト"
+          },
+          "path": "projects.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "數位工具箱（/uses）",
+            "en": "Uses (/uses)",
+            "ja": "愛用ツール（/uses）"
+          },
+          "path": "uses.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "全部文章",
+            "en": "All articles",
+            "ja": "すべての記事"
+          },
+          "path": "articles.html"
+        }
       ]
     }
   ],
   "links": [
-    { "label": "Discord", "href": "https://discord.gg/b8BwFtv3C9" },
-    { "label": "Instagram", "href": "https://www.instagram.com/ivantw829/" },
-    { "label": "Threads", "href": "https://www.threads.com/@yian.earth" },
-    { "label": "Bluesky", "href": "https://bsky.app/profile/me.asdtw.org" },
-    { "label": "YouTube", "href": "https://www.youtube.com/channel/UCvTDRWA06FqA7SXe5jkCEWw" },
-    { "label": "GitHub", "href": "https://github.com/ivantw829" },
-    { "label": "Atom 訂閱", "path": "feed.xml" }
+    {
+      "label": "Discord",
+      "href": "https://discord.gg/b8BwFtv3C9"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/ivantw829/"
+    },
+    {
+      "label": "Threads",
+      "href": "https://www.threads.com/@yian.earth"
+    },
+    {
+      "label": "Bluesky",
+      "href": "https://bsky.app/profile/me.asdtw.org"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCvTDRWA06FqA7SXe5jkCEWw"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/ivantw829"
+    },
+    {
+      "label": {
+        "zh-Hant-TW": "Atom 訂閱",
+        "en": "Atom feed (in Chinese)",
+        "ja": "Atom フィード（中国語）"
+      },
+      "path": "feed.xml"
+    }
   ],
   "friends": [
-    { "label": "福爾摩沙自閉大公社", "href": "https://asdtw.org/" },
-    { "label": "雲端貓居 NyankoHost", "href": "https://nyanko.host/" },
-    { "label": "不是社工的社工", "href": "https://sw.asdtw.org/" },
-    { "label": "社團法人臺灣障礙青年協會", "href": "https://tywd.org/" },
-    { "label": "時代力量", "href": "https://newpowerparty.tw/" },
-    { "label": "臺灣綠黨", "href": "https://www.greenparty.org.tw/" },
-    { "label": "台灣前進陣線", "href": "https://taiwangogo.tw/" }
+    {
+      "label": "福爾摩沙自閉大公社",
+      "href": "https://asdtw.org/"
+    },
+    {
+      "label": "雲端貓居 NyankoHost",
+      "href": "https://nyanko.host/"
+    },
+    {
+      "label": "不是社工的社工",
+      "href": "https://sw.asdtw.org/"
+    },
+    {
+      "label": "社團法人臺灣障礙青年協會",
+      "href": "https://tywd.org/"
+    },
+    {
+      "label": "時代力量",
+      "href": "https://newpowerparty.tw/"
+    },
+    {
+      "label": "臺灣綠黨",
+      "href": "https://www.greenparty.org.tw/"
+    },
+    {
+      "label": "台灣前進陣線",
+      "href": "https://taiwangogo.tw/"
+    }
   ],
-  "disclaimer": "個人發言僅代表個人立場，與所屬團體無關。",
+  "disclaimer": {
+    "zh-Hant-TW": "個人發言僅代表個人立場，與所屬團體無關。",
+    "en": "Views expressed here are my own and do not represent any organization I belong to.",
+    "ja": "個人としての発言であり、所属団体の立場を代表するものではありません。"
+  },
   "license": [
-    "本站文章採用 ",
-    { "label": "CC BY-NC-ND 4.0 授權（另開新視窗）", "href": "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant" },
-    "，綱領、標誌與其他內容保留所有權利，本站所有繪師皆不接受 AI 二次創作；網站原始碼採用 ",
-    { "label": "MIT 授權（另開新視窗）", "href": "https://github.com/ivantw829/me-asdtw-org/blob/main/LICENSE" },
-    "。"
+    {
+      "zh-Hant-TW": "本站文章採用 ",
+      "en": "Articles on this site are licensed under ",
+      "ja": "本サイトの記事は "
+    },
+    {
+      "label": {
+        "zh-Hant-TW": "CC BY-NC-ND 4.0 授權（另開新視窗）",
+        "en": "CC BY-NC-ND 4.0 (opens in a new window)",
+        "ja": "CC BY-NC-ND 4.0（新しいウィンドウで開きます）"
+      },
+      "href": {
+        "zh-Hant-TW": "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant",
+        "en": "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en",
+        "ja": "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ja"
+      }
+    },
+    {
+      "zh-Hant-TW": "，綱領、標誌與其他內容保留所有權利，本站所有繪師皆不接受 AI 二次創作；網站原始碼採用 ",
+      "en": ". Platforms, logos and other content are all rights reserved; none of the artists featured here accept AI-generated derivative works. The site's source code is licensed under the ",
+      "ja": " で提供しています。綱領・ロゴその他のコンテンツは無断転載を禁じます。本サイトに作品を提供しているイラストレーターは、いずれも AI による二次創作を認めていません。サイトのソースコードは "
+    },
+    {
+      "label": {
+        "zh-Hant-TW": "MIT 授權（另開新視窗）",
+        "en": "MIT License (opens in a new window)",
+        "ja": "MIT ライセンス（新しいウィンドウで開きます）"
+      },
+      "href": "https://github.com/ivantw829/me-asdtw-org/blob/main/LICENSE"
+    },
+    {
+      "zh-Hant-TW": "。",
+      "en": ".",
+      "ja": "で公開しています。"
+    }
   ]
 }
