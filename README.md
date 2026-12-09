@@ -1,6 +1,6 @@
-# 賴奕帆｜多元平權倡議者
+# 賴奕帆個人網站
 
-**網站：<https://me.asdtw.org>**
+[網站](https://me.asdtw.org/)
 
 我是賴奕帆，來自宜蘭羅東的高三學生，關注障礙、性別、青少年權益與交通安全。這個網站記錄我在倡議現場的心得與思考，也放一些技術教學與個人經歷。
 
@@ -41,5 +41,9 @@
 ## 關於這個 repo
 
 這是網站的原始碼，用純 HTML、CSS 與 JavaScript 寫成，部署在 GitHub Pages。想了解網站怎麼建置與發文，請看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 授權
+
+網站原始碼採用 [MIT 授權](LICENSE)，文章採用 [CC BY-NC-ND 4.0 授權](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant)，其他內容保留所有權利，本站所有繪師皆不接受 AI 二次創作。
 
 © 賴奕帆

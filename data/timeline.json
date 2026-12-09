@@ -9,10 +9,10 @@
     "i18n": {
       "en": {
         "title": "SITCON 2024 (Students' Information Technology Conference)",
-        "role": "Venue team staff"
+        "role": "Staff, venue team"
       },
       "ja": {
-        "title": "SITCON 2024（学生計算機年会）",
+        "title": "SITCON 2024（学生によるITカンファレンス）",
         "role": "会場運営チームのスタッフ"
       }
     }
@@ -26,12 +26,12 @@
     "url": "https://summit.g0v.tw/2024/staff/",
     "i18n": {
       "en": {
-        "title": "g0v Summit 2024 (g0v civic tech biennial conference)",
-        "role": "Venue team volunteer, 2.5 days including the 5/3 site survey"
+        "title": "g0v Summit 2024 (the biennial conference of g0v, Taiwan's civic tech community)",
+        "role": "Venue team volunteer for 2.5 days, including the site visit on May 3"
       },
       "ja": {
-        "title": "g0v Summit 2024（台湾のシビックテック・コミュニティ g0v の隔年カンファレンス）",
-        "role": "会場運営チームのボランティア（5/3 の会場下見を含め計 2.5 日）"
+        "title": "g0v Summit 2024（台湾のシビックテックコミュニティ g0v が隔年で開くカンファレンス）",
+        "role": "会場運営チームのボランティア（5月3日の会場下見を含め計2.5日）"
       }
     }
   },
@@ -45,10 +45,10 @@
     "i18n": {
       "en": {
         "title": "COSCUP 2024 (Conference for Open Source Coders, Users & Promoters)",
-        "role": "Production and broadcast team staff"
+        "role": "Staff, broadcast production team"
       },
       "ja": {
-        "title": "COSCUP 2024（オープンソースカンファレンス）",
+        "title": "COSCUP 2024（オープンソースのカンファレンス）",
         "role": "配信・収録チームのスタッフ"
       }
     }
@@ -61,11 +61,11 @@
     "role": "學員",
     "i18n": {
       "en": {
-        "title": "Ministry of Education AIS3 Junior cybersecurity course for high school students (33 hours), passed",
-        "role": "Trainee"
+        "title": "Ministry of Education AIS3 Junior, a cybersecurity course for high school and vocational school students (33 hours); passed",
+        "role": "Student"
       },
       "ja": {
-        "title": "教育部 AIS3 Junior 高校生向けセキュリティ講座（33 時間）、修了基準に合格",
+        "title": "教育部 AIS3 Junior：高校・職業高校生向けの情報セキュリティ講座（33時間）、修了基準に合格",
         "role": "受講生"
       }
     }
@@ -79,11 +79,11 @@
     "url": "https://news.pts.org.tw/article/752743",
     "i18n": {
       "en": {
-        "title": "Sit-in outside the Ministry of Education against the draft guidelines on mobile devices at school; covered by PTS News",
+        "title": "Sit-in outside the Ministry of Education against its draft guidelines on mobile devices at school; reported by PTS News",
         "role": "Co-organizer"
       },
       "ja": {
-        "title": "教育部前での座り込み、モバイル端末の学校持ち込み管理原則の草案に反対（公視新聞網が報道）",
+        "title": "教育部前での座り込み：モバイル端末の学校持ち込みに関する管理原則の草案に反対（公視新聞網が報道）",
         "role": "共同主催"
       }
     }
@@ -96,11 +96,11 @@
     "role": "參與者",
     "i18n": {
       "en": {
-        "title": "“Traffic engineering reform” march (organized by a Vision Zero pedestrian alliance and a people-centered transport association)",
+        "title": "“Traffic Engineering Reform” march (organized by 行人零死亡推動聯盟 and 下一代人本交通促進會)",
         "role": "Participant"
       },
       "ja": {
-        "title": "「交通工学改革」大行進（行人零死亡推動聯盟、下一代人本交通促進會の主催）",
+        "title": "「交通工学改革」デモ行進（行人零死亡推動聯盟、下一代人本交通促進會の主催）",
         "role": "参加者"
       }
     }
@@ -114,12 +114,12 @@
     "role": "上台發言的學生",
     "i18n": {
       "en": {
-        "title": "Ministry of Education forum on the draft guidelines for students bringing mobile devices to school, with 60 students from across Taiwan speaking",
-        "role": "Student speaker"
+        "title": "Ministry of Education forum on its draft guidelines on students bringing mobile devices to school, where 60 students from northern, central and southern Taiwan spoke",
+        "role": "One of the students who spoke"
       },
       "ja": {
-        "title": "教育部「生徒のモバイル端末の学校持ち込みに関する管理原則」草案の座談会（全国から 60 人の生徒が発言）",
-        "role": "登壇して発言した生徒"
+        "title": "教育部「生徒によるモバイル端末の学校への持ち込みに関する管理原則」草案の座談会（北部・中部・南部から60人の生徒が発言）",
+        "role": "登壇して発言した生徒の一人"
       }
     }
   },
@@ -150,10 +150,10 @@
     "i18n": {
       "en": {
         "title": "COSCUP 2025 (Conference for Open Source Coders, Users & Promoters)",
-        "role": "Production and broadcast team staff"
+        "role": "Staff, broadcast production team"
       },
       "ja": {
-        "title": "COSCUP 2025（オープンソースカンファレンス）",
+        "title": "COSCUP 2025（オープンソースのカンファレンス）",
         "role": "配信・収録チームのスタッフ"
       }
     }
@@ -166,11 +166,11 @@
     "role": "當選理事（因未成年無法任職）",
     "i18n": {
       "en": {
-        "title": "Board election at the founding general meeting of 臺灣障礙青年協會 (a youth-with-disabilities association)",
-        "role": "Elected to the board (could not serve as a minor)"
+        "title": "Board election at the founding general meeting of 臺灣障礙青年協會 (an association of young disabled people)",
+        "role": "Elected to the board (unable to take the seat as a minor)"
       },
       "ja": {
-        "title": "臺灣障礙青年協會（障害のある若者の協会）設立総会での理事選挙",
+        "title": "臺灣障礙青年協會（障害のある若者による団体）設立総会での理事選挙",
         "role": "理事に当選（未成年のため就任できず）"
       }
     }
@@ -183,11 +183,11 @@
     "role": "參與者",
     "i18n": {
       "en": {
-        "title": "Protest by Taiwan Palestine Freedom Network at the Taipei Aerospace & Defense Technology Exhibition (Nangang Exhibition Center) against Taiwanese defense-related companies' involvement in Israel's genocide in Gaza",
+        "title": "Protest by the Taiwan Alliance for a Free Palestine (台灣巴勒斯坦自由連線) at the Taipei Aerospace & Defense Technology Exhibition (Nangang Exhibition Center) over the involvement of Taiwanese arms-related companies in Israel's genocide in Gaza",
         "role": "Participant"
       },
       "ja": {
-        "title": "台湾パレスチナ自由連線による「台北国際航空宇宙・防衛産業展」（南港展覧館）での抗議行動。台湾の軍需関連企業がイスラエルによるガザでのジェノサイドに関与していることに抗議",
+        "title": "台灣巴勒斯坦自由連線（Taiwan Alliance for a Free Palestine）による「台北国際航空宇宙・防衛産業展」（南港展覧館）での抗議行動。台湾の軍需関連企業がイスラエルによるガザでのジェノサイドに関与していることに抗議",
         "role": "参加者"
       }
     }
@@ -200,7 +200,7 @@
     "role": "志工",
     "i18n": {
       "en": {
-        "title": "Disaster relief in Guangfu Township, Hualien County",
+        "title": "Traveled to Guangfu Township, Hualien County, to help with disaster relief",
         "role": "Volunteer"
       },
       "ja": {
@@ -217,12 +217,12 @@
     "role": "隨行團體與群眾",
     "i18n": {
       "en": {
-        "title": "2025 7th Taiwan Trans March",
-        "role": "With accompanying groups and the crowd"
+        "title": "Taiwan Trans March 2025 (7th)",
+        "role": "Marched with the accompanying groups and the crowd"
       },
       "ja": {
-        "title": "2025 第 7 回台湾トランスジェンダー・マーチ",
-        "role": "同行団体・参加者とともに"
+        "title": "第7回台湾トランスジェンダー・マーチ（2025）",
+        "role": "同行団体や一般参加者とともに参加"
       }
     }
   },
@@ -234,12 +234,12 @@
     "role": "隨捍衛全台學權行動參與",
     "i18n": {
       "en": {
-        "title": "2025 23rd Taiwan LGBT+ Pride",
+        "title": "Taiwan LGBT+ Pride 2025 (23rd)",
         "role": "Marched with ADSR"
       },
       "ja": {
-        "title": "2025 第 23 回台湾 LGBT プライド",
-        "role": "ADSR とともに参加"
+        "title": "第23回台湾 LGBT+ プライド（2025）",
+        "role": "ADSR の一員として参加"
       }
     }
   },
@@ -251,12 +251,12 @@
     "role": "隨捍衛全台學權行動參與",
     "i18n": {
       "en": {
-        "title": "Walk for the Climate: Building a Resilient Taiwan march",
+        "title": "“Walk for Climate: Building a Resilient Taiwan” march",
         "role": "Marched with ADSR"
       },
       "ja": {
-        "title": "気候のために歩く、強靭な台湾をつくる行進",
-        "role": "ADSR とともに参加"
+        "title": "「気候のために歩こう：レジリエントな台湾をつくる」デモ行進",
+        "role": "ADSR の一員として参加"
       }
     }
   },
@@ -268,12 +268,12 @@
     "role": "臺灣障礙青年協會會員代表，上台發言",
     "i18n": {
       "en": {
-        "title": "Forum on children's right to participate, held by the office of Legislator 林月琴",
-        "role": "Member representative of 臺灣障礙青年協會, spoke on stage"
+        "title": "Forum on children and young people's right to participate, hosted by the office of Legislator 林月琴",
+        "role": "Spoke on stage as a member representative of 臺灣障礙青年協會"
       },
       "ja": {
-        "title": "立法委員 林月琴 事務所「子どもの参加の権利に関する座談会」",
-        "role": "臺灣障礙青年協會の会員代表として登壇・発言"
+        "title": "立法委員・林月琴氏の事務所「子ども・若者の参加権に関する座談会」",
+        "role": "臺灣障礙青年協會の会員代表として登壇し発言"
       }
     }
   },
@@ -285,11 +285,11 @@
     "role": "與會",
     "i18n": {
       "en": {
-        "title": "2025 Deepening Democracy | Youth Issues Forum: mock interpellation",
+        "title": "2025 “Deepening Democracy” youth issues forum: mock interpellation",
         "role": "Attendee"
       },
       "ja": {
-        "title": "「2025 民主主義を深める｜若者の課題フォーラム：模擬質問」",
+        "title": "「2025 民主深耕｜若者の課題フォーラム：模擬質疑」",
         "role": "参加"
       }
     }
@@ -319,12 +319,12 @@
     "role": "代表捍衛全台學權行動出席並提出意見",
     "i18n": {
       "en": {
-        "title": "Ministry of the Interior: consultation meeting with the public on the draft amendment to the military service fitness classification standards",
-        "role": "Attended and gave comments for ADSR"
+        "title": "Ministry of the Interior: consultation meeting with stakeholders on the draft amendment to the military service fitness classification standards",
+        "role": "Attended on behalf of ADSR and submitted comments"
       },
       "ja": {
         "title": "内政部「体位区分基準改正草案に関する各界との意見交換会議」",
-        "role": "ADSR を代表して出席し意見を提出"
+        "role": "ADSR を代表して出席し、意見を提出"
       }
     }
   },
@@ -336,7 +336,7 @@
     "role": "參與者",
     "i18n": {
       "en": {
-        "title": "“Taiwan doesn't need a memorial hall for a dictator” rally",
+        "title": "“Taiwan Doesn't Need a Memorial Hall for a Dictator” rally",
         "role": "Participant"
       },
       "ja": {
@@ -354,10 +354,10 @@
     "i18n": {
       "en": {
         "title": "Ministry of National Defense: second review meeting on disputed items in the draft amendment to the military service fitness classification standards",
-        "role": "Spoke for ADSR"
+        "role": "Spoke on behalf of ADSR"
       },
       "ja": {
-        "title": "国防部「体位区分基準改正草案の疑義項目に関する第 2 回検討会議」",
+        "title": "国防部「体位区分基準改正草案の疑義項目に関する第2回検討会議」",
         "role": "ADSR を代表して発言"
       }
     }
@@ -370,12 +370,12 @@
     "role": "現場志工",
     "i18n": {
       "en": {
-        "title": "“Green Wave” rally and march by 台灣綠草安全教育協會 (a cannabis safety-education association)",
+        "title": "Green Sensation (綠色浪潮) rally and march, organized by the Taiwan Weed Safety Education Association",
         "role": "On-site volunteer"
       },
       "ja": {
-        "title": "台灣綠草安全教育協會（大麻の安全教育を行う協会）の「グリーンウェーブ」集会・行進",
-        "role": "現地ボランティア"
+        "title": "台灣綠草安全教育協會（Taiwan Weed Safety Education Association）の「綠色浪潮（Green Sensation）」集会・デモ行進",
+        "role": "会場ボランティア"
       }
     }
   },
@@ -392,7 +392,7 @@
         "role": "Participant"
       },
       "ja": {
-        "title": "2026 年メーデー労働者大行進",
+        "title": "2026年メーデー労働者デモ",
         "role": "参加者"
       }
     }
@@ -405,11 +405,11 @@
     "role": "學員（結業）",
     "i18n": {
       "en": {
-        "title": "2026 TEAM Taiwan youth camp on political action for the new generation (two days, one night)",
-        "role": "Trainee (completed)"
+        "title": "政動新世代 TEAM Taiwan Youth Camp 2026 (two days, one night)",
+        "role": "Participant (completed the program)"
       },
       "ja": {
-        "title": "2026 政動新世代 TEAM 台湾青年キャンプ（1 泊 2 日）",
+        "title": "2026 政動新世代 TEAM 台湾青年キャンプ（1泊2日）",
         "role": "受講生（修了）"
       }
     }
@@ -423,11 +423,11 @@
     "url": "https://www.upmedia.mg/tw/focus/society/266706",
     "i18n": {
       "en": {
-        "title": "Press conference: long-haired men forced to shave their heads when enlisting; civil society urges the military to reasonably revise its rules",
-        "role": "Spoke for ADSR"
+        "title": "Press conference: “Long-haired men forced to shave their heads on enlistment: civil groups urge the military to revise its ban sensibly”",
+        "role": "Spoke on behalf of ADSR"
       },
       "ja": {
-        "title": "「長髪の男性が入隊時に剃髪を強制される、軍に規定の合理的な見直しを求める」記者会見",
+        "title": "記者会見「長髪の男性が入隊時に髪を刈られる問題、市民団体が軍に規定の合理的な見直しを要求」",
         "role": "ADSR を代表して発言"
       }
     }
@@ -440,11 +440,11 @@
     "role": "攤位組",
     "i18n": {
       "en": {
-        "title": "Group booth for 臺灣障礙青年協會 at the “This Is Me! Youth Music Festival”",
+        "title": "臺灣障礙青年協會 group booth at 這我！青少年音樂季 (a youth music festival)",
         "role": "Booth team"
       },
       "ja": {
-        "title": "「これがわたし！青少年音楽祭」での臺灣障礙青年協會のブース",
+        "title": "「這我！青少年音樂季」（若者向け音楽フェス）での臺灣障礙青年協會のブース",
         "role": "ブース担当"
       }
     }
@@ -458,11 +458,11 @@
     "url": "https://www.mirrormedia.mg/external/setn_1909100",
     "i18n": {
       "en": {
-        "title": "Press conference: amendments to the Tobacco Hazards Prevention Act should be debated separately",
-        "role": "Spoke for ADSR"
+        "title": "Press conference: “The Tobacco Hazards Prevention Act needs a fresh round of amendment talks”",
+        "role": "Spoke on behalf of ADSR"
       },
       "ja": {
-        "title": "「たばこ規制法は改めて改正を議論すべき」記者会見",
+        "title": "記者会見「たばこ煙害防止法は改めて改正の議論を」",
         "role": "ADSR を代表して発言"
       }
     }
@@ -476,12 +476,12 @@
     "url": "https://join.gov.tw/idea/detail/c339671b-1d62-4737-b361-2100a1921cc7",
     "i18n": {
       "en": {
-        "title": "Advocacy for minors' autonomy in seeking mental-health care: promoting on Threads, organizing an advocacy group, writing to political parties; the proposal on the public policy participation platform reached 5,000 endorsements on 9/26",
-        "role": "Founder of the advocacy group (the proposal itself was not submitted by me)"
+        "title": "Campaign for minors' right to seek mental health care on their own: promoted it on Threads, organized the campaign group and wrote to political parties; the proposal on the Public Policy Online Participation Network Platform reached 5,000 endorsements on September 26",
+        "role": "Founder of the campaign group (I did not submit the proposal myself)"
       },
       "ja": {
-        "title": "未成年者の精神科受診の自己決定を求める提言：Threads での発信、提言グループの組織、政党への書簡。政策参加プラットフォームの提案が 9/26 に賛同 5,000 件に到達",
-        "role": "提言グループの発起人（提案自体はわたしが出したものではありません）"
+        "title": "未成年者が自分の意思で精神科を受診できる制度を求める活動：Threads での発信、提言グループの立ち上げ、各政党への書簡送付。「公共政策網路參與平臺」に出された提案は9月26日に賛同5,000件に到達",
+        "role": "提言グループの発起人（提案そのものは本人の提出ではありません）"
       }
     }
   },
@@ -493,12 +493,12 @@
     "role": "協力召集，代表捍衛全台學權行動發言",
     "i18n": {
       "en": {
-        "title": "Rally outside the Red House in Ximending protesting unlawful and excessive policing and remarks discriminating against disabled people; joined a joint statement by the Taiwan Tongzhi (LGBTQ+) Hotline Association",
-        "role": "Co-organizer; spoke for ADSR"
+        "title": "Rally outside the Red House in Ximending protesting unlawful and excessive force by police and remarks that discriminated against disabled people; joined the joint statement issued by the Taiwan Tongzhi (LGBTQ+) Hotline Association",
+        "role": "Helped organize; spoke on behalf of ADSR"
       },
       "ja": {
-        "title": "西門紅楼前での集会。警察の違法かつ過剰な法執行と、障害者を差別する発言に抗議。台湾同志諮詢熱線協会の共同声明に参加",
-        "role": "共同で呼びかけ、ADSR を代表して発言"
+        "title": "西門紅楼前での集会：警察による違法で行き過ぎた取り締まりと、障害者を差別する発言に抗議。台湾同志諮詢熱線協会の共同声明にも参加",
+        "role": "呼びかけに協力、ADSR を代表して発言"
       }
     }
   },
@@ -510,12 +510,12 @@
     "role": "主導與撰寫",
     "i18n": {
       "en": {
-        "title": "Submitted to the National High School Essay Contest (1151015 round): “Self-identity and Social Interaction of Autistic Adolescents”",
+        "title": "Entered the National High School Essay Contest (session 1151015) with “An Analysis of Self-Identity and Social Interaction in Autistic Adolescents”",
         "role": "Lead author"
       },
       "ja": {
-        "title": "全国高校小論文コンテスト（1151015 回）に投稿：「自閉症の青少年の自己認識と社会的相互作用の分析」",
-        "role": "主導・執筆"
+        "title": "全国高校小論文コンテスト（1151015期）に応募：「自閉症の青少年のアイデンティティと対人交流の分析」",
+        "role": "主担当・執筆"
       }
     }
   },
@@ -528,11 +528,11 @@
     "i18n": {
       "en": {
         "title": "DTL 2026 social dialogue forum",
-        "role": "Helped run the booth for 臺灣障礙青年協會"
+        "role": "Helped staff the 臺灣障礙青年協會 booth"
       },
       "ja": {
         "title": "DTL 2026 社会対話フォーラム",
-        "role": "臺灣障礙青年協會のブース出展を手伝う"
+        "role": "臺灣障礙青年協會のブース出展を手伝い"
       }
     }
   },
@@ -544,12 +544,12 @@
     "role": "帶領捍衛全台學權行動隊伍",
     "i18n": {
       "en": {
-        "title": "2026 8th Taiwan Trans March",
+        "title": "Taiwan Trans March 2026 (8th)",
         "role": "Led the ADSR contingent"
       },
       "ja": {
-        "title": "2026 第 8 回台湾トランスジェンダー・マーチ",
-        "role": "ADSR の隊列を率いる"
+        "title": "第8回台湾トランスジェンダー・マーチ（2026）",
+        "role": "ADSR の隊列を先導"
       }
     }
   },
@@ -561,12 +561,12 @@
     "role": "帶領捍衛全台學權行動隊伍",
     "i18n": {
       "en": {
-        "title": "2026 24th Taiwan LGBT+ Pride",
+        "title": "Taiwan LGBT+ Pride 2026 (24th)",
         "role": "Led the ADSR contingent"
       },
       "ja": {
-        "title": "2026 第 24 回台湾 LGBT プライド",
-        "role": "ADSR の隊列を率いる"
+        "title": "第24回台湾 LGBT+ プライド（2026）",
+        "role": "ADSR の隊列を先導"
       }
     }
   },
@@ -578,12 +578,12 @@
     "role": "帶隊總召",
     "i18n": {
       "en": {
-        "title": "Booth for 臺灣障礙青年協會 in the NGO village at Vagabond Festival 2026",
+        "title": "臺灣障礙青年協會 booth in the NGO Village at Vagabond Festival 2026",
         "role": "Team lead"
       },
       "ja": {
-        "title": "2026 浪人祭 NGO ビレッジの臺灣障礙青年協會ブース",
-        "role": "チームの総責任者"
+        "title": "2026 浪人祭 NGO ビレッジ、臺灣障礙青年協會のブース",
+        "role": "出展チームの総責任者"
       }
     }
   },
@@ -613,12 +613,12 @@
     "url": "https://me.asdtw.org/articles/autism-youth-identity-essay",
     "i18n": {
       "en": {
-        "title": "“Self-identity and Social Interaction of Autistic Adolescents” won Grade A (Education) in the National High School Essay Contest (1151015 round)",
+        "title": "“An Analysis of Self-Identity and Social Interaction in Autistic Adolescents” awarded Grade A in the Education category of the National High School Essay Contest (session 1151015)",
         "role": "Lead author"
       },
       "ja": {
-        "title": "「自閉症の青少年の自己認識と社会的相互作用の分析」が全国高校小論文コンテスト（1151015 回）教育部門で甲等を受賞",
-        "role": "主導・執筆"
+        "title": "「自閉症の青少年のアイデンティティと対人交流の分析」が全国高校小論文コンテスト（1151015期）教育部門で甲等を受賞",
+        "role": "主担当・執筆"
       }
     }
   },
@@ -630,11 +630,11 @@
     "role": "競選志工",
     "i18n": {
       "en": {
-        "title": "Campaign team of Yilan County council candidate 劉仲書",
+        "title": "Campaign team of 劉仲書, candidate for Yilan County Council",
         "role": "Campaign volunteer"
       },
       "ja": {
-        "title": "宜蘭県議会議員候補 劉仲書 の選挙チーム",
+        "title": "宜蘭県議会議員候補・劉仲書氏の選挙チーム",
         "role": "選挙ボランティア"
       }
     }
@@ -647,11 +647,11 @@
     "role": "選民",
     "i18n": {
       "en": {
-        "title": "Cast my first-ever referendum vote (No)",
+        "title": "Cast my first-ever vote in a referendum (I voted no)",
         "role": "Voter"
       },
       "ja": {
-        "title": "人生で初めて住民投票に投票（反対）",
+        "title": "人生で初めて住民投票（公民投票）に投票（反対票）",
         "role": "有権者"
       }
     }
@@ -669,7 +669,7 @@
         "role": "Host"
       },
       "ja": {
-        "title": "EP0 この番組で聞けること｜ポッドキャスト《不是社工的社工》",
+        "title": "EP0 この番組で聞けること｜ポッドキャスト『不是社工的社工』",
         "role": "パーソナリティ"
       }
     }
@@ -683,11 +683,11 @@
     "url": "https://sw.asdtw.org/share/ep1/",
     "i18n": {
       "en": {
-        "title": "EP1: After the local elections | 不是社工的社工 podcast",
+        "title": "EP1: After the “nine-in-one” local elections | 不是社工的社工 podcast",
         "role": "Host"
       },
       "ja": {
-        "title": "EP1 統一地方選挙のあとで｜ポッドキャスト《不是社工的社工》",
+        "title": "EP1 統一地方選挙を終えて｜ポッドキャスト『不是社工的社工』",
         "role": "パーソナリティ"
       }
     }
@@ -701,12 +701,12 @@
     "url": "https://asdtw.org/articles/chiou-ho-shun-walk-2026",
     "i18n": {
       "en": {
-        "title": "Walk for Chiou Ho-shun (邱和順) — Day 5: Tucheng Detention Center to the Presidential Office",
-        "role": "Walked along (福爾摩沙自閉大公社)"
+        "title": "風調和順: Walk for Chiou Ho-shun (邱和順), day 5, from Tucheng Detention Center to the Presidential Office",
+        "role": "Walked along with Formosa Autistic Commune (福爾摩沙自閉大公社)"
       },
       "ja": {
-        "title": "風調和順——邱和順のために歩く（5 日目：土城看守所から総統府まで）",
-        "role": "同行参加（福爾摩沙自閉大公社）"
+        "title": "風調和順：邱和順さんのために歩く（5日目：土城看守所から総統府へ）",
+        "role": "同行団体として参加（福爾摩沙自閉大公社）"
       }
     }
   }

@@ -81,35 +81,35 @@
     "file": "en/index.html",
     "priority": "1.0",
     "lastmod": ["en/index.html", "data/articles.json"],
-    "og": {"image": "images/og/en/index.jpg", "kind": "site", "title": "Diversity & equal-rights advocate", "lang": "en"}
+    "og": {"image": "images/og/en/index.jpg", "kind": "site", "title": "Diversity and equality advocate", "lang": "en"}
   },
   {
     "path": "en/about",
     "file": "en/about.html",
     "priority": "0.7",
     "lastmod": ["en/about.html"],
-    "og": {"image": "images/og/en/about.jpg", "kind": "page", "eyebrow": "ABOUT", "title": "About me", "sub": "High school student and equal-rights advocate", "lang": "en"}
+    "og": {"image": "images/og/en/about.jpg", "kind": "page", "eyebrow": "ABOUT", "title": "About me", "sub": "High school senior, diversity and equality advocate", "lang": "en"}
   },
   {
     "path": "en/now",
     "file": "en/now.html",
     "priority": "0.6",
     "lastmod": ["en/now.html"],
-    "og": {"image": "images/og/en/now.jpg", "kind": "page", "eyebrow": "NOW", "title": "Now", "sub": "Advocacy, shows and life lately", "lang": "en"}
+    "og": {"image": "images/og/en/now.jpg", "kind": "page", "eyebrow": "NOW", "title": "Now", "sub": "Advocacy, podcasting and life lately", "lang": "en"}
   },
   {
     "path": "en/press",
     "file": "en/press.html",
     "priority": "0.6",
     "lastmod": ["en/press.html"],
-    "og": {"image": "images/og/en/press.jpg", "kind": "page", "eyebrow": "PRESS & SPEAKING", "title": "Press & speaking", "sub": "Coverage, bio and how to work with me", "lang": "en"}
+    "og": {"image": "images/og/en/press.jpg", "kind": "page", "eyebrow": "PRESS & SPEAKING", "title": "Press & speaking", "sub": "Press coverage, bio and how to work with me", "lang": "en"}
   },
   {
     "path": "en/sponsor",
     "file": "en/sponsor.html",
     "priority": "0.5",
     "lastmod": ["en/sponsor.html"],
-    "og": {"image": "images/og/en/sponsor.jpg", "kind": "page", "eyebrow": "SUPPORT", "title": "Support my advocacy", "sub": "Help fund content and on-site action", "lang": "en"}
+    "og": {"image": "images/og/en/sponsor.jpg", "kind": "page", "eyebrow": "SUPPORT", "title": "Support my advocacy", "sub": "Help fund my content and on-the-ground action", "lang": "en"}
   },
   {
     "path": "en/advocacy",
@@ -123,7 +123,7 @@
     "file": "en/timeline.html",
     "priority": "0.7",
     "lastmod": ["en/timeline.html", "data/timeline.json"],
-    "og": {"image": "images/og/en/timeline.jpg", "kind": "page", "eyebrow": "EXPERIENCE", "title": "Timeline", "sub": "Advocacy, policy, service and training", "lang": "en"}
+    "og": {"image": "images/og/en/timeline.jpg", "kind": "page", "eyebrow": "EXPERIENCE", "title": "Timeline", "sub": "Advocacy, policy work, volunteering and training", "lang": "en"}
   },
   {
     "path": "en/projects",
@@ -137,7 +137,7 @@
     "file": "en/uses.html",
     "priority": "0.6",
     "lastmod": ["en/uses.html"],
-    "og": {"image": "images/og/en/uses.jpg", "kind": "page", "eyebrow": "USES", "title": "Uses", "sub": "Everyday tools for writing, recording and coding", "lang": "en"}
+    "og": {"image": "images/og/en/uses.jpg", "kind": "page", "eyebrow": "USES", "title": "Toolbox", "sub": "Everyday tools for writing, recording and coding", "lang": "en"}
   },
   {
     "path": "en/events",
@@ -151,35 +151,35 @@
     "file": "en/articles.html",
     "priority": "0.8",
     "lastmod": ["en/articles.html", "data/articles.json"],
-    "og": {"image": "images/og/en/articles.jpg", "kind": "page", "eyebrow": "ARTICLES", "title": "Articles", "sub": "Reflections from the field of advocacy", "lang": "en"}
+    "og": {"image": "images/og/en/articles.jpg", "kind": "page", "eyebrow": "ARTICLES", "title": "Articles", "sub": "Notes and reflections from the field", "lang": "en"}
   },
   {
     "path": "ja/",
     "file": "ja/index.html",
     "priority": "1.0",
     "lastmod": ["ja/index.html", "data/articles.json"],
-    "og": {"image": "images/og/ja/index.jpg", "kind": "site", "title": "多様性と平等を訴えるアドボケイト", "lang": "ja"}
+    "og": {"image": "images/og/ja/index.jpg", "kind": "site", "title": "多様性と平等を求めるアクティビスト", "lang": "ja"}
   },
   {
     "path": "ja/about",
     "file": "ja/about.html",
     "priority": "0.7",
     "lastmod": ["ja/about.html"],
-    "og": {"image": "images/og/ja/about.jpg", "kind": "page", "eyebrow": "ABOUT", "title": "プロフィール", "sub": "高校3年生、多様性と平等を訴えるアドボケイト", "lang": "ja"}
+    "og": {"image": "images/og/ja/about.jpg", "kind": "page", "eyebrow": "ABOUT", "title": "プロフィール", "sub": "高校3年生、多様性と平等を求めるアクティビスト", "lang": "ja"}
   },
   {
     "path": "ja/now",
     "file": "ja/now.html",
     "priority": "0.6",
     "lastmod": ["ja/now.html"],
-    "og": {"image": "images/og/ja/now.jpg", "kind": "page", "eyebrow": "NOW", "title": "近況", "sub": "最近取り組んでいる提言活動・番組・暮らし", "lang": "ja"}
+    "og": {"image": "images/og/ja/now.jpg", "kind": "page", "eyebrow": "NOW", "title": "近況", "sub": "最近の提言活動、ポッドキャスト、暮らし", "lang": "ja"}
   },
   {
     "path": "ja/press",
     "file": "ja/press.html",
     "priority": "0.6",
     "lastmod": ["ja/press.html"],
-    "og": {"image": "images/og/ja/press.jpg", "kind": "page", "eyebrow": "PRESS & SPEAKING", "title": "取材・登壇依頼", "sub": "掲載実績・プロフィール・ご依頼の前に", "lang": "ja"}
+    "og": {"image": "images/og/ja/press.jpg", "kind": "page", "eyebrow": "PRESS & SPEAKING", "title": "取材・登壇依頼", "sub": "掲載実績、プロフィール、ご依頼にあたって", "lang": "ja"}
   },
   {
     "path": "ja/sponsor",
@@ -200,14 +200,14 @@
     "file": "ja/timeline.html",
     "priority": "0.7",
     "lastmod": ["ja/timeline.html", "data/timeline.json"],
-    "og": {"image": "images/og/ja/timeline.jpg", "kind": "page", "eyebrow": "EXPERIENCE", "title": "経歴", "sub": "アドボカシー・政策参加・社会貢献・研修", "lang": "ja"}
+    "og": {"image": "images/og/ja/timeline.jpg", "kind": "page", "eyebrow": "EXPERIENCE", "title": "経歴", "sub": "社会運動、政策参画、ボランティア、研修", "lang": "ja"}
   },
   {
     "path": "ja/projects",
     "file": "ja/projects.html",
     "priority": "0.8",
     "lastmod": ["ja/projects.html", "data/projects.json"],
-    "og": {"image": "images/og/ja/projects.jpg", "kind": "page", "eyebrow": "PROJECTS", "title": "プロジェクト", "sub": "オープンソースツール・コミュニティボット・ウェブサイト", "lang": "ja"}
+    "og": {"image": "images/og/ja/projects.jpg", "kind": "page", "eyebrow": "PROJECTS", "title": "作品・プロジェクト", "sub": "オープンソースツール・コミュニティボット・ウェブサイト", "lang": "ja"}
   },
   {
     "path": "ja/uses",
@@ -228,6 +228,6 @@
     "file": "ja/articles.html",
     "priority": "0.8",
     "lastmod": ["ja/articles.html", "data/articles.json"],
-    "og": {"image": "images/og/ja/articles.jpg", "kind": "page", "eyebrow": "ARTICLES", "title": "記事", "sub": "アドボカシーの現場からの考察", "lang": "ja"}
+    "og": {"image": "images/og/ja/articles.jpg", "kind": "page", "eyebrow": "ARTICLES", "title": "記事", "sub": "活動の現場で考えたこと", "lang": "ja"}
   }
 ]
