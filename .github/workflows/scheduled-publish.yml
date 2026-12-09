@@ -30,6 +30,23 @@ jobs:
         with:
           python-version: "3.12"
 
+      # 只在手動執行時：用 PUBLISH_TOKEN 對 main 做一次 push --dry-run，向 GitHub 驗證寫入權限（不會推送任何東西）。
+      # 換新 token 後按一次 Run workflow 就能確認；排程執行不跑，以免 token 過期時每 15 分鐘寄一次失敗通知。
+      - name: 驗證 PUBLISH_TOKEN（手動執行時）
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+        run: |
+          if [ -z "$PUBLISH_TOKEN" ]; then
+            echo "::error::缺少 repo secret PUBLISH_TOKEN（站長的 fine-grained PAT，Contents 讀寫）"
+            exit 1
+          fi
+          if ! git push --dry-run "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main; then
+            echo "::error::PUBLISH_TOKEN 無法寫入這個 repo：請確認 token 未過期、有授權到這個 repo，且 Contents 權限為讀寫"
+            exit 1
+          fi
+          echo "PUBLISH_TOKEN 可以寫入 ${GITHUB_REPOSITORY}。"
+
       - name: 檢查到期的排程文章
         id: due
         run: python3 authoring/publish-scheduled.py
