@@ -9,11 +9,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-python3 authoring/serve.py 8000    # 本機預覽（支援不帶 .html 的網址；.claude/launch.json 已有名為 site 的同一設定）；不能直接開 file://，因為頁面用 fetch 讀 data/*.json
+python3 authoring/serve.py 8000    # 本機預覽（支援不帶 .html 的網址；站長本機的 .claude/launch.json 有名為 site 的同一設定，但 .claude/ 不進 git，新 clone 沒有）；不能直接開 file://，因為頁面用 fetch 讀 data/*.json
 python3 authoring/check.py         # 唯一的「測試」：資料、文章規範、站內連結、sitemap。CI 與 pre-commit 都會跑
 python3 authoring/build-sitemap.py # 重新產生 sitemap.xml（pre-commit 會自動跑並 stage，通常不用手動）
 python3 authoring/build-feed.py    # 重新產生 Atom 訂閱源 feed.xml（含全文：取自文章頁 .prose 與延伸閱讀，站內網址改為完整網址；排除草稿與 18+；pre-commit 自動跑並 stage，check.py 以 --check 驗證是否最新）
-python3 authoring/build-static.py # 依 authoring/site.json 把頁首頁尾寫進每頁，並把文章卡片寫進 index.html／articles.html 的 <!--lists:start-->…<!--lists:end-->，並寫入文章頁的上一篇／下一篇（給不執行 JS 的爬蟲與檢測工具；卡片結構須與 site.js 的 card() 相同；pre-commit 與 md2article 自動跑，check.py 驗證）
+python3 authoring/build-static.py # 依 authoring/site.json 把頁首頁尾寫進每頁，並把文章卡片寫進 index.html／articles.html 的 <!--lists:start-->…<!--lists:end-->，並寫入文章頁的上一篇／下一篇，以及其他 JSON 清單、events.ics 與 events/*.html（給不執行 JS 的爬蟲與檢測工具；卡片結構須與 site.js 的 card() 相同；pre-commit 與 md2article 自動跑，check.py 驗證）
 python3 authoring/build-og.py     # 以本機 Chrome + macOS `sips` 產生社群分享圖 1200×630（缺圖或過期時 pre-commit 會自動跑；`images/og/.manifest.json` 記錄每張圖的輸入雜湊，改標題／標籤／日期／卡片設計都會自動重產）
 python3 authoring/md2article.py 原稿.md [--images 資料夾]  # Markdown＋frontmatter → 文章頁，並登錄 JSON、png/jpg 轉 webp、產分享圖、跑 check（新文章首選）；frontmatter 可加 updated／draft／adult，重跑同一份原稿即更新該篇
 python3 authoring/add-episode.py 網址 --title 標題 --summary 介紹  # Podcast 新集數：在 articles.json 登錄一筆外連卡片（分類 Podcast，不建站內頁），之後用 ship.sh 發布
@@ -33,7 +33,9 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 **對外網址不帶 `.html`**（2026-12-09 站長決定）。檔名仍是 `*.html`，GitHub Pages 會把 `/about` 對到 `about.html`，舊的 `.html` 網址照樣能開。HTML 裡的站內連結、canonical、og:url、ld+json、sitemap 都寫不帶副檔名的形式（首頁用 `./` 或 `../`），`check.py` 會擋 `.html`。`authoring/site.json` 與 `data/*.json` 的站內 `path` 仍寫檔名，輸出時由 `authoring/siteurl.py` 與 `site.js` 的 `clean()` 轉換（兩邊規則要一致）；`authoring/pages.json` 的 `path` 是對外網址、`file` 是檔名。例外：`feed.xml` 的 `<id>` 沿用 `.html` 舊格式，改了訂閱器會把舊文當新文。
 
-**列表由 JSON 驅動並靜態預渲染。** `data/articles.json`（文章清單，首頁最新 3 篇與 `articles.html` 的分類篩選、即時關鍵字搜尋、全部主題標籤索引 `<details data-tag-drawer>` 都讀它；`draft: true` 會隱藏）、`data/timeline.json`（`timeline.html`，依年份分組；選填 `url` 會把標題變成連結）、`data/projects.json`（`projects.html` 專案與作品集，三類：開源工具／社群與機器人／網站建置）、`data/advocacy.json`（`advocacy.html` 倡議議題追蹤，三階段：附議進行中／政策研商／持續倡議）皆由 `build-static.py` 預先寫進各頁的 `<!--lists:start-->…<!--lists:end-->`（與 `<!--tags:start-->…<!--tags:end-->`），確保無 JS 環境與 Freego 掃描皆能看到 100% 完整內容，再由 `site.js` 漸進增強篩選互動（標記結構須完全一致）。文章頁本身是手寫的 HTML，上一篇／下一篇由 `build-static.py` 依檔名比對 JSON 寫進 `data-article-nav` 元素（不靠 JS；沒有可連的文章時是空的 `<div>`，不要改回空的 `<nav>`，Freego 會判不通過）。有 `externalUrl` 的項目（Podcast 集數，另有 `externalSite` 顯示節目名）是外連卡片：不得有 `articles/<slug>.html`，也不進 sitemap、feed、分享圖與上一篇／下一篇。選填 `customOg: true` 表示分享圖自備，`build-og.py` 不會產生或覆蓋。
+**列表由 JSON 驅動並靜態預渲染。** `data/articles.json`（文章清單，首頁最新 3 篇與 `articles.html` 的分類篩選、即時關鍵字搜尋、全部主題標籤索引 `<details data-tag-drawer>` 都讀它；`draft: true` 會隱藏）、`data/timeline.json`（`timeline.html`，依年份分組；選填 `url` 會把標題變成連結）、`data/projects.json`（`projects.html` 專案與作品集，三類：開源工具／社群與機器人／網站建置）、`data/advocacy.json`（`advocacy.html` 倡議議題追蹤，三階段：附議進行中／政策研商／持續倡議）、`data/events.json`（`events.html` 公開行程，見下方）皆由 `build-static.py` 預先寫進各頁的 `<!--lists:start-->…<!--lists:end-->`（與 `<!--tags:start-->…<!--tags:end-->`），確保無 JS 環境與 Freego 掃描皆能看到 100% 完整內容，再由 `site.js` 漸進增強篩選互動（標記結構須完全一致）。文章頁本身是手寫的 HTML，上一篇／下一篇由 `build-static.py` 依檔名比對 JSON 寫進 `data-article-nav` 元素（不靠 JS；沒有可連的文章時是空的 `<div>`，不要改回空的 `<nav>`，Freego 會判不通過）。有 `externalUrl` 的項目（Podcast 集數，另有 `externalSite` 顯示節目名）是外連卡片：不得有 `articles/<slug>.html`，也不進 sitemap、feed、分享圖與上一篇／下一篇。選填 `customOg: true` 表示分享圖自備，`build-og.py` 不會產生或覆蓋。
+
+**公開行程是整套由 `data/events.json` 產生的。** `build-static.py` 依它寫出 `events.html` 的清單、行事曆訂閱檔 `events.ics`，以及整個 `events/<slug>.html`；這些單場頁不要手改，從 JSON 移除活動時頁面也會被刪除。`build-og.py` 產生 `images/og/events/<slug>.jpg`，`build-sitemap.py` 收錄單場頁。`status` 與 `category` 是固定清單（`check.py` 的 `EVENT_STATUSES`、`EVENT_CATEGORIES`）。行程卡片的標記在 `build-static.py`（`event_card()`）與 `site.js`（月曆與清單互動）各有一份，要一起改。**單場頁的整個 `<head>` 寫死在 `build-static.py` 的 `event_page()`**，改字型、favicon 或共用 meta 時，只改根目錄頁面與文章範本會漏掉它。
 
 **文章頁是範本產物，不是自由排版。** 新文章用 `authoring/md2article.py` 從 Markdown 產生（套 `authoring/article-template.html`，所以改範本後舊文章不會自動更新）；也可手動複製範本，規範在 `authoring/DESIGN-SPEC.md`，給 AI 的提示詞在 `authoring/AI-PROMPT.md`。`check.py` 會強制：不得有 `style=`／`<style>`、`<script>` 恰好 2 個、恰好一個 `<h1>`、`<img>` 必須有 `alt`、不得殘留 `{{…}}`、`data-slug` 與檔名及 JSON 一致、每個 `articles/*.html` 都要登錄在 JSON。`articles.json` 每篇必填 `category`（主標籤／分類：`心得分享`／`技術教學`／`Podcast`，`ARTICLE_CATEGORIES` 在 `check.py` 與 `md2article.py` 各定義一份，改分類要兩邊同步；articles 頁篩選列與卡片只顯示它）；`tags` 是 1～3 個副標籤，只出現在文章頁（點了會到 `articles.html?tag=…` 列出同標籤的所有文章）與 meta，不放進篩選列。**新增文章選副標籤前，必須先讀 `data/articles.json` 現有的 tags，意思相同或相近的一律沿用既有用詞，不要另造新詞**（因為多數標籤只有一篇，沿用才會讓副標籤頁有東西可看），另有選填的 `updated`（頁面顯示「更新於」、ld+json `dateModified` 與 sitemap `lastmod` 用它）、`draft`（頁面 noindex，`check.py` 驗證）、`adult`。時間軸的 `category` 只能是固定六類（社會倡議／政策參與／社會服務／研習／研究／組織參與，定義在 `check.py` 的 `CATEGORIES`，改分類要同步改 `check.py` 與 `site.js` 篩選排序）。
 
@@ -55,12 +57,14 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 **無障礙（目標 WCAG 2.1 AA；台灣的檢測工具 Freego 以停用 JavaScript 的方式掃描線上站）。**
 
-- `check.py` 強制每頁有 `<a class="skip" href="#main">`、每個 `<th>` 有 `scope`。
+- `check.py` 逐頁強制：`<html lang="zh-Hant-TW">`、`<a class="skip" href="#main">` 與 `<main id="main">`、恰好一個 `<h1>` 且標題不往下跳級、多個 `<nav>` 各有不重複的名稱、`<img>` 有 `alt`（空字串須加 `aria-hidden="true"` 或 `role="presentation"`）、表單欄位有標籤、按鈕有文字或 `aria-label`、`<th>` 有 `scope`。
 - 靜態 HTML 不能有空的 `<nav>`（Freego `HM1240102C`）。
 - `:focus-visible` 用 `--accent-ink`，不要改回黃色（`--accent` 在淺色底只有約 1.55:1）。
 - JS 重畫的篩選結果用 `site.js` 的 `announce()` 報讀；會移除目前焦點按鈕的操作，要把焦點移回「全部」。
 - 文章表格由 `site.js` 包進 `.table-wrap` 捲動（沒有 JS 時退回 CSS 的 `display: block`），實際溢出的表格與 `pre` 才加 `tabindex`。表格標題在 Markdown 用 `[[表格標題：…]]`。
 - 流程圖、架構圖的 `alt` 要寫出完整步驟與關係，不能只寫圖名。
+
+**錯誤狀態與無 JS 後備。** GitHub Pages 只能自訂 `404.html`。資料載入失敗一律走 `site.js` 的 `renderError`（附重試，`file://` 才顯示預覽提示）。各列表頁的無 JS 後備是 `build-static.py` 寫入的靜態清單（`check.py` 以 `--check` 驗證是否最新）；只有 `404.html` 靠 `<noscript>`，沒有自動檢查，改版時勿移除。
 
 **搜尋引擎擁有權驗證：** `index.html` 的 `<meta name="msvalidate.01" …>` 是 Bing Webmaster Tools 的網站驗證，必須永久保留，改版或改首頁 `<head>` 時不可移除。
 
@@ -73,7 +77,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 - 本機 hooks 在 `.githooks/`，**每個 clone 要自己啟用**：`git config core.hooksPath .githooks`。commit-msg 檢查約定式 commit 格式（描述限 72 字）；pre-commit 在 `main` 上只擋 PR 限定檔案、自動重建並 stage `sitemap.xml`、補缺少或過期的分享圖（需 Chrome，沒有需要時不會啟動）、再執行 `check.py`；pre-push 推 `main` 時同樣擋 PR 限定檔案（緊急用 `ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1`）。
 - 提交信箱使用 GitHub noreply 位址（repo local config）。推送會動到 `.github/workflows/` 時，`gh` 的 token 需要 `workflow` scope。
 - Dependabot 每月只對 GitHub Actions 開 PR，標題前綴固定為 `ci(deps):` 才能通過 `pr-title` 檢查；CI 在 PR 上用新版本實際執行，所以通過即可直接合併。
-- 多個工作區／分支並行時，產物檔案（各頁 `?v=` 版本碼、`sitemap.xml`、`feed.xml`、`images/og/.manifest.json`）會互相衝突。`ship.sh` 推送前與等待 CI 期間（分支落後 `main`）會呼叫 `authoring/merge-main.py`：把 `origin/main` 併入並自動解決這類衝突、重建產物；只有真正的內容衝突（例如兩邊都改 `data/articles.json` 同一處）才中止並列出檔案，需手動處理。手動開 PR 時可自己跑 `python3 authoring/merge-main.py`。
+- 多個工作區／分支並行時，產物檔案（各頁 `?v=` 版本碼、`sitemap.xml`、`feed.xml`、`events.ics`、`events/*.html`、`images/og/.manifest.json`）會互相衝突。`ship.sh` 推送前與等待 CI 期間（分支落後 `main`）會呼叫 `authoring/merge-main.py`：把 `origin/main` 併入並自動解決這類衝突、重建產物；只有真正的內容衝突（例如兩邊都改 `data/articles.json` 同一處）才中止並列出檔案，需手動處理。手動開 PR 時可自己跑 `python3 authoring/merge-main.py`。
 
 ## 內容守則（來自站長的明確決定）
 
@@ -81,5 +85,3 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 - 公開網站不放：感情與性傾向等私人資料、未經同意的第三人全名（例如小論文共同作者）、特殊選才申請的細節（除非站長主動要求）。
 - 站長發言的聲明「個人發言僅代表個人立場，與所屬團體無關」固定顯示在頁尾，不要移除。
 - 排版：全形標點，中文與英數之間加半形空格，引號用「」。
-
-- 錯誤狀態：GitHub Pages 只能自訂 `404.html`。資料載入失敗一律走 `site.js` 的 `renderError`（附重試，`file://` 才顯示預覽提示）；index／articles 的無 JS 後備是 `build-static.py` 寫入的靜態文章卡片（`check.py` 以 `--check` 驗證是否最新）；timeline／404 靠 `<noscript>`，沒有自動檢查，改版時勿移除。
