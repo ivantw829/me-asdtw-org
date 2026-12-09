@@ -1,0 +1,60 @@
+name: 排程發布
+
+# 文章 frontmatter 寫 publish: YYYY-MM-DD HH:MM（台灣時間）時，md2article.py 會把它登錄成
+# draft + publishAt（到期前等同草稿）。這裡每 15 分鐘檢查一次，到期就公開、重建列表等產物並推上 main。
+# GitHub 的排程常延遲 5～30 分鐘，所以實際公開時間會比預定時間晚一點。
+#
+# 需要 repo secret PUBLISH_TOKEN：站長的 fine-grained PAT（只授權這個 repo，Contents 讀寫）。
+# main 受保護，只有站長（admin）能直推；內建的 GITHUB_TOKEN 推不上去，用它推的 commit 也不會觸發 CI 與 IndexNow。
+# 沒有到期的文章時不需要 token，也不會產生 commit。
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 檢查到期的排程文章
+        id: due
+        run: python3 authoring/publish-scheduled.py
+
+      - name: 重建列表、sitemap、feed 並檢查
+        if: steps.due.outputs.published != ''
+        run: |
+          python3 authoring/build-static.py
+          python3 authoring/build-sitemap.py
+          python3 authoring/build-feed.py
+          python3 authoring/check.py
+
+      - name: 推上 main
+        if: steps.due.outputs.published != ''
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          PUBLISHED: ${{ steps.due.outputs.published }}
+        run: |
+          if [ -z "$PUBLISH_TOKEN" ]; then
+            echo "::error::缺少 repo secret PUBLISH_TOKEN（站長的 fine-grained PAT，Contents 讀寫），無法推上 main"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "content(articles): 排程發布${PUBLISHED}" -m "由 .github/workflows/scheduled-publish.yml 自動公開。"
+          # 站長剛好同時推送時這裡會失敗；狀態可重複套用，下一輪會從最新的 main 重來
+          git push "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main

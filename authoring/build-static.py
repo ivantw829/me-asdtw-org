@@ -713,7 +713,8 @@ def main() -> None:
     events_sorted = sorted(events_data, key=lambda e: (e["date"], e.get("startTime") or ""))
 
     articles = sorted((a for a in data if not a.get("draft")), key=lambda a: a["date"], reverse=True)
-    year = max((a.get("updated") or a["date"] for a in data), default="2026")[:4]
+    # 只看已發布的文章：排程中的草稿日期在未來，不能讓頁尾年份提前跳到明年
+    year = max((a.get("updated") or a["date"] for a in articles), default="2026")[:4]
     local = [a for a in articles if not a.get("externalUrl")]
 
     def rendered_lists(c: Ctx) -> dict:
