@@ -1,0 +1,6 @@
+/* 由 authoring/build-fonts.py 產生，請勿手改。字型檔由 emfont（https://font.emtech.cc）依全站用字切出；base 是凍結的用字，extra 是之後才出現的新字。 */
+@font-face { font-family: "Noto Sans TC"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://font.emtech.cc/_generated/85c61ef004a87c7e804e2f845dbc610a7c5502fb-NotoSansTC-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans TC"; font-style: normal; font-weight: 500; font-display: swap; src: url("https://font.emtech.cc/_generated/ea76d0b9b7de9dc01427ec7e6bc9c89b5144f557-NotoSansTC-500.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans TC"; font-style: normal; font-weight: 700; font-display: swap; src: url("https://font.emtech.cc/_generated/d5c5d65e231eb8c659040cd8fd45a888d55bb50c-NotoSansTC-700.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif TC"; font-style: normal; font-weight: 500; font-display: swap; src: url("https://font.emtech.cc/_generated/1b0e09bea5f3a143a4160a1e35942ad7668f5378-NotoSerifTC-500.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif TC"; font-style: normal; font-weight: 700; font-display: swap; src: url("https://font.emtech.cc/_generated/40e2c06e48359217e47d78c26a3357e3be95b9b1-NotoSerifTC-700.woff2") format("woff2"); }

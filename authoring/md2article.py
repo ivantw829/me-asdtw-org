@@ -517,6 +517,8 @@ def main() -> None:
     subprocess.run([py, str(ROOT / "authoring" / "build-sitemap.py")], check=True)
     subprocess.run([py, str(ROOT / "authoring" / "build-feed.py")], check=True)
     subprocess.run([py, str(ROOT / "authoring" / "build-static.py")], check=True, stdout=subprocess.DEVNULL)
+    # 新文章若有全站沒用過的字，向 emfont 補字型子集；連不上時不中斷，交給後面的 check.py 回報
+    subprocess.run([py, str(ROOT / "authoring" / "build-fonts.py")], stdout=subprocess.DEVNULL)
     subprocess.run([py, str(ROOT / "authoring" / "build-assets.py")], check=True, stdout=subprocess.DEVNULL)
     sys.exit(subprocess.run([py, str(ROOT / "authoring" / "check.py")]).returncode)
 

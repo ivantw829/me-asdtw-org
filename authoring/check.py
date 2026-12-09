@@ -373,12 +373,34 @@ for page in sorted(pages):
 # ---------- 3.5 CSS／JS 版本碼（快取） ----------
 import hashlib
 for rel, pat in (("assets/css/style.css", r'href="[^"?#]*assets/css/style\.css(\?v=[0-9a-f]{8})?"'),
-                 ("assets/js/site.js", r'src="[^"?#]*assets/js/site\.js(\?v=[0-9a-f]{8})?"')):
+                 ("assets/js/site.js", r'src="[^"?#]*assets/js/site\.js(\?v=[0-9a-f]{8})?"'),
+                 ("assets/fonts/fonts.css", r'href="[^"?#]*assets/fonts/fonts\.css(\?v=[0-9a-f]{8})?"')):
     ver = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:8]
     for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + sorted((ROOT / "articles").glob("*.html")) + event_pages:
         for m in re.finditer(pat, page.read_text(encoding="utf-8")):
             if m.group(1) != f"?v={ver}":
                 err(f"{page.relative_to(ROOT).as_posix()}：{rel} 的版本碼不是最新（應為 ?v={ver}），請執行 python3 authoring/build-assets.py")
+
+# ---------- 3.6 字型子集（emfont） ----------
+# 中文、英文頁與文章、行程頁的思源黑體／宋體由 emfont 依全站用字切出（authoring/build-fonts.py）；日文頁維持 Google Fonts。
+import os
+_r = subprocess.run([sys.executable, str(ROOT / "authoring" / "build-fonts.py"), "--check"], capture_output=True, text=True)
+if _r.returncode != 0:
+    _msg = _r.stderr.strip() or _r.stdout.strip() or "build-fonts.py --check 失敗"
+    if os.environ.get("ALLOW_STALE_FONTS"):
+        print(f"⚠ {_msg}\n  （ALLOW_STALE_FONTS：先放行，缺的字會以系統字型顯示）", file=sys.stderr)
+    else:
+        err(_msg)
+_ja_dir = ROOT / PREFIX["ja"]
+for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + sorted((ROOT / "articles").glob("*.html")) + event_pages + [ROOT / "authoring" / "article-template.html"]:
+    if _ja_dir in page.parents:
+        continue
+    _text = page.read_text(encoding="utf-8")
+    _rel = page.relative_to(ROOT).as_posix()
+    if "assets/fonts/fonts.css" not in _text:
+        err(f"{_rel}：<head> 缺少字型樣式表 assets/fonts/fonts.css 的 <link>（照既有頁面寫）")
+    if "fonts.googleapis.com" in _text or "fonts.gstatic.com" in _text:
+        err(f"{_rel}：不應再引用 Google Fonts（只有日文頁 ja/ 保留）")
 
 # ---------- 4. 網域、robots、sitemap ----------
 PAGE_LIST = json.loads((ROOT / "authoring" / "pages.json").read_text(encoding="utf-8"))

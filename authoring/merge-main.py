@@ -6,6 +6,7 @@
 - sitemap.xml、feed.xml → 取目前分支，之後重新產生
 - 靜態頁首頁尾、index.html／articles.html 內的文章卡片 → 取目前分支，之後 build-static 重新產生
 - images/og/.manifest.json → 兩邊的雜湊表取聯集
+- authoring/fonts.json、assets/fonts/fonts.css（字型子集）→ 取目前分支，之後 build-fonts 把對方新增的字補進 extra
 其餘衝突（真正的內容衝突，例如 data/articles.json）不處理：中止合併並列出檔案，exit 1。
 成功時 exit 0（已經是最新，或已合併並提交）。
 """
@@ -15,7 +16,7 @@ def run(*a, check=True):
     return subprocess.run(a, capture_output=True, text=True, check=check)
 
 V = re.compile(r"\?v=[0-9a-f]{8}")
-GEN = {"sitemap.xml", "feed.xml", "events.ics"}
+GEN = {"sitemap.xml", "feed.xml", "events.ics", "authoring/fonts.json", "assets/fonts/fonts.css"}
 MANIFEST = "images/og/.manifest.json"
 
 def resolve_html(path):
@@ -62,7 +63,7 @@ def main():
             run("git", "merge", "--abort", check=False)
             print("✗ 無法自動合併 origin/main，這些檔案有內容衝突，請手動處理：", *bad, sep="\n  ", file=sys.stderr)
             return 1
-    for s in ("build-sitemap.py", "build-feed.py", "build-static.py", "build-assets.py", "build-og.py"):
+    for s in ("build-sitemap.py", "build-feed.py", "build-static.py", "build-fonts.py", "build-assets.py", "build-og.py"):
         r = run("python3", f"authoring/{s}", check=False)
         if r.returncode:
             print(f"✗ {s} 失敗：{r.stderr}", file=sys.stderr)

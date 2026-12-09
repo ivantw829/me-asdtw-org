@@ -3,7 +3,7 @@
 所有文章頁都由 `article-template.html` 產生，樣式全部來自 `assets/css/style.css`。
 **文章裡不寫任何 CSS，也不寫 JavaScript。**
 
-## 1. 字體（Google Fonts，已在範本 head 引入，不得更換）
+## 1. 字體（思源黑體／宋體，由 emfont 依全站用字切子集，已在範本 head 引入，不得更換）
 
 | 用途 | 字體 | 字重 |
 |---|---|---|
