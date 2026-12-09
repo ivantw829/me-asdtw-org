@@ -70,7 +70,7 @@ jobs:
             exit 1
           fi
           git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "content(articles): 排程發布${PUBLISHED}" -m "由 .github/workflows/scheduled-publish.yml 自動公開。"
           # 站長剛好同時推送時這裡會失敗；狀態可重複套用，下一輪會從最新的 main 重來
