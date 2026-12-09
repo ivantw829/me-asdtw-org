@@ -693,6 +693,24 @@
     }
   },
   {
+    "date": "2026-12-09",
+    "display": "2026/12/09",
+    "category": "社會倡議",
+    "title": "【社工會客室】未成年身心科就診，家長須陪同？！|不是社工的社工 feat.賴奕帆",
+    "role": "受訪者",
+    "url": "https://youtu.be/l2WYn9i1vFk",
+    "i18n": {
+      "en": {
+        "title": "Social Work Lounge: Must a parent come along when minors see a psychiatrist? | 不是社工的社工 podcast, feat. 賴奕帆",
+        "role": "Interviewee"
+      },
+      "ja": {
+        "title": "【社工会客室】未成年の精神科受診に保護者の同伴は必要？｜ポッドキャスト『不是社工的社工』feat. 賴奕帆",
+        "role": "インタビューを受けた側"
+      }
+    }
+  },
+  {
     "date": "2026-12-10",
     "display": "2026/12/10",
     "category": "社會倡議",
