@@ -26,7 +26,41 @@
         "label": "精神危機應對指南",
         "url": "https://asdtw.org/articles/mental-health-crisis-in-public.html"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Equal rights for disabled and neurodivergent people, and accessible political participation",
+        "topic": "Disability and political participation",
+        "summary": "Guided by “Nothing About Us Without Us”, I built a community for autistic and neurodivergent people, run booths with a disabled-youth organization and join anti-discrimination rallies, and push political parties to set up deliberation led by disabled people and rules for accessible meetings.",
+        "milestones": [
+          "Ongoing: founded 福爾摩沙自閉大公社 (450 members), and as a secretariat member of 臺灣障礙青年協會 (a disabled-youth association) help run booths at music festivals and forums",
+          "2026/10/04: co-organized a rally outside the Red House in Ximending against excessive policing and remarks discriminating against disabled people, and joined a joint statement",
+          "2026/11/15: published a guide on what to do when you meet someone in public who may have a mental illness, calling for an end to secretly filming people on the street and online shaming",
+          "2026/12/03: ran for New Power Party party representative (5th term), proposing a policy group with a majority of disabled members, accessibility rules for events, and changing legal gender without surgery"
+        ],
+        "links": [
+          "Candidate statement",
+          "福爾摩沙自閉大公社 (in Chinese)",
+          "Mental-health crisis guide (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "障害者とニューロダイバーシティの平等、バリアフリーな政治参加",
+        "topic": "障害と政治参加",
+        "summary": "「Nothing About Us Without Us（わたしたち抜きにわたしたちのことを決めないで）」の理念のもと、自閉症とニューロダイバーシティの当事者コミュニティをつくり、障害のある若者の団体のブース出展や反差別の街頭集会に参加し、政党内に障害者が主体となる審議の場とバリアフリーな会議の規則を設けるよう働きかけています。",
+        "milestones": [
+          "継続中：「福爾摩沙自閉大公社」（メンバー 450 人）を創設。臺灣障礙青年協會（障害のある若者の協会）の事務局メンバーとして、音楽祭やフォーラムでのブース出展を手伝う",
+          "2026/10/04：西門紅楼前での集会を共同で呼びかけ、警察の過剰な法執行と障害者を差別する発言に抗議し、共同声明に参加",
+          "2026/11/15：「外で精神疾患が疑われる人に出会ったときの対応ガイド」を公開し、街頭での盗撮とネット上のさらし上げをやめるよう訴える",
+          "2026/12/03：時代力量の第 5 期党員代表に立候補し、障害者が過半数を占める政策グループ、バリアフリーなイベントの規則、手術なしでの性別変更などを公約に掲げる"
+        ],
+        "links": [
+          "党員代表の立候補声明",
+          "福爾摩沙自閉大公社（中国語）",
+          "精神的危機への対応ガイド（中国語）"
+        ]
+      }
+    }
   },
   {
     "slug": "youth-mental-health-autonomy",
@@ -50,7 +84,37 @@
         "label": "閱讀獲獎小論文",
         "path": "articles/autism-youth-identity-essay.html"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Minors' autonomy in seeking mental-health care, and youth mental health",
+        "topic": "Youth mental health",
+        "summary": "I am pushing for a review of the rule that minors need a parent to come along or consent before seeing a psychiatrist, and for a more flexible youth mental-health care system, so that children and teens facing family conflict or domestic violence, or who can't easily ask their parents for help, can get professional care in time.",
+        "milestones": [
+          "2026/09: founded the advocacy group, promoting on Threads, organizing the group and writing to political parties (the proposal itself was not submitted by me)",
+          "2026/09/26: the proposal on the public policy participation platform passed 5,000 endorsements and was formally accepted",
+          "2026/11/26: “Self-identity and Social Interaction of Autistic Adolescents”, which I led and wrote, won Grade A (Education) in the National High School Essay Contest (1151015 round)"
+        ],
+        "links": [
+          "View the accepted proposal (in Chinese)",
+          "Read the award-winning essay"
+        ]
+      },
+      "ja": {
+        "title": "未成年者の精神科受診の自己決定と若者のメンタルヘルス",
+        "topic": "若者のメンタルヘルス",
+        "summary": "未成年者が精神科を受診するには保護者の同伴や同意が必要とされる規定の見直しを求め、柔軟な若者向けのメンタルヘルス医療の仕組みをつくるよう訴えています。家庭内の対立や家庭内暴力の中にいたり、保護者に助けを求めにくかったりする子どもや若者が、適時に専門的な医療を受けられるようにするためです。",
+        "milestones": [
+          "2026/09：提言グループの発起人として、Threads での発信、グループの組織、政党への書簡を行う（提案自体はわたしが出したものではありません）",
+          "2026/09/26：政策参加プラットフォームの提案が賛同 5,000 件を超え、正式に受理される",
+          "2026/11/26：主導・執筆した「自閉症の青少年の自己認識と社会的相互作用の分析」が全国高校小論文コンテスト（1151015 回）教育部門で甲等を受賞"
+        ],
+        "links": [
+          "受理された提案のページ（中国語）",
+          "受賞した小論文を読む"
+        ]
+      }
+    }
   },
   {
     "slug": "migrant-care-workers-labor-rights",
@@ -76,7 +140,35 @@
         "label": "SBIPT 採訪通知",
         "url": "https://www.civilmedia.tw/event/%E3%80%90%E6%8E%A1%E8%A8%AA%E9%80%9A%E7%9F%A5%E3%80%91-102"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Fair pay and days off for migrant domestic workers",
+        "topic": "Labor rights",
+        "summary": "Migrant domestic caregivers are not covered by the Labor Standards Act. Their monthly pay has been stuck at NT$20,000 since 2022, not following the minimum wage (NT$29,500 in 2026), and most can hardly take days off in practice. I call for raising their pay and guaranteeing their right to rest, supporting care workers' basic labor rights by mobilizing the community and joining cross-group solidarity.",
+        "milestones": [
+          "2026/12: organized a solidarity action through 福爾摩沙自閉大公社, joining with other groups (東海工學社 and 臺灣社會主義民主運動聯誼會) in support of the 12/20 rally at the locomotive plaza outside East Exit 1 of Taipei Main Station, organized by the Taiwan care workers' union (SBIPT) with the Migrant Empowerment Network in Taiwan (MENT)"
+        ],
+        "links": [
+          "Call to action and event details (in Chinese)",
+          "Public events (12/20 rally)",
+          "SBIPT media advisory (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "家事労働に従事する移住労働者の適正な賃金と休暇の権利",
+        "topic": "労働者の権利",
+        "summary": "家庭で介護に従事する移住労働者には「労働基準法」が適用されず、月給は 2022 年から 2 万元のまま、最低賃金（2026 年は 29,500 元）に連動していません。実際にはほとんどの人が休暇も取りにくい状況です。家事労働者の賃上げと休暇の権利の保障を求め、コミュニティでの呼びかけと団体を越えた連帯で、ケア労働者の基本的な労働権を支えています。",
+        "milestones": [
+          "2026/12：福爾摩沙自閉大公社で連帯行動を呼びかけ、東海工學社、臺灣社會主義民主運動聯誼會とともに、台湾介護労働産業労組（SBIPT）主催・台湾移住労働者連盟（MENT）協力の 12/20 台北駅東一門外・機関車広場での集会を支援"
+        ],
+        "links": [
+          "行動の呼びかけとイベント情報（中国語）",
+          "公開スケジュール（12/20 集会）",
+          "SBIPT の取材案内（中国語）"
+        ]
+      }
+    }
   },
   {
     "slug": "military-conscription-and-hairstyle",
@@ -101,7 +193,39 @@
         "label": "閱讀訴訟回顧",
         "url": "https://asdtw.org/articles/military-hairstyle-lawsuit.html"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Revising the military service fitness standards, and gender equality in military hairstyle rules",
+        "topic": "Military service and gender equality",
+        "summary": "I took part in consultations on the draft amendment to the military service fitness classification standards, raising the real situations of disabled young people and those with different physical and mental conditions. I also follow the dispute over forced haircuts for conscripts, calling for a review of military hairstyle rules that lack a legal basis and set different standards for men and women.",
+        "milestones": [
+          "2026/03/19: attended the Ministry of the Interior's consultation meeting on the draft amendment to the fitness classification standards for ADSR and gave comments",
+          "2026/04/10: spoke for ADSR at the Ministry of National Defense's second review meeting on disputed items in the draft amendment",
+          "2026/08/20: spoke for ADSR at a press conference about long-haired men being forced to shave their heads when enlisting",
+          "2026/11/18: published a review of 賴永承's hairstyle lawsuit, covering the two state-compensation rulings and background for a later constitutional challenge"
+        ],
+        "links": [
+          "Up Media report on the press conference (in Chinese)",
+          "Read the lawsuit review (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "兵役の体位区分基準の見直しと、軍の髪型規定におけるジェンダー平等",
+        "topic": "兵役とジェンダー平等",
+        "summary": "兵役の体位区分基準の改正草案をめぐる意見交換に参加し、障害のある若者やさまざまな心身の状態にある若者の実情を伝えました。あわせて、常備役の兵士への散髪の強制をめぐる問題にも取り組み、法律上の根拠がなく男女で基準が異なる軍の髪型規定の見直しを求めています。",
+        "milestones": [
+          "2026/03/19：ADSR を代表して内政部「体位区分基準改正草案に関する各界との意見交換会議」に出席し意見を提出",
+          "2026/04/10：ADSR を代表して国防部「体位区分基準改正草案の疑義項目に関する第 2 回検討会議」で発言",
+          "2026/08/20：ADSR を代表して「長髪の男性が入隊時に剃髪を強制される、軍に規定の合理的な見直しを求める」記者会見で発言",
+          "2026/11/18：「賴永承氏による軍の髪型規制訴訟の振り返り」を公開し、二審までの国家賠償判決と今後の憲法訴訟の背景を整理"
+        ],
+        "links": [
+          "上報（Up Media）の記者会見報道（中国語）",
+          "訴訟の振り返りを読む（中国語）"
+        ]
+      }
+    }
   },
   {
     "slug": "student-rights-and-mobile-policy",
@@ -129,7 +253,39 @@
         "label": "捍衛全台學權行動",
         "url": "https://adsr.asdtw.org"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "School rules on mobile devices, and children's real right to participate",
+        "topic": "Student rights",
+        "summary": "I opposed draft school rules on mobile devices that were made without real student participation and overly restrict students' everyday autonomy, speaking out both through street sit-ins and at ministry forums, and pushing for education and child policies to respect the right of those affected to be heard.",
+        "milestones": [
+          "2025/05/24: co-organized a sit-in outside the Ministry of Education against the draft guidelines on mobile devices at school",
+          "2025/06/01: attended the Ministry of Education forum on the draft guidelines for students bringing mobile devices to school and spoke on stage",
+          "2025/11/07: as a member representative of 臺灣障礙青年協會, spoke at the forum on children's right to participate held by the office of Legislator 林月琴"
+        ],
+        "links": [
+          "PTS report on the sit-in (in Chinese)",
+          "FTV report on the forum (in Chinese)",
+          "ADSR (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "学校でのモバイル端末の管理原則と、子どもの実質的な参加の権利",
+        "topic": "生徒の権利",
+        "summary": "生徒の実質的な参加がないまま作られ、日常の自主性を過度に制限する学校でのモバイル端末の管理草案に反対し、街頭での座り込みと省庁の座談会の両方で声を上げ、教育や子どもに関わる政策で当事者の意見表明権が守られるよう働きかけました。",
+        "milestones": [
+          "2025/05/24：教育部前での座り込みを共同主催し、モバイル端末の学校持ち込み管理原則の草案に反対",
+          "2025/06/01：教育部「生徒のモバイル端末の学校持ち込みに関する管理原則」草案の座談会に出席し、登壇して発言",
+          "2025/11/07：臺灣障礙青年協會の会員代表として、立法委員 林月琴 事務所の「子どもの参加の権利に関する座談会」で登壇・発言"
+        ],
+        "links": [
+          "公視の座り込み報道（中国語）",
+          "民視の座談会報道（中国語）",
+          "ADSR（中国語）"
+        ]
+      }
+    }
   },
   {
     "slug": "harm-reduction-and-traffic-reform",
@@ -149,6 +305,34 @@
         "url": "https://www.mirrormedia.mg/external/setn_1909100",
         "primary": true
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Drug harm-reduction policy and people-centered transport reform",
+        "topic": "Public health and transport",
+        "summary": "I argue that public health and drug policy should return to scientific evidence and harm reduction, call for separate, reasonable debate on amending the Tobacco Hazards Prevention Act, and take part in safety education around cannabis decriminalization. I have also joined people-centered transport groups, supporting road engineering reform to keep pedestrians safe.",
+        "milestones": [
+          "2025/05/25: joined the “traffic engineering reform” march organized by a Vision Zero pedestrian alliance and a people-centered transport association (and am a member of both)",
+          "2026/04/18: on-site volunteer at the 8th “Green Wave” rally and march by 台灣綠草安全教育協會 (and a member of the association)",
+          "2026/09/18: spoke for ADSR at a press conference calling for separate debate on amending the Tobacco Hazards Prevention Act"
+        ],
+        "links": [
+          "Report on the tobacco law press conference (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "薬物のハームリダクション政策と、人を中心にした交通改革",
+        "topic": "公衆衛生と交通",
+        "summary": "公衆衛生と薬物政策は科学的根拠とハームリダクションの原則に立ち返るべきだと考え、「たばこ規制法」の改正を改めて合理的に議論するよう求め、大麻の非犯罪化に関する安全教育に参加しています。また、人を中心にした交通を目指す団体に加わり、道路工学の改革で歩行者の安全を守る取り組みを支持しています。",
+        "milestones": [
+          "2025/05/25：行人零死亡推動聯盟、下一代人本交通促進會主催の「交通工学改革」大行進に参加（両団体の会員）",
+          "2026/04/18：台灣綠草安全教育協會の「第 8 回グリーンウェーブ」集会・行進で現地ボランティア（協会の会員）",
+          "2026/09/18：ADSR を代表して「たばこ規制法は改めて改正を議論すべき」記者会見で発言"
+        ],
+        "links": [
+          "たばこ規制法の記者会見の報道（中国語）"
+        ]
+      }
+    }
   }
 ]

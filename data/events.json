@@ -21,7 +21,31 @@
         "label": "福爾摩沙自閉大公社",
         "url": "https://asdtw.org/"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "8th Taiwan Trans March",
+        "timeNote": "Gather 18:30, set off 19:30",
+        "location": "228 Peace Memorial Park",
+        "organizer": "Taiwan Tongzhi (LGBTQ+) Hotline Association",
+        "summary": "The 8th Taiwan Trans March, themed “Together Stronger”. I led the ADSR contingent, and 福爾摩沙自閉大公社 also marched as its own group.",
+        "links": [
+          "Taiwan Tongzhi Hotline Association (in Chinese)",
+          "福爾摩沙自閉大公社 (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "第 8 回台湾トランスジェンダー・マーチ",
+        "timeNote": "18:30 集合、19:30 出発",
+        "location": "二二八和平公園",
+        "organizer": "社団法人 台湾同志諮詢熱線協会",
+        "summary": "第 8 回台湾トランスジェンダー・マーチ。テーマは「境界を越えて、ともに歩む（Together Stronger）」。当日は ADSR の隊列を率いて参加し、福爾摩沙自閉大公社も独自の隊列で同行しました。",
+        "links": [
+          "台湾同志諮詢熱線協会（中国語）",
+          "福爾摩沙自閉大公社（中国語）"
+        ]
+      }
+    }
   },
   {
     "slug": "2026-10-31-taiwan-lgbt-pride",
@@ -45,7 +69,31 @@
         "label": "福爾摩沙自閉大公社",
         "url": "https://asdtw.org/"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "24th Taiwan LGBT+ Pride",
+        "timeNote": "Rainbow market opens 12:00, gather 13:00, set off 14:05",
+        "location": "Taipei City Hall Plaza (Citizen Plaza)",
+        "organizer": "Taiwan Rainbow Civil Action Association",
+        "summary": "The 24th Taiwan LGBT+ Pride, themed “Our Voices, Our Journey”, with southern and northern routes through eastern Taipei. I led the ADSR contingent, and 福爾摩沙自閉大公社 marched as its own group in the yellow section.",
+        "links": [
+          "Taiwan LGBT+ Pride official website",
+          "福爾摩沙自閉大公社 (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "第 24 回台湾 LGBT プライド",
+        "timeNote": "12:00 レインボーマーケット開場、13:00 集合、14:05 出発",
+        "location": "台北市政府前広場（市民広場）",
+        "organizer": "社団法人 台湾彩虹公民行動協会",
+        "summary": "第 24 回台湾 LGBT プライド。テーマは「声をともに聴き、道をともに歩む（Our Voices, Our Journey）」で、南北 2 つのルートで台北東区を巡りました。当日は ADSR の隊列を率いて参加し、福爾摩沙自閉大公社も黄色グループの中で独自の隊列として同行しました。",
+        "links": [
+          "台湾 LGBT プライド公式サイト",
+          "福爾摩沙自閉大公社（中国語）"
+        ]
+      }
+    }
   },
   {
     "slug": "2026-11-07-vagabond-festival-tywd",
@@ -71,7 +119,31 @@
         "label": "福爾摩沙自閉大公社",
         "url": "https://asdtw.org/"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Vagabond Festival 2026: NGO booth for 臺灣障礙青年協會",
+        "location": "Lawn next to the Anping sunset viewing platform, Tainan (NGO booth area)",
+        "organizer": "Vagabond Festival organizers; booth run by 臺灣障礙青年協會 (a disabled-youth association)",
+        "summary": "I was team lead for the 臺灣障礙青年協會 booth in the NGO area of Vagabond Festival 2026, with handmade lucky charms, stickers and conversations about disability rights. 福爾摩沙自閉大公社 provided technical support for an interactive web game about spotting barriers.",
+        "links": [
+          "臺灣障礙青年協會 website (in Chinese)",
+          "Vagabond Festival website",
+          "福爾摩沙自閉大公社 (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "2026 浪人祭 — 臺灣障礙青年協會の NGO ブース",
+        "location": "台南・安平観夕平台横の芝生広場（NGO ブースエリア）",
+        "organizer": "浪人祭主催・社団法人 臺灣障礙青年協會（障害のある若者の協会）が出展",
+        "summary": "「2026 浪人祭」の NGO ブースエリアで臺灣障礙青年協會のチーム総責任者を務めました。手作りのお守り、ステッカー、障害者の権利についての交流を行い、福爾摩沙自閉大公社がバリアを探すインタラクティブなウェブゲームの技術支援をしました。",
+        "links": [
+          "臺灣障礙青年協會 公式サイト（中国語）",
+          "浪人祭 公式サイト",
+          "福爾摩沙自閉大公社（中国語）"
+        ]
+      }
+    }
   },
   {
     "slug": "2026-11-16-tsu-water-balloon-hearing",
@@ -81,7 +153,21 @@
     "category": "其他活動",
     "location": "臺灣宜蘭地方法院羅東辦公室",
     "organizer": "臺灣宜蘭地方法院",
-    "summary": "2026 年五一勞動節教育部前抗議台聯黨水球案之開庭行程。"
+    "summary": "2026 年五一勞動節教育部前抗議台聯黨水球案之開庭行程。",
+    "i18n": {
+      "en": {
+        "title": "2026 court hearing: Taiwan Solidarity Union water-balloon case",
+        "location": "Luodong office, Taiwan Yilan District Court",
+        "organizer": "Taiwan Yilan District Court",
+        "summary": "Court hearing in the case over the water-balloon protest against the Taiwan Solidarity Union outside the Ministry of Education on May Day 2026."
+      },
+      "ja": {
+        "title": "2026 台湾団結連盟 水風船事件の公判",
+        "location": "台湾宜蘭地方法院 羅東事務所",
+        "organizer": "台湾宜蘭地方法院",
+        "summary": "2026 年のメーデーに教育部前で行われた台湾団結連盟への水風船抗議をめぐる事件の公判です。"
+      }
+    }
   },
   {
     "slug": "2026-11-22-tsa-annual-meeting",
@@ -98,7 +184,27 @@
         "url": "https://www.tsameetings.org.tw",
         "primary": true
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "2026 Taiwanese Sociological Association annual meeting",
+        "location": "Soochow University, Waishuangxi campus",
+        "organizer": "Taiwanese Sociological Association, Institute of Sociology at Academia Sinica, Department of Sociology at Soochow University",
+        "summary": "The 2026 annual meeting of the Taiwanese Sociological Association, themed “Resistance and Solidarity: Sociology for a Turbulent World”, with paper sessions, featured forums and book forums on inequality, labor, social movements and defending democracy in turbulent times.",
+        "links": [
+          "Annual meeting website (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "2026 年 台湾社会学会 年次大会",
+        "location": "東呉大学 外双渓キャンパス",
+        "organizer": "台湾社会学会、中央研究院社会学研究所、東呉大学社会学科",
+        "summary": "2026 年の台湾社会学会年次大会。テーマは「抵抗と連帯：揺れ動く世界のための社会学」で、論文発表、特別フォーラム、新刊フォーラムを通じて、不安定な情勢のもとでの社会的不平等、労働、社会運動、民主主義の防衛を議論します。",
+        "links": [
+          "年次大会 公式サイト（中国語）"
+        ]
+      }
+    }
   },
   {
     "slug": "2026-12-04-scu-social-work-interview",
@@ -115,7 +221,27 @@
         "path": "articles/116-scu-social-work-interview.html",
         "primary": true
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Soochow University Department of Social Work: 2027 special-talent admission interview",
+        "location": "Soochow University, Waishuangxi campus",
+        "organizer": "Department of Social Work, Soochow University",
+        "summary": "Special-talent admission interview for the 2027 (ROC year 116) intake, Department of Social Work, Soochow University.",
+        "links": [
+          "Interview write-up"
+        ]
+      },
+      "ja": {
+        "title": "東呉大学ソーシャルワーク学科 116 学年度 特別選抜の面接",
+        "location": "東呉大学 外双渓キャンパス",
+        "organizer": "東呉大学ソーシャルワーク学科",
+        "summary": "東呉大学ソーシャルワーク学科 116 学年度（2027 年度）特別選抜の面接です。",
+        "links": [
+          "面接体験記"
+        ]
+      }
+    }
   },
   {
     "slug": "2026-12-05-scu-sociology-interview",
@@ -132,7 +258,27 @@
         "path": "articles/116-scu-sociology-interview.html",
         "primary": true
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Soochow University Department of Sociology: 2027 special-talent admission interview",
+        "location": "Soochow University, Waishuangxi campus",
+        "organizer": "Department of Sociology, Soochow University",
+        "summary": "Special-talent admission interview for the 2027 (ROC year 116) intake, Department of Sociology, Soochow University.",
+        "links": [
+          "Interview write-up"
+        ]
+      },
+      "ja": {
+        "title": "東呉大学社会学科 116 学年度 特別選抜の面接",
+        "location": "東呉大学 外双渓キャンパス",
+        "organizer": "東呉大学社会学科",
+        "summary": "東呉大学社会学科 116 学年度（2027 年度）特別選抜の面接です。",
+        "links": [
+          "面接体験記"
+        ]
+      }
+    }
   },
   {
     "slug": "2026-12-05-thu-sociology-interview",
@@ -142,7 +288,21 @@
     "category": "其他活動",
     "location": "東海大學",
     "organizer": "東海大學社會學系",
-    "summary": "東海大學社會學系 116 學年度特殊選才面試。"
+    "summary": "東海大學社會學系 116 學年度特殊選才面試。",
+    "i18n": {
+      "en": {
+        "title": "Tunghai University Department of Sociology: 2027 special-talent admission interview",
+        "location": "Tunghai University",
+        "organizer": "Department of Sociology, Tunghai University",
+        "summary": "Special-talent admission interview for the 2027 (ROC year 116) intake, Department of Sociology, Tunghai University."
+      },
+      "ja": {
+        "title": "東海大学社会学科 116 学年度 特別選抜の面接",
+        "location": "東海大学",
+        "organizer": "東海大学社会学科",
+        "summary": "東海大学社会学科 116 学年度（2027 年度）特別選抜の面接です。"
+      }
+    }
   },
   {
     "slug": "2026-12-10-walk-for-chiou-ho-shun",
@@ -167,7 +327,33 @@
         "label": "Google Maps 徒步路線圖",
         "url": "https://maps.app.goo.gl/zHH239r3AcsWfuEW7"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Walk for Chiou Ho-shun (邱和順) — Day 5: Tucheng Detention Center to the Presidential Office",
+        "timeNote": "08:00 set off from Changfu Temple, Sanxia; 12:00 gather at the Taipei (Tucheng) Detention Center (I join from here); 16:00 arrive at the Presidential Office for a press conference asking the president for a pardon",
+        "location": "Taipei (Tucheng) Detention Center → Presidential Office (full-day route: Changfu Temple, Sanxia – Taipei Detention Center – Presidential Office, about 20 km)",
+        "shortLocation": "Tucheng Detention Center → Presidential Office",
+        "organizer": "Planned by the Chiou Ho-shun rescue team with accompanying groups including civic groups and students (among them the Judicial Reform Foundation and 福爾摩沙自閉大公社)",
+        "summary": "A five-day walk, “Walk for Chiou Ho-shun: when will justice come?”, planned by the Chiou Ho-shun rescue team with civic groups and students. It started at Longfeng Temple in Zhunan on the morning of December 6 and ends on December 10, Human Rights Day (day 5). The walkers leave Changfu Temple in Sanxia at 08:00, stop at noon at the Taipei Detention Center in Tucheng, where Chiou is held, to send him encouragement and meet up with Taipei participants, and are expected to reach the Presidential Office at 4 pm for a press conference, again petitioning the president on the need and urgency of pardoning Chiou and raising public attention to his case. 福爾摩沙自閉大公社 is one of the accompanying groups and plans to join at the Taipei Detention Center at noon on December 10.",
+        "links": [
+          "Event details (福爾摩沙自閉大公社, in Chinese)",
+          "Walking route on Google Maps"
+        ]
+      },
+      "ja": {
+        "title": "風調和順——邱和順のために歩く（5 日目：土城看守所から総統府まで）",
+        "timeNote": "08:00 三峡・長福巌清水祖師廟を出発、12:00 台北看守所（土城）で集合（この区間から参加）、16:00 総統府に到着し総統に特赦を求める記者会見",
+        "location": "台北看守所（土城）→ 総統府（終日のルート：三峡・長福巌清水祖師廟－台北看守所－総統府、約 20 km）",
+        "shortLocation": "土城看守所 → 総統府",
+        "organizer": "邱和順救援チームと市民団体・学生などの同行団体が企画（民間司法改革基金会、福爾摩沙自閉大公社などを含む）",
+        "summary": "邱和順救援チームと市民団体、学生などの同行団体が共同で企画した徒歩行動「風調和順——邱和順のために歩く、正義はいつ通るのか？」です。12 月 6 日の朝に竹南の龍鳳宮を出発し、12 月 10 日の世界人権デー（5 日目）まで歩きます。隊列は午前 8 時に三峡の長福巌清水祖師廟を出発し、正午には邱和順さんが現在収容されている台北看守所（土城）に立ち寄って励ましを届け、台北の参加者と合流します。午後 4 時ごろ総統府前に到着して記者会見を開き、5 日間の徒歩行動を締めくくります。総統に邱和順さんの特赦の必要性と緊急性を改めて訴えるとともに、事件への社会の関心を高めることを目指しています。福爾摩沙自閉大公社も同行団体の一つとして、12 月 10 日正午に台北看守所の区間から合流する予定です。",
+        "links": [
+          "イベント情報（福爾摩沙自閉大公社、中国語）",
+          "Google マップの徒歩ルート"
+        ]
+      }
+    }
   },
   {
     "slug": "2026-12-12-palestine-solidarity-march",
@@ -192,7 +378,35 @@
         "label": "志工報名表單",
         "url": "https://reurl.cc/AXGpdp"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Workers of every trade for human rights: Palestine solidarity march",
+        "timeNote": "Gather 13:30",
+        "location": "Main entrance of Huashan 1914 Creative Park (Bade Road Section 1)",
+        "shortLocation": "Huashan 1914 Creative Park main entrance",
+        "organizer": "Taiwan Palestine Freedom Network",
+        "summary": "A Palestine solidarity march organized by the Taiwan Palestine Freedom Network, a coalition of 13 civic groups and student organizations, inviting workers from every field to take to the streets and keep attention on human rights and peace in Palestine.",
+        "meetupNote": "After 14:00 the same day I'll also be around the human rights market on Qingdao East Road nearby (at the 臺灣障礙青年協會 booth). Come say hi!",
+        "links": [
+          "Taiwan workers for Palestine (form, in Chinese)",
+          "Volunteer sign-up form (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "あらゆる職業から人権を支える：パレスチナ連帯デモ",
+        "timeNote": "13:30 集合",
+        "location": "華山 1914 文化創意産業園区 正門（八徳路一段）",
+        "shortLocation": "華山 1914 文創園区 正門",
+        "organizer": "台湾パレスチナ自由連線",
+        "summary": "13 の市民団体と学生団体からなる「台湾パレスチナ自由連線」が主催するパレスチナ連帯デモです。さまざまな分野で働く人々とともに街頭で声を上げ、パレスチナの人権と平和への関心を持ち続けることを呼びかけます。",
+        "meetupNote": "同日 14:00 以降は近くの青島東路の人権マーケット（臺灣障礙青年協會のブース）にもいます。ぜひ声をかけてください！",
+        "links": [
+          "台湾のあらゆる職業からパレスチナを支持（フォーム、中国語）",
+          "ボランティア申込フォーム（中国語）"
+        ]
+      }
+    }
   },
   {
     "slug": "2026-12-12-human-rights-market",
@@ -217,7 +431,33 @@
         "label": "人權辦桌暨人權市集 Threads",
         "url": "https://www.threads.com/@humanrights.pantoh"
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "臺灣障礙青年協會 booth at the 2026 Human Rights Banquet and Market",
+        "location": "Qingdao East Road, Zhongzheng District, Taipei (between Zhongshan South Road and Zhenjiang Street, next to the Legislative Yuan)",
+        "shortLocation": "Qingdao East Road (Human Rights Market)",
+        "organizer": "Organized by the Dr. Chen Wen-chen Memorial Foundation; booth run by 臺灣障礙青年協會",
+        "summary": "Running a booth with 臺灣障礙青年協會 (a disabled-youth association) at the 11th 2026 Human Rights Banquet and Market. Entry to the market is free (the banquet from 18:00 to 20:00 requires an invitation).",
+        "meetupNote": "The booth number hasn't been announced yet; check the association's Instagram for updates. Come by the booth to say hi and chat!",
+        "links": [
+          "臺灣障礙青年協會 on Instagram",
+          "Human Rights Banquet and Market on Threads"
+        ]
+      },
+      "ja": {
+        "title": "臺灣障礙青年協會の人権マーケット出展（2026 人権バンケット・人権マーケット）",
+        "location": "台北市中正区 青島東路（中山南路から鎮江街の間、立法院の横）",
+        "shortLocation": "青島東路（人権マーケット）",
+        "organizer": "陳文成博士紀念基金会 主催・臺灣障礙青年協會が出展",
+        "summary": "社団法人 臺灣障礙青年協會（障害のある若者の協会）とともに、第 11 回「2026 人権バンケット・人権マーケット」に出展します。マーケットは入場無料です（18:00〜20:00 の「人権バンケット」は招待状が必要）。",
+        "meetupNote": "ブース番号はまだ発表されていません。最新情報は協会の Instagram をご覧ください。当日はぜひブースに立ち寄って声をかけてください！",
+        "links": [
+          "臺灣障礙青年協會 の Instagram",
+          "人権バンケット・人権マーケットの Threads"
+        ]
+      }
+    }
   },
   {
     "slug": "2026-12-17-thu-sociology-results",
@@ -227,7 +467,21 @@
     "category": "其他活動",
     "location": "線上公告",
     "organizer": "東海大學社會學系",
-    "summary": "東海大學社會學系放榜日（預定）。"
+    "summary": "東海大學社會學系放榜日（預定）。",
+    "i18n": {
+      "en": {
+        "title": "[School] Tunghai University Department of Sociology: results announced (scheduled)",
+        "location": "Announced online",
+        "organizer": "Department of Sociology, Tunghai University",
+        "summary": "Admission results day for the Department of Sociology, Tunghai University (scheduled)."
+      },
+      "ja": {
+        "title": "【学校】東海大学 社会学科 合格発表（予定）",
+        "location": "オンラインで発表",
+        "organizer": "東海大学社会学科",
+        "summary": "東海大学社会学科の合格発表日（予定）です。"
+      }
+    }
   },
   {
     "slug": "2026-12-20-sbipt-rally",
@@ -249,7 +503,33 @@
         "url": "https://asdtw.org/articles/migrant-care-workers-rally.html",
         "primary": true
       }
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Taiwan care workers' union (SBIPT) protest march at Taipei Main Station",
+        "timeNote": "Gather 10:00 (end time not yet announced)",
+        "location": "Locomotive plaza outside East Exit 1, Taipei Main Station",
+        "shortLocation": "Locomotive plaza, Taipei Main Station East Exit 1",
+        "organizer": "Organized by the Taiwan care workers' union (SBIPT), co-organized by the Migrant Empowerment Network in Taiwan (MENT), supported by 福爾摩沙自閉大公社 and other groups",
+        "summary": "A protest march and rally called by a union of Indonesian domestic and home-care migrant workers in Taiwan. The main demands are a reasonable and fair pay rise for migrant domestic workers and home caregivers (Taiwan's minimum wage rises to NT$30,900 from 2027, while migrant domestic workers still earn NT$20,000), and real respect for their right to days off.",
+        "meetupNote": "I'm currently organizing solidarity for this rally through 福爾摩沙自閉大公社 and will be there on the day (look for the SBIPT flags). Feel free to bring signs in Chinese, pots and pans, or your group's flags and banners, and message me to meet up or just say hi on site!",
+        "links": [
+          "Event details (in Chinese)"
+        ]
+      },
+      "ja": {
+        "title": "台湾介護労働産業労組（SBIPT）台北駅での抗議デモ",
+        "timeNote": "10:00 集合（終了時刻は未定）",
+        "location": "台北駅 東一門外 機関車広場",
+        "shortLocation": "台北駅 東一門外 機関車広場",
+        "organizer": "台湾介護労働産業労組（SBIPT）主催・台湾移住労働者連盟（MENT）協力・福爾摩沙自閉大公社などの団体が連帯",
+        "summary": "台湾で働くインドネシア出身の家事・在宅介護の移住労働者による労働組合が呼びかけるデモ・抗議集会です。主な要求は、家事労働者・在宅介護労働者の賃金を合理的かつ公平に引き上げること（台湾の最低賃金は 2027 年から 30,900 元に上がるが、家事労働者は今も 20,000 元）、そして休暇の権利をきちんと守ることです。",
+        "meetupNote": "いま福爾摩沙自閉大公社でこの集会への連帯を呼びかけていて、当日も参加します（SBIPT の旗が目印です）。中国語の応援ボード、鍋やフライパン、団体の旗や標語を持っての参加も歓迎です。会う約束のメッセージや、現地での声かけもお気軽に！",
+        "links": [
+          "イベント情報（中国語）"
+        ]
+      }
+    }
   },
   {
     "slug": "2026-12-22-scu-social-work-results",
@@ -259,7 +539,21 @@
     "category": "其他活動",
     "location": "線上公告",
     "organizer": "東吳大學社會工作學系",
-    "summary": "東吳大學社會工作學系放榜日。"
+    "summary": "東吳大學社會工作學系放榜日。",
+    "i18n": {
+      "en": {
+        "title": "[School] Soochow University Department of Social Work: results announced",
+        "location": "Announced online",
+        "organizer": "Department of Social Work, Soochow University",
+        "summary": "Admission results day for the Department of Social Work, Soochow University."
+      },
+      "ja": {
+        "title": "【学校】東呉大学 ソーシャルワーク学科 合格発表",
+        "location": "オンラインで発表",
+        "organizer": "東呉大学ソーシャルワーク学科",
+        "summary": "東呉大学ソーシャルワーク学科の合格発表日です。"
+      }
+    }
   },
   {
     "slug": "2026-12-22-scu-sociology-results",
@@ -269,6 +563,20 @@
     "category": "其他活動",
     "location": "線上公告",
     "organizer": "東吳大學社會學系",
-    "summary": "東吳大學社會學系放榜日。"
+    "summary": "東吳大學社會學系放榜日。",
+    "i18n": {
+      "en": {
+        "title": "[School] Soochow University Department of Sociology: results announced",
+        "location": "Announced online",
+        "organizer": "Department of Sociology, Soochow University",
+        "summary": "Admission results day for the Department of Sociology, Soochow University."
+      },
+      "ja": {
+        "title": "【学校】東呉大学 社会学科 合格発表",
+        "location": "オンラインで発表",
+        "organizer": "東呉大学社会学科",
+        "summary": "東呉大学社会学科の合格発表日です。"
+      }
+    }
   }
 ]
