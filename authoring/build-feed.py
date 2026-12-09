@@ -47,6 +47,7 @@ def full_content(slug: str, url: str) -> str:
     if not prose:
         raise SystemExit(f"build-feed：articles/{slug}.html 找不到 <div class=\"prose\">")
     body = prose + element(html, '<aside class="article-sources"')
+    body = re.sub(r'\s+(?:srcset|sizes)="[^"]*"', "", body)  # 訂閱器只需要原圖；srcset 的相對網址在 feed 裡無法解析
     body = URL_ATTR.sub(lambda m: f'{m.group(1)}="{urljoin(url, m.group(2))}"', body)
     return "\n".join(line.strip() for line in body.splitlines() if line.strip())
 

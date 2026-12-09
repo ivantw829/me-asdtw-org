@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""文章圖片響應式：替 articles/*.html 裡寬度超過 800px 的站內圖片產生 800px 版本，並補上 srcset／sizes。只用標準函式庫＋cwebp。
+
+為什麼：文章圖一律輸出成最寬 1600px 的 webp。內文欄寬只有 640px，一般螢幕與多數手機用 800px 的版本就夠，
+        不必下載整張 1600px；高解析螢幕仍會自動選原圖。
+
+做什麼：
+  images/articles/<slug>/<檔名>.webp（寬 > 800）→ 另存 <檔名>-800.webp（寬 800，等比例）
+  <img src="…/<檔名>.webp" width="W" …> → 加上 srcset="…-800.webp 800w, ….webp Ww" 與 sizes
+  寬度 800px 以下的圖不處理。冪等：已經是最新就不寫檔。
+
+用法：
+  python3 authoring/build-srcset.py            處理全部文章（pre-commit 會自動執行；缺小圖時才需要 cwebp）
+  python3 authoring/build-srcset.py <slug>…    只處理指定文章
+  python3 authoring/build-srcset.py --force <slug>…  連已存在的小圖也重新產生（換過原圖時用；md2article.py 會這樣呼叫）
+  python3 authoring/build-srcset.py --check    只檢查，不寫檔（check.py 會呼叫）
+stdout 只印「被修改或新增的檔案路徑」（每行一個，給 pre-commit 用來 git add），說明印在 stderr。
+"""
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SMALL_W = 800
+SUFFIX = f"-{SMALL_W}"
+QUALITY = "80"
+# 版面寬度來自 assets/css/style.css：內文欄 --prose-w 40rem（640px）、封面 52rem（832px），左右各留 16px
+SIZES = {"prose": "(max-width: 672px) calc(100vw - 32px), 640px",
+         "cover": "(max-width: 864px) calc(100vw - 32px), 832px"}
+
+IMG = re.compile(r'<img\b[^>]*>')
+SRC = re.compile(r'\bsrc="(\.\./images/articles/([^"/]+)/([^"/]+)\.webp)"')
+
+
+def attr(tag: str, name: str):
+    m = re.search(rf'\b{name}="([^"]*)"', tag)
+    return m.group(1) if m else None
+
+
+def desired(tag: str, wide: bool = False):
+    """回傳 (新的 <img> 標籤, 原圖路徑, 小圖路徑)；這張圖不需要 srcset 時回傳 None。
+    wide：圖片在 <figure class="wide"> 裡（寬度同封面）。"""
+    m = SRC.search(tag)
+    if not m or m.group(3).endswith(SUFFIX):
+        return None
+    width = attr(tag, "width")
+    if not (width and width.isdigit() and int(width) > SMALL_W):
+        return None
+    src, slug, stem = m.groups()
+    small_src = f"../images/articles/{slug}/{stem}{SUFFIX}.webp"
+    extra = f' srcset="{small_src} {SMALL_W}w, {src} {width}w" sizes="{SIZES["cover" if wide or stem == "cover" else "prose"]}"'
+    bare = re.sub(r'\s+(?:srcset|sizes)="[^"]*"', "", tag)
+    new = bare.replace(m.group(0), m.group(0) + extra, 1)
+    folder = ROOT / "images" / "articles" / slug
+    return new, folder / f"{stem}.webp", folder / f"{stem}{SUFFIX}.webp"
+
+
+def make_small(src: pathlib.Path, dst: pathlib.Path) -> None:
+    cwebp = shutil.which("cwebp")
+    if not cwebp:
+        sys.exit(f"✗ 需要 cwebp 才能產生 {dst.relative_to(ROOT)}，請先安裝：brew install webp")
+    subprocess.run([cwebp, "-quiet", "-q", QUALITY, "-resize", str(SMALL_W), "0", str(src), "-o", str(dst)], check=True)
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    check = "--check" in args
+    force = "--force" in args
+    slugs = [a for a in args if not a.startswith("--")]
+    pages = [ROOT / "articles" / f"{s}.html" for s in slugs] if slugs else sorted((ROOT / "articles").glob("*.html"))
+    stale, changed = [], []
+    for page in pages:
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        rel = page.relative_to(ROOT).as_posix()
+
+        def fix(m):
+            want = desired(m.group(0), 'class="wide"' in text[max(0, m.start() - 60):m.start()])
+            if not want:
+                return m.group(0)
+            new, src, small = want
+            if not src.exists():
+                return m.group(0)  # 找不到原圖：交給 check.py 的站內資源檢查回報
+            if force or not small.exists():  # 不看修改時間：剛 clone 下來的檔案時間沒有意義
+                if check:
+                    stale.append(f"{rel}：缺少 {small.relative_to(ROOT).as_posix()}")
+                else:
+                    make_small(src, small)
+                    changed.append(small.relative_to(ROOT).as_posix())
+            if new != m.group(0) and check:
+                stale.append(f"{rel}：{src.name} 的 <img> 缺少最新的 srcset／sizes")
+            return new
+
+        new_text = IMG.sub(fix, text)
+        if new_text != text and not check:
+            page.write_text(new_text, encoding="utf-8")
+            changed.append(rel)
+    if check:
+        if stale:
+            print("文章圖片的響應式版本過期，請執行 python3 authoring/build-srcset.py：\n  " + "\n  ".join(stale), file=sys.stderr)
+            return 1
+        return 0
+    for c in changed:
+        print(c)
+    print(f"響應式圖片：{'更新 ' + str(len(changed)) + ' 個檔案' if changed else '沒有變動'}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
