@@ -446,6 +446,7 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 .prose figure img { width: 100%; border-radius: 12px; background: var(--surface-2); }
 .prose figcaption { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 8px; }
 .prose figure.wide { width: min(100vw - 32px, 52rem); margin-inline: 50%; transform: translateX(-50%); }
+.prose figure.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 12px; background: var(--surface-2); }
 .prose code { font-family: var(--font-mono); font-size: .9em; background: var(--surface-2); padding: .1em .4em; border-radius: 6px; }
 .prose pre { background: var(--surface-2); padding: 16px; border-radius: 12px; overflow-x: auto; line-height: 1.6; margin: 1.5em 0; }
 .prose pre code { background: none; padding: 0; }
