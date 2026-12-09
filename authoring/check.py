@@ -38,6 +38,7 @@ def load_json(rel: str):
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TIME = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
+PUBLISH_AT = re.compile(r"^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d\+08:00$")
 ARTICLE_CATEGORIES = {"心得分享", "技術教學", "Podcast"}
 CATEGORIES = {"社會倡議", "政策參與", "社會服務", "研習", "研究", "組織參與"}
 PROJECT_CATEGORIES = {"開源工具", "社群與機器人", "網站建置"}
@@ -79,6 +80,17 @@ for i, a in enumerate(articles):
         err(f"{where}：cover 檔案不存在（{a['cover']}）")
     if a.get("externalUrl") and not str(a["externalUrl"]).startswith("https://"):
         err(f"{where}：externalUrl 必須以 https:// 開頭")
+    if "publishAt" in a:  # 排程發布：到期前等同草稿，由 scheduled-publish.yml 公開（已過期但尚未公開不算錯）
+        pa = str(a["publishAt"])
+        m = PUBLISH_AT.match(pa)
+        if not m:
+            err(f"{where}：publishAt「{pa}」格式必須是 YYYY-MM-DDTHH:MM+08:00")
+        elif a.get("date") and a["date"] != m.group(1):
+            err(f"{where}：date 必須等於 publishAt 的日期（{m.group(1)}），公開時才不必重產分享圖")
+        if not a.get("draft"):
+            err(f"{where}：有 publishAt 的文章必須同時是 draft: true（公開後兩者會一起移除）")
+        if a.get("externalUrl"):
+            err(f"{where}：外連卡片（externalUrl）不支援排程發布")
 
 for i, t in enumerate(timeline):
     where = f"data/timeline.json[{i}]"

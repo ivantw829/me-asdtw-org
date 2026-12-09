@@ -95,6 +95,7 @@ bash authoring/publish.sh 原稿.md 圖片資料夾
 它會依序：產生文章頁（png/jpg 自動轉 webp）→ 登錄 `articles.json` → 開本機預覽等你按 Enter → 直接推送 `main`（新文章屬小改動）→ 驗證線上頁面的 canonical、og 與分享圖。
 
 - **草稿**：frontmatter 寫 `draft: true`，頁面 noindex、不進列表／sitemap；知道網址的人仍看得到，不要放敏感內容。拿掉 `draft` 重跑即正式發布。
+- **排程發布**：frontmatter 寫 `publish: 2026-12-15 20:00`（台灣時間，`date` 可省略，會取公開日）。到期前和草稿一樣（`data/articles.json` 記為 `draft` + `publishAt`），可以先推上線、用網址預覽；GitHub Actions「排程發布」每 15 分鐘檢查一次，到期就公開並重建列表、sitemap、feed，再推上 `main`（GitHub 排程常延遲 5～30 分鐘）。需要 repo secret `PUBLISH_TOKEN`：站長的 fine-grained PAT，只授權這個 repo、Contents 讀寫（`main` 受保護，內建 token 推不上去）；PAT 過期時 workflow 會失敗並寄信通知。`python3 authoring/publish-scheduled.py --list` 可列出排程中的文章。
 - **修改已發布的文章**：改原稿、加 `updated: YYYY-MM-DD`，重跑 `publish.sh`（會顯示「更新於」並更新 sitemap `lastmod`）。
 - **18+ 文章**：frontmatter 寫 `adult: true`。
 - 只想產生不上線：`python3 authoring/md2article.py 原稿.md --images 圖片資料夾`，之後自己 `bash authoring/ship.sh "content(article): 新增〈標題〉"`。

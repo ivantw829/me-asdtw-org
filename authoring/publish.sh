@@ -3,6 +3,7 @@
 # 用法：bash authoring/publish.sh 原稿.md [圖片資料夾]
 # 環境變數：CO_AUTHOR（提交共同作者）、PREVIEW_PORT（預設 8765）
 # 草稿：原稿 frontmatter 寫 draft: true，一樣會上線但 noindex 且不進列表；拿掉後重跑即正式發布。
+# 排程：原稿 frontmatter 寫 publish: YYYY-MM-DD HH:MM（台灣時間），時間到前等同草稿，到期由 GitHub Actions 自動公開。
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -38,6 +39,7 @@ command -v open >/dev/null && open "$url" || true
 read -r -p "確認沒問題請按 Enter 發布（Ctrl+C 取消，檔案會留在工作區）… " _
 kill $server 2>/dev/null || true
 
-if [ "$draft" = "true" ]; then verb="新增草稿"; elif [ "$existed" = 1 ]; then verb="更新"; else verb="新增"; fi
+scheduled=$(python3 -c 'import json,sys; print(next((a.get("publishAt","") for a in json.load(open("data/articles.json",encoding="utf-8")) if a["slug"]==sys.argv[1]),""))' "$slug")
+if [ -n "$scheduled" ]; then verb="排程發布"; elif [ "$draft" = "true" ]; then verb="新增草稿"; elif [ "$existed" = 1 ]; then verb="更新"; else verb="新增"; fi
 bash authoring/ship.sh "content(article): ${verb}〈${title}〉"
 python3 authoring/verify-live.py "$slug"

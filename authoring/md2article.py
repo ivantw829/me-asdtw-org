@@ -23,6 +23,8 @@
   readingTime: 6              # 選填，沒填就以每分鐘 400 字估算
   updated: 2026-12-01         # 選填：發布後修改過才填。寫入「更新於」、dateModified 與 sitemap lastmod
   draft: true                 # 選填：草稿。不進列表／sitemap／feed，頁面 noindex；拿掉後重跑就是正式發布
+  publish: 2026-12-15 20:00   # 選填：排程發布（台灣時間）。時間未到前等同草稿，到期後由 GitHub Actions
+                              #   （scheduled-publish.yml，每 15 分鐘檢查）自動公開；date 可省略，會取公開日
   adult: true                 # 選填：18+ 文章，自動套用 mark-adult.py
   customOg: true              # 選填：自備分享圖。自行放 images/og/<slug>.jpg（1200×630），build-og.py 不會覆蓋
   title_en: …／summary_en: …   # 選填：英文版列表（/en/）顯示的標題與摘要；沒填就顯示中文並標 lang
@@ -50,6 +52,7 @@ import struct
 import subprocess
 import sys
 import urllib.parse
+from datetime import datetime, timedelta, timezone
 
 from siteurl import clean
 
@@ -58,6 +61,7 @@ ARTICLE_CATEGORIES = {"心得分享", "技術教學", "Podcast"}  # 與 check.py
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "authoring" / "article-template.html"
 ARTICLES = ROOT / "data" / "articles.json"
+TAIPEI = timezone(timedelta(hours=8))
 
 
 def die(msg: str) -> None:
@@ -469,6 +473,21 @@ def main() -> None:
         del args[k:k + 2]
     src = pathlib.Path(args[0]).expanduser()
     fm, body = parse_frontmatter(src.read_text(encoding="utf-8"))
+    publish_at = None  # 排程發布時間（未來才有值）；frontmatter 的 publish 是台灣時間
+    if fm.get("publish"):
+        m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})", fm["publish"])
+        if not m:
+            die("publish 格式必須是 YYYY-MM-DD HH:MM（台灣時間）")
+        when = datetime.fromisoformat(f"{m.group(1)}T{m.group(2)}:{m.group(3)}").replace(tzinfo=TAIPEI)
+        if not fm.get("date"):
+            fm["date"] = m.group(1)
+        elif fm["date"] != m.group(1):
+            die(f"date（{fm['date']}）必須等於 publish 的日期（{m.group(1)}），或直接省略 date")
+        if when > datetime.now(TAIPEI):
+            publish_at = when
+            fm["draft"] = "true"
+        else:
+            print(f"! publish 時間（{fm['publish']}）已經過了，直接正式發布。")
     for k in ("title", "slug", "date", "category", "tags", "summary", "lead"):
         if not fm.get(k):
             die(f"frontmatter 缺少 {k}")
@@ -509,7 +528,12 @@ def main() -> None:
         entry["updated"] = fm["updated"]
     if truthy("draft"):
         entry["draft"] = True
-        print("! 草稿：不會出現在列表、sitemap 與 feed，但知道網址的人仍看得到頁面，不要放敏感內容。")
+        if publish_at:
+            entry["publishAt"] = publish_at.strftime("%Y-%m-%dT%H:%M+08:00")
+            print(f"! 排程發布：{publish_at:%Y-%m-%d %H:%M}（台灣時間）後由 GitHub Actions 自動公開（約延遲 5～30 分鐘）。"
+                  "在那之前不會出現在列表、sitemap 與 feed，但知道網址的人仍看得到頁面。")
+        else:
+            print("! 草稿：不會出現在列表、sitemap 與 feed，但知道網址的人仍看得到頁面，不要放敏感內容。")
     adult = truthy("adult") or bool(old.get("adult"))  # 重跑時保留既有的 18+ 設定
     if adult:
         entry["adult"] = True
