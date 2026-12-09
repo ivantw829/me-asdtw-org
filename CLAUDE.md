@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-賴奕帆的個人網站（https://me.asdtw.org），純靜態 HTML/CSS/JS，部署在 GitHub Pages（repo：`ivantw829/me-asdtw-org`，`main` 推上去即上線）。沒有 build 步驟、沒有套件管理，也沒有測試框架。內容與介面文字一律使用繁體中文（zh-Hant-TW）。
+賴奕帆的個人網站（https://me.asdtw.org），純靜態 HTML/CSS/JS，站台頁有繁中、英文（`en/`）、日文（`ja/`）三語，部署在 GitHub Pages（repo：`ivantw829/me-asdtw-org`，`main` 推上去即上線）。沒有 build 步驟、沒有套件管理，也沒有測試框架。中文內容與介面文字使用繁體中文（zh-Hant-TW）。
 
 **與站長對話一律使用繁體中文（台灣用語）**，包括回覆、說明、提問與工作摘要；程式碼、指令與 commit 訊息格式照舊。
 
@@ -29,7 +29,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 ## 架構（需要跨檔案才看得懂的部分）
 
-**共用外框是建置產物。** 主導覽（`nav`，含 `children` 群組子頁關聯）、頁面群組次導覽（`subnavs`）、多欄頁尾網站地圖（`footerNav`）、頁尾社群連結（`links`）、友站（`friends`）與頁尾聲明都在 `authoring/site.json`；`build-static.py` 把每個根目錄頁面與 `articles/*.html` 的 `<header data-site-header>…</header>`、`<nav data-site-subnav …>…</nav>`（僅群組頁）、`<footer data-site-footer>…</footer>` 整個元素重寫成一行靜態 HTML（依頁面位置用相對路徑，`404.html` 用 `/` 開頭；主導覽精確命中標 `aria-current="page"`、子頁或文章內頁標 `.is-section`，次導覽精確命中標 `aria-current="page"`），不要手改這三個元素。新頁面或範本只要放空的掛載點，commit 時會被填入。`site.js` 只負責互動：深色模式按鈕（圖示由 CSS 依 `data-theme` 顯示）、把頁尾 `[data-year]` 換成今年、各列表篩選／關鍵字搜尋／簡介複製；`email`、`giscus`、成年確認記憶天數（`ageGate`）仍在 `site.js` 最上方的 `SITE` 物件。`site.js` 用自己的 `<script src>` 位置推算站台根目錄 `BASE`，JS 產生的站內連結請沿用它；`404.html` 也載入 `site.js`，由 `data-404-suggest` 掛載點依網址猜文章。
+**共用外框是建置產物。** 主導覽（`nav`，含 `children` 群組子頁關聯）、頁面群組次導覽（`subnavs`）、多欄頁尾網站地圖（`footerNav`）、頁尾社群連結（`links`）、友站（`friends`）與頁尾聲明都在 `authoring/site.json`；`build-static.py` 把每個根目錄頁面、`en/*.html`、`ja/*.html` 與 `articles/*.html` 的 `<header data-site-header>…</header>`、`<nav data-site-subnav …>…</nav>`（僅群組頁）、`<footer data-site-footer>…</footer>` 整個元素重寫成一行靜態 HTML（依頁面位置用相對路徑，`404.html` 用 `/` 開頭；主導覽精確命中標 `aria-current="page"`、子頁或文章內頁標 `.is-section`，次導覽精確命中標 `aria-current="page"`），不要手改這三個元素。新頁面或範本只要放空的掛載點，commit 時會被填入。`site.js` 只負責互動：深色模式按鈕（圖示由 CSS 依 `data-theme` 顯示）、把頁尾 `[data-year]` 換成今年、各列表篩選／關鍵字搜尋／簡介複製；`email`、`giscus`、成年確認記憶天數（`ageGate`）仍在 `site.js` 最上方的 `SITE` 物件。`site.js` 用自己的 `<script src>` 位置推算站台根目錄 `BASE`，JS 產生的站內連結請沿用它；`404.html` 也載入 `site.js`，由 `data-404-suggest` 掛載點依網址猜文章。
 
 **對外網址不帶 `.html`**（2026-12-09 站長決定）。檔名仍是 `*.html`，GitHub Pages 會把 `/about` 對到 `about.html`，舊的 `.html` 網址照樣能開。HTML 裡的站內連結、canonical、og:url、ld+json、sitemap 都寫不帶副檔名的形式（首頁用 `./` 或 `../`），`check.py` 會擋 `.html`。`authoring/site.json` 與 `data/*.json` 的站內 `path` 仍寫檔名，輸出時由 `authoring/siteurl.py` 與 `site.js` 的 `clean()` 轉換（兩邊規則要一致）；`authoring/pages.json` 的 `path` 是對外網址、`file` 是檔名。例外：`feed.xml` 的 `<id>` 沿用 `.html` 舊格式，改了訂閱器會把舊文當新文。
 
@@ -46,6 +46,8 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 **樣式只有一個 `assets/css/style.css`。** 淺色/深色用 CSS 變數；深色變數有兩份（`[data-theme="dark"]` 與 `prefers-color-scheme: dark` 且非 `data-theme="light"`），改色票要兩處一起改。識別色（奶白、黃 `--accent`、青綠 `--teal`、墨黑 `--ink`）來自角色設定圖，條碼／鏤空字／× 等裝飾只用在首頁，文章內文不用。色票與元件規格的數值另外**手動複製**在 `authoring/DESIGN-SPEC.md`（文章用）與 `authoring/STYLE-PROMPT.md`（給 AI 的整站風格提示詞）裡，`check.py` 會驗證主要色票（淺色與深色）在這兩份的色票表裡與 `style.css` 一致，並檢查兩份深色變數互相一致；元件規格（字級、圓角等）仍需手動同步。
 
 **社群分享（OG/Twitter Card/JSON-LD）。** 每頁 `<head>` 都有完整 meta，由 `check.py` 強制（canonical 與 og:url 一致、og:description 等於 description、分享圖存在且為 1200×630、文章的 title／summary／date／tags 與 `data/articles.json` 逐字一致、ld+json 為合法 JSON）。分享圖是產物：`authoring/og/card.html` 範本 + `build-og.py` 無頭 Chrome 截圖，改文章標題／標籤後不必手動處理：`build-og.py` 以 `.manifest.json` 偵測過期並重產（需 Chrome）。
+
+**多語（繁中／English／日本語，2026-12-09 站長決定）。** 中文在根目錄，英文 `en/<同檔名>.html`、日文 `ja/<同檔名>.html`；11 個站台頁三語都要有（`check.py` 檢查），文章（`articles/*`）、單場行程（`events/*`）、`404.html`、`feed.xml`、`events.ics` 只有中文。外語頁本文是手寫翻譯（改了中文頁要同步改兩個外語頁），頁首頁尾、語言切換器（`<nav class="lang-switch">`）、`<head>` 的 `<!--hreflang:start-->…<!--hreflang:end-->` 與清單都由 `build-static.py` 依語言產生。**介面字串的唯一來源是 `data/i18n.json`**（`build-static.py` 透過 `authoring/i18n.py` 讀、`site.js` 用 fetch 讀；三語鍵集合必須相同，`labels` 是固定分類／狀態中文值的譯名，JSON 裡的 `category`/`status` 仍存中文）。`authoring/site.json` 的文字可寫成 `{"zh-Hant-TW":…,"en":…,"ja":…}`，只寫字串就是中文（外語頁會包 `lang="zh-Hant-TW"`）。資料 JSON 每筆可加選填 `"i18n": {"en": {…}, "ja": {…}}`（可翻欄位見 `authoring/i18n.py` 的 `TRANSLATABLE`；陣列欄位要等長，`links` 是與 `links` 對齊的標籤陣列、不翻填 `null`），沒翻譯的就顯示中文並標 `lang`（WCAG 3.1.2）。外語頁連到只有中文的文章／行程時，連結要有 `hreflang="zh-Hant-TW"` 與可見的「(in Chinese)／（中国語）」提示（`check.py` 擋缺 hreflang 的）。日文頁另外載入 Noto Sans/Serif JP，`style.css` 用 `:root:lang(ja)` 換字型變數。新增外語頁時，`pages.json` 也要登錄（`og` 加 `"lang"`，分享圖放 `images/og/<lang>/`）。新文章可在原稿 frontmatter 加 `title_en`／`summary_en`／`title_ja`／`summary_ja`；人名「賴奕帆」不自行羅馬拼音。
 
 **成人文章（18+）閘門。** `data/articles.json` 的 `adult: true` ⇄ 文章 `<article data-age-gate>` ⇄ CSS 預設隱藏（fail-closed，`.age-ok` 才顯示）⇄ `site.js` 的 `<dialog>` 彈窗，四者必須一致；一律用 `python3 authoring/mark-adult.py <slug>`（`--undo` 取消）套用，`check.py` 驗證（noindex、rating/RTA、通用分享圖 `images/og/adult.jpg`、不在 sitemap）。這只是自我聲明，不是年齡驗證，不要宣稱它具法律效力。瀏覽器在沒有使用者互動前會讓 Esc 關閉 `<dialog>`，所以 `close` 事件會重新打開它，勿移除。
 
@@ -72,7 +74,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 ## 工作流程（完整版見 CONTRIBUTING.md）
 
-- **小改動直推 `main`，大改動走 PR**（2026-12-07 站長決定，因為每次走 PR 太慢）。哪些檔案必須走 PR 定義在 `.githooks/lib/pr-only.sh`（`assets/css/`、`assets/js/`、`authoring/`（`site.json` 除外）、`.github/`、`.githooks/`、`CNAME`、`robots.txt`、`404.html`、新增或刪除根目錄頁面），pre-commit、pre-push 與 `ship.sh` 共用；文章、`data/*.json`、圖片、`authoring/site.json` 等可直推。日常一律用 `authoring/ship.sh`，它會自動判斷。直推時本機 pre-commit 照跑 `check.py`，push 後 CI 在 `main` 上再跑一次（但那時已上線，失敗要立刻修）。
+- **小改動直推 `main`，大改動走 PR**（2026-12-07 站長決定，因為每次走 PR 太慢）。哪些檔案必須走 PR 定義在 `.githooks/lib/pr-only.sh`（`assets/css/`、`assets/js/`、`authoring/`（`site.json` 除外）、`.github/`、`.githooks/`、`CNAME`、`robots.txt`、`404.html`、新增或刪除根目錄頁面與 `en/`、`ja/` 外語頁），pre-commit、pre-push 與 `ship.sh` 共用；文章、`data/*.json`、圖片、`authoring/site.json` 等可直推。日常一律用 `authoring/ship.sh`，它會自動判斷。直推時本機 pre-commit 照跑 `check.py`，push 後 CI 在 `main` 上再跑一次（但那時已上線，失敗要立刻修）。
 - GitHub 端 `main` 受保護（已套用）：非管理員只能經 PR、CI（`check`、`pr-title`）通過後 squash merge；`enforce_admins` 為 false，站長直推靠的就是這點，不要改成 true。repo 只允許 squash、啟用 auto-merge、合併後自動刪分支。commit 訊息（直推）與 PR 標題（squash 後即 `main` 上的 commit 訊息）都必須是約定式 commit：`type(scope): 描述`，type 為 `feat fix content docs style refactor perf chore ci revert`。分支前綴對應 type（如 `content/…`）。
 - 本機 hooks 在 `.githooks/`，**每個 clone 要自己啟用**：`git config core.hooksPath .githooks`。commit-msg 檢查約定式 commit 格式（描述限 72 字）；pre-commit 在 `main` 上只擋 PR 限定檔案、自動重建並 stage `sitemap.xml`、補缺少或過期的分享圖（需 Chrome，沒有需要時不會啟動）、再執行 `check.py`；pre-push 推 `main` 時同樣擋 PR 限定檔案（緊急用 `ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1`）。
 - 提交信箱使用 GitHub noreply 位址（repo local config）。推送會動到 `.github/workflows/` 時，`gh` 的 token 需要 `workflow` scope。

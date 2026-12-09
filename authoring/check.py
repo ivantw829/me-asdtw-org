@@ -13,7 +13,12 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "authoring"))
+from i18n import ZH, LANGS, PREFIX, OG_LOCALE, TRANSLATABLE, lang_of  # noqa: E402
+
 errors: list[str] = []
+# 多語頁面：英文 en/、日文 ja/，檔名與根目錄中文頁相同
+LOCALE_PAGES = [p for lg in LANGS if lg != ZH for p in sorted((ROOT / PREFIX[lg]).glob("*.html"))]
 
 
 def err(msg: str) -> None:
@@ -176,6 +181,50 @@ for i, ev in enumerate(events):
     if "links" in ev:
         check_item_links(where, ev.get("links", []), allow_empty=True)
 
+# ---------- 1.5 多語字串與資料翻譯 ----------
+i18n_strings = load_json("data/i18n.json")
+if isinstance(i18n_strings, dict):
+    if set(i18n_strings) != set(LANGS):
+        err(f"data/i18n.json：語言必須恰好是 {list(LANGS)}")
+    else:
+        keys = set(i18n_strings[ZH])
+        for lg in LANGS:
+            if set(i18n_strings[lg]) != keys:
+                err(f"data/i18n.json：{lg} 的字串鍵與中文不一致（缺 {sorted(keys - set(i18n_strings[lg]))}，多 {sorted(set(i18n_strings[lg]) - keys)}）")
+            if len(i18n_strings[lg].get("months", [])) != 12 or len(i18n_strings[lg].get("weekdays", [])) != 7:
+                err(f"data/i18n.json：{lg} 的 months 必須 12 個、weekdays 必須 7 個（週日開始）")
+        fixed = ARTICLE_CATEGORIES | CATEGORIES | PROJECT_CATEGORIES | ADVOCACY_STATUSES | EVENT_STATUSES | EVENT_CATEGORIES
+        for lg in LANGS:
+            if lg == ZH:
+                continue
+            missing = sorted(fixed - set(i18n_strings[lg].get("labels", {})))
+            if missing:
+                err(f"data/i18n.json：{lg}.labels 缺少固定分類／狀態的譯名 {missing}")
+
+for name, items in (("articles", articles), ("timeline", timeline), ("projects", projects), ("advocacy", advocacy), ("events", events)):
+    for i, it in enumerate(items):
+        tr_ = it.get("i18n")
+        if tr_ is None:
+            continue
+        where = f"data/{name}.json[{i}].i18n"
+        if not isinstance(tr_, dict) or set(tr_) - (set(LANGS) - {ZH}):
+            err(f"{where}：只能有 {sorted(set(LANGS) - {ZH})} 這些語言")
+            continue
+        for lg, fields in tr_.items():
+            bad = set(fields) - TRANSLATABLE[name]
+            if bad:
+                err(f"{where}.{lg}：不可翻譯的欄位 {sorted(bad)}（允許 {sorted(TRANSLATABLE[name])}）")
+            for f, v in fields.items():
+                orig = it.get(f)
+                if isinstance(orig, list) and (not isinstance(v, list) or len(v) != len(orig)):
+                    err(f"{where}.{lg}.{f}：必須是與原欄位等長的陣列（{len(orig)} 項；不翻的項目填 null）")
+                elif f == "links" and isinstance(v, list):
+                    pass
+                elif orig is None:
+                    err(f"{where}.{lg}.{f}：原資料沒有這個欄位")
+                elif isinstance(orig, str) and not (isinstance(v, str) and v.strip()):
+                    err(f"{where}.{lg}.{f}：必須是非空字串")
+
 # ---------- 2. 文章頁 ----------
 published = [a for a in articles if not a.get("draft")]
 adult_slugs = {a["slug"] for a in articles if a.get("adult")}
@@ -232,7 +281,7 @@ for ep in event_pages:
     if ep.stem not in seen_ev:
         err(f"events/{ep.name}：檔案存在但沒有登錄在 data/events.json（請執行 python3 authoring/build-static.py）")
 
-pages = [p for p in ROOT.glob("*.html")] + list((ROOT / "articles").glob("*.html")) + event_pages
+pages = [p for p in ROOT.glob("*.html")] + LOCALE_PAGES + list((ROOT / "articles").glob("*.html")) + event_pages
 for page in sorted(pages):
     rel = page.relative_to(ROOT).as_posix()
     text = page.read_text(encoding="utf-8")
@@ -258,8 +307,16 @@ for page in sorted(pages):
 for page in sorted(pages):
     rel = page.relative_to(ROOT).as_posix()
     text = page.read_text(encoding="utf-8")
-    if '<html lang="zh-Hant-TW">' not in text:
-        err(f"{rel}：缺少 <html lang=\"zh-Hant-TW\">（WCAG 3.1.1）")
+    want_lang = lang_of(rel)
+    if f'<html lang="{want_lang}">' not in text:
+        err(f"{rel}：缺少 <html lang=\"{want_lang}\">（WCAG 3.1.1）")
+    if 'class="lang-switch"' not in text:
+        err(f"{rel}：缺少語言切換（請執行 python3 authoring/build-static.py）")
+    if want_lang != ZH:
+        # 外語頁連到只有中文的文章或行程時，連結要標 hreflang，讓使用者事先知道（WCAG 2.4.4）
+        for m in re.finditer(r'<a\b[^>]*\bhref="(?:\.\./|/)(?:articles|events)/[^"]+"[^>]*>', text):
+            if f'hreflang="{ZH}"' not in m.group(0):
+                err(f"{rel}：連到中文內容的連結缺少 hreflang=\"{ZH}\"：{m.group(0)[:90]}")
     if 'class="skip" href="#main"' not in text or '<main id="main">' not in text:
         err(f"{rel}：缺少「跳到主要內容」連結或 <main id=\"main\"> 目標（WCAG 2.4.1）")
     if re.search(r"<nav\b[^>]*>\s*</nav>", text):
@@ -315,7 +372,7 @@ import hashlib
 for rel, pat in (("assets/css/style.css", r'href="[^"?#]*assets/css/style\.css(\?v=[0-9a-f]{8})?"'),
                  ("assets/js/site.js", r'src="[^"?#]*assets/js/site\.js(\?v=[0-9a-f]{8})?"')):
     ver = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:8]
-    for page in sorted(ROOT.glob("*.html")) + sorted((ROOT / "articles").glob("*.html")) + event_pages:
+    for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + sorted((ROOT / "articles").glob("*.html")) + event_pages:
         for m in re.finditer(pat, page.read_text(encoding="utf-8")):
             if m.group(1) != f"?v={ver}":
                 err(f"{page.relative_to(ROOT).as_posix()}：{rel} 的版本碼不是最新（應為 ?v={ver}），請執行 python3 authoring/build-assets.py")
@@ -323,9 +380,20 @@ for rel, pat in (("assets/css/style.css", r'href="[^"?#]*assets/css/style\.css(\
 # ---------- 4. 網域、robots、sitemap ----------
 PAGE_LIST = json.loads((ROOT / "authoring" / "pages.json").read_text(encoding="utf-8"))
 listed = {pg["file"] for pg in PAGE_LIST}
+for f in sorted(ROOT.glob("*.html")) + LOCALE_PAGES:
+    frel = f.relative_to(ROOT).as_posix()
+    if f.name != "404.html" and frel not in listed:
+        err(f"{frel}：尚未登錄在 authoring/pages.json（sitemap 與分享圖會漏掉它）")
+# 每個中文站台頁都要有英文與日文版（文章與單場行程只有中文）
 for f in sorted(ROOT.glob("*.html")):
-    if f.name != "404.html" and f.name not in listed:
-        err(f"{f.name}：尚未登錄在 authoring/pages.json（sitemap 與分享圖會漏掉它）")
+    if f.name == "404.html":
+        continue
+    for lg in LANGS:
+        if lg != ZH and not (ROOT / PREFIX[lg] / f.name).exists():
+            err(f"{f.name}：缺少 {lg} 版本 {PREFIX[lg]}{f.name}")
+for f in LOCALE_PAGES:
+    if not (ROOT / f.name).exists():
+        err(f"{f.relative_to(ROOT).as_posix()}：沒有對應的中文頁 {f.name}")
 for pg in PAGE_LIST:
     if not (ROOT / pg["file"]).exists():
         err(f"authoring/pages.json：{pg['file']} 不存在")
@@ -391,7 +459,7 @@ if domain:
             if _r.returncode != 0:
                 err(_r.stderr.strip() or _r.stdout.strip() or "build-feed.py --check 失敗")
     FEED_TAG = f'<link rel="alternate" type="application/atom+xml" title="賴奕帆｜文章" href="https://{domain}/feed.xml">'
-    for page in sorted(ROOT.glob("*.html")) + sorted((ROOT / "articles").glob("*.html")) + event_pages:
+    for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + sorted((ROOT / "articles").glob("*.html")) + event_pages:
         if FEED_TAG not in page.read_text(encoding="utf-8"):
             err(f"{page.relative_to(ROOT).as_posix()}：缺少 Atom 訂閱源的 autodiscovery <link>（見 index.html 的 <head>）")
 
@@ -429,7 +497,7 @@ if domain:
         if rel == "404.html":
             continue
         text = page.read_text(encoding="utf-8")
-        path = "" if rel == "index.html" else rel.removesuffix(".html")
+        path = rel.removesuffix("index.html") if rel.endswith("index.html") else rel.removesuffix(".html")
         want_url = f"{base}/{path}"
         canon = re.search(r'<link rel="canonical" href="([^"]*)"', text)
         if not canon or canon.group(1) != want_url:
@@ -444,6 +512,17 @@ if domain:
             err(f"{rel}：twitter:card 必須是 summary_large_image")
         if meta(text, "og:url") != want_url:
             err(f"{rel}：og:url 應為 {want_url}")
+        if meta(text, "og:locale") != OG_LOCALE[lang_of(rel)]:
+            err(f"{rel}：og:locale 應為 {OG_LOCALE[lang_of(rel)]}")
+        # 三語都有的頁面：hreflang 必須互相對應且含 x-default
+        if "/" not in rel or lang_of(rel) != ZH:
+            name = rel.split("/")[-1]
+            if all((ROOT / PREFIX[lg] / name).exists() for lg in LANGS):
+                for lg in list(LANGS) + ["x-default"]:
+                    target = PREFIX[ZH if lg == "x-default" else lg] + name
+                    tpath = target.removesuffix("index.html") if target.endswith("index.html") else target.removesuffix(".html")
+                    if f'<link rel="alternate" hreflang="{lg}" href="{base}/{tpath}">' not in text:
+                        err(f"{rel}：缺少 hreflang=\"{lg}\" 指向 {base}/{tpath}（請執行 python3 authoring/build-static.py）")
         if meta(text, "og:image") != meta(text, "twitter:image", "name"):
             err(f"{rel}：og:image 與 twitter:image 不一致")
         if (meta(text, "og:image:width"), meta(text, "og:image:height")) != ("1200", "630"):

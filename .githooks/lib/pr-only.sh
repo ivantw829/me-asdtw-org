@@ -4,7 +4,7 @@
 #
 # 必須走 PR：一壞就影響全站，或會改變建置與檢查本身的檔案。
 #   assets/css/、assets/js/、authoring/（authoring/site.json 除外）、.github/、.githooks/、
-#   CNAME、robots.txt、404.html、新增或刪除根目錄 HTML 頁面
+#   CNAME、robots.txt、404.html、新增或刪除根目錄 HTML 頁面（含 en/、ja/ 外語頁）
 # 其餘（文章、data/*.json、圖片、各頁產物與版本碼、authoring/site.json）可以直推。
 pr_only_files() {
   local status path path2 p
@@ -15,6 +15,8 @@ pr_only_files() {
         authoring/site.json) ;;
         assets/css/*|assets/js/*|authoring/*|.github/*|.githooks/*|CNAME|robots.txt|404.html)
           echo "$p" ;;
+        en/*.html|ja/*.html)
+          case "$status" in A*|D*|R*|C*) echo "$p" ;; esac ;;
         */*) ;;
         *.html)
           case "$status" in A*|D*|R*|C*) echo "$p" ;; esac ;;

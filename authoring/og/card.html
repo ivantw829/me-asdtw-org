@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   社群分享圖（1200×630）範本。由 authoring/build-og.py 以無頭 Chrome 截圖，不會部署使用。
-  參數（query string）：kind=site|page|article|event、eyebrow、title、sub、tags（逗號分隔）、date
+  參數（query string）：kind=site|page|article|event、eyebrow、title、sub、tags（逗號分隔）、date、lang（zh-Hant-TW|en|ja，預設中文）
 -->
 <html lang="zh-Hant-TW">
 <head>
@@ -40,6 +40,11 @@
   .foot { display: flex; align-items: center; gap: 16px; font: 700 28px/1 "Noto Sans TC"; }
   .foot .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--soft); }
   .foot .url { color: var(--muted); font-weight: 500; margin-left: 6px; }
+  /* 日文用日本字形；英文標題字距收緊 */
+  body.ja, body.ja .eyebrow, body.ja .sub, body.ja .tag { font-family: "Noto Sans JP", "Noto Sans TC", sans-serif; }
+  body.ja .title, body.ja .tagline { font-family: "Noto Serif JP", "Noto Serif TC", serif; }
+  body.en .title { letter-spacing: 0; }
+  body.en .sub, body.ja .sub, body.en .tagline, body.ja .tagline { max-width: 570px; }
 </style>
 </head>
 <body>
@@ -58,15 +63,30 @@
 <script>
   const q = new URLSearchParams(location.search);
   const kind = q.get('kind') || 'site';
+  const lang = q.get('lang') || 'zh-Hant-TW';
+  if (lang !== 'zh-Hant-TW') {
+    document.documentElement.lang = lang;
+    document.body.classList.add(lang);
+    if (lang === 'ja') {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap';
+      document.head.appendChild(l);
+    }
+  }
+  // 拉丁字母約半個中文字寬，依視覺長度決定字級（中文標題結果與過去相同）
+  const visualLen = (s) => lang === 'zh-Hant-TW' ? s.length : [...s].reduce((n, ch) => n + (/[\u0000-\u024f]/.test(ch) ? 0.55 : 1), 0);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const title = q.get('title') || '', sub = q.get('sub') || '', date = q.get('date') || '';
   const tags = (q.get('tags') || '').split(',').filter(Boolean);
-  document.getElementById('eyebrow').textContent = q.get('eyebrow') || (kind === 'site' ? 'HELLO，我是' : '');
+  const hello = { 'zh-Hant-TW': 'HELLO，我是', en: "HELLO, I'M", ja: 'HELLO、わたしは' }[lang] || 'HELLO，我是';
+  document.getElementById('eyebrow').textContent = q.get('eyebrow') || (kind === 'site' ? hello : '');
   let html;
   if (kind === 'site') {
     html = `<div><span class="label">賴奕帆</span></div><div class="tagline">${esc(title || '多元平權倡議者')}</div>`;
   } else {
-    const sizeCls = title.length > 28 ? ' xlong' : (title.length > 18 ? ' long' : '');
+    const len = visualLen(title);
+    const sizeCls = len > 28 ? ' xlong' : (len > 18 ? ' long' : '');
     html = `<div class="title${sizeCls}">${esc(title)}</div>` +
       (sub ? `<div class="sub">${esc(sub)}</div>` : '') +
       (tags.length ? `<div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : '');

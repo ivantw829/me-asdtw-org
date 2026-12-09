@@ -11,7 +11,17 @@
     ],
     "summary": "賴奕帆分享 116 學年度天主教輔仁大學社會學系特殊選才的簡章時程、面試準備、當天流程與三位教授的提問，以及給之後報名者的建議。",
     "readingTime": 6,
-    "updated": "2026-11-24"
+    "updated": "2026-11-24",
+    "i18n": {
+      "en": {
+        "title": "2027 special-talent admissions: interview at the Department of Sociology, Fu Jen Catholic University",
+        "summary": "賴奕帆 shares the timeline, interview preparation, the flow of the day and the questions from three professors in the 2027 (ROC year 116) special-talent admission to the Department of Sociology at Fu Jen Catholic University, plus advice for future applicants."
+      },
+      "ja": {
+        "title": "116 学年度 特別選抜：輔仁大学社会学科の面接体験記",
+        "summary": "116 学年度（2027 年度）輔仁大学社会学科の特別選抜について、募集要項の日程、面接の準備、当日の流れ、3 人の教授からの質問、これから出願する人へのアドバイスをまとめました。"
+      }
+    }
   },
   {
     "slug": "build-discord-server-with-ouo-bot",
@@ -24,7 +34,17 @@
       "教學"
     ],
     "summary": "以虛構的「星期三咖啡館」為例，從邀請機器人開始，依序設定驗證、歡迎、身份組、成員管理、工單、動態語音與抽獎投票，一步步建置完整的 Discord 伺服器。",
-    "readingTime": 16
+    "readingTime": 16,
+    "i18n": {
+      "en": {
+        "title": "Build your Discord server from scratch with OuO Bot",
+        "summary": "Using a fictional “Wednesday Café” as an example, this guide starts by inviting the bot, then sets up verification, welcome messages, roles, member management, tickets, dynamic voice channels, giveaways and polls, step by step, into a complete Discord server."
+      },
+      "ja": {
+        "title": "OuO Bot でゼロから Discord サーバーを作る",
+        "summary": "架空の「水曜日カフェ」を例に、ボットの招待から始めて、認証、ウェルカムメッセージ、ロール、メンバー管理、チケット、ダイナミックボイスチャンネル、抽選と投票を順に設定し、Discord サーバーを一から作り上げます。"
+      }
+    }
   },
   {
     "slug": "claude-queue-guide",
@@ -80,7 +100,17 @@
     ],
     "summary": "1151015 高中生小論文比賽獲甲等的作品全文。以文獻分析探討自閉症青少年的診斷延遲、自我認同中的冒牌者感受與神經多樣性，以及以雙重同理心問題重新理解友誼與同儕互動，並對學校、同儕與家庭提出建議。",
     "readingTime": 20,
-    "customOg": true
+    "customOg": true,
+    "i18n": {
+      "en": {
+        "title": "Self-identity and Social Interaction of Autistic Adolescents",
+        "summary": "The full text of an essay that won Grade A in the 1151015 national high school essay contest. Through a literature review, it looks at delayed diagnosis of autistic adolescents, impostor feelings and neurodiversity in self-identity, and uses the double empathy problem to rethink friendship and peer interaction, with recommendations for schools, peers and families."
+      },
+      "ja": {
+        "title": "自閉症の青少年の自己認識と社会的相互作用の分析",
+        "summary": "1151015 回高校生小論文コンテストで甲等を受賞した作品の全文です。文献研究を通じて、自閉症の青少年の診断の遅れ、自己認識におけるインポスター感覚とニューロダイバーシティを考察し、「二重共感問題」から友情と仲間との関わりを捉え直して、学校・仲間・家庭への提言を行います。"
+      }
+    }
   },
   {
     "slug": "mental-health-crisis-in-public",
@@ -96,7 +126,17 @@
     "readingTime": 14,
     "updated": "2026-11-18",
     "externalUrl": "https://asdtw.org/articles/mental-health-crisis-in-public.html",
-    "externalSite": "福爾摩沙自閉大公社"
+    "externalSite": "福爾摩沙自閉大公社",
+    "i18n": {
+      "en": {
+        "title": "What to do when you meet someone in public who may have a mental illness",
+        "summary": "Filming and posting a stranger behaving unusually only hurts them and does nothing for public safety. This article explains why not to film or share, and what you can do, where to stand, what to say and when to leave, if the person needs help, is hostile or is in immediate danger, and how to call for help."
+      },
+      "ja": {
+        "title": "外で精神疾患が疑われる人に出会ったときの対応ガイド",
+        "summary": "様子のおかしい人を撮影して投稿しても、本人を傷つけるだけで公共の安全には役立ちません。なぜ撮らない・広めないのか、そして相手が助けを必要としているとき、敵意を見せているとき、差し迫った危険があるときに、どこに立ち、何を言い、いつ離れるべきか、どう通報するかを説明します。"
+      }
+    }
   },
   {
     "slug": "military-hairstyle-lawsuit",
@@ -111,7 +151,17 @@
     "summary": "賴永承服常備兵役期間七度被要求自費理髮，他主張軍中髮式標準沒有法律授權，男女標準不同也違反平等原則，並提起國家賠償訴訟，兩審都判決敗訴。本文回顧訴訟經過與法院見解，作為後續憲法訴訟的背景。",
     "readingTime": 12,
     "externalUrl": "https://asdtw.org/articles/military-hairstyle-lawsuit.html",
-    "externalSite": "福爾摩沙自閉大公社"
+    "externalSite": "福爾摩沙自閉大公社",
+    "i18n": {
+      "en": {
+        "title": "Looking back on 賴永承's lawsuit over military hairstyle rules",
+        "summary": "During his regular military service, 賴永承 was ordered seven times to get a haircut at his own expense. He argued that the military's hairstyle standards had no legal basis and that different standards for men and women violated the principle of equality, and he sued for state compensation, losing at both instances. This article reviews the case and the courts' reasoning as background for a later constitutional challenge."
+      },
+      "ja": {
+        "title": "賴永承氏による軍の髪型規制訴訟の振り返り",
+        "summary": "賴永承氏は常備兵役の期間中、7 回にわたり自費での散髪を命じられました。軍の髪型基準には法律上の根拠がなく、男女で基準が異なるのは平等原則に反すると主張して国家賠償訴訟を起こしましたが、一審・二審とも敗訴しました。今後の憲法訴訟の背景として、訴訟の経緯と裁判所の判断を振り返ります。"
+      }
+    }
   },
   {
     "slug": "election-2026-results",
@@ -126,7 +176,17 @@
     "readingTime": 19,
     "updated": "2026-11-29",
     "externalUrl": "https://asdtw.org/articles/election-2026-results.html",
-    "externalSite": "福爾摩沙自閉大公社"
+    "externalSite": "福爾摩沙自閉大公社",
+    "i18n": {
+      "en": {
+        "title": "2026 local elections: mayors and county heads, the nuclear power referendum, and Taiwan Progressive Front candidates",
+        "summary": "A round-up after counting finished in the early hours of November 29. For mayors and county heads, the KMT won 11 seats, the DPP 10 and independents 1, with margins under 400 votes in Yunlin and Hualien. For councilors, the KMT won 341 seats and the DPP 309, and the nuclear power referendum passed the threshold. Also covers the results of Taiwan Progressive Front candidates and lawyer 蕭告, and an episode after the Chiayi City mayoral race."
+      },
+      "ja": {
+        "title": "2026 年統一地方選挙の開票まとめ：県市長、原発の住民投票、台湾前進陣線の候補者の結果",
+        "summary": "11 月 29 日未明に開票がすべて終わった後のまとめです。県市長は国民党 11、民進党 10、無所属 1 で、雲林と花蓮の票差はいずれも 400 票未満でした。議員は国民党 341、民進党 309 議席で、原発の住民投票は成立要件を満たしました。台湾前進陣線の候補者や弁護士の蕭告氏の結果、嘉義市長選後の出来事も収録しています。"
+      }
+    }
   },
   {
     "slug": "noise-control-standards",
@@ -138,7 +198,17 @@
       "公共政策"
     ],
     "summary": "我在公共政策網路參與平臺提案，建議重新檢視噪音管制標準對噪音源的定義。現行「擴音設施」的定義並未規範鑼、鼓、嗩吶等常見宗教活動使用的高分貝樂器，本文附上提案內容與附議連結。",
-    "readingTime": 2
+    "readingTime": 2,
+    "i18n": {
+      "en": {
+        "title": "Tackling noise pollution: reviewing the rules in the noise control standards",
+        "summary": "I proposed on the public policy participation platform that the definition of noise sources in the noise control standards be re-examined. The current definition of “amplification equipment” does not cover loud instruments such as gongs, drums and suona that are common at religious events. The article includes the proposal and a link to endorse it."
+      },
+      "ja": {
+        "title": "騒音公害の改善に向けた、騒音規制基準の見直しの提案",
+        "summary": "政府の政策参加プラットフォームで、騒音規制基準における騒音源の定義を見直すよう提案しました。現行の「拡声設備」の定義は、宗教行事でよく使われる銅鑼、太鼓、チャルメラ（嗩吶）などの大音量の楽器を対象にしていません。提案の内容と賛同のためのリンクを掲載しています。"
+      }
+    }
   },
   {
     "slug": "npp-5th-party-representative-statement",
@@ -151,7 +221,17 @@
       "公共政策"
     ],
     "summary": "賴奕帆參選時代力量第五屆黨員代表的完整參選聲明，包含學經歷、關心議題，以及從身心障礙者開始、青年參政、直接參與與捍衛性別平權四項政見，期盼讓時代力量的運作採納更多群體意見，落實「多元平權，平等分配」。",
-    "readingTime": 2
+    "readingTime": 2,
+    "i18n": {
+      "en": {
+        "title": "Candidate statement: New Power Party 5th-term party representative",
+        "summary": "賴奕帆's full statement as a candidate for New Power Party party representative (5th term): background, the issues I care about, and four platforms (starting with disabled people, youth political participation, direct participation, and defending gender equality), hoping the party's operations will take in more groups' views and put “diversity and equal rights, fair distribution” into practice."
+      },
+      "ja": {
+        "title": "立候補声明｜時代力量 第 5 期党員代表",
+        "summary": "賴奕帆が時代力量の第 5 期党員代表に立候補するにあたっての声明全文です。経歴、関心のあるテーマ、そして「障害者から始める」「若者の政治参加」「直接参加」「ジェンダー平等を守る」の 4 つの公約を掲げ、より多くの人々の声を党運営に反映させ、「多様性と平等、公平な分配」の実現を目指します。"
+      }
+    }
   },
   {
     "slug": "npp-member-rights-guide",
@@ -163,7 +243,17 @@
       "選舉"
     ],
     "summary": "依據 2025 年修正通過的《時代力量黨章》與各項黨內規章，本文濃縮解析成為正式黨員後的四大核心法定權利、黨主席與黨員代表選舉機制、公職提名規範，以及選舉異議、仲裁救濟與補繳復權等實務保障。",
-    "readingTime": 9
+    "readingTime": 9,
+    "i18n": {
+      "en": {
+        "title": "New Power Party members' rights explained: core rights, internal elections and remedies",
+        "summary": "Based on the New Power Party Charter as amended in 2025 and the party's internal rules, this article sums up the four core rights of full members, how the party chair and party representatives are elected, rules for nominating candidates for public office, and practical safeguards such as election objections, arbitration and restoring rights after paying overdue dues."
+      },
+      "ja": {
+        "title": "時代力量の党員の権利をわかりやすく解説：基本的な権利、党内選挙、救済制度",
+        "summary": "2025 年に改正された「時代力量党章」と党内の各規則に基づき、正式な党員になってから持つ 4 つの基本的な権利、党主席と党員代表の選挙の仕組み、公職候補者の指名ルール、選挙への異議申し立て、仲裁による救済、党費の追納による権利回復などの実務上の保障を解説します。"
+      }
+    }
   },
   {
     "slug": "pride-avatar-frame",
@@ -178,7 +268,17 @@
     "summary": "福爾摩沙自閉大公社推出「神經多樣驕傲 × 多元性別頭像框」，提供「開口彩虹環」與「彩虹環加字帶」兩款設計。可直接在網頁上傳大頭貼、自訂圓框外裁切、縮放位置、去背底色與輸出尺寸，於瀏覽器本機合成下載，圖片不會外傳。",
     "readingTime": 4,
     "externalUrl": "https://asdtw.org/articles/pride-avatar-frame.html",
-    "externalSite": "福爾摩沙自閉大公社"
+    "externalSite": "福爾摩沙自閉大公社",
+    "i18n": {
+      "en": {
+        "title": "Neurodiversity Pride × LGBTQ+ avatar frames",
+        "summary": "Two avatar frame designs, an open rainbow ring and a rainbow ring with a text band. Upload your profile picture on the web page, then adjust cropping outside the circle, zoom and position, background removal and output size. Everything is combined and downloaded locally in your browser; your image is never uploaded."
+      },
+      "ja": {
+        "title": "ニューロダイバーシティ・プライド × 多様な性のアイコンフレーム",
+        "summary": "「切れ目のある虹の輪」と「虹の輪＋文字帯」の 2 種類のデザインがあります。ウェブページでプロフィール画像をアップロードし、円の外側の切り抜き、拡大縮小と位置、背景の除去、出力サイズを調整できます。合成とダウンロードはブラウザー内で行われ、画像が外部に送信されることはありません。"
+      }
+    }
   },
   {
     "slug": "116-scu-social-work-interview",
@@ -191,7 +291,17 @@
       "東吳大學"
     ],
     "summary": "賴奕帆分享 116 學年度東吳大學社會工作學系特殊選才的簡章時程、報考資訊、外雙溪交通與報到插曲，以及十分鐘快節奏面試中面對偏執特質、備胎題直球對決與兒少代表議題的完整問答紀錄。",
-    "readingTime": 7
+    "readingTime": 7,
+    "i18n": {
+      "en": {
+        "title": "2027 special-talent admissions: interview at the Department of Social Work, Soochow University",
+        "summary": "賴奕帆 shares the timeline and application details for the 2027 (ROC year 116) special-talent admission to the Department of Social Work at Soochow University, getting to the Waishuangxi campus and a mix-up at check-in, and a full record of a fast ten-minute interview covering paranoid traits, a blunt question about being a backup choice, and youth representation."
+      },
+      "ja": {
+        "title": "116 学年度 特別選抜：東呉大学ソーシャルワーク学科の面接体験記",
+        "summary": "116 学年度（2027 年度）東呉大学ソーシャルワーク学科の特別選抜について、募集要項の日程、出願情報、外双渓キャンパスへのアクセスと受付でのハプニング、そして偏執的な傾向、「滑り止め」についての直球の質問、子ども・若者の代表制などが話題になったテンポの速い 10 分間の面接の全記録です。"
+      }
+    }
   },
   {
     "slug": "116-scu-sociology-interview",
@@ -205,7 +315,17 @@
     ],
     "summary": "賴奕帆分享 116 學年度東吳大學社會學系特殊選才面試心得：外雙溪校區報到、紙本面試規則、自我介紹的引導策略，以及精神疾病、泛性戀、學運與性別運動等問答實錄與考後反思。",
     "readingTime": 4,
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "i18n": {
+      "en": {
+        "title": "2027 special-talent admissions: interview at the Department of Sociology, Soochow University",
+        "summary": "賴奕帆 shares the 2027 (ROC year 116) special-talent admission interview at the Department of Sociology, Soochow University: check-in at the Waishuangxi campus, the rules for the paper-based interview, a strategy for steering the self-introduction, and a record of questions on mental illness, pansexuality, student movements and gender movements, with reflections afterwards."
+      },
+      "ja": {
+        "title": "116 学年度 特別選抜：東呉大学社会学科の面接体験記",
+        "summary": "116 学年度（2027 年度）東呉大学社会学科の特別選抜の面接体験記です。外双渓キャンパスでの受付、紙を使った面接のルール、自己紹介で話を誘導する作戦、精神疾患、パンセクシュアル、学生運動、ジェンダー運動などについての質疑の記録と、試験後の振り返りをまとめました。"
+      }
+    }
   },
   {
     "slug": "podcast-20261206",
@@ -217,7 +337,17 @@
     ],
     "summary": "《不是社工的社工》Podcast 正式開播！在 EP0 中，馬尾與 18 歲的倡議者賴奕帆自我介紹並分享開節目的初衷：我們會談哪些議題？為什麼要從「A 想到 B」把推論講清楚？從毒品危害防制的歪樓玩笑、多元性別與跨性別歷程、台灣本土脈絡的「覺醒浪潮」，一路聊到高智商與溝通障礙、大學特殊選才與學歷反思。",
     "externalUrl": "https://sw.asdtw.org/share/ep0/",
-    "externalSite": "不是社工的社工"
+    "externalSite": "不是社工的社工",
+    "i18n": {
+      "en": {
+        "title": "EP0: What you'll hear on this show",
+        "summary": "The podcast 不是社工的社工 is live! In EP0, 馬尾 and 18-year-old advocate 賴奕帆 introduce themselves and why they started the show: what issues will we talk about, and why do we want to spell out how we get “from A to B”? From an off-topic joke about drug harm prevention, gender diversity and a trans journey, and Taiwan's own “woke wave”, to high IQ and communication disabilities, special-talent university admissions and second thoughts about credentials. (In Chinese.)"
+      },
+      "ja": {
+        "title": "EP0：この番組で聞けること",
+        "summary": "ポッドキャスト《不是社工的社工》がついに始まりました！EP0 では、馬尾と 18 歳のアドボケイト賴奕帆が自己紹介と番組を始めた理由を話します。どんなテーマを扱うのか、なぜ「A から B を考える」推論をきちんと説明したいのか。薬物の害の防止をめぐる脱線ジョーク、多様な性とトランスジェンダーの歩み、台湾ならではの「目覚めの波」から、高い IQ とコミュニケーション障害、大学の特別選抜と学歴への疑問まで語ります（中国語）。"
+      }
+    }
   },
   {
     "slug": "podcast-20261206-2",
@@ -229,7 +359,17 @@
     ],
     "summary": "2026 年九合一地方選舉在 11 月 28 日落幕，馬尾和奕帆在開票隔天錄了這集，從各縣市的結果聊起，談沈伯洋為什麼一開始被看成炮灰、民進黨在其他縣市的外溢效應，以及這次選舉比起傳統的藍綠對決，是不是更像一場左右派大戰。後半段聊政治網紅化與網紅政治化、有錢就比較容易選上的選舉制度，還有臺灣前進陣線的成績。",
     "externalUrl": "https://sw.asdtw.org/share/ep1/",
-    "externalSite": "不是社工的社工"
+    "externalSite": "不是社工的社工",
+    "i18n": {
+      "en": {
+        "title": "EP1: After the local elections",
+        "summary": "Taiwan's 2026 local elections ended on November 28, and 馬尾 and 奕帆 recorded this episode the next day. Starting from results around the country, they discuss why Puma Shen (沈伯洋) was first seen as a sacrificial candidate, the DPP's spillover effect in other areas, and whether this election looked less like the usual blue-versus-green fight and more like a left-versus-right battle. The second half covers politicians becoming influencers and influencers entering politics, an electoral system that favors those with money, and how the Taiwan Progressive Front did. (In Chinese.)"
+      },
+      "ja": {
+        "title": "EP1：統一地方選挙のあとで",
+        "summary": "2026 年の統一地方選挙は 11 月 28 日に終わり、馬尾と奕帆は開票の翌日にこの回を収録しました。各地の結果から始まり、沈伯洋氏が当初「捨て駒」と見られた理由、民進党の他地域への波及効果、そして今回の選挙が従来の国民党対民進党の対決よりも左派対右派の戦いに近かったのではないかを語ります。後半は政治家のインフルエンサー化とインフルエンサーの政治家化、お金があるほど当選しやすい選挙制度、台湾前進陣線の結果について話します（中国語）。"
+      }
+    }
   },
   {
     "slug": "macbook-lock-broken-keys",
@@ -241,7 +381,17 @@
       "教學"
     ],
     "summary": "MacBook 內建鍵盤有幾個鍵會自己觸發或按不動時，不必整把換掉。本文用免費的 Karabiner-Elements，只封鎖內建鍵盤上故障的那幾個鍵，外接鍵盤照常使用，並說明登入畫面的設定、無法生效的時機與解除方法，附中英文版本與示意圖。",
-    "readingTime": 8
+    "readingTime": 8,
+    "i18n": {
+      "en": {
+        "title": "Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements (Chinese and English)",
+        "summary": "When a few keys on a MacBook's built-in keyboard fire on their own or stop working, you don't have to replace the whole keyboard. This guide uses the free Karabiner-Elements to block only the faulty keys on the built-in keyboard while an external keyboard keeps working, and covers the login screen, when it won't take effect and how to undo it. Includes Chinese and English versions with illustrations."
+      },
+      "ja": {
+        "title": "MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする（中国語・英語）",
+        "summary": "MacBook の内蔵キーボードの一部のキーが勝手に反応したり押せなくなったりしても、キーボードごと交換する必要はありません。無料の Karabiner-Elements で内蔵キーボードの故障したキーだけを無効にし、外付けキーボードは普通に使えるようにします。ログイン画面での設定、効かない場面、解除方法も説明し、中国語版と英語版、図解付きです。"
+      }
+    }
   },
   {
     "slug": "subtitle-proofreader-guide",
@@ -253,7 +403,17 @@
       "教學"
     ],
     "summary": "我開發的單檔網頁工具「字幕校對（Subtitle Proofreader）」，用來人工校對 Whisper 產生的 SRT 字幕。搭配 AI 產生的待確認清單，一鍵跳到可疑句循環播放、套用建議或微調時間軸，所有檔案只在本機瀏覽器處理。",
-    "readingTime": 12
+    "readingTime": 12,
+    "i18n": {
+      "en": {
+        "title": "Subtitle Proofreader: introduction and guide to quickly proofreading Whisper subtitles with AI",
+        "summary": "Subtitle Proofreader is a single-file web tool I built for manually proofreading SRT subtitles generated by Whisper. Together with an AI-generated list of lines to check, you can jump to a suspicious line and loop it, apply suggestions or fine-tune the timing in one click. All files are processed locally in your browser."
+      },
+      "ja": {
+        "title": "字幕校正ツール（Subtitle Proofreader）の紹介と使い方：AI と組み合わせて Whisper の字幕をすばやく校正",
+        "summary": "Subtitle Proofreader は、Whisper が生成した SRT 字幕を人の手で校正するために作った単一ファイルのウェブツールです。AI が作った要確認リストと組み合わせ、怪しい行へワンクリックで移動してループ再生し、提案を適用したりタイミングを微調整したりできます。ファイルはすべてブラウザー内で処理されます。"
+      }
+    }
   },
   {
     "slug": "116-ntu-sociology-interview",
@@ -267,7 +427,17 @@
     ],
     "summary": "賴奕帆分享 116 學年度臺灣大學社會學系特殊選才面試心得：簡章時程、報名過程、書面審查、面試資格公告，以及考後的完整感受與給臺大社會學系的建議。",
     "readingTime": 6,
-    "updated": "2026-12-08"
+    "updated": "2026-12-08",
+    "i18n": {
+      "en": {
+        "title": "2027 special-talent admissions: interview at the Department of Sociology, National Taiwan University",
+        "summary": "賴奕帆 shares the 2027 (ROC year 116) special-talent admission interview at the Department of Sociology, National Taiwan University: the timeline, applying, the document review, the interview shortlist, and full reflections after the interview with suggestions for the department."
+      },
+      "ja": {
+        "title": "116 学年度 特別選抜：国立台湾大学社会学科の面接体験記",
+        "summary": "116 学年度（2027 年度）国立台湾大学社会学科の特別選抜の面接体験記です。募集要項の日程、出願の流れ、書類審査、面接対象者の発表、そして試験後の率直な感想と社会学科への提案をまとめました。"
+      }
+    }
   },
   {
     "slug": "migrant-worker-management-act",
@@ -282,6 +452,16 @@
     "summary": "公共政策網路參與平臺的〈移工管理專法〉提案，主張扣薪作保證金、排除勞健保、失聯即集中收容。本文查核提案的事實基礎，從左翼與批判社會學分析它對移工、本國勞工與身心障礙家庭的影響，並提出替代方案。",
     "readingTime": 16,
     "externalUrl": "https://asdtw.org/articles/migrant-worker-management-act",
-    "externalSite": "福爾摩沙自閉大公社"
+    "externalSite": "福爾摩沙自閉大公社",
+    "i18n": {
+      "en": {
+        "title": "Treating people as a “risk”: what's wrong with the proposed Migrant Worker Management Act",
+        "summary": "A proposal for a Migrant Worker Management Act on the public policy participation platform calls for withholding wages as a deposit, excluding migrant workers from labor and health insurance, and detaining anyone who goes missing. This article fact-checks the proposal, analyzes its impact on migrant workers, local workers and families of disabled people from a left-wing and critical-sociology perspective, and proposes alternatives."
+      },
+      "ja": {
+        "title": "人を「リスク」として扱う：「移住労働者管理特別法」提案の何が問題か",
+        "summary": "政府の政策参加プラットフォームに出された「移住労働者管理特別法」の提案は、賃金の天引きによる保証金、労働保険と健康保険からの除外、所在不明になれば集中収容することを求めています。提案の事実関係を検証し、左派と批判的社会学の視点から移住労働者、台湾の労働者、障害者のいる家庭への影響を分析して、代替案を示します。"
+      }
+    }
   }
 ]

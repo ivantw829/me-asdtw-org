@@ -131,6 +131,18 @@ p { margin: 0 0 1em; }
   border-color: color-mix(in srgb, var(--accent-ink) 40%, transparent);
   font-weight: 500;
 }
+/* 語言切換（目前語言除顏色外另有外框，不只靠顏色辨識） */
+.lang-switch { display: flex; align-items: center; gap: 2px; }
+.lang-switch a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 6px 10px; border-radius: 999px;
+  color: var(--muted); text-decoration: none; font-size: .85rem;
+  border: 1.5px solid transparent;
+}
+.lang-switch a:hover { color: var(--text); background: var(--surface-2); }
+.lang-switch a[aria-current="true"] { color: var(--text); font-weight: 700; border-color: var(--muted); }
+/* 外語頁連到只有中文的內容時的提示 */
+.lang-note { font-size: .8em; font-weight: 400; }
 .theme-toggle {
   width: 44px; height: 44px; flex: none; border-radius: 50%;
   border: 1.5px solid var(--muted);
@@ -458,15 +470,25 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
   .section { padding-block: 38px; }
   .page-head { padding-block: 32px 16px; }
   .site-header .wrap { gap: 6px; padding-block: 8px; }
-  .nav { order: 3; width: 100%; justify-content: space-between; gap: 2px; }
+  .nav { order: 3; width: 100%; justify-content: space-between; gap: 2px; flex-wrap: wrap; }
   .nav a { flex: 1 1 0; padding: 6px 6px; font-size: .92rem; min-height: 40px; }
+  :lang(en) > body .nav a, :lang(ja) > body .nav a { flex-basis: auto; }
+  .lang-switch { order: 4; width: 100%; justify-content: flex-end; }
+  .lang-switch a { min-height: 36px; padding: 4px 10px; }
   .subnav { width: 100%; }
   .subnav a { flex: 1 1 auto; padding: 6px 12px; font-size: .9rem; }
   .article-nav { grid-template-columns: 1fr; }
   .article-nav .next, .article-nav .prev { grid-column: 1; text-align: left; }
 }
+/* 多語：日文用日本字形（漢字字形與繁中不同），英文長字可斷行 */
+:root:lang(ja) {
+  --font-serif: "Noto Serif JP", "Noto Serif TC", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-sans: "Noto Sans JP", "Noto Sans TC", system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+:lang(ja) { line-break: strict; }
+:lang(en) { overflow-wrap: break-word; }
 @media print {
-  .site-header, .site-footer, .subnav, .comments, .article-nav, .theme-toggle, .filter-bar, .tag-drawer { display: none; }
+  .site-header, .site-footer, .subnav, .comments, .article-nav, .theme-toggle, .lang-switch, .filter-bar, .tag-drawer { display: none; }
   body { background: #fff; color: #000; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
