@@ -23,12 +23,14 @@ python3 authoring/add-episode.py 網址 --title 標題 --summary 介紹  # Podca
 python3 authoring/mark-adult.py <slug>  # 把文章標成 18+（--undo 取消），見下方「成人文章」
 bash authoring/publish.sh 原稿.md [圖片資料夾]  # 發文一條龍：md2article → 本機預覽（按 Enter 確認）→ ship → 驗證線上 meta（需要互動；代理程式改用 md2article.py，預覽確認後再跑 ship.sh）
 python3 authoring/verify-live.py <slug>  # 等線上頁面出現並檢查 canonical／og／分享圖
-bash authoring/ship.sh [--pr] "type(scope): 描述"  # 一鍵發布：在 main 上時，小改動直接 commit＋push main；動到 PR 限定檔案（或加 --pr、或在功能分支上）則分支→PR→等 CI→auto squash merge→同步本機（環境變數 CO_AUTHOR、PR_BODY）。注意：它會 git add -A，執行前先看 git status
+bash authoring/ship.sh [--pr] "type(scope): 描述"  # 一鍵發布：在 main 上時，小改動直接 commit＋push main；動到 PR 限定檔案（或加 --pr、或在功能分支上）則分支→PR→等 CI→auto squash merge→同步本機（環境變數 CO_AUTHOR、PR_BODY）。注意：它會 git add -A，執行前先看 git status（工作區有站長未提交的修改時，改在 `git worktree add -b <type>/<名稱> <路徑> origin/main` 開的工作區做再 ship）。結尾的 sync 若印出「cannot delete branch … used by worktree」，是其他工作區佔用的分支，PR 已合併，可忽略
 bash authoring/sync.sh             # 本機與 GitHub 對齊：prune、main 快轉、刪已合併的本機分支
 bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保護 main（已套用）
 ```
 
 `check.py` 沒有「只跑單一檢查」的選項；它是單一腳本，錯誤會列出所有問題後以非 0 結束。
+
+`md2article.py` 與各 build 腳本會改寫大量產物（例如字型子集一變，約 50 個 HTML 的 `?v=` 都會跟著變），試跑新功能時先開 `git worktree add --detach <暫存路徑> HEAD`、在那裡測完再刪掉，不要在主資料夾試跑後才還原。
 
 ## 架構（需要跨檔案才看得懂的部分）
 
@@ -66,7 +68,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 **無障礙（目標 WCAG 2.1 AA；台灣的檢測工具 Freego 以停用 JavaScript 的方式掃描線上站）。**
 
-- `check.py` 逐頁強制：`<html lang="zh-Hant-TW">`、`<a class="skip" href="#main">` 與 `<main id="main">`、恰好一個 `<h1>` 且標題不往下跳級、多個 `<nav>` 各有不重複的名稱、`<img>` 有 `alt`（空字串須加 `aria-hidden="true"` 或 `role="presentation"`）、表單欄位有標籤、按鈕有文字或 `aria-label`、`<th>` 有 `scope`。
+- `check.py` 逐頁強制：`<html lang>` 符合語言目錄（根目錄 `zh-Hant-TW`、`en/`、`ja/`）、`<a class="skip" href="#main">` 與 `<main id="main">`、恰好一個 `<h1>` 且標題不往下跳級、多個 `<nav>` 各有不重複的名稱、`<img>` 有 `alt`（空字串須加 `aria-hidden="true"` 或 `role="presentation"`）、表單欄位有標籤、按鈕有文字或 `aria-label`、`<th>` 有 `scope`。
 - 靜態 HTML 不能有空的 `<nav>`（Freego `HM1240102C`）。
 - `:focus-visible` 用 `--accent-ink`，不要改回黃色（`--accent` 在淺色底只有約 1.55:1）。
 - JS 重畫的篩選結果用 `site.js` 的 `announce()` 報讀；會移除目前焦點按鈕的操作，要把焦點移回「全部」。
@@ -83,7 +85,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 - **小改動直推 `main`，大改動走 PR**（2026-12-07 站長決定，因為每次走 PR 太慢）。哪些檔案必須走 PR 定義在 `.githooks/lib/pr-only.sh`（`assets/css/`、`assets/js/`、`authoring/`（`site.json` 除外）、`.github/`、`.githooks/`、`CNAME`、`robots.txt`、`404.html`、新增或刪除根目錄頁面與 `en/`、`ja/` 外語頁），pre-commit、pre-push 與 `ship.sh` 共用；文章、`data/*.json`、圖片、`authoring/site.json` 等可直推。日常一律用 `authoring/ship.sh`，它會自動判斷。直推時本機 pre-commit 照跑 `check.py`，push 後 CI 在 `main` 上再跑一次（但那時已上線，失敗要立刻修）。
 - GitHub 端 `main` 受保護（已套用）：非管理員只能經 PR、CI（`check`、`pr-title`）通過後 squash merge；`enforce_admins` 為 false，站長直推靠的就是這點，不要改成 true。repo 只允許 squash、啟用 auto-merge、合併後自動刪分支。commit 訊息（直推）與 PR 標題（squash 後即 `main` 上的 commit 訊息）都必須是約定式 commit：`type(scope): 描述`，type 為 `feat fix content docs style refactor perf chore ci revert`。分支前綴對應 type（如 `content/…`）。
-- 本機 hooks 在 `.githooks/`，**每個 clone 要自己啟用**：`git config core.hooksPath .githooks`。commit-msg 檢查約定式 commit 格式（描述限 72 字）；pre-commit 在 `main` 上只擋 PR 限定檔案、自動重建並 stage `sitemap.xml`、補缺少或過期的分享圖（需 Chrome，沒有需要時不會啟動）、再執行 `check.py`；pre-push 推 `main` 時同樣擋 PR 限定檔案（緊急用 `ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1`）。
+- 本機 hooks 在 `.githooks/`，**每個 clone 要自己啟用**：`git config core.hooksPath .githooks`。commit-msg 檢查約定式 commit 格式（描述限 72 字；但 Claude Code 的 shell 沒設 `LANG`，`grep` 以位元組計算，中文一字 3 位元組，描述實際只能寫約 24 個中文字，超過會被擋；CI 的 `pr-title` 不限長度）；pre-commit 在 `main` 上只擋 PR 限定檔案、自動重建並 stage `sitemap.xml`、補缺少或過期的分享圖（需 Chrome，沒有需要時不會啟動）、再執行 `check.py`；pre-push 推 `main` 時同樣擋 PR 限定檔案（緊急用 `ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1`）。
 - 提交信箱使用 GitHub noreply 位址（repo local config）。推送會動到 `.github/workflows/` 時，`gh` 的 token 需要 `workflow` scope。
 - Dependabot 每月只對 GitHub Actions 開 PR，標題前綴固定為 `ci(deps):` 才能通過 `pr-title` 檢查；CI 在 PR 上用新版本實際執行，所以通過即可直接合併。
 - 多個工作區／分支並行時，產物檔案（各頁 `?v=` 版本碼、`sitemap.xml`、`feed.xml`、`events.ics`、`events/*.html`、`images/og/.manifest.json`、`authoring/fonts.json`、`assets/fonts/fonts.css`）會互相衝突。`ship.sh` 推送前與等待 CI 期間（分支落後 `main`）會呼叫 `authoring/merge-main.py`：把 `origin/main` 併入並自動解決這類衝突、重建產物；只有真正的內容衝突（例如兩邊都改 `data/articles.json` 同一處）才中止並列出檔案，需手動處理。手動開 PR 時可自己跑 `python3 authoring/merge-main.py`。
