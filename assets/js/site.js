@@ -128,7 +128,6 @@ const SITE = {
     return [it[f], false];
   };
   const trH = (it, f) => { const [v, fb] = tr(it, f); return fb ? zhSpan(v) : esc(v || ""); };
-  const trList = (it, f, tag, cls) => { const [v, fb] = tr(it, f); return (v || []).map((x) => `<${tag}${cls ? ` class="${cls}"` : ""}>${fb ? zhSpan(x) : esc(x)}</${tag}>`).join(""); };
   const zhAttr = (b) => (b ? ` hreflang="${ZH}"` : "");
   const zhNote = (b) => (b ? `<span class="lang-note">${esc(t("inChinese"))}</span>` : "");
   const ext = () => ` <span aria-hidden="true">↗</span><span class="sr-only">${esc(t("newWindow"))}</span>`;
@@ -148,21 +147,33 @@ const SITE = {
       el.querySelector("[data-retry]").addEventListener("click", () => { el.innerHTML = ""; retry(); });
     };
 
-    /* ---------- 文章資料與卡片（結構與 build-static.py 完全相同） ---------- */
-    let cache;
-    const loadArticles = () => cache || (cache = fetch(BASE + "data/articles.json")
-      .then((r) => r.json())
-      .then((list) => list.filter((a) => !a.draft).sort((a, b) => (a.date < b.date ? 1 : -1))));
-
-    const card = (a) => `<article class="card">
-      ${a.cover && !a.adult ? `<img class="card-cover" src="${BASE}${esc(a.cover)}" alt="" aria-hidden="true" loading="lazy">` : ""}
-      <div class="meta">${fmtDate(a.date)}${a.readingTime ? ` · ${esc(t("readingTime", { n: a.readingTime }))}` : ""}${a.externalSite ? ` · ${trH(a, "externalSite")}` : ""}</div>
-      <h3>${a.externalUrl ? `<a href="${esc(a.externalUrl)}" target="_blank" rel="noopener"${zhAttr(FOREIGN)}>${trH(a, "title")}${zhNote(FOREIGN)}${ext()}</a>` : `<a href="${BASE}articles/${esc(a.slug)}"${zhAttr(FOREIGN)}>${trH(a, "title")}${zhNote(FOREIGN)}</a>`}</h3>
-      <p>${a.adult ? esc(t("adultSummary")) : trH(a, "summary")}</p>
-      <div class="chips">${a.adult ? '<span class="tag tag-adult">18+</span>' : ""}${a.category ? `<a class="tag" href="${LBASE}articles?category=${encodeURIComponent(a.category)}">${esc(label(a.category))}</a>` : ""}</div>
-    </article>`;
-
-    // 首頁的最新文章（[data-latest-articles]）由 build-static.py 預渲染，這裡不重畫
+    /* ---------- 清單篩選：卡片由 build-static.py 預渲染，這裡只切換顯示（不重畫、不抓資料） ----------
+       每個項目帶 data-category（中文分類值）；文章卡片另有 data-tags（以 | 分隔）與 data-search（畫面上沒有的可搜尋文字）。 */
+    const sortBy = (order) => (x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99;
+    const categoryFilter = ({ listEl, filterEl, itemSel, order, noMatch, some, none, afterRender }) => {
+      const items = [...listEl.querySelectorAll(itemSel)];
+      if (!items.length) return;
+      let active = "";
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.hidden = true;
+      empty.textContent = t(noMatch);
+      listEl.appendChild(empty);
+      const render = (byUser) => {
+        let n = 0;
+        items.forEach((el) => { const on = !active || el.dataset.category === active; el.hidden = !on; if (on) n++; });
+        if (afterRender) afterRender();
+        empty.hidden = n > 0;
+        filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
+        if (byUser) announce(n ? t(some, { n }) : t(none));
+      };
+      if (filterEl) {
+        const cats = [...new Set(items.map((el) => el.dataset.category).filter(Boolean))].sort(sortBy(order));
+        filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))}</button>`).join("");
+        filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
+      }
+      render();
+    };
 
     // 文章列表頁：分類篩選＋副標籤＋即時關鍵字搜尋
     const listEl = document.querySelector("[data-article-list]");
@@ -171,6 +182,12 @@ const SITE = {
       const searchWrap = document.querySelector("[data-article-search-wrap]");
       const searchInput = document.querySelector("#article-search");
       const tagDrawer = document.querySelector("[data-tag-drawer]");
+      const items = [...listEl.querySelectorAll("article.card")].map((el) => ({
+        el,
+        cat: el.dataset.category || "",
+        tags: (el.dataset.tags || "").split("|").filter(Boolean),
+        hay: `${el.textContent} ${el.dataset.category || ""} ${el.dataset.tags || ""} ${el.dataset.search || ""}`.toLowerCase(),
+      }));
       if (searchWrap) searchWrap.hidden = false;
       const qs = new URLSearchParams(location.search);
       let active = qs.get("category") || "";
@@ -188,86 +205,76 @@ const SITE = {
         try { history.replaceState(null, "", next); } catch (e) {}
       };
 
-      const run = () => loadArticles().then((list) => {
-        let searchTimer;
-        const render = (byUser) => {
-          const q = query.trim().toLowerCase();
-          const shown = list.filter((a) => {
-            if (active && a.category !== active) return false;
-            if (activeTag && !(a.tags || []).includes(activeTag)) return false;
-            if (q) {
-              const tx = ((a.i18n || {})[LANG]) || {};
-              const hay = [a.title, tx.title, a.adult ? "" : a.summary, a.adult ? "" : tx.summary, a.category, label(a.category), a.externalSite, ...(a.tags || [])].filter(Boolean).join(" ").toLowerCase();
-              if (!hay.includes(q)) return false;
-            }
-            return true;
-          });
-          listEl.innerHTML = shown.length ? shown.map(card).join("") : `<div class="empty"><p>${esc(t("noMatchArticles"))}</p><button type="button" class="btn" data-clear>${esc(t("clearFilters"))}</button></div>`;
-          const clear = listEl.querySelector("[data-clear]");
-          if (clear) clear.addEventListener("click", () => {
-            active = ""; activeTag = ""; query = "";
-            if (searchInput) searchInput.value = "";
-            syncUrl(); render(true); focusAll();
-          });
-          filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(!b.dataset.tagchip && (b.dataset.cat || "") === active && !activeTag)));
-          const old = filterEl && filterEl.querySelector("[data-tagchip]");
-          if (old) old.remove();
-          if (filterEl && activeTag) filterEl.insertAdjacentHTML("beforeend", `<button type="button" class="tag" data-tagchip="1" aria-pressed="true">${esc(t("tagChip", { t: "" }))}${FOREIGN ? zhSpan(activeTag) : esc(activeTag)} <span aria-hidden="true">✕</span></button>`);
-          if (byUser) announce(shown.length ? t("announceArticles", { n: shown.length }) : t("announceNoArticles"));
-        };
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.hidden = true;
+      empty.innerHTML = `<p>${esc(t("noMatchArticles"))}</p><button type="button" class="btn" data-clear>${esc(t("clearFilters"))}</button>`;
+      if (items.length) listEl.appendChild(empty);
 
-        if (filterEl) {
-          const order = ["心得分享", "技術教學", "Podcast"];
-          const counts = list.reduce((m, a) => {
-            if (a.category) m[a.category] = (m[a.category] || 0) + 1;
-            return m;
-          }, {});
-          const cats = Object.keys(counts).sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
-          filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))} (${c ? counts[c] : list.length})</button>`).join("");
-          if (!filterEl.dataset.bound) {
-            filterEl.dataset.bound = "1";
-            filterEl.addEventListener("click", (e) => {
-              const b = e.target.closest("button");
-              if (!b) return;
-              const wasTagChip = Boolean(b.dataset.tagchip);
-              active = wasTagChip ? "" : (b.dataset.cat || "");
-              activeTag = "";
-              syncUrl(); render(true);
-              if (wasTagChip) focusAll();
-            });
-          }
-        }
-        if (searchInput && !searchInput.dataset.bound) {
-          searchInput.dataset.bound = "1";
-          searchInput.addEventListener("input", () => {
-            query = searchInput.value;
-            syncUrl();
-            clearTimeout(searchTimer);
-            searchTimer = setTimeout(() => render(true), 120);
-          });
-        }
-        if (tagDrawer && !tagDrawer.dataset.bound) {
-          tagDrawer.dataset.bound = "1";
-          tagDrawer.addEventListener("click", (e) => {
-            const a = e.target.closest("a.tag");
-            if (!a) return;
-            const u = new URL(a.href, location.href);
-            const tg = u.searchParams.get("tag");
-            if (!tg) return;
-            e.preventDefault();
-            active = ""; activeTag = tg;
-            tagDrawer.open = false;
-            syncUrl(); render(true);
-            const chip = filterEl && filterEl.querySelector("[data-tagchip]");
-            if (chip) chip.focus();
-          });
-        }
-        render();
-      }).catch(() => { cache = null; renderError(listEl, "whatArticles", run); });
-      run();
+      let searchTimer;
+      const render = (byUser) => {
+        const q = query.trim().toLowerCase();
+        let n = 0;
+        items.forEach((it) => {
+          const on = (!active || it.cat === active) && (!activeTag || it.tags.includes(activeTag)) && (!q || it.hay.includes(q));
+          it.el.hidden = !on;
+          if (on) n++;
+        });
+        empty.hidden = n > 0 || !items.length;
+        filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(!b.dataset.tagchip && (b.dataset.cat || "") === active && !activeTag)));
+        const old = filterEl && filterEl.querySelector("[data-tagchip]");
+        if (old) old.remove();
+        if (filterEl && activeTag) filterEl.insertAdjacentHTML("beforeend", `<button type="button" class="tag" data-tagchip="1" aria-pressed="true">${esc(t("tagChip", { t: "" }))}${FOREIGN ? zhSpan(activeTag) : esc(activeTag)} <span aria-hidden="true">✕</span></button>`);
+        if (byUser) announce(n ? t("announceArticles", { n }) : t("announceNoArticles"));
+      };
+
+      empty.querySelector("[data-clear]").addEventListener("click", () => {
+        active = ""; activeTag = ""; query = "";
+        if (searchInput) searchInput.value = "";
+        syncUrl(); render(true); focusAll();
+      });
+
+      if (filterEl) {
+        const counts = items.reduce((m, it) => { if (it.cat) m[it.cat] = (m[it.cat] || 0) + 1; return m; }, {});
+        const cats = Object.keys(counts).sort(sortBy(["心得分享", "技術教學", "Podcast"]));
+        filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))} (${c ? counts[c] : items.length})</button>`).join("");
+        filterEl.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          const wasTagChip = Boolean(b.dataset.tagchip);
+          active = wasTagChip ? "" : (b.dataset.cat || "");
+          activeTag = "";
+          syncUrl(); render(true);
+          if (wasTagChip) focusAll();
+        });
+      }
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          query = searchInput.value;
+          syncUrl();
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => render(true), 120);
+        });
+      }
+      if (tagDrawer) {
+        tagDrawer.addEventListener("click", (e) => {
+          const a = e.target.closest("a.tag");
+          if (!a) return;
+          const u = new URL(a.href, location.href);
+          const tg = u.searchParams.get("tag");
+          if (!tg) return;
+          e.preventDefault();
+          active = ""; activeTag = tg;
+          tagDrawer.open = false;
+          syncUrl(); render(true);
+          const chip = filterEl && filterEl.querySelector("[data-tagchip]");
+          if (chip) chip.focus();
+        });
+      }
+      render();
     }
 
-    /* ---------- 專案與作品頁：分類篩選 ---------- */
+    /* ---------- 行程卡片的按鈕（專案、倡議卡片已改為預渲染，只剩行程頁由 JS 重畫） ---------- */
     // links[j].label 的翻譯：i18n.<lang>.links 是與 links 對齊的字串陣列（null 沿用原文）
     const linkLabel = (it, j) => {
       const l = it.links[j];
@@ -289,59 +296,14 @@ const SITE = {
     };
     const actionsOf = (it) => (it.links || []).map((_, j) => actionBtn(it, j)).join("");
 
+    /* ---------- 專案與作品頁、倡議議題追蹤頁：分類／狀態篩選 ---------- */
     const projEl = document.querySelector("[data-project-list]");
-    if (projEl) {
-      const filterEl = document.querySelector("[data-project-filter]");
-      let active = "";
-      const projectCard = (p) => {
-        const actions = actionsOf(p);
-        return `<article class="panel-card"><div class="card-top"><span class="chip chip-neutral">${esc(label(p.category))}</span>${p.highlight ? `<span class="chip chip-hot">${trH(p, "highlight")}</span>` : ""}${trList(p, "badges", "span", "chip")}</div><h3>${trH(p, "title")}</h3><p>${trH(p, "summary")}</p>${actions ? `<div class="card-actions">${actions}</div>` : ""}</article>`;
-      };
-      const runProj = () => fetch(BASE + "data/projects.json").then((r) => r.json()).then((list) => {
-        const render = (byUser) => {
-          const shown = active ? list.filter((p) => p.category === active) : list;
-          projEl.innerHTML = shown.length ? shown.map(projectCard).join("") : `<p class="empty">${esc(t("noMatchProjects"))}</p>`;
-          filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
-          if (byUser) announce(shown.length ? t("announceProjects", { n: shown.length }) : t("announceNoProjects"));
-        };
-        if (filterEl) {
-          const order = ["開源工具", "社群與機器人", "網站建置"];
-          const cats = [...new Set(list.map((p) => p.category))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
-          filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))}</button>`).join("");
-          filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
-        }
-        render();
-      }).catch(() => renderError(projEl, "whatProjects", runProj));
-      runProj();
-    }
+    if (projEl) categoryFilter({ listEl: projEl, filterEl: document.querySelector("[data-project-filter]"), itemSel: "article.panel-card",
+      order: ["開源工具", "社群與機器人", "網站建置"], noMatch: "noMatchProjects", some: "announceProjects", none: "announceNoProjects" });
 
-    /* ---------- 倡議議題追蹤頁：狀態篩選 ---------- */
     const advEl = document.querySelector("[data-advocacy-list]");
-    if (advEl) {
-      const filterEl = document.querySelector("[data-advocacy-filter]");
-      let active = "";
-      const advocacyCard = (it) => {
-        const stCls = it.status === "附議進行中" ? "chip chip-hot" : (it.status === "政策研商" ? "chip" : "chip chip-neutral");
-        const upd = String(it.updated || "").replace(/-/g, "/");
-        return `<article class="panel-card"><div class="card-top"><span class="${stCls}">${esc(label(it.status))}</span><span class="chip">${trH(it, "topic")}</span><span class="card-date">${esc(t("updated"))}${esc(upd)}</span></div><h3>${trH(it, "title")}</h3><p>${trH(it, "summary")}</p><ul class="milestone-list">${trList(it, "milestones", "li")}</ul><div class="card-actions">${actionsOf(it)}</div></article>`;
-      };
-      const runAdv = () => fetch(BASE + "data/advocacy.json").then((r) => r.json()).then((list) => {
-        const render = (byUser) => {
-          const shown = active ? list.filter((i) => i.status === active) : list;
-          advEl.innerHTML = shown.length ? shown.map(advocacyCard).join("") : `<p class="empty">${esc(t("noMatchAdvocacy"))}</p>`;
-          filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
-          if (byUser) announce(shown.length ? t("announceAdvocacy", { n: shown.length }) : t("announceNoAdvocacy"));
-        };
-        if (filterEl) {
-          const order = ["附議進行中", "政策研商", "持續倡議"];
-          const cats = [...new Set(list.map((i) => i.status))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
-          filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))}</button>`).join("");
-          filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
-        }
-        render();
-      }).catch(() => renderError(advEl, "whatAdvocacy", runAdv));
-      runAdv();
-    }
+    if (advEl) categoryFilter({ listEl: advEl, filterEl: document.querySelector("[data-advocacy-filter]"), itemSel: "article.panel-card",
+      order: ["附議進行中", "政策研商", "持續倡議"], noMatch: "noMatchAdvocacy", some: "announceAdvocacy", none: "announceNoAdvocacy" });
 
     /* ---------- 公開行程頁：互動月曆、狀態篩選與單場分享連結 ---------- */
     const evEl = document.querySelector("[data-events-list]");
@@ -617,35 +579,16 @@ const SITE = {
       });
     });
 
-    /* ---------- 經歷頁：依年份分組的時間軸，可依類別篩選 ---------- */
+    /* ---------- 經歷頁：依年份分組的時間軸，可依類別篩選（整年都被篩掉時連年份標題一起隱藏） ---------- */
     const tlEl = document.querySelector("[data-timeline]");
-    if (tlEl) {
-      const filterEl = document.querySelector("[data-timeline-filter]");
-      let active = "";
-      const runTl = () => fetch(BASE + "data/timeline.json").then((r) => r.json()).then((list) => {
-        list.sort((a, b) => (a.date < b.date ? 1 : -1));
-        const render = (byUser) => {
-          const shown = active ? list.filter((i) => i.category === active) : list;
-          const years = [...new Set(shown.map((i) => i.date.slice(0, 4)))];
-          tlEl.innerHTML = years.map((y) => `<h2 class="tl-year">${y}</h2><ol class="tl-list">` +
-            shown.filter((i) => i.date.startsWith(y)).map((i) => `<li class="tl-item">
-              <div class="tl-meta"><span>${esc(i.display)}</span><span class="chip">${esc(label(i.category))}</span></div>
-              <div class="tl-title">${/^https:\/\//.test(i.url || "") ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${trH(i, "title")}${ext()}</a>` : trH(i, "title")}</div>
-              ${i.role ? `<div class="tl-role">${trH(i, "role")}</div>` : ""}
-            </li>`).join("") + "</ol>").join("") || `<p class="empty">${esc(t("noMatchTimeline"))}</p>`;
-          filterEl && filterEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
-          if (byUser) announce(shown.length ? t("announceTimeline", { n: shown.length }) : t("announceNoTimeline"));
-        };
-        if (filterEl) {
-          const order = ["社會倡議", "政策參與", "社會服務", "研習", "研究", "組織參與"];
-          const cats = [...new Set(list.map((i) => i.category))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
-          filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))}</button>`).join("");
-          filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
-        }
-        render();
-      }).catch(() => renderError(tlEl, "whatTimeline", runTl));
-      runTl();
-    }
+    if (tlEl) categoryFilter({ listEl: tlEl, filterEl: document.querySelector("[data-timeline-filter]"), itemSel: "li.tl-item",
+      order: ["社會倡議", "政策參與", "社會服務", "研習", "研究", "組織參與"], noMatch: "noMatchTimeline", some: "announceTimeline", none: "announceNoTimeline",
+      afterRender: () => tlEl.querySelectorAll("ol.tl-list").forEach((ol) => {
+        const off = !ol.querySelector("li.tl-item:not([hidden])");
+        ol.hidden = off;
+        const h = ol.previousElementSibling;
+        if (h && h.classList.contains("tl-year")) h.hidden = off;
+      }) });
 
     /* ---------- 404 頁：依網址猜使用者想找的文章 ---------- */
     const nf = document.querySelector("[data-404-suggest]");
@@ -666,7 +609,8 @@ const SITE = {
         const lead = document.querySelector("[data-404-lead]");
         if (lead) lead.textContent = t("nfArticle");
       }
-      loadArticles().then((list) => {
+      fetch(BASE + "data/articles.json").then((r) => r.json()).then((all) => {
+        const list = all.filter((a) => !a.draft).sort((a, b) => (a.date < b.date ? 1 : -1));
         let hits = [];
         if (want.length >= 3) {
           hits = list.map((a) => {
@@ -678,7 +622,9 @@ const SITE = {
         const shown = hits.length ? hits : list.slice(0, 3);
         if (!shown.length) return;
         nf.querySelector("[data-404-suggest-title]").textContent = hits.length ? t("nfDidYouMean") : t("nfLatest");
-        nf.querySelector("[data-404-list]").innerHTML = shown.map(card).join("");
+        nf.querySelector("[data-404-list]").innerHTML = shown.map((a) => `<li>${a.externalUrl
+          ? `<a href="${esc(a.externalUrl)}" target="_blank" rel="noopener"><span>${esc(a.title)}${ext()}</span>`
+          : `<a href="${BASE}articles/${esc(a.slug)}"><span>${esc(a.title)}</span>`}<span>${esc(fmtDate(a.date))}</span></a></li>`).join("");
         nf.hidden = false;
       }).catch(() => {});
     }

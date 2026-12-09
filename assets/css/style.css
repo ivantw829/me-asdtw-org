@@ -67,6 +67,8 @@
 }
 
 /* ---------- Reset / Base ---------- */
+/* 清單篩選靠 hidden 屬性隱藏預渲染的卡片；卡片本身有 display 設定，所以要明確壓過 */
+[hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
