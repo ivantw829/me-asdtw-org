@@ -1,5 +1,95 @@
 [
   {
+    "slug": "claude-queue",
+    "title": "claude-queue",
+    "category": "開源工具",
+    "badges": [
+      "開源專案",
+      "Chrome 擴充功能"
+    ],
+    "summary": "非官方 Chrome 擴充功能，在 claude.ai 用量達上限時先保存待傳訊息，待額度到期重設後自動處理與提醒，避免打好的內容遺失。已上架 Chrome 線上應用程式商店。",
+    "links": [
+      {
+        "label": "專案網頁",
+        "url": "https://ivantw829.github.io/claude-queue/",
+        "primary": true
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ivantw829/claude-queue"
+      }
+    ],
+    "i18n": {
+      "en": {
+        "badges": [
+          "Open source",
+          "Chrome extension"
+        ],
+        "summary": "An unofficial Chrome extension. When you hit the usage limit on claude.ai, it holds on to the message you were about to send, then processes it automatically and notifies you once the limit resets, so nothing you typed is lost. Now available on the Chrome Web Store.",
+        "links": [
+          "Project page",
+          null
+        ]
+      },
+      "ja": {
+        "badges": [
+          "オープンソース",
+          "Chrome 拡張機能"
+        ],
+        "summary": "非公式の Chrome 拡張機能です。claude.ai の利用上限に達したときに送信待ちのメッセージを保存しておき、上限がリセットされたら自動で処理してお知らせします。書き終えた内容を失わずに済みます。Chrome ウェブストアで公開中です。",
+        "links": [
+          "プロジェクトページ",
+          null
+        ]
+      }
+    }
+  },
+  {
+    "slug": "gemini-queue",
+    "title": "gemini-queue",
+    "category": "開源工具",
+    "badges": [
+      "開源專案",
+      "Chrome 擴充功能"
+    ],
+    "summary": "適用於 gemini.google.com 的 Chrome 擴充功能，協助在用量達上限時管理自動重設流程。已上架 Chrome 線上應用程式商店。",
+    "links": [
+      {
+        "label": "專案網頁",
+        "url": "https://ivantw829.github.io/gemini-queue/",
+        "primary": true
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ivantw829/gemini-queue"
+      }
+    ],
+    "i18n": {
+      "en": {
+        "badges": [
+          "Open source",
+          "Chrome extension"
+        ],
+        "summary": "A Chrome extension for gemini.google.com that helps manage the automatic reset process when you reach the usage limit. Now available on the Chrome Web Store.",
+        "links": [
+          "Project page",
+          null
+        ]
+      },
+      "ja": {
+        "badges": [
+          "オープンソース",
+          "Chrome 拡張機能"
+        ],
+        "summary": "gemini.google.com 向けの Chrome 拡張機能です。利用上限に達したとき、自動リセットまでの流れを管理します。Chrome ウェブストアで公開中です。",
+        "links": [
+          "プロジェクトページ",
+          null
+        ]
+      }
+    }
+  },
+  {
     "slug": "subtitle-proofreader",
     "title": "字幕校對（Subtitle Proofreader）",
     "category": "開源工具",
@@ -150,96 +240,6 @@
         "summary": "キーボードのキーを診断するウェブツールです。ページを開くだけで各キーの反応をリアルタイムに確認でき、反応しないキーや勝手に入力されてしまうキーを突き止めるのに役立ちます。",
         "links": [
           "ツールを使う",
-          null
-        ]
-      }
-    }
-  },
-  {
-    "slug": "claude-queue",
-    "title": "claude-queue",
-    "category": "開源工具",
-    "badges": [
-      "開源專案",
-      "Chrome 擴充功能"
-    ],
-    "summary": "非官方 Chrome 擴充功能，在 claude.ai 用量達上限時先保存待傳訊息，待額度到期重設後自動處理與提醒，避免打好的內容遺失。已上架 Chrome 線上應用程式商店。",
-    "links": [
-      {
-        "label": "專案網頁",
-        "url": "https://ivantw829.github.io/claude-queue/",
-        "primary": true
-      },
-      {
-        "label": "GitHub",
-        "url": "https://github.com/ivantw829/claude-queue"
-      }
-    ],
-    "i18n": {
-      "en": {
-        "badges": [
-          "Open source",
-          "Chrome extension"
-        ],
-        "summary": "An unofficial Chrome extension. When you hit the usage limit on claude.ai, it holds on to the message you were about to send, then processes it automatically and notifies you once the limit resets, so nothing you typed is lost. Now available on the Chrome Web Store.",
-        "links": [
-          "Project page",
-          null
-        ]
-      },
-      "ja": {
-        "badges": [
-          "オープンソース",
-          "Chrome 拡張機能"
-        ],
-        "summary": "非公式の Chrome 拡張機能です。claude.ai の利用上限に達したときに送信待ちのメッセージを保存しておき、上限がリセットされたら自動で処理してお知らせします。書き終えた内容を失わずに済みます。Chrome ウェブストアで公開中です。",
-        "links": [
-          "プロジェクトページ",
-          null
-        ]
-      }
-    }
-  },
-  {
-    "slug": "gemini-queue",
-    "title": "gemini-queue",
-    "category": "開源工具",
-    "badges": [
-      "開源專案",
-      "Chrome 擴充功能"
-    ],
-    "summary": "適用於 gemini.google.com 的 Chrome 擴充功能，協助在用量達上限時管理自動重設流程。已上架 Chrome 線上應用程式商店。",
-    "links": [
-      {
-        "label": "專案網頁",
-        "url": "https://ivantw829.github.io/gemini-queue/",
-        "primary": true
-      },
-      {
-        "label": "GitHub",
-        "url": "https://github.com/ivantw829/gemini-queue"
-      }
-    ],
-    "i18n": {
-      "en": {
-        "badges": [
-          "Open source",
-          "Chrome extension"
-        ],
-        "summary": "A Chrome extension for gemini.google.com that helps manage the automatic reset process when you reach the usage limit. Now available on the Chrome Web Store.",
-        "links": [
-          "Project page",
-          null
-        ]
-      },
-      "ja": {
-        "badges": [
-          "オープンソース",
-          "Chrome 拡張機能"
-        ],
-        "summary": "gemini.google.com 向けの Chrome 拡張機能です。利用上限に達したとき、自動リセットまでの流れを管理します。Chrome ウェブストアで公開中です。",
-        "links": [
-          "プロジェクトページ",
           null
         ]
       }
