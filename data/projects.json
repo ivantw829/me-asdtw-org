@@ -296,6 +296,62 @@
     }
   },
   {
+    "slug": "luvsic",
+    "title": "LUVSIC（節律日記）",
+    "category": "開源工具",
+    "highlight": "接手維護",
+    "badges": [
+      "Web PWA",
+      "Android APK"
+    ],
+    "summary": "注重隱私、離線優先的個人節律記錄與覺察工具，支援計時記錄、日曆與趨勢統計、本機 PIN 密碼鎖及 JSON／Excel 匯出。資料只存在自己的裝置上，不需要帳號。自 v0.1.0 起接手維護。",
+    "links": [
+      {
+        "label": "線上使用",
+        "url": "https://ivantw829.github.io/LUVSIC/",
+        "primary": true
+      },
+      {
+        "label": "專案介紹",
+        "url": "https://ivantw829.github.io/LUVSIC/intro/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ivantw829/LUVSIC"
+      }
+    ],
+    "i18n": {
+      "en": {
+        "title": "LUVSIC (rhythm journal)",
+        "highlight": "Now maintained by me",
+        "badges": [
+          "Web PWA",
+          "Android APK"
+        ],
+        "summary": "A privacy-first, offline-first app for logging and reflecting on your personal rhythms, with a built-in timer, calendar and trend statistics, a local PIN lock, and JSON and Excel export. Your data stays on your own device and no account is needed. I took over maintenance from v0.1.0.",
+        "links": [
+          "Open the app",
+          "About the project",
+          null
+        ]
+      },
+      "ja": {
+        "title": "LUVSIC（リズム日記）",
+        "highlight": "メンテナンスを引き継ぎ",
+        "badges": [
+          "Web PWA",
+          "Android APK"
+        ],
+        "summary": "プライバシーを重視した、オフライン優先の個人リズム記録・振り返りアプリです。タイマー記録、カレンダーと傾向の統計、端末内の PIN ロック、JSON・Excel への書き出しに対応しています。データは自分の端末だけに保存され、アカウントは不要です。v0.1.0 からメンテナンスを引き継いでいます。",
+        "links": [
+          "アプリを使う",
+          "プロジェクト紹介",
+          null
+        ]
+      }
+    }
+  },
+  {
     "slug": "ouo-bot",
     "title": "OuO Bot",
     "category": "社群與機器人",
