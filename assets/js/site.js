@@ -64,6 +64,52 @@ const SITE = {
     langMenu.addEventListener("focusout", (e) => { if (langMenu.open && e.relatedTarget && !langMenu.contains(e.relatedTarget)) langMenu.open = false; });
   }
 
+  /* 切換語言時保留閱讀位置：三語頁面結構相同，記下畫面頂端是 main 裡第幾個區塊與區塊內偏移，
+     到新語言頁對回同一個區塊；區塊數對不上時退回捲動比例。預先渲染的頁面等真正顯示時才還原。 */
+  const LANG_KEY = "langScroll";
+  const pageKey = (u) => { const p = new URL(u, location.href).pathname.replace(/\.html$/, "").replace(/\/index$/, "/"); return p; };
+  const blocks = () => Array.from(document.querySelectorAll("main h1, main h2, main h3, main h4, main p, main li, main figure, main pre, main table, main .card"));
+  document.querySelectorAll("[data-site-header] .lang-switch a:not([aria-current])").forEach((a) => {
+    a.addEventListener("click", () => {
+      const list = blocks();
+      let index = -1, offset = 0;
+      for (let i = 0; i < list.length; i++) {
+        const r = list[i].getBoundingClientRect();
+        if (r.height && r.bottom > 0) { index = i; offset = r.top; break; }
+      }
+      const max = document.documentElement.scrollHeight - innerHeight;
+      try {
+        sessionStorage.setItem(LANG_KEY, JSON.stringify({
+          to: pageKey(a.href), y: scrollY, ratio: max > 0 ? scrollY / max : 0, index, offset, count: list.length,
+        }));
+      } catch (e) {}
+    });
+  });
+  const restoreLangScroll = () => {
+    let saved;
+    try { saved = JSON.parse(sessionStorage.getItem(LANG_KEY)); sessionStorage.removeItem(LANG_KEY); } catch (e) { return; }
+    if (!saved || saved.to !== pageKey(location.href) || location.hash || !saved.y) return;
+    const target = () => {
+      const list = blocks();
+      if (saved.index >= 0 && list.length === saved.count && list[saved.index]) {
+        return list[saved.index].getBoundingClientRect().top + scrollY - saved.offset;
+      }
+      return saved.ratio * (document.documentElement.scrollHeight - innerHeight);
+    };
+    let last;
+    const apply = () => {
+      if (last !== undefined && Math.abs(scrollY - last) > 2) return; // 讀者已自行捲動就不再干涉
+      window.scrollTo({ top: Math.max(0, target()), behavior: "instant" });
+      last = scrollY;
+    };
+    apply();
+    // 字型與圖片載入後版面會變，再對一次
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
+    if (document.readyState !== "complete") addEventListener("load", apply, { once: true });
+  };
+  if (document.prerendering) document.addEventListener("prerenderingchange", restoreLangScroll, { once: true });
+  else restoreLangScroll();
+
   /* 預先載入：滑鼠停在站內連結上時先把下一頁準備好（Chrome／Edge 支援，其他瀏覽器略過）。
      由 JS 插入而不寫在 HTML，文章頁的 <script> 數量維持不變（check.py 會數）。 */
   if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
