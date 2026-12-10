@@ -25,7 +25,8 @@
       "children": [
         "now.html",
         "press.html",
-        "sponsor.html"
+        "sponsor.html",
+        "join.html"
       ]
     },
     {
@@ -106,6 +107,14 @@
             "ja": "活動支援"
           },
           "path": "sponsor.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "入黨",
+            "en": "Join the NPP",
+            "ja": "入党"
+          },
+          "path": "join.html"
         }
       ]
     },
@@ -215,6 +224,14 @@
             "ja": "活動支援"
           },
           "path": "sponsor.html"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "入黨",
+            "en": "Join the NPP",
+            "ja": "入党"
+          },
+          "path": "join.html"
         }
       ]
     },

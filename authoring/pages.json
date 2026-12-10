@@ -35,6 +35,13 @@
     "og": {"image": "images/og/sponsor.jpg", "kind": "page", "eyebrow": "SUPPORT", "title": "贊助我的倡議行動", "sub": "支持內容製作與現場行動"}
   },
   {
+    "path": "join",
+    "file": "join.html",
+    "priority": "0.5",
+    "lastmod": ["join.html"],
+    "og": {"image": "images/og/join.jpg", "kind": "page", "eyebrow": "JOIN THE NPP", "title": "加入時代力量", "sub": "入黨流程與推薦人說明"}
+  },
+  {
     "path": "advocacy",
     "file": "advocacy.html",
     "priority": "0.8",
@@ -112,6 +119,13 @@
     "og": {"image": "images/og/en/sponsor.jpg", "kind": "page", "eyebrow": "SUPPORT", "title": "Support my advocacy", "sub": "Help fund my content and on-the-ground action", "lang": "en"}
   },
   {
+    "path": "en/join",
+    "file": "en/join.html",
+    "priority": "0.5",
+    "lastmod": ["en/join.html"],
+    "og": {"image": "images/og/en/join.jpg", "kind": "page", "eyebrow": "JOIN THE NPP", "title": "Join the New Power Party", "sub": "How to apply, and how to ask me to recommend you", "lang": "en"}
+  },
+  {
     "path": "en/advocacy",
     "file": "en/advocacy.html",
     "priority": "0.8",
@@ -187,6 +201,13 @@
     "priority": "0.5",
     "lastmod": ["ja/sponsor.html"],
     "og": {"image": "images/og/ja/sponsor.jpg", "kind": "page", "eyebrow": "SUPPORT", "title": "活動を支援する", "sub": "コンテンツ制作と現場での活動を支えてください", "lang": "ja"}
+  },
+  {
+    "path": "ja/join",
+    "file": "ja/join.html",
+    "priority": "0.5",
+    "lastmod": ["ja/join.html"],
+    "og": {"image": "images/og/ja/join.jpg", "kind": "page", "eyebrow": "JOIN THE NPP", "title": "時代力量に入党する", "sub": "入党の手続きと推薦人について", "lang": "ja"}
   },
   {
     "path": "ja/advocacy",
