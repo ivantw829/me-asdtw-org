@@ -344,9 +344,11 @@ def project_card(p: dict, c: Ctx) -> str:
     badges += "".join(list_html(p, "badges", c, "span", "chip"))
     actions = actions_of(p, c)
     actions_html = f'<div class="card-actions">{actions}</div>' if actions else ""
+    # 中文原標題是純英文（如 claude-queue）時用等寬字型；依中文原標題判斷，外語頁的譯名不受影響
+    title_cls = ' class="title-code"' if p["title"].isascii() else ""
     return (f'<article class="panel-card" data-category="{esc(p["category"])}">'
             f'<div class="card-top">{badges}</div>'
-            f'<h3>{tr_html(p, "title", c.lang)}</h3>'
+            f'<h3{title_cls}>{tr_html(p, "title", c.lang)}</h3>'
             f'<p>{tr_html(p, "summary", c.lang)}</p>'
             f'{actions_html}'
             f'</article>')
