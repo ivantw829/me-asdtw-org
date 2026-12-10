@@ -322,6 +322,7 @@
     ],
     "i18n": {
       "en": {
+        "title": "Liberation Advocacy Notebook",
         "highlight": "Now maintained by me",
         "badges": [
           "Web PWA",
