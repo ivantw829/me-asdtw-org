@@ -246,6 +246,56 @@
     }
   },
   {
+    "slug": "guanqu",
+    "title": "找管區（guanqu）",
+    "category": "開源工具",
+    "highlight": "免安裝網頁工具",
+    "badges": [
+      "MIT 開源",
+      "政府開放資料"
+    ],
+    "summary": "手機優先的網頁工具，一鍵定位查出所在地點歸哪個派出所、哪個分局管，並在地圖上畫出推估的轄區範圍。查詢結果附 110 與所在縣市的簡訊報案專線，方便聽語障者或不便出聲時使用；位置只在瀏覽器裡計算，不會上傳。",
+    "links": [
+      {
+        "label": "線上使用",
+        "url": "https://cop.asdtw.org/",
+        "primary": true
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ivantw829/guanqu"
+      }
+    ],
+    "i18n": {
+      "en": {
+        "title": "Guanqu: find your police precinct (guanqu)",
+        "highlight": "Web tool, nothing to install",
+        "badges": [
+          "Open source (MIT)",
+          "Government open data"
+        ],
+        "summary": "A mobile-first web tool that finds your location with one tap and tells you which police station and precinct are responsible for it, drawing the estimated jurisdiction on a map. Every result includes 110 and the local county's SMS emergency line for people who are deaf or hard of hearing, or who can't speak out loud. Your location is processed only in your browser and never uploaded.",
+        "links": [
+          "Open the tool",
+          null
+        ]
+      },
+      "ja": {
+        "title": "管轄交番検索（guanqu）",
+        "highlight": "インストール不要のウェブツール",
+        "badges": [
+          "オープンソース（MIT）",
+          "政府オープンデータ"
+        ],
+        "summary": "スマートフォン向けのウェブツールです。ワンタップで現在地を取得し、その場所を管轄する派出所と分局を調べて、推定の管轄区域を地図に表示します。結果には 110 番と、その県市の聴覚・言語障害者向け SMS 通報番号を表示し、声を出しにくいときにも使えます。位置情報はブラウザー内だけで処理され、送信されません。",
+        "links": [
+          "ツールを使う",
+          null
+        ]
+      }
+    }
+  },
+  {
     "slug": "ouo-bot",
     "title": "OuO Bot",
     "category": "社群與機器人",
