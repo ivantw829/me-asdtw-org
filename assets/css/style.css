@@ -322,6 +322,7 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
   padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
 }
 .panel-card h3 { font-size: 1.24rem; color: var(--text); }
+.panel-card h3.title-code { font-family: var(--font-mono); font-size: 1.16rem; letter-spacing: -.01em; }
 .panel-card p { color: var(--muted); margin: 0; font-size: .96rem; }
 .card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .card-date { font-size: .85rem; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
