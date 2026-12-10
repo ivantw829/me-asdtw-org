@@ -297,7 +297,7 @@
   },
   {
     "slug": "luvsic",
-    "title": "LUVSIC（節律日記）",
+    "title": "解放倡議手帳",
     "category": "開源工具",
     "highlight": "接手維護",
     "badges": [
@@ -322,7 +322,6 @@
     ],
     "i18n": {
       "en": {
-        "title": "LUVSIC (rhythm journal)",
         "highlight": "Now maintained by me",
         "badges": [
           "Web PWA",
@@ -336,7 +335,6 @@
         ]
       },
       "ja": {
-        "title": "LUVSIC（リズム日記）",
         "highlight": "メンテナンスを引き継ぎ",
         "badges": [
           "Web PWA",

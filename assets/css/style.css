@@ -803,3 +803,42 @@ button.cal-day.has-event.is-selected .cal-dot { background: var(--on-accent); }
 .event-card { scroll-margin-top: 88px; }
 @media (max-width: 640px) { .event-card { scroll-margin-top: 124px; } }
 .event-card.is-target { border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-soft); opacity: 1; }
+
+/* ==========================================================
+   入黨流程（join.html）：步驟清單與 SVG 示意圖
+   示意圖的顏色全部取自 CSS 變數，深色模式自動跟著換
+   ========================================================== */
+.join-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; counter-reset: join-step; max-width: 54rem; }
+.join-steps > li { counter-increment: join-step; display: grid; gap: 12px; }
+.join-steps h3 { display: flex; align-items: baseline; gap: 12px; font-size: 1.24rem; }
+.join-steps h3::before {
+  content: counter(join-step); flex: none; display: grid; place-items: center; width: 2em; height: 2em;
+  border-radius: 50%; background: var(--teal); color: var(--paper); font: 700 .9rem/1 var(--font-sans);
+}
+.join-steps p { margin: 0; color: var(--muted); }
+.join-fig { margin: 8px 8px 0 0; border-radius: var(--radius); box-shadow: 8px 8px 0 var(--accent); }
+.join-fig svg { display: block; width: 100%; height: auto; }
+.join-fig text { font-family: var(--font-sans); }
+.jd-win { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.jd-chrome { fill: var(--surface-2); }
+.jd-dot { fill: var(--line); }
+.jd-url { fill: var(--bg); stroke: var(--line); }
+.jd-bar { fill: var(--line); }
+.jd-img { fill: var(--surface-2); }
+.jd-band { fill: var(--accent-soft); }
+.jd-btn { fill: var(--surface-2); stroke: var(--line); }
+.jd-target { fill: var(--accent); }
+.jd-field { fill: var(--bg); stroke: var(--line); }
+.jd-field-on { fill: var(--accent-soft); stroke: var(--accent-ink); stroke-width: 1.5; }
+.jd-ring { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dasharray: 7 5; }
+.jd-teal { fill: var(--teal); }
+.jd-yellow { fill: var(--accent); }
+.jd-step { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.jd-step-on { fill: var(--teal); }
+.jd-link { stroke: var(--line); stroke-width: 2; }
+.jd-cursor { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; stroke-linejoin: round; }
+.jd-t { fill: var(--text); }
+.jd-t-muted { fill: var(--muted); }
+.jd-t-on { fill: var(--on-accent); font-weight: 700; }
+.jd-t-badge { fill: var(--paper); font-weight: 700; }
+.jd-b { font-weight: 700; }
