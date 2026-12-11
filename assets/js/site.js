@@ -64,47 +64,99 @@ const SITE = {
     langMenu.addEventListener("focusout", (e) => { if (langMenu.open && e.relatedTarget && !langMenu.contains(e.relatedTarget)) langMenu.open = false; });
   }
 
-  /* 切換語言時保留閱讀位置：三語頁面結構相同，記下畫面頂端是 main 裡第幾個區塊與區塊內偏移，
-     到新語言頁對回同一個區塊；區塊數對不上時改用最近的帶 id 元素（例如行程卡片 event-<slug>），再不行才用捲動比例。
+  /* ---------- 切換語言：保留篩選、展開狀態與閱讀位置 ----------
+     篩選狀態都寫在網址查詢字串（文章 ?category/?tag/?q、作品／倡議／時間軸 ?category、行程 ?status/?date/?month/?past），
+     語言連結的 href 隨時跟著目前的查詢字串（syncLangLinks），所以新分頁開啟、複製連結與預先渲染也都帶得到。
+     閱讀位置：三語頁面結構大致相同，記下畫面頂端是 main 裡第幾個區塊與區塊內偏移，到新語言頁以區塊類型序列對齊（alignIndex）後對回同一個區塊；
+     對不上時改用帶 id 的元素（例如行程卡片 event-<slug>），再不行才用捲動比例。
      行程頁等清單由 JS 畫完後版面會變，所以前幾秒持續對準，讀者一滾輪、觸控、按鍵或點擊就停手
      （不能用 scrollY 判斷讀者是否捲動：內容變動時瀏覽器的捲動錨定也會改 scrollY）。預先渲染的頁面等真正顯示時才還原。 */
   const LANG_KEY = "langScroll";
+  const LANG_TTL = 15000; // 紀錄只在點擊後這段時間內有效，避免換頁失敗時殘留的紀錄日後誤用
   const pageKey = (u) => new URL(u, location.href).pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
   const blocks = () => Array.from(document.querySelectorAll("main h1, main h2, main h3, main h4, main p, main li, main figure, main pre, main table, main .card, main .panel-card"));
   const visible = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 ? r : null; };
-  document.querySelectorAll("[data-site-header] .lang-switch a:not([aria-current])").forEach((a) => {
-    a.addEventListener("click", () => {
-      // 篩選狀態都寫在網址查詢字串（文章 ?category/?tag/?q、作品／倡議／時間軸 ?category、行程 ?status/?date/?month/?past），一併帶到新語言頁
-      a.href = a.href.split(/[?#]/)[0] + location.search;
+  // 區塊的類型序列（h2、p、li、卡片…），用來在兩個語言之間對齊區塊
+  const sigOf = (list) => list.map((el) => el.tagName.toLowerCase() + (el.classList.contains("card") || el.classList.contains("panel-card") ? "." : ""));
+  // 以最長共同子序列對齊 a、b 兩個序列，回傳 a[k] 在 b 的位置（沒對上回傳 -1）。
+  // 某一語言多一段或少一段（例如外語首頁多一段「文章多為中文」的提示）時，其餘區塊仍能精確對應。
+  const alignIndex = (a, b, k) => {
+    const n = a.length, m = b.length;
+    if (k < 0 || k >= n) return -1;
+    if (n === m && a.every((x, i) => x === b[i])) return k;
+    if (n * m > 400000) return -1;
+    const dp = [];
+    for (let i = 0; i <= n; i++) dp.push(new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { if (i === k) return j; i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) { if (i === k) return -1; i++; }
+      else j++;
+    }
+    return -1;
+  };
+  const langLinks = [...document.querySelectorAll("[data-site-header] .lang-switch a")];
+  const syncLangLinks = () => langLinks.forEach((a) => {
+    a.setAttribute("href", a.getAttribute("href").split(/[?#]/)[0] + location.search);
+  });
+  syncLangLinks();
+  langLinks.filter((a) => !a.hasAttribute("aria-current")).forEach((a) => {
+    a.addEventListener("click", (e) => {
+      syncLangLinks();
+      // 修飾鍵或中鍵是開新分頁／視窗：新分頁拿不到這裡的 sessionStorage，也不要在本分頁留下紀錄
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const opens = [];
       document.querySelectorAll("main details").forEach((d, i) => { if (d.open) opens.push(i); });
+      // 對位的基準：優先取「開頭在畫面內、最靠上」的區塊；被畫面頂端切掉一半的區塊在另一語言長度不同，拿它對位會整段偏移。
+      // 只有一個長區塊佔滿整個畫面時，才退回用被切到的那個。
+      const pick = (els) => {
+        let cut = -1, cutTop = 0;
+        for (let i = 0; i < els.length; i++) {
+          const r = visible(els[i]);
+          if (!r || r.bottom <= 0) continue;
+          if (r.top >= 0) return r.top < innerHeight ? [i, r.top] : (cut >= 0 ? [cut, cutTop] : [i, r.top]);
+          if (cut < 0) { cut = i; cutTop = r.top; }
+        }
+        return [cut, cutTop];
+      };
       const list = blocks();
-      let index = -1, offset = 0;
-      for (let i = 0; i < list.length; i++) {
-        const r = visible(list[i]);
-        if (r && r.bottom > 0) { index = i; offset = r.top; break; }
-      }
-      // 畫面頂端（含）以上最近的帶 id 元素
-      let anchor = "", anchorOffset = 0;
-      document.querySelectorAll("main [id]").forEach((el) => {
-        const r = visible(el);
-        if (r && r.top <= 1 && r.bottom > 0 && (!anchor || r.top >= anchorOffset)) { anchor = el.id; anchorOffset = r.top; }
-      });
+      const [index, offset] = pick(list);
+      const ids = [...document.querySelectorAll("main [id]")];
+      const [ai, anchorOffset] = pick(ids);
+      const anchor = ai >= 0 ? ids[ai].id : "";
       const max = document.documentElement.scrollHeight - innerHeight;
       try {
         sessionStorage.setItem(LANG_KEY, JSON.stringify({
-          to: pageKey(a.href), y: scrollY, ratio: max > 0 ? scrollY / max : 0, index, offset, count: list.length, anchor, anchorOffset, opens,
+          to: pageKey(a.href), t: Date.now(), kbd: e.detail === 0,
+          y: scrollY, ratio: max > 0 ? scrollY / max : 0, index, offset, sig: sigOf(list), anchor, anchorOffset, opens,
         }));
-      } catch (e) {}
+      } catch (err) {}
+      // 先收起選單：換頁轉場擷取的舊頁畫面才不會留著展開的選單
+      if (langMenu) langMenu.open = false;
     });
   });
   const restoreLangScroll = () => {
     let saved;
     try { saved = JSON.parse(sessionStorage.getItem(LANG_KEY)); sessionStorage.removeItem(LANG_KEY); } catch (e) { return; }
-    if (!saved || saved.to !== pageKey(location.href) || location.hash || !saved.y) return;
+    if (!saved || saved.to !== pageKey(location.href) || !(Date.now() - saved.t < LANG_TTL)) return;
+    // 用鍵盤切換的讀者：焦點放回新頁的語言選單，Tab 不會從頁首重新開始找
+    if (saved.kbd) {
+      const sum = document.querySelector("[data-site-header] .lang-menu summary");
+      if (sum) {
+        sum.classList.add("is-kbd-focus");
+        sum.addEventListener("blur", () => sum.classList.remove("is-kbd-focus"), { once: true });
+        sum.focus({ preventScroll: true });
+      }
+    }
+    if (location.hash || !saved.y) return;
+    let memoKey = "", memoIdx = -1;
     const target = () => {
       const list = blocks();
-      const el = saved.index >= 0 && list.length === saved.count && list[saved.index];
+      const sig = sigOf(list);
+      const key = sig.join(",");
+      if (key !== memoKey) { memoKey = key; memoIdx = alignIndex(saved.sig || [], sig, saved.index); }
+      const el = memoIdx >= 0 && list[memoIdx];
       const r = el && visible(el);
       if (r) return r.top + scrollY - saved.offset;
       const a = saved.anchor && document.getElementById(saved.anchor);
@@ -137,6 +189,8 @@ const SITE = {
       root.style.overflowAnchor = prevAnchor;
     };
     apply();
+    // 第一次繪製前（pagereveal）再對一次，減少先出現在頂端再跳下去的閃動
+    addEventListener("pagereveal", apply, { once: true });
     userEvents.forEach((n) => addEventListener(n, stop, { capture: true, passive: true }));
     if ("ResizeObserver" in window) { ro = new ResizeObserver(schedule); ro.observe(document.body); }
     const main = document.querySelector("main");
@@ -239,6 +293,7 @@ const SITE = {
       Object.entries(pairs).forEach(([k, v]) => (v ? p.set(k, v) : p.delete(k)));
       const qs = p.toString();
       try { history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash); } catch (e) {}
+      syncLangLinks();
     };
     const sortBy = (order) => (x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99;
     const categoryFilter = ({ listEl, filterEl, itemSel, order, noMatch, some, none, afterRender }) => {
@@ -296,6 +351,7 @@ const SITE = {
         if (query) p.set("q", query);
         const next = location.pathname + (p.toString() ? "?" + p.toString() : "");
         try { history.replaceState(null, "", next); } catch (e) {}
+        syncLangLinks();
       };
 
       const empty = document.createElement("div");

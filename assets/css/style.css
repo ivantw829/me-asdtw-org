@@ -85,7 +85,8 @@ body {
 img, svg, video { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent-ink); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
+:focus-visible, .is-kbd-focus { outline: 3px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
+/* .is-kbd-focus：換頁後由 site.js 設定的焦點（例如用鍵盤切換語言後回到語言選單），瀏覽器不套 :focus-visible，改用這個 class 顯示焦點框 */
 h1, h2, h3, h4 { font-family: var(--font-serif); line-height: 1.35; margin: 0; font-weight: 700; }
 p { margin: 0 0 1em; }
 [id] { scroll-margin-top: 96px; }
