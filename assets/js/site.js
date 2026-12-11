@@ -65,22 +65,31 @@ const SITE = {
   }
 
   /* 切換語言時保留閱讀位置：三語頁面結構相同，記下畫面頂端是 main 裡第幾個區塊與區塊內偏移，
-     到新語言頁對回同一個區塊；區塊數對不上時退回捲動比例。預先渲染的頁面等真正顯示時才還原。 */
+     到新語言頁對回同一個區塊；區塊數對不上時改用最近的帶 id 元素（例如行程卡片 event-<slug>），再不行才用捲動比例。
+     行程頁等清單由 JS 畫完後版面會變，所以前幾秒持續對準，讀者一滾輪、觸控、按鍵或點擊就停手
+     （不能用 scrollY 判斷讀者是否捲動：內容變動時瀏覽器的捲動錨定也會改 scrollY）。預先渲染的頁面等真正顯示時才還原。 */
   const LANG_KEY = "langScroll";
-  const pageKey = (u) => { const p = new URL(u, location.href).pathname.replace(/\.html$/, "").replace(/\/index$/, "/"); return p; };
-  const blocks = () => Array.from(document.querySelectorAll("main h1, main h2, main h3, main h4, main p, main li, main figure, main pre, main table, main .card"));
+  const pageKey = (u) => new URL(u, location.href).pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
+  const blocks = () => Array.from(document.querySelectorAll("main h1, main h2, main h3, main h4, main p, main li, main figure, main pre, main table, main .card, main .panel-card"));
+  const visible = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 ? r : null; };
   document.querySelectorAll("[data-site-header] .lang-switch a:not([aria-current])").forEach((a) => {
     a.addEventListener("click", () => {
       const list = blocks();
       let index = -1, offset = 0;
       for (let i = 0; i < list.length; i++) {
-        const r = list[i].getBoundingClientRect();
-        if (r.height && r.bottom > 0) { index = i; offset = r.top; break; }
+        const r = visible(list[i]);
+        if (r && r.bottom > 0) { index = i; offset = r.top; break; }
       }
+      // 畫面頂端（含）以上最近的帶 id 元素
+      let anchor = "", anchorOffset = 0;
+      document.querySelectorAll("main [id]").forEach((el) => {
+        const r = visible(el);
+        if (r && r.top <= 1 && r.bottom > 0 && (!anchor || r.top >= anchorOffset)) { anchor = el.id; anchorOffset = r.top; }
+      });
       const max = document.documentElement.scrollHeight - innerHeight;
       try {
         sessionStorage.setItem(LANG_KEY, JSON.stringify({
-          to: pageKey(a.href), y: scrollY, ratio: max > 0 ? scrollY / max : 0, index, offset, count: list.length,
+          to: pageKey(a.href), y: scrollY, ratio: max > 0 ? scrollY / max : 0, index, offset, count: list.length, anchor, anchorOffset,
         }));
       } catch (e) {}
     });
@@ -91,21 +100,42 @@ const SITE = {
     if (!saved || saved.to !== pageKey(location.href) || location.hash || !saved.y) return;
     const target = () => {
       const list = blocks();
-      if (saved.index >= 0 && list.length === saved.count && list[saved.index]) {
-        return list[saved.index].getBoundingClientRect().top + scrollY - saved.offset;
-      }
+      const el = saved.index >= 0 && list.length === saved.count && list[saved.index];
+      const r = el && visible(el);
+      if (r) return r.top + scrollY - saved.offset;
+      const a = saved.anchor && document.getElementById(saved.anchor);
+      const ar = a && visible(a);
+      if (ar) return ar.top + scrollY - saved.anchorOffset;
       return saved.ratio * (document.documentElement.scrollHeight - innerHeight);
     };
-    let last;
+    const root = document.documentElement;
+    const prevAnchor = root.style.overflowAnchor;
+    root.style.overflowAnchor = "none"; // 還原期間由這裡負責定位，不讓瀏覽器的捲動錨定插手
+    let done = false, queued = false;
     const apply = () => {
-      if (last !== undefined && Math.abs(scrollY - last) > 2) return; // 讀者已自行捲動就不再干涉
-      window.scrollTo({ top: Math.max(0, target()), behavior: "instant" });
-      last = scrollY;
+      queued = false;
+      if (!done) window.scrollTo({ top: Math.max(0, target()), behavior: "instant" });
+    };
+    const schedule = () => { if (!done && !queued) { queued = true; requestAnimationFrame(apply); } };
+    const userEvents = ["wheel", "touchstart", "keydown", "pointerdown"];
+    let ro, mo, timer;
+    const stop = () => {
+      if (done) return;
+      done = true;
+      userEvents.forEach((n) => removeEventListener(n, stop, true));
+      if (ro) ro.disconnect();
+      if (mo) mo.disconnect();
+      clearTimeout(timer);
+      root.style.overflowAnchor = prevAnchor;
     };
     apply();
-    // 字型與圖片載入後版面會變，再對一次
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
-    if (document.readyState !== "complete") addEventListener("load", apply, { once: true });
+    userEvents.forEach((n) => addEventListener(n, stop, { capture: true, passive: true }));
+    if ("ResizeObserver" in window) { ro = new ResizeObserver(schedule); ro.observe(document.body); }
+    const main = document.querySelector("main");
+    if (main) { mo = new MutationObserver(schedule); mo.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] }); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    addEventListener("load", schedule, { once: true });
+    timer = setTimeout(() => { apply(); stop(); }, 3000);
   };
   if (document.prerendering) document.addEventListener("prerenderingchange", restoreLangScroll, { once: true });
   else restoreLangScroll();
