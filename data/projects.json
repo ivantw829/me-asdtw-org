@@ -451,7 +451,7 @@
     "slug": "asdtw-org",
     "title": "福爾摩沙自閉大公社官網（asdtw.org）",
     "category": "網站建置",
-    "highlight": "創辦人",
+    "highlight": "社長",
     "badges": [
       "臺灣自閉症光譜交流協會",
       "社群官網"
@@ -471,7 +471,7 @@
     "i18n": {
       "en": {
         "title": "Formosa Autistic Commune website (asdtw.org)",
-        "highlight": "Founder",
+        "highlight": "President",
         "badges": [
           "Autism spectrum association in Taiwan",
           "Community website"
@@ -484,7 +484,7 @@
       },
       "ja": {
         "title": "福爾摩沙自閉大公社の公式サイト（asdtw.org）",
-        "highlight": "創設者",
+        "highlight": "社長",
         "badges": [
           "台湾の自閉スペクトラム当事者の交流団体",
           "コミュニティ公式サイト"
