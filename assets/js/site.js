@@ -74,7 +74,7 @@ const SITE = {
   const visible = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 ? r : null; };
   document.querySelectorAll("[data-site-header] .lang-switch a:not([aria-current])").forEach((a) => {
     a.addEventListener("click", () => {
-      // 篩選狀態都寫在網址查詢字串（文章 ?category/?tag/?q、作品／倡議／時間軸 ?category、行程 ?status/?date），一併帶到新語言頁
+      // 篩選狀態都寫在網址查詢字串（文章 ?category/?tag/?q、作品／倡議／時間軸 ?category、行程 ?status/?date/?month），一併帶到新語言頁
       a.href = a.href.split(/[?#]/)[0] + location.search;
       const opens = [];
       document.querySelectorAll("main details").forEach((d, i) => { if (d.open) opens.push(i); });
@@ -467,6 +467,7 @@ const SITE = {
       let selectedDate = "";
       let viewYear = todayMid.getFullYear();
       let viewMonth = todayMid.getMonth();
+      const monthKey = () => `${viewYear}-${pad2(viewMonth + 1)}`;
       const monthTitle = () => t("dateMonthYear", dp(new Date(viewYear, viewMonth, 1)));
 
       const runEvents = () => fetch(BASE + "data/events.json").then((r) => r.json()).then((list) => {
@@ -583,6 +584,7 @@ const SITE = {
               viewMonth += delta;
               if (viewMonth < 0) { viewMonth = 11; viewYear--; }
               if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+              setQuery({ month: monthKey() });
               renderCal(activeStatus ? list.filter((ev) => ev.status === activeStatus) : list);
               announce(t("announceCalMove", { date: monthTitle() }));
               return;
@@ -590,6 +592,7 @@ const SITE = {
             if (e.target.closest("[data-cal-today]")) {
               viewYear = todayMid.getFullYear();
               viewMonth = todayMid.getMonth();
+              setQuery({ month: monthKey() });
               renderCal(activeStatus ? list.filter((ev) => ev.status === activeStatus) : list);
               announce(t("announceCalBack", { date: monthTitle() }));
               return;
@@ -618,7 +621,7 @@ const SITE = {
           if (!ev) return;
           activeStatus = "";
           selectedDate = "";
-          setQuery({ status: "", date: "" });
+          setQuery({ status: "", date: "", month: "" });
           const d = parseIso(ev.date);
           viewYear = d.getFullYear();
           viewMonth = d.getMonth();
@@ -648,6 +651,12 @@ const SITE = {
           const d = parseIso(qDate);
           viewYear = d.getFullYear();
           viewMonth = d.getMonth();
+        }
+        // ?month= 月曆翻到的月份（翻月後才寫入，所以比 ?date= 優先）
+        const qMonth = (qs.get("month") || "").match(/^(\d{4})-(\d{2})$/);
+        if (qMonth && +qMonth[2] >= 1 && +qMonth[2] <= 12) {
+          viewYear = +qMonth[1];
+          viewMonth = +qMonth[2] - 1;
         }
 
         render();
