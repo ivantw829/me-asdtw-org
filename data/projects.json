@@ -90,6 +90,65 @@
     }
   },
   {
+    "slug": "exchange-rate-calculator",
+    "title": "匯率計算機",
+    "category": "開源工具",
+    "highlight": "網頁版＋Android App",
+    "badges": [
+      "MIT 開源",
+      "零廣告",
+      "無障礙設計"
+    ],
+    "summary": "以新臺幣為主的匯率計算機，可以把新臺幣換算成人民幣、美元、日圓與歐元，也能反過來換回新臺幣，內建計算鍵盤可以直接輸入算式。沒有廣告、不追蹤，支援螢幕閱讀器、鍵盤操作與系統字型放大，離線時顯示上次的匯率。",
+    "links": [
+      {
+        "label": "線上使用",
+        "url": "https://ivantw829.github.io/exchange-rate-calculator/",
+        "primary": true
+      },
+      {
+        "label": "下載 Android APK",
+        "url": "https://github.com/ivantw829/exchange-rate-calculator/releases/latest"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ivantw829/exchange-rate-calculator"
+      }
+    ],
+    "i18n": {
+      "en": {
+        "title": "Exchange Rate Calculator",
+        "highlight": "Web app + Android app",
+        "badges": [
+          "Open source (MIT)",
+          "No ads",
+          "Accessible design"
+        ],
+        "summary": "A currency calculator built around the New Taiwan dollar. It converts TWD to Chinese yuan, US dollars, Japanese yen and euros, and back again, and its built-in keypad lets you type whole calculations. No ads and no tracking. It works with screen readers, the keyboard and enlarged system fonts, and shows the last known rates when you're offline.",
+        "links": [
+          "Open the app",
+          "Download the Android APK",
+          null
+        ]
+      },
+      "ja": {
+        "title": "為替計算機（匯率計算機）",
+        "highlight": "ウェブ版＋Android アプリ",
+        "badges": [
+          "オープンソース（MIT）",
+          "広告なし",
+          "アクセシビリティ対応"
+        ],
+        "summary": "新台湾ドルを軸にした為替計算機です。新台湾ドルを人民元・米ドル・日本円・ユーロに換算でき、逆に外貨から新台湾ドルにも換算できます。計算キーパッドで式をそのまま入力できます。広告やトラッキングはなく、スクリーンリーダー、キーボード操作、システムの文字サイズ拡大に対応し、オフラインでも前回のレートを表示します。",
+        "links": [
+          "アプリを使う",
+          "Android APK をダウンロード",
+          null
+        ]
+      }
+    }
+  },
+  {
     "slug": "subtitle-proofreader",
     "title": "字幕校對（Subtitle Proofreader）",
     "category": "開源工具",
