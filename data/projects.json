@@ -107,6 +107,10 @@
         "primary": true
       },
       {
+        "label": "專案介紹",
+        "url": "https://ivantw829.github.io/exchange-rate-calculator/about/"
+      },
+      {
         "label": "下載 Android APK",
         "url": "https://github.com/ivantw829/exchange-rate-calculator/releases/latest"
       },
@@ -127,6 +131,7 @@
         "summary": "A currency calculator built around the New Taiwan dollar. It converts TWD to Chinese yuan, US dollars, Japanese yen and euros, and back again, and its built-in keypad lets you type whole calculations. No ads and no tracking. It works with screen readers, the keyboard and enlarged system fonts, and shows the last known rates when you're offline.",
         "links": [
           "Open the app",
+          "Project page",
           "Download the Android APK",
           null
         ]
@@ -142,6 +147,7 @@
         "summary": "新台湾ドルを軸にした為替計算機です。新台湾ドルを人民元・米ドル・日本円・ユーロに換算でき、逆に外貨から新台湾ドルにも換算できます。計算キーパッドで式をそのまま入力できます。広告やトラッキングはなく、スクリーンリーダー、キーボード操作、システムの文字サイズ拡大に対応し、オフラインでも前回のレートを表示します。",
         "links": [
           "アプリを使う",
+          "プロジェクトページ",
           "Android APK をダウンロード",
           null
         ]
