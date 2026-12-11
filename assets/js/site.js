@@ -74,7 +74,7 @@ const SITE = {
   const visible = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 ? r : null; };
   document.querySelectorAll("[data-site-header] .lang-switch a:not([aria-current])").forEach((a) => {
     a.addEventListener("click", () => {
-      // 篩選狀態都寫在網址查詢字串（文章 ?category/?tag/?q、作品／倡議／時間軸 ?category、行程 ?status/?date/?month），一併帶到新語言頁
+      // 篩選狀態都寫在網址查詢字串（文章 ?category/?tag/?q、作品／倡議／時間軸 ?category、行程 ?status/?date/?month/?past），一併帶到新語言頁
       a.href = a.href.split(/[?#]/)[0] + location.search;
       const opens = [];
       document.querySelectorAll("main details").forEach((d, i) => { if (d.open) opens.push(i); });
@@ -639,6 +639,8 @@ const SITE = {
         if (!evEl.dataset.bound) {
           evEl.dataset.bound = "1";
           window.addEventListener("hashchange", showTarget);
+          // 「過去的活動」展開狀態寫進 ?past=1
+          if (pastWrap) pastWrap.addEventListener("toggle", () => setQuery({ past: pastWrap.open ? "1" : "" }));
         }
 
         // 網址帶的篩選（?status= 出席狀態、?date= 月曆選取的日期）
@@ -658,6 +660,7 @@ const SITE = {
           viewYear = +qMonth[1];
           viewMonth = +qMonth[2] - 1;
         }
+        if (pastWrap && qs.get("past") === "1") pastWrap.open = true;
 
         render();
         showTarget();
