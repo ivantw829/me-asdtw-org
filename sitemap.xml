@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://me.asdtw.org/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
-  <url><loc>https://me.asdtw.org/about</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
-  <url><loc>https://me.asdtw.org/now</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/press</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://me.asdtw.org/about</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://me.asdtw.org/now</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/press</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/sponsor</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
-  <url><loc>https://me.asdtw.org/join</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
-  <url><loc>https://me.asdtw.org/advocacy</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/timeline</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
-  <url><loc>https://me.asdtw.org/projects</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/uses</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/articles</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/en/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
-  <url><loc>https://me.asdtw.org/en/about</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
-  <url><loc>https://me.asdtw.org/en/now</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/en/press</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/join</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://me.asdtw.org/advocacy</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/timeline</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://me.asdtw.org/projects</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/uses</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/articles</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/en/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://me.asdtw.org/en/about</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://me.asdtw.org/en/now</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/en/press</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/en/sponsor</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
-  <url><loc>https://me.asdtw.org/en/join</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
-  <url><loc>https://me.asdtw.org/en/advocacy</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/en/timeline</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
-  <url><loc>https://me.asdtw.org/en/projects</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/en/uses</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/en/events</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/en/articles</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/ja/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
-  <url><loc>https://me.asdtw.org/ja/about</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
-  <url><loc>https://me.asdtw.org/ja/now</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/ja/press</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/en/join</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://me.asdtw.org/en/advocacy</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/en/timeline</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://me.asdtw.org/en/projects</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/en/uses</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/en/events</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/en/articles</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/ja/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://me.asdtw.org/ja/about</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://me.asdtw.org/ja/now</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/ja/press</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/ja/sponsor</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
-  <url><loc>https://me.asdtw.org/ja/join</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
-  <url><loc>https://me.asdtw.org/ja/advocacy</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/ja/timeline</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
-  <url><loc>https://me.asdtw.org/ja/projects</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/ja/uses</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/ja/events</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/ja/articles</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/ja/join</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://me.asdtw.org/ja/advocacy</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/ja/timeline</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://me.asdtw.org/ja/projects</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/ja/uses</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/ja/events</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/ja/articles</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/articles/facebook-employers-association</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/asdtw-reels-and-recruiting</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/minor-psychiatry-guardian-podcast</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
