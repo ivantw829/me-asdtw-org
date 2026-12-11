@@ -74,6 +74,10 @@ const SITE = {
   const visible = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 ? r : null; };
   document.querySelectorAll("[data-site-header] .lang-switch a:not([aria-current])").forEach((a) => {
     a.addEventListener("click", () => {
+      // 篩選狀態都寫在網址查詢字串（文章 ?category/?tag/?q、作品／倡議／時間軸 ?category、行程 ?status/?date），一併帶到新語言頁
+      a.href = a.href.split(/[?#]/)[0] + location.search;
+      const opens = [];
+      document.querySelectorAll("main details").forEach((d, i) => { if (d.open) opens.push(i); });
       const list = blocks();
       let index = -1, offset = 0;
       for (let i = 0; i < list.length; i++) {
@@ -89,7 +93,7 @@ const SITE = {
       const max = document.documentElement.scrollHeight - innerHeight;
       try {
         sessionStorage.setItem(LANG_KEY, JSON.stringify({
-          to: pageKey(a.href), y: scrollY, ratio: max > 0 ? scrollY / max : 0, index, offset, count: list.length, anchor, anchorOffset,
+          to: pageKey(a.href), y: scrollY, ratio: max > 0 ? scrollY / max : 0, index, offset, count: list.length, anchor, anchorOffset, opens,
         }));
       } catch (e) {}
     });
@@ -112,9 +116,13 @@ const SITE = {
     const prevAnchor = root.style.overflowAnchor;
     root.style.overflowAnchor = "none"; // 還原期間由這裡負責定位，不讓瀏覽器的捲動錨定插手
     let done = false, queued = false;
+    const opened = new Set();
     const apply = () => {
       queued = false;
-      if (!done) window.scrollTo({ top: Math.max(0, target()), behavior: "instant" });
+      if (done) return;
+      const ds = document.querySelectorAll("main details");
+      (saved.opens || []).forEach((i) => { if (ds[i] && !opened.has(i)) { ds[i].open = true; opened.add(i); } });
+      window.scrollTo({ top: Math.max(0, target()), behavior: "instant" });
     };
     const schedule = () => { if (!done && !queued) { queued = true; requestAnimationFrame(apply); } };
     const userEvents = ["wheel", "touchstart", "keydown", "pointerdown"];
@@ -225,6 +233,13 @@ const SITE = {
 
     /* ---------- 清單篩選：卡片由 build-static.py 預渲染，這裡只切換顯示（不重畫、不抓資料） ----------
        每個項目帶 data-category（中文分類值）；文章卡片另有 data-tags（以 | 分隔）與 data-search（畫面上沒有的可搜尋文字）。 */
+    // 篩選狀態寫進網址（replaceState，不新增瀏覽紀錄）：可分享、重新整理不遺失，切換語言時也會帶過去
+    const setQuery = (pairs) => {
+      const p = new URLSearchParams(location.search);
+      Object.entries(pairs).forEach(([k, v]) => (v ? p.set(k, v) : p.delete(k)));
+      const qs = p.toString();
+      try { history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash); } catch (e) {}
+    };
     const sortBy = (order) => (x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99;
     const categoryFilter = ({ listEl, filterEl, itemSel, order, noMatch, some, none, afterRender }) => {
       const items = [...listEl.querySelectorAll(itemSel)];
@@ -246,7 +261,9 @@ const SITE = {
       if (filterEl) {
         const cats = [...new Set(items.map((el) => el.dataset.category).filter(Boolean))].sort(sortBy(order));
         filterEl.innerHTML = [""].concat(cats).map((c) => `<button type="button" class="tag" data-cat="${esc(c)}">${c ? esc(label(c)) : esc(t("all"))}</button>`).join("");
-        filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; render(true); });
+        filterEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.cat; setQuery({ category: active }); render(true); });
+        const fromUrl = new URLSearchParams(location.search).get("category");
+        if (fromUrl && cats.includes(fromUrl)) active = fromUrl;
       }
       render();
     };
@@ -551,6 +568,7 @@ const SITE = {
               if (!b) return;
               activeStatus = b.dataset.cat;
               selectedDate = "";
+              setQuery({ status: activeStatus, date: "" });
               render(true);
             });
           }
@@ -580,6 +598,7 @@ const SITE = {
             if (dayBtn) {
               const iso = dayBtn.dataset.calDate;
               selectedDate = selectedDate === iso ? "" : iso;
+              setQuery({ date: selectedDate });
               render(true);
             }
           });
@@ -589,6 +608,7 @@ const SITE = {
           clearDateBtn.dataset.bound = "1";
           clearDateBtn.addEventListener("click", () => {
             selectedDate = "";
+            setQuery({ date: "" });
             render(true);
           });
         }
@@ -598,6 +618,7 @@ const SITE = {
           if (!ev) return;
           activeStatus = "";
           selectedDate = "";
+          setQuery({ status: "", date: "" });
           const d = parseIso(ev.date);
           viewYear = d.getFullYear();
           viewMonth = d.getMonth();
@@ -615,6 +636,18 @@ const SITE = {
         if (!evEl.dataset.bound) {
           evEl.dataset.bound = "1";
           window.addEventListener("hashchange", showTarget);
+        }
+
+        // 網址帶的篩選（?status= 出席狀態、?date= 月曆選取的日期）
+        const qs = new URLSearchParams(location.search);
+        const qStatus = qs.get("status") || "";
+        if (qStatus && list.some((ev) => ev.status === qStatus)) activeStatus = qStatus;
+        const qDate = qs.get("date") || "";
+        if (/^\d{4}-\d{2}-\d{2}$/.test(qDate) && !isNaN(parseIso(qDate))) {
+          selectedDate = qDate;
+          const d = parseIso(qDate);
+          viewYear = d.getFullYear();
+          viewMonth = d.getMonth();
         }
 
         render();
