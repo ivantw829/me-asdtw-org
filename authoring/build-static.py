@@ -430,7 +430,17 @@ def _ev_time_text(ev: dict) -> str:
 
 
 def _ev_status_cls(st: str) -> str:
-    return "chip chip-hot" if st in ("擺攤駐點", "確定出席") else ("chip chip-teal" if st == "講者／志工" else ("chip chip-neutral" if st == "非實體活動" else "chip"))
+    return "chip chip-hot" if st in ("擺攤駐點", "確定出席") else ("chip chip-teal" if st == "講者／志工" else ("chip chip-neutral" if st in ("非實體活動", "未出席") else "chip"))
+
+
+def _ev_meetup_html(ev: dict, c: Ctx) -> str:
+    """現場交流或未出席說明。未出席時不顯示現場交流（已不成立）。"""
+    if ev["status"] == "未出席":
+        note = esc(t(c.lang, "srSep")) + tr_html(ev, "absentNote", c.lang) if ev.get("absentNote") else ""
+        return f'<p class="event-meetup event-absent"><strong>{esc(t(c.lang, "evAbsent"))}</strong>{note}</p>'
+    if ev.get("meetupNote"):
+        return f'<p class="event-meetup"><strong>{esc(t(c.lang, "evMeetup"))}</strong>{tr_html(ev, "meetupNote", c.lang)}</p>'
+    return ""
 
 
 def _ev_box(d: dt.date, lang: str) -> list[str]:
@@ -454,8 +464,7 @@ def event_card(ev: dict, c: Ctx) -> str:
     top = (f'<span class="{_ev_status_cls(st)}">{esc(label(c.lang, st))}</span>'
            f'<span class="chip">{esc(label(c.lang, ev["category"]))}</span>'
            f'<span class="card-date">{esc(t(c.lang, "dateSlash", **_dp(c.lang, d)))}</span>')
-    meetup = (f'<p class="event-meetup"><strong>{esc(t(c.lang, "evMeetup"))}</strong>{tr_html(ev, "meetupNote", c.lang)}</p>'
-              if ev.get("meetupNote") else "")
+    meetup = _ev_meetup_html(ev, c)
     share = (f'<a class="btn btn-sm" href="{esc(c.rbase)}events/{esc(ev["slug"])}"{c.zh_attr(c.foreign)} data-event-share>'
              f'{esc(t(c.lang, "evShare"))}{c.zh_note(c.foreign)}'
              f'<span class="sr-only">{esc(t(c.lang, "srSep"))}{tr_html(ev, "title", c.lang)}</span></a>')
@@ -517,7 +526,9 @@ def build_ics(events: list, site_name: str, domain: str) -> str:
         desc_parts = [f"出席狀態：{ev['status']}", ev["summary"]]
         if ev.get("timeNote"):
             desc_parts.insert(1, f"時間備註：{ev['timeNote']}")
-        if ev.get("meetupNote"):
+        if ev["status"] == "未出席":
+            desc_parts.append(f"未出席：{ev['absentNote']}" if ev.get("absentNote") else "當天未出席")
+        elif ev.get("meetupNote"):
             desc_parts.append(f"現場交流：{ev['meetupNote']}")
         url = f"https://{domain}/events/{ev['slug']}"
         desc_parts.append(f"活動頁：{url}")
@@ -544,6 +555,7 @@ def build_ics(events: list, site_name: str, domain: str) -> str:
             f"LOCATION:{_ics_esc(ev['location'])}",
             f"DESCRIPTION:{_ics_esc(chr(10).join(desc_parts))}",
             f"URL:{url}",
+        ] + (["TRANSP:TRANSPARENT"] if ev["status"] == "未出席" else []) + [
             "END:VEVENT",
         ])
     lines.append("END:VCALENDAR")
@@ -575,7 +587,8 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
     top = (f'<span class="{_ev_status_cls(st)}">{esc(st)}</span>'
            f'<span class="chip">{esc(ev["category"])}</span>'
            f'<span class="card-date">{esc(t(ZH, "dateSlash", **_dp(ZH, d)))}</span>')
-    meetup = f'\n            <p class="event-meetup"><strong>現場交流：</strong>{esc(ev["meetupNote"])}</p>' if ev.get("meetupNote") else ""
+    meetup = _ev_meetup_html(ev, c)
+    meetup = f"\n            {meetup}" if meetup else ""
     actions = actions_of(ev, c)
     share = (f'<a class="btn btn-sm" href="{esc(slug)}" data-event-share>複製分享連結'
              f'<span class="sr-only">：{esc(title)}</span></a>')

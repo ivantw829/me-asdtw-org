@@ -164,6 +164,23 @@ DESCRIPTION:出席狀態：確定出席\n時間備註：13:30 集合\n由 1
 URL:https://me.asdtw.org/events/2026-12-12-palestine-solidarity-march
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-12-human-rights-market@me.asdtw.org
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Asia/Taipei:20261212T140000
+DTEND;TZID=Asia/Taipei:20261212T190000
+SUMMARY:臺障青人權市集擺攤（2026 人權辦桌暨人權市集）
+LOCATION:台北市中正區青島東路（中山南路至鎮江街之間，
+ 立法院旁）
+DESCRIPTION:出席狀態：未出席\n與社團法人臺灣障礙青年協
+ 會（臺障青）一起到第 11 屆「2026 人權辦桌暨人權市集
+ 」擺攤。市集免費入場（18:00–20:00 為「人權辦桌」，需
+ 持邀請卡入場）。\n未出席：巴勒斯坦團結遊行進行得比
+ 預期久，當天沒能趕到市集。\n活動頁：https://me.asdtw.org/
+ events/2026-12-12-human-rights-market
+URL:https://me.asdtw.org/events/2026-12-12-human-rights-market
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-17-thu-sociology-results@me.asdtw.org
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
