@@ -406,6 +406,57 @@
     }
   },
   {
+    "slug": "2026-12-12-human-rights-market",
+    "title": "臺障青人權市集擺攤（2026 人權辦桌暨人權市集）",
+    "date": "2026-12-12",
+    "startTime": "14:00",
+    "endTime": "19:00",
+    "status": "未出席",
+    "category": "市集與擺攤",
+    "location": "台北市中正區青島東路（中山南路至鎮江街之間，立法院旁）",
+    "shortLocation": "青島東路（人權市集）",
+    "organizer": "陳文成博士紀念基金會主辦・臺灣障礙青年協會擺攤",
+    "summary": "與社團法人臺灣障礙青年協會（臺障青）一起到第 11 屆「2026 人權辦桌暨人權市集」擺攤。市集免費入場（18:00–20:00 為「人權辦桌」，需持邀請卡入場）。",
+    "links": [
+      {
+        "label": "臺障青 Instagram",
+        "url": "https://www.instagram.com/twyouthwithdisability/",
+        "primary": true
+      },
+      {
+        "label": "人權辦桌暨人權市集 Threads",
+        "url": "https://www.threads.com/@humanrights.pantoh"
+      }
+    ],
+    "i18n": {
+      "en": {
+        "title": "臺灣障礙青年協會 booth at the Human Rights Market (2026 Human Rights Banquet and Market)",
+        "location": "Qingdao East Road, Zhongzheng District, Taipei (between Zhongshan South Road and Zhenjiang Street, next to the Legislative Yuan)",
+        "shortLocation": "Qingdao East Road (Human Rights Market)",
+        "organizer": "Dr. Chen Wen-chen Memorial Foundation; booth by 臺灣障礙青年協會",
+        "summary": "I'll be at a booth with 臺灣障礙青年協會 (an association of young disabled people) at the 11th Human Rights Banquet and Human Rights Market, held in 2026. The market is free to enter; the banquet, from 18:00 to 20:00, is by invitation only.",
+        "links": [
+          "臺灣障礙青年協會 on Instagram",
+          "Human Rights Banquet and Market on Threads"
+        ],
+        "absentNote": "The Palestine solidarity march earlier that day ran longer than expected, so I didn't make it to the market."
+      },
+      "ja": {
+        "title": "臺灣障礙青年協會の人権マーケット出展（2026 人権バンケット・人権マーケット）",
+        "location": "台北市中正区青島東路（中山南路から鎮江街までの区間、立法院の横）",
+        "shortLocation": "青島東路（人権マーケット）",
+        "organizer": "陳文成博士紀念基金会（主催）・臺灣障礙青年協會が出展",
+        "summary": "社団法人臺灣障礙青年協會（障害のある若者による団体）と一緒に、第11回「2026 人権バンケット・人権マーケット」にブースを出します。マーケットは入場無料です（18:00〜20:00の「人権バンケット」は招待状が必要です）。",
+        "links": [
+          "臺灣障礙青年協會の Instagram",
+          "人権バンケット・人権マーケットの Threads"
+        ],
+        "absentNote": "同日のパレスチナ連帯デモが予想以上に長引き、マーケットには行けませんでした。"
+      }
+    },
+    "absentNote": "巴勒斯坦團結遊行進行得比預期久，當天沒能趕到市集。"
+  },
+  {
     "slug": "2026-12-17-thu-sociology-results",
     "title": "【學校】東海 社會系 放榜（預定）",
     "date": "2026-12-17",

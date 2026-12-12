@@ -507,13 +507,16 @@ const SITE = {
 
       const eventCard = (ev) => {
         const d = parseIso(ev.date);
-        const stCls = ev.status === "擺攤駐點" || ev.status === "確定出席" ? "chip chip-hot" : (ev.status === "講者／志工" ? "chip chip-teal" : (ev.status === "非實體活動" ? "chip chip-neutral" : "chip"));
+        const stCls = ev.status === "擺攤駐點" || ev.status === "確定出席" ? "chip chip-hot" : (ev.status === "講者／志工" ? "chip chip-teal" : (ev.status === "非實體活動" || ev.status === "未出席" ? "chip chip-neutral" : "chip"));
         const metaRows = [
           `<div><dt>${esc(t("evTime"))}</dt><dd>${fmtEventTime(ev)}</dd></div>`,
           `<div><dt>${esc(t("evPlace"))}</dt><dd>${trH(ev, "location")}</dd></div>`,
         ];
         if (ev.organizer) metaRows.push(`<div><dt>${esc(t("evOrganizer"))}</dt><dd>${trH(ev, "organizer")}</dd></div>`);
-        const meetup = ev.meetupNote ? `<p class="event-meetup"><strong>${esc(t("evMeetup"))}</strong>${trH(ev, "meetupNote")}</p>` : "";
+        // 未出席時改顯示說明，不顯示現場交流（同 build-static.py 的 _ev_meetup_html）
+        const meetup = ev.status === "未出席"
+          ? `<p class="event-meetup event-absent"><strong>${esc(t("evAbsent"))}</strong>${ev.absentNote ? esc(t("srSep")) + trH(ev, "absentNote") : ""}</p>`
+          : (ev.meetupNote ? `<p class="event-meetup"><strong>${esc(t("evMeetup"))}</strong>${trH(ev, "meetupNote")}</p>` : "");
         const share = `<a class="btn btn-sm" href="${BASE}events/${esc(ev.slug)}"${zhAttr(FOREIGN)} data-event-share>${esc(t("evShare"))}${zhNote(FOREIGN)}<span class="sr-only">${esc(t("srSep"))}${trH(ev, "title")}</span></a>`;
         const p = dp(d);
         return `<article class="panel-card event-card" id="event-${esc(ev.slug)}" data-event-date="${esc(ev.date)}"><div class="event-date-box" aria-hidden="true"><span class="event-date-month">${esc(t("boxMonth", p))}</span><span class="event-date-day">${pad2(d.getDate())}</span><span class="event-date-week">${esc(t("boxWeek", p))}</span></div><div class="event-body"><div class="card-top"><span class="${stCls}">${esc(label(ev.status))}</span><span class="chip">${esc(label(ev.category))}</span>${relBadge(ev)}</div><h3>${trH(ev, "title")}</h3><dl class="event-meta">${metaRows.join("")}</dl><p>${trH(ev, "summary")}</p>${meetup}<div class="card-actions">${actionsOf(ev)}${share}</div></div></article>`;
@@ -616,7 +619,7 @@ const SITE = {
         };
 
         if (filterEl) {
-          const order = ["擺攤駐點", "確定出席", "預計前往", "講者／志工", "非實體活動"];
+          const order = ["擺攤駐點", "確定出席", "預計前往", "講者／志工", "非實體活動", "未出席"];
           const statuses = [...new Set(list.map((ev) => ev.status))].sort((x, y) => (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99);
           if (statuses.length > 1) {
             filterEl.innerHTML = [""].concat(statuses).map((s) => `<button type="button" class="tag" data-cat="${esc(s)}">${s ? esc(label(s)) : esc(t("all"))}</button>`).join("");

@@ -43,7 +43,7 @@ ARTICLE_CATEGORIES = {"心得分享", "技術教學", "Podcast"}
 CATEGORIES = {"社會倡議", "政策參與", "社會服務", "研習", "研究", "組織參與"}
 PROJECT_CATEGORIES = {"開源工具", "社群與機器人", "網站建置"}
 ADVOCACY_STATUSES = {"附議進行中", "政策研商", "持續倡議"}
-EVENT_STATUSES = {"確定出席", "預計前往", "擺攤駐點", "講者／志工", "非實體活動"}
+EVENT_STATUSES = {"確定出席", "預計前往", "擺攤駐點", "講者／志工", "非實體活動", "未出席"}
 EVENT_CATEGORIES = {"市集與擺攤", "集會遊行", "座談講座", "社群聚會", "其他活動"}
 
 # ---------- 1. 資料檔 ----------
@@ -188,6 +188,8 @@ for i, ev in enumerate(events):
             err(f"{where}：{tk} 格式必須是 HH:MM")
     if ev.get("status") not in EVENT_STATUSES:
         err(f"{where}：status「{ev.get('status')}」不在允許清單 {sorted(EVENT_STATUSES)}")
+    if ev.get("absentNote") and ev.get("status") != "未出席":
+        err(f"{where}：absentNote 只能用在 status「未出席」的行程")
     if ev.get("category") not in EVENT_CATEGORIES:
         err(f"{where}：category「{ev.get('category')}」不在允許清單 {sorted(EVENT_CATEGORIES)}")
     if "links" in ev:

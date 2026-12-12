@@ -67,6 +67,7 @@
     "evPlace": "地點",
     "evOrganizer": "主辦",
     "evMeetup": "現場交流：",
+    "evAbsent": "當天未出席",
     "evShare": "分享連結",
     "evEnded": "已結束",
     "evOngoing": "進行中／今天",
@@ -179,6 +180,7 @@
     "evPlace": "Where",
     "evOrganizer": "Host",
     "evMeetup": "Find me there: ",
+    "evAbsent": "Didn't attend",
     "evShare": "Share link",
     "evEnded": "Ended",
     "evOngoing": "Happening now / today",
@@ -244,7 +246,8 @@
       "集會遊行": "Rallies & marches",
       "座談講座": "Talks & panels",
       "社群聚會": "Community meetups",
-      "其他活動": "Other"
+      "其他活動": "Other",
+      "未出席": "Didn't attend"
     },
     "srSep": ": ",
     "chineseOnly": " (Chinese only)"
@@ -317,6 +320,7 @@
     "evPlace": "場所",
     "evOrganizer": "主催",
     "evMeetup": "現地での交流：",
+    "evAbsent": "当日は欠席しました",
     "evShare": "リンクを共有",
     "evEnded": "終了",
     "evOngoing": "開催中・本日",
@@ -382,7 +386,8 @@
       "集會遊行": "集会・デモ",
       "座談講座": "講演・座談会",
       "社群聚會": "交流会",
-      "其他活動": "その他"
+      "其他活動": "その他",
+      "未出席": "欠席"
     },
     "srSep": "：",
     "chineseOnly": "（中国語のみ）"

@@ -23,7 +23,7 @@ TRANSLATABLE = {
     "timeline": {"title", "role"},
     "projects": {"title", "highlight", "badges", "summary", "links"},
     "advocacy": {"title", "topic", "summary", "milestones", "links"},
-    "events": {"title", "timeNote", "location", "shortLocation", "organizer", "summary", "meetupNote", "links"},
+    "events": {"title", "timeNote", "location", "shortLocation", "organizer", "summary", "meetupNote", "absentNote", "links"},
 }
 
 

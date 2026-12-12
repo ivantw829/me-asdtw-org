@@ -792,6 +792,8 @@ button.cal-day.has-event.is-selected .cal-dot { background: var(--on-accent); }
   background: var(--accent-soft); color: var(--text); font-size: .92rem;
 }
 .event-meetup strong { color: var(--accent-ink); }
+.event-absent { background: var(--surface-2); }
+.event-absent strong { color: var(--text); }
 
 .past-events {
   margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--line);
