@@ -367,7 +367,6 @@
     "shortLocation": "華山文創園區大門口",
     "organizer": "台灣巴勒斯坦自由連線",
     "summary": "由 13 個公民團體與學生組織組成的「台灣巴勒斯坦自由連線」主辦之巴勒斯坦團結遊行，邀請百工百業的各領域工作者一同上街發聲，持續關注巴勒斯坦人權與和平。",
-    "meetupNote": "同日 14:00 後也會在附近青島東路的人權市集（臺障青攤位）出沒，歡迎現場碰面打招呼！",
     "links": [
       {
         "label": "台灣百工百業挺巴勒斯坦（表單）",
@@ -387,7 +386,6 @@
         "shortLocation": "Huashan 1914 Creative Park main entrance",
         "organizer": "Taiwan Alliance for a Free Palestine (台灣巴勒斯坦自由連線)",
         "summary": "A Palestine solidarity march organized by the Taiwan Alliance for a Free Palestine, a coalition of 13 civic groups and student organizations. It invites working people from every trade and field to take to the streets together and keep up the attention on human rights and peace in Palestine.",
-        "meetupNote": "After 14:00 that day I'll also be nearby at the Human Rights Market on Qingdao East Road, at the 臺灣障礙青年協會 booth. Come find me and say hi!",
         "links": [
           "Sign-on form: Taiwan's workers of all trades stand with Palestine (in Chinese)",
           "Volunteer sign-up form (in Chinese)"
@@ -400,61 +398,9 @@
         "shortLocation": "華山1914文創園区 正門",
         "organizer": "台灣巴勒斯坦自由連線（Taiwan Alliance for a Free Palestine）",
         "summary": "13の市民団体と学生団体でつくる「台灣巴勒斯坦自由連線」が主催するパレスチナ連帯デモです。さまざまな職業・分野で働く人たちに、一緒に街頭で声を上げ、パレスチナの人権と平和に関心を寄せ続けようと呼びかけています。",
-        "meetupNote": "この日は14:00以降、近くの青島東路で開かれる人権マーケット（臺灣障礙青年協會のブース）にもいます。見かけたら気軽に声をかけてください！",
         "links": [
           "「台湾のあらゆる職業の人がパレスチナを支持」（フォーム、中国語）",
           "ボランティア申込フォーム（中国語）"
-        ]
-      }
-    }
-  },
-  {
-    "slug": "2026-12-12-human-rights-market",
-    "title": "臺障青人權市集擺攤（2026 人權辦桌暨人權市集）",
-    "date": "2026-12-12",
-    "startTime": "14:00",
-    "endTime": "19:00",
-    "status": "擺攤駐點",
-    "category": "市集與擺攤",
-    "location": "台北市中正區青島東路（中山南路至鎮江街之間，立法院旁）",
-    "shortLocation": "青島東路（人權市集）",
-    "organizer": "陳文成博士紀念基金會主辦・臺灣障礙青年協會擺攤",
-    "summary": "與社團法人臺灣障礙青年協會（臺障青）一起到第 11 屆「2026 人權辦桌暨人權市集」擺攤。市集免費入場（18:00–20:00 為「人權辦桌」，需持邀請卡入場）。",
-    "meetupNote": "臺障青攤位編號尚未公布，最新動態可留意臺障青 Instagram；當天歡迎來攤位打招呼、聊聊天！",
-    "links": [
-      {
-        "label": "臺障青 Instagram",
-        "url": "https://www.instagram.com/twyouthwithdisability/",
-        "primary": true
-      },
-      {
-        "label": "人權辦桌暨人權市集 Threads",
-        "url": "https://www.threads.com/@humanrights.pantoh"
-      }
-    ],
-    "i18n": {
-      "en": {
-        "title": "臺灣障礙青年協會 booth at the Human Rights Market (2026 Human Rights Banquet and Market)",
-        "location": "Qingdao East Road, Zhongzheng District, Taipei (between Zhongshan South Road and Zhenjiang Street, next to the Legislative Yuan)",
-        "shortLocation": "Qingdao East Road (Human Rights Market)",
-        "organizer": "Dr. Chen Wen-chen Memorial Foundation; booth by 臺灣障礙青年協會",
-        "summary": "I'll be at a booth with 臺灣障礙青年協會 (an association of young disabled people) at the 11th Human Rights Banquet and Human Rights Market, held in 2026. The market is free to enter; the banquet, from 18:00 to 20:00, is by invitation only.",
-        "meetupNote": "The booth number hasn't been announced yet, so keep an eye on the association's Instagram for updates. On the day, come by the booth to say hi and chat!",
-        "links": [
-          "臺灣障礙青年協會 on Instagram",
-          "Human Rights Banquet and Market on Threads"
-        ]
-      },
-      "ja": {
-        "title": "臺灣障礙青年協會の人権マーケット出展（2026 人権バンケット・人権マーケット）",
-        "location": "台北市中正区青島東路（中山南路から鎮江街までの区間、立法院の横）",
-        "shortLocation": "青島東路（人権マーケット）",
-        "organizer": "陳文成博士紀念基金会（主催）・臺灣障礙青年協會が出展",
-        "summary": "社団法人臺灣障礙青年協會（障害のある若者による団体）と一緒に、第11回「2026 人権バンケット・人権マーケット」にブースを出します。マーケットは入場無料です（18:00〜20:00の「人権バンケット」は招待状が必要です）。",
-        "meetupNote": "ブース番号はまだ発表されていません。最新情報は協会の Instagram でご確認ください。当日はぜひブースに立ち寄って、気軽に声をかけてください！",
-        "links": [
-          "臺灣障礙青年協會の Instagram",
-          "人権バンケット・人権マーケットの Threads"
         ]
       }
     }

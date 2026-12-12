@@ -10,7 +10,7 @@
   <url><loc>https://me.asdtw.org/timeline</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/projects</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/uses</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/events</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/articles</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/en/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
   <url><loc>https://me.asdtw.org/en/about</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
@@ -22,7 +22,7 @@
   <url><loc>https://me.asdtw.org/en/timeline</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/en/projects</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/en/uses</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/en/events</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/en/events</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/en/articles</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/ja/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
   <url><loc>https://me.asdtw.org/ja/about</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
@@ -34,7 +34,7 @@
   <url><loc>https://me.asdtw.org/ja/timeline</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/ja/projects</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/ja/uses</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/ja/events</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://me.asdtw.org/ja/events</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/ja/articles</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/articles/facebook-employers-association</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/asdtw-reels-and-recruiting</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
@@ -50,19 +50,18 @@
   <url><loc>https://me.asdtw.org/articles/autism-youth-identity-essay</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/build-discord-server-with-ouo-bot</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/116-fju-sociology-interview</loc><lastmod>2026-11-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-12-22-scu-social-work-results</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-12-22-scu-sociology-results</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-12-20-sbipt-rally</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-12-17-thu-sociology-results</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-12-12-human-rights-market</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-12-12-palestine-solidarity-march</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-12-10-walk-for-chiou-ho-shun</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-12-05-scu-sociology-interview</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-12-05-thu-sociology-interview</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-12-04-scu-social-work-interview</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-11-22-tsa-annual-meeting</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-11-16-tsu-water-balloon-hearing</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-11-07-vagabond-festival-tywd</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-10-31-taiwan-lgbt-pride</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://me.asdtw.org/events/2026-10-30-taiwan-trans-march</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-12-22-scu-social-work-results</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-12-22-scu-sociology-results</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-12-20-sbipt-rally</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-12-17-thu-sociology-results</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-12-12-palestine-solidarity-march</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-12-10-walk-for-chiou-ho-shun</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-12-05-scu-sociology-interview</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-12-05-thu-sociology-interview</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-12-04-scu-social-work-interview</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-11-22-tsa-annual-meeting</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-11-16-tsu-water-balloon-hearing</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-11-07-vagabond-festival-tywd</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-10-31-taiwan-lgbt-pride</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/events/2026-10-30-taiwan-trans-march</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
 </urlset>
