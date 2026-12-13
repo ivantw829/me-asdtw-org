@@ -44,6 +44,16 @@
 
 ## 授權
 
-網站原始碼採用 [MIT 授權](LICENSE)，文章採用 [CC BY-NC-ND 4.0 授權](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant)，其他內容保留所有權利，本站所有繪師皆不接受 AI 二次創作。
+本 repo 的內容分成三種授權：
+
+| 範圍 | 授權 |
+|---|---|
+| 網站原始碼（HTML 結構、CSS、JavaScript 與 `authoring/` 的腳本） | [MIT 授權](LICENSE) |
+| 文章（`articles/` 與 `data/articles.json`） | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant)，著作權屬賴奕帆 |
+| 角色圖與其他圖片、各頁文案與其他內容 | 保留所有權利；本站所有繪師皆不接受 AI 二次創作 |
+
+依 CC BY-NC-ND 4.0，你可以在非商業用途下完整轉載文章，但要標明作者、原文連結與授權方式，不得改寫或節錄後改作。商業使用或其他用途，請來信 <ouob@duck.com>。
+
+部分文章標示為 18+，閱讀前會先請讀者自我聲明已成年。這只是提醒，不是年齡驗證。
 
 © 賴奕帆
