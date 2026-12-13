@@ -48,7 +48,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 **網域以 `CNAME`（`me.asdtw.org`）為唯一來源，但 HTML 裡有大量寫死的完整網址。** `build-sitemap.py` 與 `check.py` 都讀 `CNAME`；`robots.txt` 的 Sitemap 行、每頁的 `canonical`／`og:url`／`og:image`／`twitter:image`、文章範本與 JSON-LD 則是寫死的，換網域時要全站取代，`check.py` 會逐頁驗證它們與 `CNAME` 一致。
 
-**新增一個站台頁面（非文章）要動 3 處，漏了 `check.py` 或 CI 會失敗：** ① 新頁面本身：空的 `<header data-site-header></header>`／`<footer data-site-footer></footer>` 掛載點，以及完整的 canonical／og／twitter meta（複製既有頁面，`og:image` 指向 `images/og/<頁面>.jpg`），以及 `<head>` 裡 Atom 訂閱源的 `<link rel="alternate" …>`（逐字照抄，`check.py` 會比對）與字型樣式表 `assets/fonts/fonts.css` 的 `<link>`（日文頁改用 Google Fonts 的連結，照既有日文頁寫）；② `authoring/pages.json` 加一筆（`path`、`priority`、影響 lastmod 的檔案、分享圖設定）——`build-og.py`、`build-sitemap.py`、`check.py` 都讀它，`check.py` 也會抓出沒登錄的根目錄 HTML；③ 若要出現在導覽，加到 `authoring/site.json` 的 `nav`。
+**新增一個站台頁面（非文章）要動 3 處，漏了 `check.py` 或 CI 會失敗：** ① 新頁面本身：空的 `<header data-site-header></header>`／`<footer data-site-footer></footer>` 掛載點，以及完整的 canonical／og／twitter meta（複製既有頁面，`og:image` 指向 `images/og/<頁面>.jpg`），以及 `<head>` 裡 Atom 訂閱源的 `<link rel="alternate" …>`（逐字照抄，`check.py` 會比對）、PWA 的 `<link rel="manifest" href="/manifest.webmanifest">`（同樣逐字照抄、`check.py` 會比對）與字型樣式表 `assets/fonts/fonts.css` 的 `<link>`（日文頁改用 Google Fonts 的連結，照既有日文頁寫）；② `authoring/pages.json` 加一筆（`path`、`priority`、影響 lastmod 的檔案、分享圖設定）——`build-og.py`、`build-sitemap.py`、`check.py` 都讀它，`check.py` 也會抓出沒登錄的根目錄 HTML；③ 若要出現在導覽，加到 `authoring/site.json` 的 `nav`。
 
 **樣式只有一個 `assets/css/style.css`。** 淺色/深色用 CSS 變數；深色變數有兩份（`[data-theme="dark"]` 與 `prefers-color-scheme: dark` 且非 `data-theme="light"`），改色票要兩處一起改。識別色（奶白、黃 `--accent`、青綠 `--teal`、墨黑 `--ink`）來自角色設定圖，條碼／鏤空字／× 等裝飾只用在首頁，文章內文不用。色票與元件規格的數值另外**手動複製**在 `authoring/DESIGN-SPEC.md`（文章用）與 `authoring/STYLE-PROMPT.md`（給 AI 的整站風格提示詞）裡，`check.py` 會驗證主要色票（淺色與深色）在這兩份的色票表裡與 `style.css` 一致，並檢查兩份深色變數互相一致；元件規格（字級、圓角等）仍需手動同步。
 
@@ -61,6 +61,8 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 **排程發布。** 原稿 frontmatter 寫 `publish: YYYY-MM-DD HH:MM`（台灣時間），`md2article.py` 會在 `data/articles.json` 同時寫入 `draft: true` 與 `publishAt`（`YYYY-MM-DDTHH:MM+08:00`），所以到期前沿用草稿的所有排除邏輯（頁面上線但 noindex）；`date` 必須等於公開日（`check.py` 驗證），公開時分享圖才不必重產（CI 沒有 Chrome）。`.github/workflows/scheduled-publish.yml` 每 15 分鐘跑 `publish-scheduled.py`：到期就移除這兩個欄位、把文章頁 robots 改回可索引、重建列表／sitemap／feed、跑 `check.py`，再以 repo secret `PUBLISH_TOKEN`（站長的 fine-grained PAT，Contents 讀寫）推上 `main`。用 PAT 是因為 `main` 受保護，而且 `GITHUB_TOKEN` 推的 commit 不會觸發 CI 與 IndexNow。publish 時間已過時重跑原稿就是一般發布。`check.py` 不因「已到期但還沒公開」報錯，讓檢查結果不隨時間改變。
 
 **成人文章（18+）閘門。** `data/articles.json` 的 `adult: true` ⇄ 文章 `<article data-age-gate>` ⇄ CSS 預設隱藏（fail-closed，`.age-ok` 才顯示）⇄ `site.js` 的 `<dialog>` 彈窗，四者必須一致；一律用 `python3 authoring/mark-adult.py <slug>`（`--undo` 取消）套用，`check.py` 驗證（noindex、rating/RTA、通用分享圖 `images/og/adult.jpg`、不在 sitemap）。這只是自我聲明，不是年齡驗證，不要宣稱它具法律效力。瀏覽器在沒有使用者互動前會讓 Esc 關閉 `<dialog>`，所以 `close` 事件會重新打開它，勿移除。
+
+**可安裝成 App（PWA，2026-12-13 站長決定）。** 根目錄的 `manifest.webmanifest` 讓手機與電腦的瀏覽器可以「安裝」或「加到主畫面」，App 打開的就是線上網站，所以內容更新不必重新發布 App。每頁 `<head>` 都要有 `<link rel="manifest" href="/manifest.webmanifest">`（`build-static.py` 的 `event_page()` 與文章範本已內建），圖示是 `assets/img/icon-{192,512}.png` 與留出安全區的 `icon-maskable-{192,512}.png`，`check.py` 驗證 manifest 欄位、圖示尺寸與每頁的連結。刻意不加 service worker，避免訪客看到快取的舊內容；若日後要上 Google Play（TWA），另需 `.well-known/assetlinks.json`（`.nojekyll` 已讓 GitHub Pages 提供這個資料夾）。
 
 **深淺色不閃爍**靠的是 `<head>` 裡那段讀 `localStorage` 的內嵌 script，勿移除。頁首頁尾是靜態 HTML，不要加回 `<link rel="expect" … blocking="render">`。
 

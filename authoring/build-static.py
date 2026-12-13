@@ -662,6 +662,7 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         f'  <link rel="icon" href="../favicon.ico" sizes="48x48">\n'
         f'  <link rel="icon" href="../assets/img/favicon.png">\n'
         f'  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">\n'
+        f'  <link rel="manifest" href="/manifest.webmanifest">\n'
         f'  <link rel="preconnect" href="https://font.emtech.cc" crossorigin>\n'
         f'  <link rel="stylesheet" href="../assets/fonts/fonts.css?v={_asset_ver("assets/fonts/fonts.css")}">\n'
         f'  <link rel="stylesheet" href="../assets/css/style.css?v={css_ver}">\n'
