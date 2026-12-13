@@ -224,7 +224,7 @@ const SITE = {
 
   /* ---------- 無障礙輔助（常駐 live region 與橫向捲動鍵盤支援） ---------- */
   let status;
-  if (document.querySelector("[data-article-list], [data-timeline], [data-project-list], [data-advocacy-list], [data-events-list], [data-event-share], [data-copy-target]")) {
+  if (document.querySelector("[data-article-list], [data-timeline], [data-project-list], [data-advocacy-list], [data-events-list], [data-event-share], [data-copy-target], .article[data-slug]")) {
     status = document.createElement("p");
     status.className = "sr-only";
     status.setAttribute("role", "status");
@@ -250,6 +250,52 @@ const SITE = {
       watch(box, t.caption ? `表格：${t.caption.textContent.trim()}` : `表格 ${i + 1}`);
     });
     document.querySelectorAll(".prose pre").forEach((el, i) => watch(el, `程式碼 ${i + 1}`));
+  }
+
+  /* ---------- 文章頁：頂端的「分享」小按鈕，複製文章網址（canonical，不帶查詢字串與錨點）。
+     只有能複製時才由 JS 插入，所以停用 JS 的掃描（Freego）不會看到無作用的按鈕；文章只有中文，字串直接寫中文 ---------- */
+  const artTags = document.querySelector(".article[data-slug] .article-tags");
+  if (artTags) {
+    const canon = document.querySelector('link[rel="canonical"]');
+    const url = canon ? canon.href : location.origin + location.pathname;
+    const icon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "share-btn";
+    btn.setAttribute("aria-label", "分享：複製文章連結");
+    btn.title = "複製文章連結";
+    btn.innerHTML = `${icon}<span>分享</span>`;
+    const txt = btn.querySelector("span");
+    // 舊式複製：剪貼簿 API 不存在或被拒（非 https、權限設定）時使用
+    const legacyCopy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.className = "sr-only";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      btn.focus();
+      return ok;
+    };
+    let timer;
+    const done = () => {
+      txt.textContent = "已複製連結 ✓";
+      btn.classList.add("is-copied");
+      announce("已複製文章連結");
+      clearTimeout(timer);
+      timer = setTimeout(() => { txt.textContent = "分享"; btn.classList.remove("is-copied"); }, 2000);
+    };
+    btn.addEventListener("click", () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(done).catch(() => {
+        if (legacyCopy()) return done();
+        // 都複製不了時退回系統分享面板（手機）
+        if (navigator.share) navigator.share({ title: document.querySelector(".article h1")?.textContent.trim() || document.title, url }).catch(() => {});
+      });
+    });
+    artTags.appendChild(btn);
   }
 
   /* ---------- 介面字串與多語輔助（結構與 authoring/build-static.py、authoring/i18n.py 相同） ---------- */
