@@ -417,6 +417,15 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 .article { width: min(100% - 32px, var(--prose-w)); margin: 0 auto; padding-block: 48px 24px; }
 .article-head { margin-bottom: 28px; }
 .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+/* 分享小按鈕：site.js 插在標籤列最右側，點了複製文章網址 */
+.share-btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 38px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  font-family: inherit; font-size: .86rem; line-height: 1.4; cursor: pointer;
+}
+.share-btn:hover { color: var(--text); border-color: var(--text); background: var(--surface-2); }
+.share-btn.is-copied { color: var(--accent-ink); border-color: var(--accent-ink); }
 .article-head h1 { font-size: clamp(1.8rem, 5.5vw, 2.5rem); letter-spacing: .01em; margin-bottom: 14px; }
 .article-summary { font-family: var(--font-serif); font-size: 1.15rem; color: var(--muted); margin-bottom: 14px; }
 .article-meta { font-size: .9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin: 0; }
