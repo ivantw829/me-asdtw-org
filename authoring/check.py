@@ -513,6 +513,37 @@ if domain:
         if FEED_TAG not in page.read_text(encoding="utf-8"):
             err(f"{page.relative_to(ROOT).as_posix()}：缺少 Atom 訂閱源的 autodiscovery <link>（見 index.html 的 <head>）")
 
+# ---------- 4.7 PWA（可安裝成 App）：manifest 與圖示 ----------
+MANIFEST_TAG = '<link rel="manifest" href="/manifest.webmanifest">'
+manifest_file = ROOT / "manifest.webmanifest"
+try:
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+except (OSError, json.JSONDecodeError) as e:
+    err(f"manifest.webmanifest：無法讀取或不是合法 JSON（{e}）")
+    manifest = None
+if manifest is not None:
+    for key in ("name", "short_name", "start_url", "display", "icons"):
+        if not manifest.get(key):
+            err(f"manifest.webmanifest：缺少 {key}")
+    for icon in manifest.get("icons", []) + [i for s in manifest.get("shortcuts", []) for i in s.get("icons", [])]:
+        ipath = ROOT / icon.get("src", "").lstrip("/")
+        if not ipath.is_file():
+            err(f"manifest.webmanifest：找不到圖示 {icon.get('src')}")
+            continue
+        data = ipath.read_bytes()
+        if data[:8] != b"\x89PNG\r\n\x1a\n":
+            err(f"manifest.webmanifest：{icon['src']} 不是 PNG")
+            continue
+        w, h = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+        if icon.get("sizes") != f"{w}x{h}":
+            err(f"manifest.webmanifest：{icon['src']} 實際是 {w}x{h}，與 sizes「{icon.get('sizes')}」不符")
+    sizes = {i.get("sizes") for i in manifest.get("icons", []) if "maskable" in i.get("purpose", "any")}
+    if "512x512" not in sizes:
+        err("manifest.webmanifest：缺少 512x512 的 maskable 圖示（Android 安裝用）")
+for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + sorted((ROOT / "articles").glob("*.html")) + event_pages:
+    if MANIFEST_TAG not in page.read_text(encoding="utf-8"):
+        err(f"{page.relative_to(ROOT).as_posix()}：<head> 缺少 {MANIFEST_TAG}（見 index.html）")
+
 # ---------- 5. 社群分享（Open Graph / Twitter Card / 結構化資料） ----------
 def jpeg_size(path: pathlib.Path):
     """讀取 JPEG 尺寸（不依賴外部套件）。"""
