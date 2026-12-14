@@ -627,6 +627,13 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 .modal-dialog p { margin: 10px 0 18px; color: var(--muted); font-size: .94rem; text-wrap: pretty; }
 .modal-close { position: absolute; top: 14px; right: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: 1.6rem/1 var(--font-sans); cursor: pointer; }
 .modal-close:hover { background: var(--surface-2); color: var(--text); }
+.bank-box { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.bank-box dl { margin: 0; display: grid; gap: 6px; }
+.bank-box dl > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.bank-box dt { color: var(--muted); font-size: .88rem; }
+.bank-box dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.bank-no { font-size: 1.15rem; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.bank-box .btn { margin-top: 12px; }
 .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .contact-list a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; }
 .contact-list a:hover { background: var(--surface-2); text-decoration: none; }
