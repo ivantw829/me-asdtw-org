@@ -789,7 +789,7 @@ const SITE = {
       }).catch(() => { location.href = url; });
     });
 
-    /* ---------- 媒體與邀約頁：一鍵複製公開簡介 ---------- */
+    /* ---------- 一鍵複製（媒體與邀約頁的公開簡介、贊助頁的匯款帳號；data-copy-announce 指定報讀字串） ---------- */
     document.querySelectorAll("[data-copy-target]").forEach((copyBtn) => {
       if (!navigator.clipboard) return;
       copyBtn.hidden = false;
@@ -799,7 +799,7 @@ const SITE = {
         if (!target) return;
         navigator.clipboard.writeText(target.textContent.trim()).then(() => {
           copyBtn.textContent = t("copied");
-          announce(t("announceCopiedBio"));
+          announce(t(copyBtn.dataset.copyAnnounce || "announceCopiedBio"));
           setTimeout(() => { copyBtn.textContent = orig; }, 2000);
         }).catch(() => {});
       });
