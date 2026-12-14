@@ -103,12 +103,12 @@
     "customOg": true,
     "i18n": {
       "en": {
-        "title": "Self-identity and Social Interaction of Autistic Adolescents",
+        "title": "An Analysis of Self-Identity and Social Interaction in Autistic Adolescents",
         "summary": "The full text of an essay that won Grade A in the 1151015 national high school essay contest. Through a literature review, it looks at delayed diagnosis of autistic adolescents, impostor feelings and neurodiversity in self-identity, and uses the double empathy problem to rethink friendship and peer interaction, with recommendations for schools, peers and families."
       },
       "ja": {
-        "title": "自閉症の青少年の自己認識と社会的相互作用の分析",
-        "summary": "1151015回高校生小論文コンテストで甲等を受賞した作品の全文です。文献研究を通じて、自閉症の青少年の診断の遅れ、自己認識におけるインポスター感覚とニューロダイバーシティを考察し、「二重共感問題」から友情と仲間との関わりを捉え直して、学校・仲間・家庭への提言を行います。"
+        "title": "自閉症の青少年のアイデンティティと対人交流の分析",
+        "summary": "全国高校小論文コンテスト（1151015期）で甲等を受賞した作品の全文です。文献研究を通じて、自閉症の青少年の診断の遅れ、アイデンティティにおけるインポスター感覚とニューロダイバーシティを考察し、「二重共感問題」から友情と仲間との関わりを捉え直して、学校・仲間・家庭への提言を行います。"
       }
     }
   },
@@ -130,7 +130,7 @@
     "i18n": {
       "en": {
         "title": "What to do when you meet someone in public who may have a mental illness",
-        "summary": "Filming and posting a stranger behaving unusually only hurts them and does nothing for public safety. This article explains why not to film or share, and what you can do, where to stand, what to say and when to leave, if the person needs help, is hostile or is in immediate danger, and how to call for help."
+        "summary": "Filming and posting a stranger behaving unusually only hurts them and does nothing for public safety. This article explains why not to film or share, and what you can do, where to stand, what to say and when to leave, if the person needs help, is hostile or is in immediate danger, and how to report it to the police."
       },
       "ja": {
         "title": "外で精神疾患が疑われる人に出会ったときの対応ガイド",
@@ -184,7 +184,7 @@
       },
       "ja": {
         "title": "2026年統一地方選挙の開票まとめ：県市長、原発の住民投票、台湾前進陣線の候補者の結果",
-        "summary": "11月29日未明に開票がすべて終わった後のまとめです。県市長は国民党 11、民進党 10、無所属 1 で、雲林と花蓮の票差はいずれも 400票未満でした。議員は国民党 341、民進党 309 議席で、原発の住民投票は成立要件を満たしました。台湾前進陣線の候補者や弁護士の蕭告氏の結果、嘉義市長選後の出来事も収録しています。"
+        "summary": "11月29日未明に開票がすべて終わった後のまとめです。県市長は国民党11、民進党10、無所属1で、雲林と花蓮の票差はいずれも400票未満でした。議員は国民党341、民進党309議席で、原発の住民投票は成立要件を満たしました。台湾前進陣線の候補者や弁護士の蕭告氏の結果、嘉義市長選後の出来事も収録しています。"
       }
     }
   },
@@ -225,11 +225,11 @@
     "i18n": {
       "en": {
         "title": "Candidate statement: New Power Party 5th-term party representative",
-        "summary": "賴奕帆's full statement as a candidate for New Power Party party representative (5th term): background, the issues I care about, and four platforms (starting with disabled people, youth political participation, direct participation, and defending gender equality), hoping the party's operations will take in more groups' views and put “diversity and equal rights, fair distribution” into practice."
+        "summary": "賴奕帆's full statement as a candidate for New Power Party party representative (5th term): background, key issues, and four platform planks (starting with disabled people, youth political participation, direct participation, and defending gender equality), hoping the party's operations will take in more groups' views and put “diversity and equal rights, fair distribution” into practice."
       },
       "ja": {
         "title": "立候補声明｜時代力量 第5期党員代表",
-        "summary": "賴奕帆が時代力量の第5期党員代表に立候補するにあたっての声明全文です。経歴、関心のあるテーマ、そして「障害者から始める」「若者の政治参加」「直接参加」「ジェンダー平等を守る」の 4つの公約を掲げ、より多くの人々の声を党運営に反映させ、「多様性と平等、公平な分配」の実現を目指します。"
+        "summary": "賴奕帆が時代力量の第5期党員代表に立候補するにあたっての声明全文です。経歴、関心のあるテーマ、そして「障害者から始める」「若者の政治参加」「直接参加」「ジェンダー平等を守る」の4つの公約を掲げ、より多くの人々の声を党運営に反映させ、「多様性と平等、公平な分配」の実現を目指します。"
       }
     }
   },
@@ -247,11 +247,11 @@
     "i18n": {
       "en": {
         "title": "New Power Party members' rights explained: core rights, internal elections and remedies",
-        "summary": "Based on the New Power Party Charter as amended in 2025 and the party's internal rules, this article sums up the four core rights of full members, how the party chair and party representatives are elected, rules for nominating candidates for public office, and practical safeguards such as election objections, arbitration and restoring rights after paying overdue dues."
+        "summary": "Based on the New Power Party Charter as amended in 2025 and the party's internal rules, this article sums up the four core rights full members hold under the party rules, how the party chair and party representatives are elected, rules for nominating candidates for public office, and practical safeguards such as election objections, arbitration and restoring rights after paying overdue dues."
       },
       "ja": {
         "title": "時代力量の党員の権利をわかりやすく解説：基本的な権利、党内選挙、救済制度",
-        "summary": "2025年に改正された「時代力量党章」と党内の各規則に基づき、正式な党員になってから持つ 4つの基本的な権利、党主席と党員代表の選挙の仕組み、公職候補者の指名ルール、選挙への異議申し立て、仲裁による救済、党費の追納による権利回復などの実務上の保障を解説します。"
+        "summary": "2025年に改正された「時代力量党章」と党内の各規則に基づき、正式な党員が党の規則に基づいて持つ4つの基本的な権利、党主席と党員代表の選挙の仕組み、公職候補者の指名ルール、選挙への異議申し立て、仲裁による救済、党費の追納による権利回復などの実務上の保障を解説します。"
       }
     }
   },
@@ -272,11 +272,11 @@
     "i18n": {
       "en": {
         "title": "Neurodiversity Pride × LGBTQ+ avatar frames",
-        "summary": "Two avatar frame designs, an open rainbow ring and a rainbow ring with a text band. Upload your profile picture on the web page, then adjust cropping outside the circle, zoom and position, background removal and output size. Everything is combined and downloaded locally in your browser; your image is never uploaded."
+        "summary": "Formosa Autistic Commune (福爾摩沙自閉大公社) has launched Neurodiversity Pride × LGBTQ+ avatar frames in two designs: an open rainbow ring and a rainbow ring with a text band. Upload your profile picture on the web page, then adjust cropping outside the circle, zoom and position, background removal and output size. Everything is combined and downloaded locally in your browser; your image is never uploaded."
       },
       "ja": {
         "title": "ニューロダイバーシティ・プライド × 多様な性のアイコンフレーム",
-        "summary": "「切れ目のある虹の輪」と「虹の輪＋文字帯」の 2種類のデザインがあります。ウェブページでプロフィール画像をアップロードし、円の外側の切り抜き、拡大縮小と位置、背景の除去、出力サイズを調整できます。合成とダウンロードはブラウザー内で行われ、画像が外部に送信されることはありません。"
+        "summary": "福爾摩沙自閉大公社が「ニューロダイバーシティ・プライド × 多様な性のアイコンフレーム」を公開しました。「切れ目のある虹の輪」と「虹の輪＋文字帯」の2種類のデザインがあります。ウェブページでプロフィール画像をアップロードし、円の外側の切り抜き、拡大縮小と位置、背景の除去、出力サイズを調整できます。合成とダウンロードはブラウザー内で行われ、画像が外部に送信されることはありません。"
       }
     }
   },
@@ -299,7 +299,7 @@
       },
       "ja": {
         "title": "116学年度 特別選抜：東呉大学ソーシャルワーク学科の面接体験記",
-        "summary": "116学年度（2027年度）東呉大学ソーシャルワーク学科の特別選抜について、募集要項の日程、出願情報、外双渓キャンパスへのアクセスと受付でのハプニング、そして偏執的な傾向、「滑り止め」についての直球の質問、子ども・若者の代表制などが話題になったテンポの速い 10分間の面接の全記録です。"
+        "summary": "116学年度（2027年度）東呉大学ソーシャルワーク学科の特別選抜について、募集要項の日程、出願情報、外双渓キャンパスへのアクセスと受付でのハプニング、そして偏執的な傾向、「滑り止め」についての直球の質問、子ども・若者の代表制などが話題になったテンポの速い10分間の面接の全記録です。"
       }
     }
   },
@@ -345,7 +345,7 @@
       },
       "ja": {
         "title": "EP0：この番組で聞けること",
-        "summary": "ポッドキャスト《不是社工的社工》がついに始まりました！EP0 では、馬尾と 18歳のアドボケイト賴奕帆が自己紹介と番組を始めた理由を話します。どんなテーマを扱うのか、なぜ「A から B を考える」推論をきちんと説明したいのか。薬物の害の防止をめぐる脱線ジョーク、多様な性とトランスジェンダーの歩み、台湾ならではの「目覚めの波」から、高い IQ とコミュニケーション障害、大学の特別選抜と学歴への疑問まで語ります（中国語）。"
+        "summary": "ポッドキャスト『不是社工的社工』が正式に始まりました！EP0 では、馬尾と18歳のアドボケイト賴奕帆が自己紹介と番組を始めた理由を話します。どんなテーマを扱うのか、なぜ「A から B を考える」推論をきちんと説明したいのか。薬物の害の防止をめぐる脱線ジョーク、多様な性とトランスジェンダーの歩み、台湾ならではの「目覚めの波」から、高い IQ とコミュニケーション障害、大学の特別選抜と学歴への疑問まで語ります（中国語）。"
       }
     }
   },
@@ -362,12 +362,12 @@
     "externalSite": "不是社工的社工",
     "i18n": {
       "en": {
-        "title": "EP1: After the local elections",
+        "title": "EP1: After the “nine-in-one” local elections",
         "summary": "Taiwan's 2026 local elections ended on November 28, and 馬尾 and 奕帆 recorded this episode the next day. Starting from results around the country, they discuss why Puma Shen (沈伯洋) was first seen as a sacrificial candidate, the DPP's spillover effect in other areas, and whether this election looked less like the usual blue-versus-green fight and more like a left-versus-right battle. The second half covers politicians becoming influencers and influencers entering politics, an electoral system that favors those with money, and how the Taiwan Progressive Front did. (In Chinese.)"
       },
       "ja": {
         "title": "EP1：統一地方選挙のあとで",
-        "summary": "2026年の統一地方選挙は 11月28日に終わり、馬尾と奕帆は開票の翌日にこの回を収録しました。各地の結果から始まり、沈伯洋氏が当初「捨て駒」と見られた理由、民進党の他地域への波及効果、そして今回の選挙が従来の国民党対民進党の対決よりも左派対右派の戦いに近かったのではないかを語ります。後半は政治家のインフルエンサー化とインフルエンサーの政治家化、お金があるほど当選しやすい選挙制度、台湾前進陣線の結果について話します（中国語）。"
+        "summary": "2026年の統一地方選挙は11月28日に終わり、馬尾と奕帆は開票の翌日にこの回を収録しました。各地の結果から始まり、沈伯洋氏が当初「捨て駒」と見られた理由、民進党の他地域への波及効果、そして今回の選挙が従来の国民党対民進党の対決よりも左派対右派の戦いに近かったのではないかを語ります。後半は政治家のインフルエンサー化とインフルエンサーの政治家化、お金があるほど当選しやすい選挙制度、台湾前進陣線の結果について話します（中国語）。"
       }
     }
   },
@@ -407,7 +407,7 @@
     "i18n": {
       "en": {
         "title": "Subtitle Proofreader: introduction and guide to quickly proofreading Whisper subtitles with AI",
-        "summary": "Subtitle Proofreader is a single-file web tool I built for manually proofreading SRT subtitles generated by Whisper. Together with an AI-generated list of lines to check, you can jump to a suspicious line and loop it, apply suggestions or fine-tune the timing in one click. All files are processed locally in your browser."
+        "summary": "Subtitle Proofreader is a single-file web tool I built for manually proofreading SRT subtitles generated by Whisper. Together with an AI-generated list of lines to check, you can jump to a suspicious line in one click and play it on a loop, then apply suggestions or fine-tune the timing. All files are processed locally in your browser."
       },
       "ja": {
         "title": "字幕校正ツール（Subtitle Proofreader）の紹介と使い方：AI と組み合わせて Whisper の字幕をすばやく校正",
@@ -477,12 +477,12 @@
     "readingTime": 6,
     "i18n": {
       "en": {
-        "title": "Do minors need a parent to see a psychiatrist? I talked about it on a podcast",
-        "summary": "I was a guest on the podcast 不是社工的社工, talking with 馬尾 about the rule that minors need a guardian with them at psychiatric visits: what teens can't say with a parent in the room, why age is a poor measure of capacity, the clash between social workers' duty to report and client self-determination, and my own first visit alone. Timestamps at the end."
+        "title": "Do minors need a parent to see a psychiatrist? I talked about it on 不是社工的社工",
+        "summary": "I was a guest on the podcast 不是社工的社工, talking with 馬尾 about the rule that minors need a guardian with them at psychiatric visits: what teens can't say with a parent in the room, why age is a poor measure of capacity, the clash between social workers' duty to report and client self-determination, and my own experience of going to the doctor alone. Timestamps at the end."
       },
       "ja": {
-        "title": "未成年の精神科受診に保護者の同伴は必要？ポッドキャストで話しました",
-        "summary": "ポッドキャスト《不是社工的社工》にゲスト出演し、馬尾と未成年者の精神科受診に保護者の同伴が求められる問題について話しました。保護者が診察室にいると言えないこと、年齢で行為能力を区切る難しさ、ソーシャルワーカーの通報義務と自己決定のせめぎ合い、そして私がひとりで受診したときのこと。末尾に各パートの時間を載せています。"
+        "title": "未成年の精神科受診に保護者の同伴は必要？『不是社工的社工』で話しました",
+        "summary": "ポッドキャスト『不是社工的社工』にゲスト出演し、馬尾と未成年者の精神科受診に保護者の同伴が求められる問題について話しました。保護者が診察室にいると言えないこと、年齢で行為能力を線引きしても正確ではない理由、ソーシャルワーカーの通報義務と自己決定のせめぎ合い、そして私がひとりで受診したときのこと。末尾に各パートの時間を載せています。"
       }
     }
   },
