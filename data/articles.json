@@ -510,5 +510,27 @@
     ],
     "summary": "在將分析文章製成短影音上傳 Facebook 後，賴奕帆發現僱主協會成員的歧視言論多源自假訊息與資訊落差。當身心障礙者雇主與外籍移工陷入對立，真正獲利的究竟是誰？本文探討政黨與仲介如何操弄情緒，以及我們該如何開啟對話、統一戰線。",
     "readingTime": 2
+  },
+  {
+    "slug": "podcast-20261215",
+    "title": "EP2：外籍移工亂抗議",
+    "date": "2026-12-15",
+    "category": "Podcast",
+    "tags": [
+      "Podcast"
+    ],
+    "summary": "12 月 20 日，臺北車站同一天會有兩場集會：照護產業工會的挺移工遊行，和僱主協會的挺長照遊行。馬尾和奕帆在遊行前一週錄了這集，從僱主協會的訴求一條條聊起，談家庭看護 24 小時 on call、卻連勞基法都用不上的處境，以及仲介怎麼同時向勞工和僱主收錢。後半段拆解網路上一份移工專法的提案，聊歧視，也聊長照的成本該由誰來負擔，最後提出幾個替代方案。",
+    "externalUrl": "https://sw.asdtw.org/share/ep2/",
+    "externalSite": "不是社工的社工",
+    "i18n": {
+      "en": {
+        "title": "EP2: Migrant workers protesting for nothing?",
+        "summary": "On December 20, two rallies will take place at Taipei Main Station on the same day: a care workers' union march in support of migrant workers, and an employers' association march in support of long-term care. 馬尾 and 奕帆 recorded this episode a week before, going through the employers' association's demands one by one: live-in caregivers who are on call 24 hours a day yet not covered by the Labor Standards Act, and brokers who charge both workers and employers. The second half takes apart a proposal circulating online for a special migrant worker law, discussing discrimination and who should bear the cost of long-term care, and ends with some alternatives. (In Chinese.)"
+      },
+      "ja": {
+        "title": "EP2：外国人移住労働者の「勝手な抗議」？",
+        "summary": "12月20日、台北駅では同じ日に二つの集会が開かれます。介護産業労働組合による移住労働者支援のデモと、雇用主協会による長期介護支援のデモです。馬尾と奕帆はデモの1週間前にこの回を収録し、雇用主協会の訴えを一つずつ取り上げながら、24時間待機なのに労働基準法すら適用されない住み込み介護者の状況や、仲介業者が労働者と雇用主の双方から手数料を取る仕組みを語ります。後半はネット上で出回る移住労働者特別法の提案を分析し、差別の問題や長期介護のコストを誰が負担すべきかを話し、いくつかの代替案を示します（中国語）。"
+      }
+    }
   }
 ]
