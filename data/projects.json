@@ -1,5 +1,56 @@
 [
   {
+    "slug": "gmail-share",
+    "title": "Gmail Share",
+    "category": "開源工具",
+    "badges": [
+      "MIT 開源",
+      "Chrome 擴充功能"
+    ],
+    "summary": "把 Gmail 信件轉成紙張、深色或仿原樣風格的 PNG 圖片，方便分享。匯出前反白就能把電話、地址、金額等機密段落遮成黑條，原文也會從圖片中移除。信件只在瀏覽器本機處理，不需註冊。目前從 GitHub Releases 下載安裝。",
+    "links": [
+      {
+        "label": "使用教學",
+        "url": "https://ivantw829.github.io/gmail-share/",
+        "primary": true
+      },
+      {
+        "label": "下載最新版",
+        "url": "https://github.com/ivantw829/gmail-share/releases/latest"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ivantw829/gmail-share"
+      }
+    ],
+    "i18n": {
+      "en": {
+        "badges": [
+          "MIT licensed",
+          "Chrome extension"
+        ],
+        "summary": "Turns a Gmail message into a clean PNG image to share, in a paper, dark or Gmail-style theme. Before exporting, select any passage, such as a phone number, address or amount, to cover it with a black bar; the original text is removed from the image too. Messages are processed only in your browser, with no sign-up. Currently installed from GitHub Releases.",
+        "links": [
+          "Guide",
+          "Download latest",
+          null
+        ]
+      },
+      "ja": {
+        "badges": [
+          "MIT ライセンス",
+          "Chrome 拡張機能"
+        ],
+        "summary": "Gmail のメールを、紙・ダーク・Gmail 風のテーマで共有しやすい PNG 画像に変換します。書き出す前に電話番号や住所、金額などの部分を選択すると黒塗りにでき、元の文字も画像から取り除かれます。メールはブラウザ内だけで処理され、登録は不要です。現在は GitHub Releases からインストールします。",
+        "links": [
+          "使い方",
+          "最新版をダウンロード",
+          null
+        ]
+      }
+    }
+  },
+  {
     "slug": "claude-queue",
     "title": "claude-queue",
     "category": "開源工具",
