@@ -745,5 +745,23 @@
         "role": "参加者（福爾摩沙自閉大公社を代表して発言し、同会の参加者を引率）"
       }
     }
+  },
+  {
+    "date": "2026-12-15",
+    "display": "2026/12/15",
+    "category": "社會倡議",
+    "title": "EP2 外籍移工亂抗議｜不是社工的社工 Podcast",
+    "role": "主持人",
+    "url": "https://sw.asdtw.org/share/ep2/",
+    "i18n": {
+      "en": {
+        "title": "EP2: Migrant workers protesting for nothing? | 不是社工的社工 podcast",
+        "role": "Host"
+      },
+      "ja": {
+        "title": "EP2 外国人移住労働者の「勝手な抗議」？｜ポッドキャスト『不是社工的社工』",
+        "role": "パーソナリティ"
+      }
+    }
   }
 ]
