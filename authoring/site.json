@@ -390,5 +390,30 @@
       "en": ".",
       "ja": " で公開しています。"
     }
-  ]
+  ],
+  "alert": {
+    "label": {
+      "zh-Hant-TW": "緊急公告",
+      "en": "Urgent notice",
+      "ja": "緊急のお知らせ"
+    },
+    "time": {
+      "zh-Hant-TW": "2026 年 12 月 16 日 22 時 07 分（台北時間）",
+      "en": "16 December 2026, 22:07 (Taipei time)",
+      "ja": "2026年12月16日 22時07分（台北時間）"
+    },
+    "text": {
+      "zh-Hant-TW": "本人 Threads 帳號 @yian.earth 遭到封禁，目前申訴中",
+      "en": "My Threads account @yian.earth has been suspended. An appeal is in progress.",
+      "ja": "本人の Threads アカウント @yian.earth が凍結されました。現在、異議申し立て中です。"
+    },
+    "button": {
+      "label": {
+        "zh-Hant-TW": "加入 Discord",
+        "en": "Join our Discord",
+        "ja": "Discord に参加"
+      },
+      "url": "https://discord.gg/9uD46eY4F"
+    }
+  }
 }

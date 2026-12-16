@@ -40,6 +40,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 START, END = "<!--lists:start-->", "<!--lists:end-->"
 TSTART, TEND = "<!--tags:start-->", "<!--tags:end-->"
 HSTART, HEND = "<!--hreflang:start-->", "<!--hreflang:end-->"
+ASTART, AEND = "<!--alert:start-->", "<!--alert:end-->"
+ALERT_RE = re.compile(r"\n?[ \t]*" + re.escape(ASTART) + r".*?" + re.escape(AEND), re.S)
 HEADER_RE = re.compile(r"<header\b[^>]*\bdata-site-header\b[^>]*>.*?</header>", re.S)
 SUBNAV_RE = re.compile(r"<nav\b[^>]*\bdata-site-subnav\b[^>]*>.*?</nav>", re.S)
 FOOTER_RE = re.compile(r"<footer\b[^>]*\bdata-site-footer\b[^>]*>.*?</footer>", re.S)
@@ -135,6 +137,28 @@ def header(site: dict, c: Ctx, rel: str, current: str | None, is_detail: bool = 
             f'{lang_switch(rel, c)}'
             f'<button class="theme-toggle" type="button" aria-label="{esc(t(c.lang, "themeToggle"))}"></button>'
             f'</div></header>')
+
+
+def alert_block(site: dict, c: Ctx) -> str | None:
+    """site.json 的 alert：一級頁面（根目錄與 en/、ja/ 的站台頁）頁首下方的緊急公告。拿掉該欄位即全站移除。"""
+    a = site.get("alert")
+    if not a:
+        return None
+    btn = a.get("button")
+    btn_html = (f'<a class="btn site-alert-btn" href="{esc(btn["url"])}" rel="noopener">{ml_html(btn["label"], c.lang)}</a>'
+                if btn else "")
+    return (f'{ASTART}<aside class="site-alert" aria-label="{esc(ml(a["label"], c.lang)[0])}"><div class="wrap">'
+            f'<p class="site-alert-time">{ml_html(a["time"], c.lang)}</p>'
+            f'<p class="site-alert-text">{ml_html(a["text"], c.lang)}</p>'
+            f'{btn_html}</div></aside>{AEND}')
+
+
+def apply_alert(text: str, block: str | None) -> str:
+    text = ALERT_RE.sub("", text)
+    if block is None:
+        return text
+    m = HEADER_RE.search(text)
+    return text[:m.end()] + "\n  " + block + text[m.end():]
 
 
 def subnav_for(site: dict, c: Ctx, current: str | None) -> str | None:
@@ -791,7 +815,8 @@ def main() -> None:
             new, n = NAV_RE.subn(lambda m: block, new, count=1)
             if not n:
                 sys.exit(f"{rel}：找不到 data-article-nav 掛載點")
-        elif current:
+        new = apply_alert(new, alert_block(site, c) if current and not is_art else None)
+        if not is_art and current:
             new = apply_hreflang(rel, new, hreflang_block(current, domain))
             if c.lang not in lists_by_lang:
                 lists_by_lang[c.lang] = rendered_lists(c)
