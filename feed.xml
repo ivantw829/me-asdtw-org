@@ -5,8 +5,30 @@
   <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles"/>
   <link rel="self" type="application/atom+xml" href="https://me.asdtw.org/feed.xml"/>
   <id>https://me.asdtw.org/</id>
-  <updated>2026-12-11T00:00:00+08:00</updated>
+  <updated>2026-12-16T00:00:00+08:00</updated>
   <author><name>賴奕帆</name><uri>https://me.asdtw.org/about</uri></author>
+  <entry>
+    <title>我的 Threads 帳號被封禁了</title>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/threads-account-suspended"/>
+    <id>https://me.asdtw.org/articles/threads-account-suspended.html</id>
+    <published>2026-12-16T00:00:00+08:00</published>
+    <updated>2026-12-16T00:00:00+08:00</updated>
+    <summary type="text">2026 年 12 月 16 日 22 時 07 分，我的 Threads 帳號 @yian.earth 遭到封禁，理由是違反兒童性剝削、虐待和裸露的社群守則。我想到兩種可能的原因，目前正在申訴；如果帳號回不來，我會退出 Threads。</summary>
+    <content type="html">&lt;div class="prose"&gt;
+&lt;p&gt;2026 年 12 月 16 日 22 時 07 分（台北時間），我的 Threads 帳號 @yian.earth 遭到封禁，目前正在申訴。&lt;/p&gt;
+&lt;h2 id="s1"&gt;封禁的理由&lt;/h2&gt;
+&lt;p&gt;平台給的理由，是我違反了「兒童性剝削、虐待和裸露」相關的社群守則。&lt;/p&gt;
+&lt;h2 id="s2"&gt;我想到的兩種可能&lt;/h2&gt;
+&lt;p&gt;第一種，單純是因為我是正太控，所以被制裁了。&lt;/p&gt;
+&lt;p&gt;第二種，是我在被封的前一刻，剛發了一篇關於未成年人身心科醫療自主的文章。&lt;/p&gt;
+&lt;h2 id="s3"&gt;接下來&lt;/h2&gt;
+&lt;p&gt;我已經提出申訴。如果這次帳號回不來，我個人會退出 Threads 平台。&lt;/p&gt;
+&lt;p&gt;想繼續跟我保持聯絡的朋友，歡迎加入 Discord：&lt;a href="https://discord.gg/9uD46eY4F" target="_blank" rel="noopener"&gt;https://discord.gg/9uD46eY4F&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</content>
+    <category term="人權"/>
+    <category term="精神疾病"/>
+    <category term="Threads"/>
+  </entry>
   <entry>
     <title>在經營 Facebook 後，我被僱主協會洗腦了。</title>
     <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/facebook-employers-association"/>
