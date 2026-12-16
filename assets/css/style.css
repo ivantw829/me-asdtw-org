@@ -108,6 +108,21 @@ p { margin: 0 0 1em; }
   border-bottom: 1px solid var(--line);
 }
 .site-header .wrap { display: flex; align-items: center; gap: 10px; padding-block: 10px; flex-wrap: wrap; }
+/* ---------- 緊急公告（authoring/site.json 的 alert，由 build-static.py 寫入一級頁面） ---------- */
+.site-alert { background: #b71c1c; color: #fff; border-bottom: 4px solid #7f0000; }
+.site-alert .wrap { padding-block: 26px 30px; text-align: center; }
+.site-alert-time { margin: 0 0 8px; font-size: 1rem; font-weight: 500; opacity: .95; }
+.site-alert-text {
+  margin: 0 auto 20px; max-width: 32em;
+  font-size: clamp(1.45rem, 4.2vw, 2.3rem); font-weight: 700; line-height: 1.4; letter-spacing: .02em;
+}
+.site-alert .site-alert-btn {
+  background: #1d4ed8; border-color: #fff; color: #fff; font-weight: 700;
+  font-size: 1.05rem; padding-inline: 28px;
+}
+.site-alert .site-alert-btn:hover { background: #1e40af; }
+.site-alert .site-alert-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
 .brand {
   font-family: var(--font-serif); font-weight: 700; font-size: 1.2rem;
   color: var(--text); text-decoration: none;
