@@ -1,7 +1,7 @@
 name: Fonts
 
 # 字型子集放在 emfont（font.emtech.cc）的 CDN。檔案若被清掉，網站不會壞，只會悄悄退回系統字型，
-# 所以每週確認一次網址都還在；失敗時 GitHub 會寄信通知，照訊息執行 build-fonts.py --rebase 重新產生即可。
+# 所以每週確認一次網址都還在；失敗時 GitHub 會寄信通知，照訊息處理（CDN 快取了錯誤頁就改 CACHE_KEY，檔案不見才 --rebase）。
 on:
   schedule:
     - cron: "17 1 * * 1" # 每週一 09:17（台灣時間）
