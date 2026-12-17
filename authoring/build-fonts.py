@@ -3,7 +3,9 @@
 
 為什麼：Google Fonts 的中文字型是切片下載，首頁首次造訪就要約 2.8 MB；全站其實只用到約 1,700 個字，
         請 emfont 只切這些字，五個字重合計不到 1 MB，而且整站只下載一次。
-        字型檔留在 emfont 的 CDN（不進 repo），這裡只記錄網址；emfont 連不上時瀏覽器會退回系統字型。
+        切好的 woff2 下載進 assets/fonts/（檔名帶內容雜湊），由本站自己提供：與頁面同一個來源，
+        不必另外連線、沒有跨來源（CORS）問題，也不受 emfont 的 CDN 狀況影響
+        （2026-12-17 它曾把錯誤頁快取在帶本站 Origin 的請求上，整站退回系統字型）。emfont 只在建置時用到。
 
 怎麼算用字：
   掃根目錄、en/、articles/、events/ 的 HTML（日文頁 ja/ 維持 Google Fonts，不在此列），
@@ -16,17 +18,18 @@
   extra 太大時（EXTRA_WARN 字以上）會提示執行 --rebase 重新凍結。
 
 輸出：
-  authoring/fonts.json       每個字重的 base／extra 用字與字型網址（manifest，唯一來源）
+  authoring/fonts.json       每個字重的 base／extra 用字、emfont 來源網址與本站檔名（manifest，唯一來源）
+  assets/fonts/*.woff2       字型檔（<字重>-<base|extra>-<內容雜湊>.woff2；不再被引用的舊檔會自動刪除）
   assets/fonts/fonts.css     @font-face（由 manifest 產生，勿手改）
 
 用法：
   python3 authoring/build-fonts.py            用字有新增才連網補 extra；沒有變動就不連網、不寫檔（pre-commit 會自動執行）
-  python3 authoring/build-fonts.py --check    離線檢查：目前用字都在 manifest 裡、fonts.css 與 manifest 一致（check.py 會呼叫）
+  python3 authoring/build-fonts.py --check    離線檢查：目前用字都在 manifest 裡、字型檔都在且內容相符、fonts.css 與 manifest 一致（check.py 會呼叫）
   python3 authoring/build-fonts.py --rebase   以目前用字重新凍結 base（會讓所有訪客重新下載一次字型，不要常做）
-  python3 authoring/build-fonts.py --verify   以瀏覽器的方式連線確認字型網址可用（帶 Origin、要拿到 woff2；每週排程會跑）
   python3 authoring/build-fonts.py --stats    只印出各字重的用字數
-stdout 只印「被修改的檔案路徑」（每行一個，給 pre-commit 用來 git add），說明印在 stderr。
+stdout 只印「被修改或刪除的檔案路徑」（每行一個，給 pre-commit 用來 git add），說明印在 stderr。
 """
+import hashlib
 import json
 import pathlib
 import re
@@ -38,15 +41,12 @@ from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "authoring" / "fonts.json"
-CSS_OUT = ROOT / "assets" / "fonts" / "fonts.css"
+FONT_DIR = ROOT / "assets" / "fonts"
+CSS_OUT = FONT_DIR / "fonts.css"
 STYLE = ROOT / "assets" / "css" / "style.css"
 API = "https://font.emtech.cc/g/"
 UA = "me.asdtw.org build-fonts"
 EXTRA_WARN = 150
-# fonts.css 引用字型時加在網址後面的查詢字串（emfont 會忽略它），用來換掉 CDN 的快取鍵。
-# 2026-12-17：emfont 的 Cloudflare 把「emfont 崩潰了」錯誤頁，以一年 immutable 快取在帶 Origin: https://me.asdtw.org 的請求上，
-# 瀏覽器載字型一定帶 Origin，所以整站退回系統字型；不帶 Origin 的 curl 卻正常。--verify 抓到同樣的事時，把這個值改掉即可繞過。
-CACHE_KEY = "r1"
 
 # (代號, emfont 字型 ID, 字重, CSS family 名稱)。family 名稱沿用原本 Google Fonts 的，style.css 不必改。
 FACES = [
@@ -287,26 +287,18 @@ def unicode_range(chars: str) -> str:
     return ", ".join(out)
 
 
-def served_url(url: str) -> str:
-    return f"{url}?k={CACHE_KEY}" if CACHE_KEY else url
-
-
-def site_origin() -> str:
-    return "https://" + (ROOT / "CNAME").read_text(encoding="utf-8").strip()
-
-
 def render_css(manifest: dict) -> str:
-    lines = ["/* 由 authoring/build-fonts.py 產生，請勿手改。字型檔由 emfont（https://font.emtech.cc）依全站用字切出；"
+    lines = ["/* 由 authoring/build-fonts.py 產生，請勿手改。字型檔由 emfont（https://font.emtech.cc）依全站用字切出、放在本站；"
              "base 是凍結的用字，extra 是之後才出現的新字。 */"]
     for face_id, _font, weight, family in FACES:
         entry = manifest["faces"].get(face_id) or {}
         for tier in ("base", "extra"):
             t = entry.get(tier) or {}
-            if not t.get("url"):
+            if not t.get("file"):
                 continue
             rng = f" unicode-range: {unicode_range(t['chars'])};" if tier == "extra" else ""
             lines.append(f'@font-face {{ font-family: "{family}"; font-style: normal; font-weight: {weight}; font-display: swap; '
-                         f'src: url("{served_url(t["url"])}") format("woff2");{rng} }}')
+                         f'src: url("{t["file"]}") format("woff2");{rng} }}')
     return "\n".join(lines) + "\n"
 
 
@@ -329,6 +321,49 @@ def generate(font: str, weight: int, chars: str) -> str:
     raise RuntimeError(f"emfont 產生 {font} {weight} 失敗：{last}")
 
 
+def download(url: str) -> bytes:
+    """從 emfont 抓回字型。加查詢字串避開 CDN 可能快取的錯誤頁，並確認拿到的真的是 woff2。"""
+    last = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(f"{url}?dl={int(time.time())}", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = r.read()
+            if data[:4] == b"wOF2" and len(data) > 1000:
+                return data
+            last = f"拿到的不是 woff2（{data[:40]!r}）"
+        except (urllib.error.URLError, TimeoutError) as e:
+            last = str(e)
+        time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"下載 {url} 失敗：{last}")
+
+
+def save_font(face_id: str, tier: str, data: bytes, changed: list) -> str:
+    name = f"{face_id}-{tier}-{hashlib.sha256(data).hexdigest()[:10]}.woff2"
+    path = FONT_DIR / name
+    if not path.exists() or path.read_bytes() != data:
+        FONT_DIR.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        changed.append(path.relative_to(ROOT).as_posix())
+    return name
+
+
+def file_ok(name: str) -> str | None:
+    """回傳問題描述；沒問題回傳 None。檔名裡的雜湊必須與內容相符。"""
+    path = FONT_DIR / name
+    if not path.exists():
+        return f"缺少字型檔 assets/fonts/{name}"
+    data = path.read_bytes()
+    m = re.fullmatch(r"[\w-]+-([0-9a-f]{10})\.woff2", name)
+    if data[:4] != b"wOF2" or not m or hashlib.sha256(data).hexdigest()[:10] != m.group(1):
+        return f"字型檔 assets/fonts/{name} 損毀或與檔名雜湊不符"
+    return None
+
+
+def referenced(manifest: dict) -> set:
+    return {t["file"] for e in manifest["faces"].values() for t in (e.get("base"), e.get("extra")) if t and t.get("file")}
+
+
 def write_if_changed(path: pathlib.Path, text: str, changed: list) -> None:
     if not path.exists() or path.read_text(encoding="utf-8") != text:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -342,7 +377,7 @@ def missing(need: dict, manifest: dict) -> dict:
         entry = manifest["faces"].get(f) or {}
         have = set((entry.get("base") or {}).get("chars", "")) | set((entry.get("extra") or {}).get("chars", ""))
         lack = need[f] - have
-        if lack or not (entry.get("base") or {}).get("url"):
+        if lack or not (entry.get("base") or {}).get("file"):
             out[f] = lack
     return out
 
@@ -354,42 +389,18 @@ def cmd_check() -> int:
     for f, chars in lack.items():
         sample = "".join(sorted(chars))[:20]
         problems.append(f"{f} 缺 {len(chars)} 個字（{sample}）" if chars else f"{f} 尚未產生")
+    for name in sorted(referenced(manifest)):
+        bad = file_ok(name)
+        if bad:
+            problems.append(bad)
+    stray = sorted(p.name for p in FONT_DIR.glob("*.woff2") if p.name not in referenced(manifest))
+    if stray:
+        problems.append("assets/fonts/ 有沒被引用的字型檔：" + "、".join(stray))
     if not CSS_OUT.exists() or CSS_OUT.read_text(encoding="utf-8") != render_css(manifest):
         problems.append("assets/fonts/fonts.css 與 authoring/fonts.json 不一致")
     if problems:
         print("字型子集過期，請執行 python3 authoring/build-fonts.py（需要連線到 font.emtech.cc）：\n  " + "\n  ".join(problems), file=sys.stderr)
         return 1
-    return 0
-
-
-def cmd_verify() -> int:
-    """照瀏覽器的方式（GET、帶本站 Origin）抓 fonts.css 實際引用的網址，確認拿到的是字型且允許跨來源。"""
-    manifest, bad, n, origin = load_manifest(), [], 0, site_origin()
-    for face_id in FACE_IDS:
-        for tier in ("base", "extra"):
-            url = ((manifest["faces"].get(face_id) or {}).get(tier) or {}).get("url")
-            if not url:
-                continue
-            n += 1
-            url = served_url(url)
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": UA, "Origin": origin, "Referer": origin + "/"})
-                with urllib.request.urlopen(req, timeout=60) as r:
-                    head = r.read(4)
-                    ctype = r.headers.get("Content-Type", "")
-                    acao = r.headers.get("Access-Control-Allow-Origin", "")
-                if head != b"wOF2":
-                    bad.append(f"{face_id} {tier}：拿到的不是 woff2（Content-Type: {ctype}）{url}")
-                elif acao not in ("*", origin):
-                    bad.append(f"{face_id} {tier}：缺少 Access-Control-Allow-Origin，瀏覽器會拒絕 {url}")
-            except (urllib.error.URLError, TimeoutError) as e:
-                bad.append(f"{face_id} {tier}：{e} {url}")
-    if bad:
-        print("瀏覽器載不到這些字型檔（網站會退回系統字型）：\n  " + "\n  ".join(bad)
-              + "\n若不帶 Origin 抓得到、帶了卻是錯誤頁，是 emfont 的 CDN 快取了錯誤頁：把 build-fonts.py 的 CACHE_KEY 改掉後重跑；"
-              "檔案真的不見了才執行 python3 authoring/build-fonts.py --rebase 重新產生。", file=sys.stderr)
-        return 1
-    print(f"字型檔都在（{n} 個）", file=sys.stderr)
     return 0
 
 
@@ -404,16 +415,25 @@ def cmd_build(rebase: bool) -> int:
                 print(f"{face_id}：凍結 {len(chars)} 個字，向 emfont 產生中…", file=sys.stderr)
                 entry["base"] = {"chars": chars, "url": generate(font, weight, chars)}
                 entry.pop("extra", None)
-                continue
-            lack = need[face_id] - set(entry["base"]["chars"]) - set((entry.get("extra") or {}).get("chars", ""))
-            if lack:
-                chars = norm(set((entry.get("extra") or {}).get("chars", "")) | lack)  # extra 只增不減，網址才不會來回變動
-                print(f"{face_id}：新增 {len(lack)} 個字（{''.join(sorted(lack))[:30]}），extra 共 {len(chars)} 個字", file=sys.stderr)
-                entry["extra"] = {"chars": chars, "url": generate(font, weight, chars)}
+            else:
+                lack = need[face_id] - set(entry["base"]["chars"]) - set((entry.get("extra") or {}).get("chars", ""))
+                if lack:
+                    chars = norm(set((entry.get("extra") or {}).get("chars", "")) | lack)  # extra 只增不減，檔名才不會來回變動
+                    print(f"{face_id}：新增 {len(lack)} 個字（{''.join(sorted(lack))[:30]}），extra 共 {len(chars)} 個字", file=sys.stderr)
+                    entry["extra"] = {"chars": chars, "url": generate(font, weight, chars)}
+            for tier in ("base", "extra"):
+                t = entry.get(tier)
+                if t and (not t.get("file") or file_ok(t["file"]) or not t["file"].startswith(f"{face_id}-{tier}-")):
+                    t["file"] = save_font(face_id, tier, download(t["url"]), changed)
     except RuntimeError as e:
         print(f"✗ {e}\n  字型沒有更新。稍後重跑 python3 authoring/build-fonts.py；"
               "急著發布可用 ALLOW_STALE_FONTS=1（缺的字會以系統字型顯示）。", file=sys.stderr)
         return 1
+    keep = referenced(manifest)
+    for path in sorted(FONT_DIR.glob("*.woff2")):
+        if path.name not in keep:
+            path.unlink()
+            changed.append(path.relative_to(ROOT).as_posix())
     ordered = {"faces": {f: faces[f] for f in FACE_IDS if f in faces}}
     write_if_changed(MANIFEST, json.dumps(ordered, ensure_ascii=False, indent=2) + "\n", changed)
     write_if_changed(CSS_OUT, render_css(ordered), changed)
@@ -436,8 +456,6 @@ def main() -> int:
         return 0
     if "--check" in args:
         return cmd_check()
-    if "--verify" in args:
-        return cmd_verify()
     return cmd_build("--rebase" in args)
 
 
