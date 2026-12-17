@@ -23,7 +23,7 @@
   python3 authoring/build-fonts.py            用字有新增才連網補 extra；沒有變動就不連網、不寫檔（pre-commit 會自動執行）
   python3 authoring/build-fonts.py --check    離線檢查：目前用字都在 manifest 裡、fonts.css 與 manifest 一致（check.py 會呼叫）
   python3 authoring/build-fonts.py --rebase   以目前用字重新凍結 base（會讓所有訪客重新下載一次字型，不要常做）
-  python3 authoring/build-fonts.py --verify   連線確認 manifest 裡的字型網址都還在（每週排程會跑）
+  python3 authoring/build-fonts.py --verify   以瀏覽器的方式連線確認字型網址可用（帶 Origin、要拿到 woff2；每週排程會跑）
   python3 authoring/build-fonts.py --stats    只印出各字重的用字數
 stdout 只印「被修改的檔案路徑」（每行一個，給 pre-commit 用來 git add），說明印在 stderr。
 """
@@ -43,6 +43,10 @@ STYLE = ROOT / "assets" / "css" / "style.css"
 API = "https://font.emtech.cc/g/"
 UA = "me.asdtw.org build-fonts"
 EXTRA_WARN = 150
+# fonts.css 引用字型時加在網址後面的查詢字串（emfont 會忽略它），用來換掉 CDN 的快取鍵。
+# 2026-12-17：emfont 的 Cloudflare 把「emfont 崩潰了」錯誤頁，以一年 immutable 快取在帶 Origin: https://me.asdtw.org 的請求上，
+# 瀏覽器載字型一定帶 Origin，所以整站退回系統字型；不帶 Origin 的 curl 卻正常。--verify 抓到同樣的事時，把這個值改掉即可繞過。
+CACHE_KEY = "r1"
 
 # (代號, emfont 字型 ID, 字重, CSS family 名稱)。family 名稱沿用原本 Google Fonts 的，style.css 不必改。
 FACES = [
@@ -283,6 +287,14 @@ def unicode_range(chars: str) -> str:
     return ", ".join(out)
 
 
+def served_url(url: str) -> str:
+    return f"{url}?k={CACHE_KEY}" if CACHE_KEY else url
+
+
+def site_origin() -> str:
+    return "https://" + (ROOT / "CNAME").read_text(encoding="utf-8").strip()
+
+
 def render_css(manifest: dict) -> str:
     lines = ["/* 由 authoring/build-fonts.py 產生，請勿手改。字型檔由 emfont（https://font.emtech.cc）依全站用字切出；"
              "base 是凍結的用字，extra 是之後才出現的新字。 */"]
@@ -294,7 +306,7 @@ def render_css(manifest: dict) -> str:
                 continue
             rng = f" unicode-range: {unicode_range(t['chars'])};" if tier == "extra" else ""
             lines.append(f'@font-face {{ font-family: "{family}"; font-style: normal; font-weight: {weight}; font-display: swap; '
-                         f'src: url("{t["url"]}") format("woff2");{rng} }}')
+                         f'src: url("{served_url(t["url"])}") format("woff2");{rng} }}')
     return "\n".join(lines) + "\n"
 
 
@@ -351,22 +363,31 @@ def cmd_check() -> int:
 
 
 def cmd_verify() -> int:
-    manifest, bad, n = load_manifest(), [], 0
+    """照瀏覽器的方式（GET、帶本站 Origin）抓 fonts.css 實際引用的網址，確認拿到的是字型且允許跨來源。"""
+    manifest, bad, n, origin = load_manifest(), [], 0, site_origin()
     for face_id in FACE_IDS:
         for tier in ("base", "extra"):
             url = ((manifest["faces"].get(face_id) or {}).get(tier) or {}).get("url")
             if not url:
                 continue
             n += 1
+            url = served_url(url)
             try:
-                req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
+                req = urllib.request.Request(url, headers={"User-Agent": UA, "Origin": origin, "Referer": origin + "/"})
                 with urllib.request.urlopen(req, timeout=60) as r:
-                    if r.status != 200:
-                        bad.append(f"{face_id} {tier}：HTTP {r.status} {url}")
+                    head = r.read(4)
+                    ctype = r.headers.get("Content-Type", "")
+                    acao = r.headers.get("Access-Control-Allow-Origin", "")
+                if head != b"wOF2":
+                    bad.append(f"{face_id} {tier}：拿到的不是 woff2（Content-Type: {ctype}）{url}")
+                elif acao not in ("*", origin):
+                    bad.append(f"{face_id} {tier}：缺少 Access-Control-Allow-Origin，瀏覽器會拒絕 {url}")
             except (urllib.error.URLError, TimeoutError) as e:
                 bad.append(f"{face_id} {tier}：{e} {url}")
     if bad:
-        print("這些字型檔已經無法下載（網站會退回系統字型），請執行 python3 authoring/build-fonts.py --rebase 重新產生：\n  " + "\n  ".join(bad), file=sys.stderr)
+        print("瀏覽器載不到這些字型檔（網站會退回系統字型）：\n  " + "\n  ".join(bad)
+              + "\n若不帶 Origin 抓得到、帶了卻是錯誤頁，是 emfont 的 CDN 快取了錯誤頁：把 build-fonts.py 的 CACHE_KEY 改掉後重跑；"
+              "檔案真的不見了才執行 python3 authoring/build-fonts.py --rebase 重新產生。", file=sys.stderr)
         return 1
     print(f"字型檔都在（{n} 個）", file=sys.stderr)
     return 0
