@@ -465,18 +465,31 @@
     "location": "線上公告",
     "organizer": "東海大學社會學系",
     "summary": "東海大學社會學系放榜日（預定）。",
+    "links": [
+      {
+        "label": "正取心得文章",
+        "path": "articles/116-thu-sociology-admitted.html",
+        "primary": true
+      }
+    ],
     "i18n": {
       "en": {
         "title": "[School] Tunghai University, Department of Sociology: admission results (scheduled)",
         "location": "Online announcement",
         "organizer": "Department of Sociology, Tunghai University",
-        "summary": "The day the Department of Sociology at Tunghai University is scheduled to announce its admission results."
+        "summary": "The day the Department of Sociology at Tunghai University is scheduled to announce its admission results.",
+        "links": [
+          "My write-up on the result"
+        ]
       },
       "ja": {
         "title": "【学校】東海大学（台湾）社会学科 合格発表（予定）",
         "location": "オンラインで発表",
         "organizer": "東海大学（台湾）社会学科",
-        "summary": "東海大学（台湾）社会学科の合格発表日（予定）です。"
+        "summary": "東海大学（台湾）社会学科の合格発表日（予定）です。",
+        "links": [
+          "合格の報告記事"
+        ]
       }
     }
   },

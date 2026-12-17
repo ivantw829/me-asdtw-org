@@ -605,6 +605,24 @@
     }
   },
   {
+    "date": "2026-11-24",
+    "display": "2026/11/24",
+    "category": "研習",
+    "title": "116 學年度特殊選才：天主教輔仁大學社會學系放榜，備取第 9 名",
+    "role": "考生",
+    "url": "https://me.asdtw.org/articles/116-fju-sociology-interview",
+    "i18n": {
+      "en": {
+        "title": "Special talent admission (特殊選才) for the 2027 academic year: Department of Sociology, Fu Jen Catholic University announced results; I was 9th on the waiting list",
+        "role": "Applicant"
+      },
+      "ja": {
+        "title": "116学年度特別選抜（特殊選才）：輔仁大学社会学科の合格発表、補欠9位",
+        "role": "受験者"
+      }
+    }
+  },
+  {
     "date": "2026-11-26",
     "display": "2026/11/26",
     "category": "研究",
@@ -761,6 +779,24 @@
       "ja": {
         "title": "EP2 外国人移住労働者の「勝手な抗議」？｜ポッドキャスト『不是社工的社工』",
         "role": "パーソナリティ"
+      }
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "display": "2026/12/17",
+    "category": "研習",
+    "title": "116 學年度特殊選才：東海大學社會學系放榜，正取第 3 名",
+    "role": "考生",
+    "url": "https://me.asdtw.org/articles/116-thu-sociology-admitted",
+    "i18n": {
+      "en": {
+        "title": "Special talent admission (特殊選才) for the 2027 academic year: Department of Sociology, Tunghai University announced results; I was admitted, ranked 3rd",
+        "role": "Applicant"
+      },
+      "ja": {
+        "title": "116学年度特別選抜（特殊選才）：東海大学（台湾）社会学科の合格発表、正規合格（3位）",
+        "role": "受験者"
       }
     }
   }
