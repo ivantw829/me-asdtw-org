@@ -23,7 +23,7 @@ python3 authoring/add-episode.py 網址 --title 標題 --summary 介紹  # Podca
 python3 authoring/mark-adult.py <slug>  # 把文章標成 18+（--undo 取消），見下方「成人文章」
 bash authoring/publish.sh 原稿.md [圖片資料夾]  # 發文一條龍：md2article → 本機預覽（按 Enter 確認）→ ship → 驗證線上 meta（需要互動；代理程式改用 md2article.py，預覽確認後再跑 ship.sh）
 python3 authoring/verify-live.py <slug>  # 等線上頁面出現並檢查 canonical／og／分享圖
-bash authoring/ship.sh [--pr] "type(scope): 描述"  # 一鍵發布：在 main 上時，小改動直接 commit＋push main；動到 PR 限定檔案（或加 --pr、或在功能分支上）則分支→PR→等 CI→auto squash merge→同步本機（環境變數 CO_AUTHOR、PR_BODY）。注意：它會 git add -A，執行前先看 git status（工作區有站長未提交的修改時，改在 `git worktree add -b <type>/<名稱> <路徑> origin/main` 開的工作區做再 ship）。結尾的 sync 若印出「cannot delete branch … used by worktree」，是其他工作區佔用的分支，PR 已合併，可忽略
+bash authoring/ship.sh [--pr] "type(scope): 描述"  # 一鍵發布：在 main 上時，小改動直接 commit＋push main；動到 PR 限定檔案（或加 --pr、或在功能分支上）則分支→PR→等 CI→auto squash merge→同步本機（環境變數 CO_AUTHOR、PR_BODY）。注意：它會 git add -A，執行前先看 git status（工作區有站長未提交的修改時，改在 `git worktree add -b <type>/<名稱> <路徑> origin/main` 開的工作區做再 ship）。結尾的 sync 會略過其他工作區佔用的分支並列出來，屬正常
 bash authoring/sync.sh             # 本機與 GitHub 對齊：prune、main 快轉、刪已合併的本機分支
 bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保護 main（已套用）
 ```
