@@ -11,21 +11,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=LXGW+Marker+Gothic&display=swap" rel="stylesheet">
 <style>
-  :root { --pink:#e8c8bd; --ink:#23261d; --cream:#fff1eb; --red:#b92b1a; --yellow:#ecb033; --olive:#3d4532; --rust:#74402f; --stick:#b07f5c;
+  :root { --bg:#f8f6ec; --ink:#26281f; --white:#fffdf8; --yellow:#f2c230; --teal:#4a7b7f; --stick:#b58f5e;
     --flute: repeating-linear-gradient(90deg, rgb(255 255 255 / .07) 0 2px, transparent 2px 10px); }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body { --band: var(--pink); --on: var(--ink); background: var(--band); color: var(--on); font-family: "Noto Sans TC", sans-serif; position: relative; }
-  body.article { --band: var(--red); --on: var(--cream); }
-  body.event { --band: var(--rust); --on: var(--cream); }
+  body { --band: var(--bg); --on: var(--ink); background: var(--band); color: var(--on); font-family: "Noto Sans TC", sans-serif; position: relative; }
+  body.article { --band: var(--teal); --on: var(--white); }
+  body.event { --band: var(--yellow); --on: var(--ink); }
 
   /* ---- 右側：角色與背後的手舉牌 ---- */
   .board { position: absolute; background: var(--flute) var(--c); }
   .board::after { content: ""; position: absolute; left: calc(50% - 8px); top: 100%; width: 16px; height: 900px; background: var(--stick); }
   .b1 { --c: var(--yellow); left: 742px; top: 58px; width: 190px; height: 120px; rotate: -6deg; }
-  .b2 { --c: var(--olive); left: 1010px; top: 34px; width: 170px; height: 112px; rotate: 5deg; }
-  .b3 { --c: var(--cream); left: 1046px; top: 226px; width: 150px; height: 100px; rotate: -4deg; }
-  body.article .b2 { --c: var(--ink); }
+  .b2 { --c: var(--ink); left: 1010px; top: 34px; width: 170px; height: 112px; rotate: 5deg; }
+  .b3 { --c: var(--teal); left: 1046px; top: 226px; width: 150px; height: 100px; rotate: -4deg; }
+  body.article .b3 { --c: var(--white); }
+  body.event .b1 { --c: var(--white); }
   .hero { position: absolute; right: 44px; bottom: -14px; height: 600px; }
 
   /* ---- 左側文字 ---- */

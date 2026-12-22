@@ -2,27 +2,27 @@
    賴奕帆 個人網站 — 共用樣式
    設計概念：「舉牌」。首頁是一場街頭行動，每個議題是一塊手舉牌；
    其他頁面的橫幅、按鈕、目前所在的導覽項目都是同一種板子。
-   顏色全部取自角色設定圖：襯衫粉、背心橄欖綠、眼睛紅、星星黃、皮件褐。
+   識別色（取自角色設定圖）：奶白、黃、青綠、墨黑。不另外加主題色。
    字體：標題與板子用霞鶩漫黑（麥克筆黑體），內文用思源黑體。
    無障礙目標：WCAG 2.1 AA（色彩對比、觸控目標、減少動態、320px 重排）
    ========================================================== */
 
 :root {
-  --bg: #f4dfd8;            /* 襯衫粉：頁面底色 */
-  --surface: #fdf4f0;       /* 白板：內容區塊、輸入框 */
-  --surface-2: #e8c8bd;     /* 深一階的粉：首頁現場、標籤、hover */
-  --text: #23261d;
-  --muted: #58563f;
-  --line: #cfa89b;
-  --red: #b92b1a;           /* 眼睛紅：主要按鈕、文章 */
-  --yellow: #ecb033;        /* 星星黃：重點、關於 */
-  --olive: #3d4532;         /* 背心橄欖綠：倡議、頁尾 */
-  --rust: #74402f;          /* 皮件褐：行程 */
-  --ink: #23261d;           /* 帽子黑：作品 */
-  --link: #9c2213;          /* 文字連結與強調字 */
-  --on-dark: #fff1eb;       /* 紅、綠、褐、黑板子上的字 */
-  --on-light: #23261d;      /* 黃、白板子上的字 */
-  --stick: #b07f5c;         /* 舉牌的木棍 */
+  --bg: #f8f6ec;            /* 識別奶白：頁面底色 */
+  --surface: #fffdf8;       /* 白板：內容區塊、輸入框 */
+  --surface-2: #ebe5d1;     /* 深一階的奶白：標籤、次要按鈕、hover */
+  --text: #26281f;
+  --muted: #615b4b;
+  --line: #d2c9ae;
+  --yellow: #f2c230;        /* 識別黃：主要按鈕、重點、關於與行程 */
+  --teal: #4a7b7f;          /* 識別青綠：文章與作品 */
+  --ink: #26281f;           /* 識別墨黑：倡議、頁尾、程式碼 */
+  --link: #8f5500;          /* 琥珀褐：文字連結 */
+  --on-dark: #fffdf8;       /* 青綠、墨黑板子上的字 */
+  --on-light: #26281f;      /* 黃、白板子上的字 */
+  --stick: #b58f5e;         /* 舉牌的木棍 */
+  --board: #26281f;         /* 首頁的墨黑牌子與地面；深色模式反過來用奶白，才不會跟背景糊在一起 */
+  --on-board: #fffdf8;
   --flute: repeating-linear-gradient(90deg, rgb(255 255 255 / .07) 0 1px, transparent 1px 6px); /* 瓦楞板的直紋 */
 
   --font-marker: "LXGW Marker Gothic", "Noto Sans TC", system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -36,50 +36,48 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #1d2018;
-  --surface: #292d22;
-  --surface-2: #353a2c;
-  --text: #f4e0d9;
-  --muted: #c0b3a5;
-  --line: #525845;
-  --red: #b92b1a;
-  --yellow: #ecb033;
-  --olive: #4b553d;
-  --rust: #74402f;
-  --ink: #0f110c;
-  --link: #f79d8c;
-  --on-dark: #fff1eb;
-  --on-light: #23261d;
-  --stick: #8a6247;
+  --bg: #1a1612;
+  --surface: #262019;
+  --surface-2: #362e23;
+  --text: #efe7d8;
+  --muted: #b3a894;
+  --line: #51473a;
+  --yellow: #f2b84b;
+  --teal: #3d686c;
+  --ink: #0d0b09;
+  --link: #f2b84b;
+  --on-dark: #fffdf8;
+  --on-light: #26281f;
+  --stick: #8d6d45;
+  --board: #efe7d8;
+  --on-board: #26281f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1d2018;
-    --surface: #292d22;
-    --surface-2: #353a2c;
-    --text: #f4e0d9;
-    --muted: #c0b3a5;
-    --line: #525845;
-    --red: #b92b1a;
-    --yellow: #ecb033;
-    --olive: #4b553d;
-    --rust: #74402f;
-    --ink: #0f110c;
-    --link: #f79d8c;
-    --on-dark: #fff1eb;
-    --on-light: #23261d;
-    --stick: #8a6247;
+    --bg: #1a1612;
+    --surface: #262019;
+    --surface-2: #362e23;
+    --text: #efe7d8;
+    --muted: #b3a894;
+    --line: #51473a;
+    --yellow: #f2b84b;
+    --teal: #3d686c;
+    --ink: #0d0b09;
+    --link: #f2b84b;
+    --on-dark: #fffdf8;
+    --on-light: #26281f;
+    --stick: #8d6d45;
+    --board: #efe7d8;
+    --on-board: #26281f;
   }
 }
 
-/* --tint：板子上的標籤與次要按鈕底色（紅底用加深，淺字對比才夠 4.5:1）。
-   每個主導覽區塊有自己的板子顏色；build-static.py 在頁首寫 data-section，頁首與後面的 main 都吃得到 */
-.site-header, .site-header ~ main { --band: var(--red); --on-band: var(--on-dark); --tint: rgb(0 0 0 / .2); }
-.site-header[data-section="about"], .site-header[data-section="about"] ~ main { --band: var(--yellow); --on-band: var(--on-light); --tint: rgb(35 38 29 / .15); }
-.site-header[data-section="advocacy"], .site-header[data-section="advocacy"] ~ main { --band: var(--olive); --tint: rgb(255 241 235 / .15); }
-.site-header[data-section="events"], .site-header[data-section="events"] ~ main { --band: var(--rust); --tint: rgb(255 241 235 / .15); }
-.site-header[data-section="projects"], .site-header[data-section="projects"] ~ main { --band: var(--ink); --tint: rgb(255 241 235 / .15); }
+/* 每個主導覽區塊用一種識別色；build-static.py 在頁首寫 data-section，頁首與後面的 main 都吃得到。
+   預設（首頁、關於、行程）是黃。--tint：板子上的標籤與次要按鈕底色 */
+.site-header, .site-header ~ main { --band: var(--yellow); --on-band: var(--on-light); --tint: rgb(38 40 31 / .13); }
+.site-header:is([data-section="articles"], [data-section="projects"]), .site-header:is([data-section="articles"], [data-section="projects"]) ~ main { --band: var(--teal); --on-band: var(--on-dark); --tint: rgb(0 0 0 / .2); }
+.site-header[data-section="advocacy"], .site-header[data-section="advocacy"] ~ main { --band: var(--ink); --on-band: var(--on-dark); --tint: rgb(255 253 248 / .16); }
 
 /* ---------- 基礎 ---------- */
 /* 清單篩選靠 hidden 屬性隱藏預渲染的卡片；卡片本身有 display 設定，所以要明確壓過 */
@@ -113,7 +111,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* ---------- 頁首 ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); }
-.site-header[data-section="home"] { background: var(--surface-2); }
 .site-header .wrap { display: flex; align-items: center; gap: 12px; min-height: 72px; }
 .brand {
   margin-right: auto; display: inline-flex; align-items: center; min-height: 44px;
@@ -143,7 +140,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .lang-icon { fill: none; stroke: currentColor; stroke-width: 1.8; }
 .lang-switch {
   position: absolute; right: 0; top: calc(100% + 4px); z-index: 60; min-width: 10em; padding: 6px;
-  display: grid; background: var(--surface); box-shadow: 0 12px 32px rgb(35 38 29 / .28);
+  display: grid; background: var(--surface); box-shadow: 0 12px 32px rgb(38 40 31 / .28);
 }
 .lang-switch a { display: flex; align-items: center; min-height: 44px; padding: 4px 12px; color: var(--text); text-decoration: none; }
 .lang-switch a:hover { background: var(--surface-2); }
@@ -165,7 +162,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 
 /* 緊急公告（authoring/site.json 的 alert，由 build-static.py 寫入一級頁面） */
-.site-alert { background: var(--red); color: var(--on-dark); }
+.site-alert { background: var(--ink); color: var(--on-dark); }
 .site-alert .wrap { padding-block: 24px 28px; }
 .site-alert-time { margin: 0 0 6px; font-weight: 500; }
 .site-alert-text { margin: 0 0 18px; max-width: 24em; font-family: var(--font-marker); font-weight: 500; font-size: clamp(1.5rem, 4vw, 2.4rem); line-height: 1.35; }
@@ -219,9 +216,9 @@ main { min-height: 60vh; overflow-x: clip; } /* 滿版橫幅與歪斜的牌子�
 }
 .subnav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .subnav a[aria-current="page"] { background: var(--bg); color: var(--page-text); margin-bottom: -1px; }
-:root { --page-text: #23261d; }
-:root[data-theme="dark"] { --page-text: #f4e0d9; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page-text: #f4e0d9; } }
+:root { --page-text: #26281f; }
+:root[data-theme="dark"] { --page-text: #efe7d8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page-text: #efe7d8; } }
 
 /* ---------- 按鈕與標籤 ---------- */
 .btn {
@@ -231,7 +228,7 @@ main { min-height: 60vh; overflow-x: clip; } /* 滿版橫幅與歪斜的牌子�
   text-decoration: none; text-align: center; cursor: pointer; transition: rotate .18s, background-color .18s;
 }
 .btn:hover { rotate: -1.5deg; }
-.btn-primary { background: var(--flute) var(--red); color: var(--on-dark); font-weight: 700; }
+.btn-primary { background: var(--flute) var(--yellow); color: var(--on-light); font-weight: 700; }
 .btn-sm { min-height: 44px; padding: 7px 16px; font-size: .94rem; }
 /* 橫幅裡的按鈕：主要是白板，次要是半透明 */
 .page-head .btn, .contact .btn { background: var(--tint); color: var(--on-band); }
@@ -243,7 +240,7 @@ main { min-height: 60vh; overflow-x: clip; } /* 滿版橫幅與歪斜的牌子�
 }
 .chip-hot { background: var(--yellow); color: var(--on-light); font-weight: 700; }
 .chip-neutral { background: var(--line); }
-.chip-teal { background: var(--olive); color: var(--on-dark); }
+.chip-teal { background: var(--ink); color: var(--on-dark); }
 a.tag, button.tag { min-height: 40px; padding: 6px 14px; }
 a.tag:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 button.tag { border: 0; font-family: inherit; cursor: pointer; }
@@ -275,10 +272,10 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
    ========================================================== */
 .hero {
   display: grid; gap: 24px; padding-top: 24px;
-  border-image: conic-gradient(var(--surface-2) 0 0) fill 0 / 0 / 0 100vmax;
+  border-image: linear-gradient(var(--bg) calc(100% - 10px), var(--board) 0) fill 0 / 0 / 0 100vmax; /* 底下 10px 是地面 */
 }
-.hero .btn { background: var(--surface); }
-.hero .btn-primary { background: var(--flute) var(--red); }
+.hero .btn { background: var(--surface-2); }
+.hero .btn-primary { background: var(--flute) var(--yellow); }
 .hello, .tagline { font-family: var(--font-marker); font-weight: 500; font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.3; margin: 0; }
 .name { font-size: clamp(6rem, 29vw, 9rem); line-height: 1; margin: .06em 0 .1em -.05em; white-space: nowrap; }
 .intro { max-width: 32rem; margin: 22px 0 0; }
@@ -296,14 +293,14 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 }
 /* 木棍：從牌子底部一路伸到畫面外，由 .crowd 裁切 */
 .placards li::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 1cqw); top: 100%; width: 2cqw; height: 160cqw; background: var(--stick); }
-.placards li:nth-child(1) { --x: 0; --y: 7%; --r: -5deg; --c: var(--red); }
-.placards li:nth-child(2) { --x: 65%; --y: 5.5%; --r: 4deg; --c: var(--olive); }
+.placards li:nth-child(1) { --x: 0; --y: 7%; --r: -5deg; --c: var(--teal); }
+.placards li:nth-child(2) { --x: 65%; --y: 5.5%; --r: 4deg; --c: var(--board); --on: var(--on-board); }
 .placards li:nth-child(3) { --x: 35%; --y: 0; --r: -1.5deg; --c: var(--yellow); --on: var(--on-light); }
-.placards li:nth-child(4) { --x: 2%; --y: 25%; --r: 3deg; --c: #fdf4f0; --on: var(--on-light); --z: 2; }
-.placards li:nth-child(5) { --x: 71%; --y: 23%; --r: -4deg; --c: #fdf4f0; --on: var(--on-light); --z: 2; }
-.placards li:nth-child(6) { --x: 0; --y: 42%; --r: -4deg; --c: var(--rust); --z: 3; }
-.placards li:nth-child(7) { --x: 77%; --y: 43%; --r: 5deg; --c: var(--red); --z: 3; }
-.placards li:nth-child(8) { --x: 5%; --y: 66%; --r: 4deg; --c: var(--yellow); --on: var(--on-light); --z: 4; }
+.placards li:nth-child(4) { --x: 2%; --y: 25%; --r: 3deg; --c: var(--yellow); --on: var(--on-light); --z: 2; }
+.placards li:nth-child(5) { --x: 71%; --y: 23%; --r: -4deg; --c: var(--teal); --z: 2; }
+.placards li:nth-child(6) { --x: 0; --y: 42%; --r: -4deg; --c: var(--board); --on: var(--on-board); --z: 3; }
+.placards li:nth-child(7) { --x: 77%; --y: 43%; --r: 5deg; --c: var(--yellow); --on: var(--on-light); --z: 3; }
+.placards li:nth-child(8) { --x: 5%; --y: 66%; --r: 4deg; --c: var(--teal); --z: 4; }
 /* 英文、日文字數多，縮小字級並限制寬度，讓每塊牌子自然換行 */
 :lang(ja) .placards li { font-size: 4.4cqw; max-width: 32cqw; text-wrap: balance; }
 :lang(en) .placards li { font-size: 4.4cqw; width: min-content; min-width: 25cqw; }
@@ -346,7 +343,7 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 .latest .grid { gap: 20px; }
 @media (min-width: 900px) { .latest .grid { grid-template-columns: 1.15fr 1fr; } .latest .card:first-child { grid-row: span 2; } }
 .latest .card { background: var(--surface); padding: 28px; border: 0; display: flex; flex-direction: column; }
-.latest .card:first-child { --text: var(--on-dark); --muted: var(--on-dark); --link: var(--on-dark); background: var(--flute) var(--red); color: var(--on-dark); padding: clamp(28px, 4vw, 48px); }
+.latest .card:first-child { --text: var(--on-dark); --muted: var(--on-dark); --link: var(--on-dark); background: var(--flute) var(--teal); color: var(--on-dark); padding: clamp(28px, 4vw, 48px); }
 .latest .card:first-child h3 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); margin-block: auto 16px; padding-top: 24px; }
 .latest .card:first-child p { font-size: 1.06rem; }
 .latest .card:first-child .tag { background: rgb(0 0 0 / .2); color: var(--on-dark); }
@@ -386,7 +383,7 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 }
 
 /* 首頁邀約與支持：黃色滿版 */
-.contact { --band: var(--yellow); --on-band: var(--on-light); --tint: rgb(35 38 29 / .15); padding-block: 80px 96px; margin-top: 40px; }
+.contact { --band: var(--yellow); --on-band: var(--on-light); --tint: rgb(38 40 31 / .15); padding-block: 80px 96px; margin-top: 40px; }
 .contact .grid--2 { gap: 40px 64px; margin-top: 40px; }
 .contact .panel-card { background: none; padding: 0; }
 
@@ -441,7 +438,7 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 .milestone-list li:first-child::before { top: 1.1em; }
 .milestone-list li:last-child::before { bottom: calc(100% - 1.4em); }
 .milestone-list li:only-child::before { display: none; }
-.milestone-list li::after { content: ""; position: absolute; left: 0; top: 1.05em; width: 12px; height: 12px; background: var(--red); }
+.milestone-list li::after { content: ""; position: absolute; left: 0; top: 1.05em; width: 12px; height: 12px; background: var(--teal); }
 
 /* ---------- 列表（連結、募資項目、公開發言） ---------- */
 .link-list { list-style: none; margin: 0; padding: 0; gap: 0; }
@@ -494,7 +491,7 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 .err-banner .b-dark { display: none; }
 .err-banner .b-rainbow { opacity: 0; transition: opacity .35s; }
 .err-banner:hover .b-rainbow { opacity: 1; }
-.err-code { position: absolute; left: 6%; top: 8%; padding: .1em .3em; background: var(--red); color: var(--on-dark); font: 500 13cqw/1.1 var(--font-marker); user-select: none; }
+.err-code { position: absolute; left: 6%; top: 8%; padding: .1em .3em; background: var(--teal); color: var(--on-dark); font: 500 13cqw/1.1 var(--font-marker); user-select: none; }
 [data-theme="dark"] .err-banner .b-light { display: none; }
 [data-theme="dark"] .err-banner .b-dark { display: block; }
 @media (prefers-color-scheme: dark) {
@@ -507,7 +504,7 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 /* ---------- 頁尾 ---------- */
 .site-footer {
   --text: var(--on-dark); --muted: var(--on-dark); --link: var(--on-dark);
-  margin-top: 88px; padding-block: 72px calc(48px + var(--tabbar)); background: var(--olive); color: var(--on-dark); font-size: .95rem;
+  margin-top: 88px; padding-block: 72px calc(48px + var(--tabbar)); background: var(--ink); color: var(--on-dark); font-size: .95rem;
 }
 .contact:last-child { margin-bottom: 0; }
 main:has(.contact) + .site-footer { margin-top: 0; }
@@ -557,7 +554,7 @@ main:has(.contact) + .site-footer { margin-top: 0; }
 .toc ol { list-style: none; margin: 0; padding: 0; }
 .toc a { display: block; padding: 7px 0 7px 14px; border-left: 4px solid var(--line); color: var(--text); text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
-.toc a[aria-current="true"] { border-color: var(--red); font-weight: 700; }
+.toc a[aria-current="true"] { border-color: var(--teal); font-weight: 700; }
 
 .prose { font-size: 1.08rem; line-height: 1.95; max-width: var(--prose-w); }
 .page-head + .prose { padding-top: 56px; }
@@ -595,13 +592,13 @@ main:has(.contact) + .site-footer { margin-top: 0; }
 .prose pre code { background: none; padding: 0; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1.8em 0; font-size: .96rem; display: block; overflow-x: auto; }
 .prose th, .prose td { padding: 11px 14px; text-align: left; white-space: nowrap; border-bottom: 2px solid var(--line); }
-.prose thead th { background: var(--olive); color: var(--on-dark); border: 0; font-weight: 700; }
+.prose thead th { background: var(--ink); color: var(--on-dark); border: 0; font-weight: 700; }
 .prose tbody th { font-weight: 700; }
 .prose caption { text-align: left; font-weight: 700; padding-bottom: 10px; }
 /* site.js 把表格包進 .table-wrap 來捲動，表格本身維持 display: table；沒有 JS 時沿用上面的 display: block */
 .prose .table-wrap { overflow-x: auto; margin: 1.8em 0; }
 .prose .table-wrap table { display: table; overflow: visible; margin: 0; }
-.callout { --text: var(--on-light); --link: #7d1a0d; margin: 2em 0; padding: 22px 26px; background: var(--flute) var(--yellow); color: var(--on-light); }
+.callout { --text: var(--on-light); --link: var(--on-light); margin: 2em 0; padding: 22px 26px; background: var(--flute) var(--yellow); color: var(--on-light); }
 .page-head .callout { --text: var(--page-text); --link: var(--page-text); background: var(--surface); color: var(--page-text); margin-block: 28px 0; }
 .callout > :last-child { margin-bottom: 0; }
 .callout p, .callout li::marker { color: inherit; }
@@ -644,20 +641,20 @@ main:has(.contact) + .site-footer { margin-top: 0; }
 .cal-weekdays { font-size: .86rem; color: var(--muted); margin-bottom: 6px; }
 .cal-cell { position: relative; aspect-ratio: 1; min-height: 38px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-size: .95rem; font-variant-numeric: tabular-nums; border-radius: 2px; }
 .cal-day.is-today { box-shadow: inset 0 0 0 2px var(--text); font-weight: 700; }
-button.cal-day.has-event { border: 0; padding: 0; background: var(--rust); color: var(--on-dark); font-family: inherit; font-weight: 700; cursor: pointer; }
+button.cal-day.has-event { border: 0; padding: 0; background: var(--teal); color: var(--on-dark); font-family: inherit; font-weight: 700; cursor: pointer; }
 button.cal-day.has-event:hover { rotate: -4deg; }
 button.cal-day.has-event.is-selected { background: var(--yellow); color: var(--on-light); }
 button.cal-day.has-event.is-today { box-shadow: inset 0 0 0 2px var(--surface), 0 0 0 2px var(--text); }
 .cal-dot { display: none; }
 .cal-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; margin-top: 10px; font-size: .88rem; color: var(--muted); }
 .cal-legend { display: inline-flex; align-items: center; gap: 8px; }
-.cal-legend-dot { width: 14px; height: 14px; background: var(--rust); border-radius: 2px; }
+.cal-legend-dot { width: 14px; height: 14px; background: var(--teal); border-radius: 2px; }
 .cal-today-btn { min-height: 40px; border: 0; background: transparent; color: var(--link); font: inherit; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 
 .meetup-card { padding: 24px; background: var(--flute) var(--yellow); color: var(--on-light); }
 .meetup-card h2 { font-size: 1.35rem; margin-bottom: 8px; }
 .meetup-card p { font-size: .96rem; margin-bottom: 8px; }
-.meetup-card .btn { background: rgb(35 38 29 / .12); color: var(--on-light); }
+.meetup-card .btn { background: rgb(38 40 31 / .12); color: var(--on-light); }
 .meetup-card .btn-primary { background: var(--on-light); color: var(--on-dark); }
 
 .events-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; margin-bottom: 8px; }
@@ -695,7 +692,7 @@ button.cal-day.has-event.is-today { box-shadow: inset 0 0 0 2px var(--surface), 
 .join-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 64px; counter-reset: join-step; grid-template-columns: minmax(0, 1fr); }
 .join-steps > li { counter-increment: join-step; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 .join-steps h3 { position: relative; min-height: 1.87em; padding: .25em 0 0 2.5em; font-size: 1.6rem; } /* 不用 flex：標題裡有 <span lang>，會被拆成好幾欄 */
-.join-steps h3::before { content: counter(join-step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.7em; height: 1.7em; rotate: -4deg; background: var(--flute) var(--red); color: var(--on-dark); font-size: 1.1em; }
+.join-steps h3::before { content: counter(join-step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.7em; height: 1.7em; rotate: -4deg; background: var(--flute) var(--yellow); color: var(--on-light); font-size: 1.1em; }
 .join-steps p { margin: 0; max-width: 42rem; }
 .join-fig { margin: 10px 0 0; max-width: 54rem; background: var(--surface-2); padding: clamp(10px, 3vw, 32px); }
 .join-fig svg { display: block; width: 100%; height: auto; }
@@ -710,7 +707,7 @@ button.cal-day.has-event.is-today { box-shadow: inset 0 0 0 2px var(--surface), 
 .jd-field { fill: var(--bg); stroke: var(--line); }
 .jd-field-on { fill: var(--surface-2); stroke: var(--link); stroke-width: 2; }
 .jd-ring { fill: none; stroke: var(--link); stroke-width: 3; stroke-dasharray: 7 5; }
-.jd-teal, .jd-step-on { fill: var(--red); }
+.jd-teal, .jd-step-on { fill: var(--teal); }
 .jd-step { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
 .jd-step-on { stroke: none; }
 .jd-link { stroke: var(--line); stroke-width: 2; }
@@ -729,12 +726,12 @@ button.cal-day.has-event.is-today { box-shadow: inset 0 0 0 2px var(--surface), 
 .age-noscript { margin-top: 56px; padding: 28px; background: var(--surface); }
 .age-gate, .modal-dialog { border: 0; padding: 0; background: transparent; width: min(92vw, 29rem); color: var(--text); }
 .age-gate::backdrop { background: var(--ink); }
-.modal-dialog::backdrop { background: rgb(20 22 16 / .72); }
+.modal-dialog::backdrop { background: rgb(20 17 13 / .72); }
 .age-gate form, .modal-dialog form { position: relative; background: var(--surface); padding: 30px; }
 .age-gate form { display: grid; gap: 14px; }
 .age-gate h2, .modal-dialog h2 { font-size: 1.6rem; line-height: 1.35; padding-right: 44px; }
 .age-gate p { margin: 0; }
-.age-gate .age-gate-badge { justify-self: start; padding: .15em .45em; rotate: -4deg; background: var(--flute) var(--red); color: var(--on-dark); font: 500 2.2rem/1.2 var(--font-marker); }
+.age-gate .age-gate-badge { justify-self: start; padding: .15em .45em; rotate: -4deg; background: var(--flute) var(--teal); color: var(--on-dark); font: 500 2.2rem/1.2 var(--font-marker); }
 .age-gate-actions { display: grid; gap: 10px; }
 .age-gate-note { font-size: .88rem; color: var(--muted); }
 .modal-dialog p { margin: 10px 0 18px; }
@@ -751,7 +748,7 @@ button.cal-day.has-event.is-today { box-shadow: inset 0 0 0 2px var(--surface), 
 .contact-list a:hover { background: var(--surface-2); }
 .contact-name { font-weight: 700; }
 .contact-info { overflow-wrap: anywhere; font-size: .94rem; }
-.contact-list a.is-primary { background: var(--flute) var(--red); color: var(--on-dark); }
+.contact-list a.is-primary { background: var(--flute) var(--yellow); color: var(--on-light); }
 
 /* ==========================================================
    手機：主導覽移到畫面底部，拇指點得到；頁首只留名字、語言與深淺色

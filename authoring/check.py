@@ -700,7 +700,7 @@ else:
     for k in sorted(set(dark_a) | set(dark_b)):
         if dark_a.get(k, "").lower() != dark_b.get(k, "").lower():
             err(f"style.css：深色變數 {k} 在兩個區塊不一致（{dark_a.get(k)} ≠ {dark_b.get(k)}）")
-    DOC_TOKENS = ("--bg", "--surface", "--surface-2", "--text", "--muted", "--line", "--red", "--yellow", "--olive", "--rust", "--ink", "--link")
+    DOC_TOKENS = ("--bg", "--surface", "--surface-2", "--text", "--muted", "--line", "--yellow", "--teal", "--ink", "--link")
     for doc in ("authoring/DESIGN-SPEC.md", "authoring/STYLE-PROMPT.md"):
         rows = {m.group(1): m.group(0).lower() for m in
                 re.finditer(r"^\|\s*`(--[\w-]+)`.*$", (ROOT / doc).read_text(encoding="utf-8"), re.M)}
