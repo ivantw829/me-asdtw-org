@@ -799,5 +799,39 @@
         "role": "受験者"
       }
     }
+  },
+  {
+    "date": "2026-12-22",
+    "display": "2026/12/22",
+    "category": "研習",
+    "title": "116 學年度特殊選才：東吳大學社會工作學系放榜，未上榜",
+    "role": "考生",
+    "i18n": {
+      "en": {
+        "title": "Special talent admission (特殊選才) for the 2027 academic year: Department of Social Work, Soochow University announced results; I was not admitted",
+        "role": "Applicant"
+      },
+      "ja": {
+        "title": "116学年度特別選抜（特殊選才）：東呉大学ソーシャルワーク学科の合格発表、不合格",
+        "role": "受験者"
+      }
+    }
+  },
+  {
+    "date": "2026-12-22",
+    "display": "2026/12/22",
+    "category": "研習",
+    "title": "116 學年度特殊選才：東吳大學社會學系放榜，未上榜",
+    "role": "考生",
+    "i18n": {
+      "en": {
+        "title": "Special talent admission (特殊選才) for the 2027 academic year: Department of Sociology, Soochow University announced results; I was not admitted",
+        "role": "Applicant"
+      },
+      "ja": {
+        "title": "116学年度特別選抜（特殊選才）：東呉大学社会学科の合格発表、不合格",
+        "role": "受験者"
+      }
+    }
   }
 ]
