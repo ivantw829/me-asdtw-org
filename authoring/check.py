@@ -744,6 +744,14 @@ else:
                 if v and v.lower() not in row:
                     err(f"{doc}：{t} 的{name}值應為 {v}（style.css 改了色票，這份文件要一併更新）")
 
+    # 留言區的兩份 giscus 主題也用同一組色票
+    for name, vals in (("light", light), ("dark", dark_a)):
+        rel = f"assets/css/giscus-{name}.css"
+        found = dict(re.findall(r"(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\b", (ROOT / rel).read_text(encoding="utf-8")))
+        for t, v in found.items():
+            if vals.get(t, "").lower() != v.lower():
+                err(f"{rel}：{t} 應為 {vals.get(t)}（與 style.css 一致）")
+
 # ---------- 結果 ----------
 if errors:
     print(f"發現 {len(errors)} 個問題：")

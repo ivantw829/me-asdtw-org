@@ -317,7 +317,7 @@ def apply_toc(rel: str, text: str) -> str:
     toc = "<div data-article-toc></div>"
     if len(items) > 1:
         lis = "".join(f'<li><a href="#{hid}"{f" lang={chr(34)}{lg}{chr(34)}" if lg else ""}>{title}</a></li>' for hid, title, lg in items)
-        toc = f'<nav class="toc" data-article-toc aria-labelledby="toc-title"><h2 id="toc-title">本文段落</h2><ol>{lis}</ol></nav>'
+        toc = f'<nav class="toc" data-article-toc aria-labelledby="toc-title"><details data-fold><summary id="toc-title">本文段落</summary><ol>{lis}</ol></details></nav>'
     text, n = TOC_RE.subn(lambda m: toc, text, count=1)
     if not n:
         sys.exit(f"{rel}：找不到 data-article-toc 掛載點")

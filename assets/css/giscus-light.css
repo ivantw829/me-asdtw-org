@@ -1,0 +1,20 @@
+/* giscus 留言區的淺色主題：以 giscus 內建主題為底，換成本站色票。
+   色票與 style.css 相同（check.py 會比對），由 site.js 的 giscusStyle() 指定。 */
+@import url("https://giscus.app/themes/light.css");
+:root {
+  --paper: #f8f6ec; --tint: #ebe7d6; --ink: #26281f; --soft: #4b4e41; --line: #26281f;
+  --label: #26281f; --on-label: #f8f6ec; --teal: #2c595d;
+}
+main {
+  --color-canvas-default: var(--paper); --color-canvas-overlay: var(--paper); --color-canvas-inset: var(--paper); --color-canvas-subtle: var(--tint);
+  --color-fg-default: var(--ink); --color-fg-muted: var(--soft); --color-fg-subtle: var(--soft);
+  --color-border-default: var(--line); --color-border-muted: var(--line);
+  --color-accent-fg: var(--teal); --color-accent-emphasis: var(--teal); --color-accent-muted: var(--teal); --color-accent-subtle: var(--tint);
+  --color-btn-text: var(--ink); --color-btn-bg: var(--paper); --color-btn-border: var(--line); --color-btn-hover-bg: var(--tint); --color-btn-hover-border: var(--line);
+  --color-btn-active-bg: var(--tint); --color-btn-active-border: var(--line); --color-btn-selected-bg: var(--tint);
+  --color-btn-primary-text: var(--on-label); --color-btn-primary-bg: var(--label); --color-btn-primary-border: var(--line);
+  --color-btn-primary-hover-bg: var(--label); --color-btn-primary-hover-border: var(--line); --color-btn-primary-selected-bg: var(--label);
+  --color-btn-primary-disabled-text: var(--soft); --color-btn-primary-disabled-bg: var(--tint); --color-btn-primary-disabled-border: var(--line);
+  --color-segmented-control-bg: var(--tint); --color-segmented-control-button-bg: var(--paper); --color-segmented-control-button-selected-border: var(--line);
+  --color-action-list-item-default-hover-bg: var(--tint); --color-social-reaction-bg-hover: var(--tint); --color-social-reaction-bg-reacted-hover: var(--tint);
+}

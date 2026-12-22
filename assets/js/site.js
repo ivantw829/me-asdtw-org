@@ -34,9 +34,14 @@ const SITE = {
     themeMetas.forEach(([m, original]) => m.setAttribute("content", paper || original));
   };
   paintThemeColor();
+  // 留言區的配色在 assets/css/giscus-{light,dark}.css，由 giscus 的 iframe 載入；本機預覽（http）它讀不到，改用內建主題
+  const giscusStyle = () => {
+    const name = isDark() ? "dark" : "light";
+    return location.protocol === "https:" ? `${BASE}assets/css/giscus-${name}.css` : name;
+  };
   const giscusTheme = () => {
     const g = document.querySelector("iframe.giscus-frame");
-    if (g) g.contentWindow.postMessage({ giscus: { setConfig: { theme: isDark() ? "dark" : "light" } } }, "https://giscus.app");
+    if (g) g.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusStyle() } } }, "https://giscus.app");
   };
   document.querySelectorAll("[data-pref]").forEach((group) => {
     const key = group.dataset.pref;
@@ -68,7 +73,7 @@ const SITE = {
   }
 
   /* ---------- 切換語言：保留篩選、展開狀態與閱讀位置 ----------
-     篩選狀態都寫在網址查詢字串（文章 ?category/?tag/?q、作品／倡議／時間軸 ?category、行程 ?status/?date/?month/?past），
+     篩選狀態都寫在網址查詢字串（文章 ?category/?tag/?q、作品／倡議／時間軸 ?category、行程 ?status/?date/?month/?past/?cal），
      語言連結的 href 隨時跟著目前的查詢字串（syncLangLinks），所以新分頁開啟、複製連結與預先渲染也都帶得到。
      閱讀位置：三語頁面結構大致相同，記下畫面頂端是 main 裡第幾個區塊與區塊內偏移，到新語言頁以區塊類型序列對齊（alignIndex）後對回同一個區塊；
      對不上時改用帶 id 的元素（例如行程卡片 event-<slug>），再不行才用捲動比例。
@@ -110,7 +115,7 @@ const SITE = {
       // 修飾鍵或中鍵是開新分頁／視窗：新分頁拿不到這裡的 sessionStorage，也不要在本分頁留下紀錄
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const opens = [];
-      document.querySelectorAll("main details").forEach((d, i) => { if (d.open) opens.push(i); });
+      document.querySelectorAll("main details:not([data-fold])").forEach((d, i) => { if (d.open) opens.push(i); });
       // 對位的基準：優先取「開頭在畫面內、最靠上」的區塊；被畫面頂端切掉一半的區塊在另一語言長度不同，拿它對位會整段偏移。
       // 只有一個長區塊佔滿整個畫面時，才退回用被切到的那個。
       const pick = (els) => {
@@ -174,7 +179,7 @@ const SITE = {
     const apply = () => {
       queued = false;
       if (done) return;
-      const ds = document.querySelectorAll("main details");
+      const ds = document.querySelectorAll("main details:not([data-fold])");
       (saved.opens || []).forEach((i) => { if (ds[i] && !opened.has(i)) { ds[i].open = true; opened.add(i); } });
       window.scrollTo({ top: Math.max(0, target()), behavior: "instant" });
     };
@@ -253,6 +258,23 @@ const SITE = {
     });
     document.querySelectorAll(".prose pre").forEach((el, i) => watch(el, `程式碼 ${i + 1}`));
   }
+
+  /* ---------- 窄螢幕才收合的區塊（data-fold：文章目錄、行程月曆） ----------
+     寬度以 rem 計算，和 style.css 的容器查詢用同一個斷點，讀者放大字級時也會跟著換。只有跨過斷點時才動，不蓋掉讀者自己的開合。 */
+  const foldNarrow = (d, rem, openNarrow = () => false) => {
+    let wide = null;
+    const sync = () => {
+      const now = root.clientWidth / parseFloat(getComputedStyle(root).fontSize) >= rem;
+      if (now === wide) return;
+      wide = now;
+      d.open = wide || openNarrow();
+    };
+    sync();
+    if ("ResizeObserver" in window) new ResizeObserver(sync).observe(root);
+    else addEventListener("resize", sync);
+  };
+  const tocFold = document.querySelector("[data-article-toc] details");
+  if (tocFold) foldNarrow(tocFold, 70);
 
   /* ---------- 文章頁：目錄標出目前讀到的段落（目錄本身由 build-static.py 寫入） ---------- */
   const tocLinks = [...document.querySelectorAll("[data-article-toc] a")];
@@ -475,10 +497,23 @@ const SITE = {
       const first = list.find((ev) => ev.end >= todayIso);
       if (first) viewDate(first.date);
 
+      // 窄螢幕把月曆收進可展開的區塊，行程清單才不會被推到很下面；網址帶了日期、月份，或讀者展開過（?cal=1）就直接打開
+      if (calEl) {
+        const fold = document.createElement("details");
+        fold.className = "cal-fold";
+        fold.dataset.fold = "";
+        const sum = document.createElement("summary");
+        sum.textContent = t("calFold");
+        calEl.parentElement.classList.add("has-cal");
+        calEl.before(fold);
+        fold.append(sum, calEl);
+        calEl.hidden = false;
+        sum.addEventListener("click", () => setQuery({ cal: fold.open ? "" : "1" }));
+        foldNarrow(fold, 44.3, () => { const p = new URLSearchParams(location.search); return ["cal", "date", "month"].some((k) => p.get(k)); });
+      }
+
       const renderCal = () => {
         if (!calEl) return;
-        calEl.hidden = false;
-        calEl.parentElement.classList.add("has-cal");
         const evs = filtered();
         const cells = Array.from({ length: new Date(viewYear, viewMonth, 1).getDay() }, () => '<span class="cal-cell" aria-hidden="true"></span>');
         const days = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -697,7 +732,7 @@ const SITE = {
     s.async = true; s.crossOrigin = "anonymous";
     const set = { "repo": SITE.giscus.repo, "repo-id": SITE.giscus.repoId, "category": SITE.giscus.category, "category-id": SITE.giscus.categoryId,
       "mapping": "pathname", "strict": "0", "reactions-enabled": "1", "emit-metadata": "0", "input-position": "top",
-      "theme": isDark() ? "dark" : "light", "lang": "zh-TW", "loading": "lazy" };
+      "theme": giscusStyle(), "lang": "zh-TW", "loading": "lazy" };
     Object.entries(set).forEach(([k, v]) => s.setAttribute("data-" + k, v));
     gc.querySelector(".cell").appendChild(s);
   };
