@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   ============================================================
-  文章範本 v1　（給 AI 與人類共用的固定版型）
+  文章範本 v2　（給 AI 與人類共用的固定版型）
   ------------------------------------------------------------
   使用方式：複製本檔 → 存成 articles/<slug>.html → 替換所有 {{...}}。
   規則：
@@ -28,7 +28,7 @@
   <meta name="author" content="賴奕帆">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f8f6ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a1612" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1a1b13" media="(prefers-color-scheme: dark)">
   <!-- 社群分享：Open Graph（Facebook、LINE、Discord、Threads…）與 X/Twitter Card -->
   <meta property="og:site_name" content="賴奕帆">
   <meta property="og:locale" content="zh_TW">
@@ -60,39 +60,39 @@
   <link rel="icon" href="../assets/img/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=78cc834d">
-  <link rel="stylesheet" href="../assets/css/style.css?v=6a0a6dde">
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=bfc48865">
+  <link rel="stylesheet" href="../assets/css/style.css?v=6835cd97">
+  <script>(function(r){r.setAttribute('data-js','');try{['theme','size','face','dir'].forEach(function(k){var v=localStorage.getItem(k);if(v)r.setAttribute('data-'+k,v)})}catch(e){}})(document.documentElement)</script>
   <!-- ↑↑↑ 以上 head 區塊不得修改 ↑↑↑ -->
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
+  <div class="frame">
   <header data-site-header></header>
 
   <main id="main">
     <!-- data-slug 必須與檔名（不含 .html）和 data/articles.json 的 slug 完全相同 -->
     <article class="article" data-slug="{{slug}}">
-
-      <header class="article-head">
-        <!-- 必填：主分類（與 data/articles.json 的 category 相同）＋ 1～3 個副標籤（與 tags 相同；點了會列出同標籤的所有文章） -->
-        <p class="article-tags">
-          <a class="tag" href="../articles?category={{分類}}">{{分類}}</a>
-          <a class="tag" href="../articles?tag={{標籤1}}">{{標籤1}}</a>
-          <a class="tag" href="../articles?tag={{標籤2}}">{{標籤2}}</a>
-        </p>
-        <h1>{{文章標題}}</h1>
-        <!-- 必填：一句話摘要（30～60 字），顯示在標題下 -->
-        <p class="article-summary">{{一句話摘要}}</p>
-        <p class="article-meta">
-          <time datetime="{{YYYY-MM-DD}}">{{YYYY 年 M 月 D 日}}</time>
-          <span aria-hidden="true">·</span>
-          <span>閱讀約 {{N}} 分鐘</span>
-          <!-- 選填：文章發布後有修改才保留（下面兩行），沒有就整段刪除；日期要與 data/articles.json 的 updated 相同 -->
-          <span aria-hidden="true">·</span>
-          <span>更新於 <time datetime="{{更新日期}}">{{YYYY 年 M 月 D 日（更新）}}</time></span>
-        </p>
-      </header>
-
+      <div class="inner">
+        <!-- 標題的換行點（<wbr>）與直排數字由 build-static.py 寫入，這裡只放純文字 -->
+        <header class="spine"><h1>{{文章標題}}</h1></header>
+        <div class="body read">
+          <div class="side">
+            <!-- 必填：一句話摘要（30～60 字） -->
+            <p class="article-summary lead">{{一句話摘要}}</p>
+            <!-- 必填：分類與 data/articles.json 的 category 相同；1～3 個標籤與 tags 相同（點了會列出同標籤的所有文章） -->
+            <dl class="form meta">
+              <div><dt>分類</dt><dd><a href="../articles?category={{分類}}">{{分類}}</a></dd></div>
+              <div><dt>日期</dt><dd><time datetime="{{YYYY-MM-DD}}">{{YYYY 年 M 月 D 日}}</time></dd></div>
+              <!-- 選填：文章發布後有修改才保留，沒有就整行刪除；日期要與 data/articles.json 的 updated 相同 -->
+              <div><dt>更新</dt><dd><time datetime="{{更新日期}}">{{YYYY 年 M 月 D 日（更新）}}</time></dd></div>
+              <div><dt>篇幅</dt><dd>約 {{N}} 分鐘</dd></div>
+              <div><dt>標籤</dt><dd><a href="../articles?tag={{標籤1}}">{{標籤1}}</a>、<a href="../articles?tag={{標籤2}}">{{標籤2}}</a></dd></div>
+            </dl>
+            <!-- 本文目錄由 build-static.py 依內文的 h2 寫入 -->
+            <div data-article-toc></div>
+          </div>
+          <div class="copy">
       <!-- 選填：封面圖。16:9、寬 1600px、webp。沒有封面請整個 <figure> 刪除 -->
       <figure class="article-cover">
         <img src="../images/articles/{{slug}}/cover.webp" alt="{{封面圖的文字描述}}" width="1600" height="900">
@@ -150,6 +150,9 @@
           <li>{{作者，〈標題〉，媒體／機關，日期，<a href="{{網址}}" target="_blank" rel="noopener">連結</a>}}</li>
         </ol>
       </aside>
+          </div>
+        </div>
+      </div>
     </article>
 
     <!-- ↓↓↓ 以下固定區塊不得修改（上一篇／下一篇由 build-static.py 寫入、留言區由 site.js 產生）↓↓↓ -->
@@ -158,7 +161,8 @@
   </main>
 
   <footer data-site-footer></footer>
-  <script src="../assets/js/site.js?v=b28586e6"></script>
+  </div>
+  <script src="../assets/js/site.js?v=1ce9f7da"></script>
   <!-- ↑↑↑ 以上固定區塊不得修改 ↑↑↑ -->
 </body>
 </html>

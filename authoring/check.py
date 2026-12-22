@@ -322,6 +322,9 @@ for page in sorted(pages):
     for url in re.findall(rf"https://{re.escape(own)}/[\w\-./]*\.html\b", text):
         err(f"{rel}：站內網址不帶 .html「{url}」")
 
+# build-static.py 不能直接 import（檔名有連字號），從原始碼取出 HEAD_SCRIPT 的內容
+HEAD_SCRIPT = "".join(re.findall(r'"([^"]*)"', re.search(r"^HEAD_SCRIPT = \((.*?)\)\n\n", (ROOT / "authoring" / "build-static.py").read_text(encoding="utf-8"), re.S | re.M).group(1)))
+
 # ---------- 3.4 無障礙（WCAG 2.1 AA 與 Freego 靜態規則） ----------
 for page in sorted(pages):
     rel = page.relative_to(ROOT).as_posix()
@@ -329,6 +332,8 @@ for page in sorted(pages):
     want_lang = lang_of(rel)
     if f'<html lang="{want_lang}">' not in text:
         err(f"{rel}：缺少 <html lang=\"{want_lang}\">（WCAG 3.1.1）")
+    if HEAD_SCRIPT not in text:
+        err(f"{rel}：<head> 的顯示設定 script 與 build-static.py 的 HEAD_SCRIPT 不同（少了它，深色模式會閃爍、篩選與顯示設定不會出現）")
     if 'class="lang-switch"' not in text:
         err(f"{rel}：缺少語言切換（請執行 python3 authoring/build-static.py）")
     body = text[text.find("<html"):].split(">", 1)[-1]
@@ -412,7 +417,7 @@ for page in article_pages():
                 err(f"articles/{page.name}：找不到 srcset 指到的圖片「{_url}」")
 
 # ---------- 3.6 字型子集（emfont） ----------
-# 中文、英文頁與文章、行程頁的思源黑體／宋體由 emfont 依全站用字切出（authoring/build-fonts.py）；日文頁維持 Google Fonts。
+# 中文、英文頁與文章、行程頁的源流明體與思源黑體由 emfont 依全站用字切出（authoring/build-fonts.py）；日文頁維持 Google Fonts。
 import os
 _r = subprocess.run([sys.executable, str(ROOT / "authoring" / "build-fonts.py"), "--check"], capture_output=True, text=True)
 if _r.returncode != 0:
@@ -647,14 +652,14 @@ if domain:
             want_img = f"{base}/images/og/adult.jpg" if a.get("adult") else f"{base}/images/og/{page.stem}.jpg"
             if meta(text, "og:image") != want_img:
                 err(f"{rel}：og:image 應為 {want_img}")
-            if a.get("updated") and f'<time datetime="{a["updated"]}">' not in text:
-                err(f"{rel}：articles.json 有 updated，頁面缺少「更新於」日期")
-            if not a.get("updated") and "更新於" in text:
-                err(f"{rel}：頁面有「更新於」但 articles.json 沒有 updated")
+            if a.get("updated") and f'<dt>更新</dt><dd><time datetime="{a["updated"]}">' not in text:
+                err(f"{rel}：articles.json 有 updated，頁面缺少「更新」日期")
+            if not a.get("updated") and "<dt>更新</dt>" in text:
+                err(f"{rel}：頁面有「更新」日期但 articles.json 沒有 updated")
             tags = re.findall(r'<meta property="article:tag" content="([^"]*)"', text)
             if [html.unescape(t) for t in tags] != a.get("tags", []):
                 err(f"{rel}：article:tag 與 articles.json 的 tags 不一致")
-            catlink = re.search(r'<p class="article-tags">\s*<a class="tag" href="[^"]*\?category=[^"]*">([^<]*)</a>', text)
+            catlink = re.search(r'<dt>分類</dt><dd><a href="[^"]*\?category=[^"]*">([^<]*)</a>', text)
             if not catlink or html.unescape(catlink.group(1)) != a.get("category"):
                 err(f"{rel}：文章頁的分類連結與 articles.json 的 category 不一致")
             ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
@@ -725,7 +730,7 @@ else:
     for k in sorted(set(dark_a) | set(dark_b)):
         if dark_a.get(k, "").lower() != dark_b.get(k, "").lower():
             err(f"style.css：深色變數 {k} 在兩個區塊不一致（{dark_a.get(k)} ≠ {dark_b.get(k)}）")
-    DOC_TOKENS = ("--bg", "--surface", "--surface-2", "--text", "--muted", "--line", "--yellow", "--teal", "--ink", "--link")
+    DOC_TOKENS = ("--paper", "--tint", "--ink", "--soft", "--line", "--label", "--on-label", "--hl", "--photo", "--teal")
     for doc in ("authoring/DESIGN-SPEC.md", "authoring/STYLE-PROMPT.md"):
         rows = {m.group(1): m.group(0).lower() for m in
                 re.finditer(r"^\|\s*`(--[\w-]+)`.*$", (ROOT / doc).read_text(encoding="utf-8"), re.M)}

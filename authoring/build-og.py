@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CARD = ROOT / "authoring" / "og" / "card.html"
@@ -76,11 +77,11 @@ def _ev_date_label(ev: dict) -> str:
         ey, em, ed = (int(x) for x in ev["endDate"].split("-"))
         ew = WEEKDAYS[dt.date(ey, em, ed).weekday()]
         if ey == y:
-            return f"{y}.{m:02d}.{d:02d}（{w}）–{em:02d}.{ed:02d}（{ew}）"
-        return f"{y}.{m:02d}.{d:02d}（{w}）–{ey}.{em:02d}.{ed:02d}（{ew}）"
+            return f"{y}/{m:02d}/{d:02d}（{w}）–{em:02d}/{ed:02d}（{ew}）"
+        return f"{y}/{m:02d}/{d:02d}（{w}）–{ey}/{em:02d}/{ed:02d}（{ew}）"
     if ev.get("startTime"):
-        return f"{y}.{m:02d}.{d:02d}（{w}）{ev['startTime']}"
-    return f"{y}.{m:02d}.{d:02d}（{w}）"
+        return f"{y}/{m:02d}/{d:02d}（{w}）{ev['startTime']}"
+    return f"{y}/{m:02d}/{d:02d}（{w}）"
 
 
 def main() -> None:
@@ -126,9 +127,9 @@ def main() -> None:
             todo.append((out, p, fp))
     if todo:
         print(f"產生 {len(todo)} 張分享圖…")
-        for out, p, fp in todo:
-            render(p, out)
-            manifest[key(out)] = fp
+        with ThreadPoolExecutor(4) as pool:  # 一張約 3 秒，同時開四個 Chrome
+            list(pool.map(lambda job: render(job[1], job[0]), todo))
+        manifest.update({key(out): fp for out, _p, fp in todo})
 
     # 清理已刪除行程的分享圖與 manifest 紀錄
     if not only:

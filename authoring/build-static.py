@@ -1,30 +1,27 @@
 #!/usr/bin/env python3
 """把「不需要 JS 也該看得到」的共用區塊與清單靜態寫進 HTML，讓爬蟲、閱讀模式、Freego 無障礙掃描與不執行 JS 的讀者都看得到完整內容。
 
-1. 頁首、語言切換、次導覽與頁尾：
-   - 每個根目錄頁面、en/*.html、ja/*.html 與 articles/*.html 的 <header data-site-header>…</header>、
-     <footer data-site-footer>…</footer> 依 authoring/site.json 與 data/i18n.json 重寫（主導覽、語言切換、
-     多欄頁尾網站地圖、社群連結、友站、聲明）。
+1. 頁首、語言切換、顯示設定、主導覽、次導覽與頁尾：
+   - 每個根目錄頁面、en/*.html、ja/*.html 與 articles/*.html 的 <header data-site-header>…</header>（連同緊接的主導覽
+     <nav class="ballot">）、<footer data-site-footer>…</footer> 依 authoring/site.json 與 data/i18n.json 重寫。
    - 屬於群組頁面的 <nav data-site-subnav …>…</nav> 依 authoring/site.json 的 subnavs 重寫。
    - 三語都有的頁面在 <head> 寫入 <!--hreflang:start-->…<!--hreflang:end-->（互相對應的 hreflang）。
    - 各寫成單行，讓 merge-main.py 能從衝突區塊辨認出它們是產物。
-2. 靜態預渲染清單（<!--lists:start--> … <!--lists:end-->），三種語言各一份：
+2. 靜態預渲染清單（<!--lists:start--> … <!--lists:end-->）與篩選表單（<!--filter:start--> … <!--filter:end-->），三種語言各一份：
    - index.html（最新 3 篇文章）
-   - articles.html（全部文章卡片 + <!--tags:start-->…<!--tags:end--> 全部主題標籤索引）
-   - timeline.html（完整經歷時間軸）
-   - projects.html（完整專案與作品卡片）
-   - advocacy.html（完整倡議議題追蹤卡片）
-   - events.html（公開行程卡片）
-   卡片結構與 assets/js/site.js 完全一致：JS 載入後接手篩選與搜尋，畫面不會跳動。
-3. 上一篇／下一篇：articles/*.html 的 data-article-nav 元素（僅限本站全文文章）。
-4. 公開行程：events.ics 與 events/<slug>.html（只有中文）。
-5. 搬到別的網站的文章（articles.json 的 moved: true）：在舊網址 articles/<slug>.html 放轉址頁。
+   - articles.html（全部文章，依月份分組）、timeline.html（依年份分組）、projects.html、advocacy.html、events.html（依月份分組）
+   標記只在這裡產生；assets/js/site.js 只切換顯示與搬動既有節點，不重畫。
+3. 文章頁：上一篇／下一篇（data-article-nav）、段落目錄（data-article-toc）與 h2 的錨點。
+4. 標題的換行點、直排數字與字級（見 authoring/wrap.py）。
+5. 公開行程：events.ics 與 events/<slug>.html（只有中文）。
+6. 搬到別的網站的文章（articles.json 的 moved: true）：在舊網址 articles/<slug>.html 放轉址頁。
 
 用法：python3 authoring/build-static.py [--check]   （--check 只檢查是否最新，過期回傳 1）
 """
 from __future__ import annotations
 from collections import Counter
 import datetime as dt
+from html import unescape as html_unescape
 import hashlib
 import json
 import os
@@ -33,22 +30,28 @@ import re
 import sys
 import urllib.parse
 
+import wrap
 from siteurl import article_pages, clean, moved_articles
 from i18n import (ZH, LANGS, PREFIX, esc, lang_of, t, label, ml, ml_html, zh_span, tr, tr_html,
                   date_parts, fmt_date)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 START, END = "<!--lists:start-->", "<!--lists:end-->"
-TSTART, TEND = "<!--tags:start-->", "<!--tags:end-->"
+FSTART, FEND = "<!--filter:start-->", "<!--filter:end-->"
 HSTART, HEND = "<!--hreflang:start-->", "<!--hreflang:end-->"
 ASTART, AEND = "<!--alert:start-->", "<!--alert:end-->"
 ALERT_RE = re.compile(r"\n?[ \t]*" + re.escape(ASTART) + r".*?" + re.escape(AEND), re.S)
-HEADER_RE = re.compile(r"<header\b[^>]*\bdata-site-header\b[^>]*>.*?</header>", re.S)
+HEADER_RE = re.compile(r'<header\b[^>]*\bdata-site-header\b[^>]*>.*?</header>(?:\s*<nav class="ballot".*?</nav>)?', re.S)
 SUBNAV_RE = re.compile(r"<nav\b[^>]*\bdata-site-subnav\b[^>]*>.*?</nav>", re.S)
 FOOTER_RE = re.compile(r"<footer\b[^>]*\bdata-site-footer\b[^>]*>.*?</footer>", re.S)
 NAV_RE = re.compile(r"<(nav|div)\b[^>]*\bdata-article-nav\b[^>]*>.*?</\1>", re.S)
 HREFLANG_RE = re.compile(re.escape(HSTART) + r".*?" + re.escape(HEND), re.S)
+TOC_RE = re.compile(r"<(nav|div)\b[^>]*\bdata-article-toc\b[^>]*>.*?</\1>", re.S)
 FEED_LINK_RE = re.compile(r'^([ \t]*)(<link rel="alternate" type="application/atom\+xml")', re.M)
+
+# 每頁 <head> 的內嵌 script：在第一次繪製前套用讀者的顯示設定，並標記「有 JavaScript」（check.py 逐頁比對）
+HEAD_SCRIPT = ("<script>(function(r){r.setAttribute('data-js','');try{['theme','size','face','dir'].forEach(function(k){"
+               "var v=localStorage.getItem(k);if(v)r.setAttribute('data-'+k,v)})}catch(e){}})(document.documentElement)</script>")
 
 
 class Ctx:
@@ -75,7 +78,8 @@ class Ctx:
         return f'<span class="lang-note">{esc(t(self.lang, "inChinese"))}</span>' if zh_only else ""
 
     def ext(self) -> str:
-        return f' <span aria-hidden="true">↗</span><span class="sr-only">{esc(t(self.lang, "newWindow"))}</span>'
+        """外連箭頭由 style.css 依 target="_blank" 畫出，這裡只補給報讀器的說明。"""
+        return f'<span class="sr-only">{esc(t(self.lang, "newWindow"))}</span>'
 
 
 # ---------- 頁首／語言切換／次導覽／頁尾 ----------
@@ -88,11 +92,13 @@ def link(item: dict, c: Ctx) -> str:
     href = item["href"]
     if isinstance(href, dict):
         href = href.get(c.lang) or href[ZH]
-    return f'<a href="{esc(href)}" target="_blank" rel="noopener">{text}</a>'
+    new = t(c.lang, "newWindow")
+    ext = "" if new.strip() in text else c.ext()   # 授權連結的文字自己寫了「另開新視窗」
+    return f'<a href="{esc(href)}" target="_blank" rel="noopener">{text}{ext}</a>'
 
 
 def lang_switch(rel: str, c: Ctx) -> str:
-    """每種語言連到同一頁的對應版本；只有中文的頁面（文章、單場行程）連到外語版的列表頁。"""
+    """連到同一頁的其他語言版本；只有中文的頁面（文章、單場行程）連到外語版的列表頁。"""
     cur = rel[len(PREFIX[c.lang]):] if c.lang != ZH else rel
     if cur.startswith("articles/"):
         cur = "articles.html"
@@ -102,50 +108,55 @@ def lang_switch(rel: str, c: Ctx) -> str:
         cur = "index.html"
     parts = []
     for lg in LANGS:
-        target = rel if lg == c.lang and rel != "404.html" else PREFIX[lg] + cur
+        if lg == c.lang:
+            continue
+        target = PREFIX[lg] + cur
         if not (ROOT / target).exists():
             target = PREFIX[lg] + "index.html"
         if rel == "404.html":
             href = "/" + clean(target).lstrip("./")
         else:
             href = clean(os.path.relpath(target, os.path.dirname(rel) or ".").replace(os.sep, "/"))
-            if href == "index.html" or href == ".":
-                href = "./"
-        # 目前語言與頁面同語系，不重複標 lang（Freego HM2310200C：語系宣告值不可與網頁相同）
-        attrs = ' aria-current="true"' if lg == c.lang else f' lang="{lg}" hreflang="{lg}"'
-        parts.append(f'<a href="{esc(href)}"{attrs}>{esc(t(lg, "langName"))}</a>')
-    globe = ('<svg class="lang-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
-             '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
-    # 收合在頁首右側的小按鈕裡，不佔導覽列；<details> 不需 JS 也能開合
-    return (f'<details class="lang-menu"><summary>{globe}'
-            f'<span class="sr-only">{esc(t(c.lang, "navLang"))}{esc(t(c.lang, "srSep"))}</span>{esc(t(c.lang, "langName"))}</summary>'
-            f'<nav class="lang-switch" aria-label="{esc(t(c.lang, "navLang"))}">{"".join(parts)}</nav></details>')
+        parts.append(f'<a href="{esc(href)}" lang="{lg}" hreflang="{lg}">{esc(t(lg, "langName"))}</a>')
+    return f'<nav class="lang-switch" aria-label="{esc(t(c.lang, "navLang"))}">{"".join(parts)}</nav>'
 
 
-def section_of(site: dict, current: str | None) -> str:
-    """目前頁面屬於哪個主導覽區塊（home、about、articles…），style.css 依它決定頁首與頁面橫幅的顏色。"""
-    for n in site["nav"]:
-        if current and (n["path"] == current or current in n.get("children", [])):
-            return "home" if n["path"] == "index.html" else n["path"].removesuffix(".html")
-    return "none"
+def vote(name: str, value: str, inner: str, on: bool = False) -> str:
+    """圈選格（單選鈕）。inner 是已跳脫的 HTML。"""
+    fid = f"{name}-{hashlib.sha256(value.encode()).hexdigest()[:6]}" if value else f"{name}-all"
+    return (f'<label class="vote" for="{fid}"><input type="radio" id="{fid}" name="{name}" value="{esc(value)}"{" checked" if on else ""}>'
+            f'<span>{inner}</span></label>')
+
+
+def prefs(c: Ctx) -> str:
+    """「顯示」設定：明暗、字級、內文字體、標題方向。英文頁標題固定橫排，不放標題方向。"""
+    groups = [("theme", "prefTheme", (("auto", "prefAuto"), ("light", "prefLight"), ("dark", "prefDark"))),
+              ("size", "prefSize", (("auto", "prefSizeM"), ("l", "prefSizeL"), ("xl", "prefSizeXL"))),
+              ("face", "prefFace", (("auto", "prefSerif"), ("sans", "prefSans"))),
+              ("dir", "prefDir", (("auto", "prefVertical"), ("h", "prefHorizontal")))]
+    out = ""
+    for name, legend, opts in groups:
+        if name == "dir" and c.lang == "en":
+            continue
+        votes = "".join(vote(f"pref-{name}", v, esc(t(c.lang, k)), v == "auto") for v, k in opts)
+        out += (f'<fieldset data-pref="{name}"{' class="wide-only"' if name == "dir" else ""}>'
+                f'<legend>{esc(t(c.lang, legend))}</legend><div class="votes">{votes}</div></fieldset>')
+    return f'<details class="prefs"><summary>{esc(t(c.lang, "prefs"))}</summary><div class="panel">{out}</div></details>'
 
 
 def header(site: dict, c: Ctx, rel: str, current: str | None, is_detail: bool = False) -> str:
-    nav_parts = []
+    items = ""
     for n in site["nav"]:
         attr = ""
         if not is_detail and n["path"] == current:
             attr = ' aria-current="page"'
         elif (is_detail and n["path"] == current) or (current and current in n.get("children", [])):
-            attr = ' class="is-section"'
-        nav_parts.append(f'<a href="{esc(clean(c.lbase + n["path"]))}"{attr}>{ml_html(n["label"], c.lang)}</a>')
-    nav = "".join(nav_parts)
-    return (f'<header class="site-header" data-site-header data-section="{section_of(site, current)}"><div class="wrap">'
-            f'<a class="brand" href="{esc(clean(c.lbase + "index.html"))}">{ml_html(site["name"], c.lang)}</a>'
-            f'<nav class="nav" aria-label="{esc(t(c.lang, "navMain"))}">{nav}</nav>'
-            f'{lang_switch(rel, c)}'
-            f'<button class="theme-toggle" type="button" aria-label="{esc(t(c.lang, "themeToggle"))}"></button>'
-            f'</div></header>')
+            attr = ' aria-current="true"'   # 子頁或內頁：目前所在的區塊
+        items += f'<li><a class="vote" href="{esc(clean(c.lbase + n["path"]))}"{attr}><span>{ml_html(n["label"], c.lang)}</span></a></li>'
+    return (f'<header class="mast" data-site-header>'
+            f'<p class="brand"><a href="{esc(clean(c.lbase + "index.html"))}">{ml_html(site["name"], c.lang)}</a></p>'
+            f'<p class="tag">{ml_html(site["tagline"], c.lang)}</p>{lang_switch(rel, c)}{prefs(c)}</header>'
+            f'<nav class="ballot" aria-label="{esc(t(c.lang, "navMain"))}"><ul>{items}</ul></nav>')
 
 
 def alert_block(site: dict, c: Ctx) -> str | None:
@@ -154,12 +165,12 @@ def alert_block(site: dict, c: Ctx) -> str | None:
     if not a:
         return None
     btn = a.get("button")
-    btn_html = (f'<a class="btn site-alert-btn" href="{esc(btn["url"])}" rel="noopener">{ml_html(btn["label"], c.lang)}</a>'
+    btn_html = (f'<a class="btn main" href="{esc(btn["url"])}" rel="noopener">{ml_html(btn["label"], c.lang)}</a>'
                 if btn else "")
-    return (f'{ASTART}<aside class="site-alert" aria-label="{esc(ml(a["label"], c.lang)[0])}"><div class="wrap">'
-            f'<p class="site-alert-time">{ml_html(a["time"], c.lang)}</p>'
-            f'<p class="site-alert-text">{ml_html(a["text"], c.lang)}</p>'
-            f'{btn_html}</div></aside>{AEND}')
+    return (f'{ASTART}<aside class="alert" aria-label="{esc(ml(a["label"], c.lang)[0])}">'
+            f'<p class="alert-time">{ml_html(a["time"], c.lang)}</p>'
+            f'<p class="alert-text">{ml_html(a["text"], c.lang)}</p>'
+            f'{btn_html}</aside>{AEND}')
 
 
 def apply_alert(text: str, block: str | None) -> str:
@@ -178,49 +189,26 @@ def subnav_for(site: dict, c: Ctx, current: str | None) -> str | None:
         paths = [it["path"] for it in group["items"]]
         if current in paths:
             items = "".join(
-                f'<a href="{esc(clean(c.lbase + it["path"]))}"{cur if it["path"] == current else ""}>{ml_html(it["label"], c.lang)}</a>'
+                f'<li><a class="vote" href="{esc(clean(c.lbase + it["path"]))}"{cur if it["path"] == current else ""}><span>{ml_html(it["label"], c.lang)}</span></a></li>'
                 for it in group["items"]
             )
-            return f'<nav class="subnav" data-site-subnav aria-label="{esc(ml(group["label"], c.lang)[0])}">{items}</nav>'
+            return f'<nav class="votes" data-site-subnav aria-label="{esc(ml(group["label"], c.lang)[0])}"><ul>{items}</ul></nav>'
     return None
 
 
 def footer(site: dict, c: Ctx, year: str) -> str:
-    cols = []
-    email = site.get("email", "ouob@duck.com")
-    cols.append(
-        f'<div class="footer-col">'
-        f'<p class="footer-brand-name">{ml_html(site["name"], c.lang)}</p>'
-        f'<p class="footer-tagline">{ml_html(site["tagline"], c.lang)}</p>'
-        f'<div class="footer-cta">'
-        f'<a class="btn btn-sm btn-primary" href="{esc(clean(c.lbase + "sponsor.html"))}">{esc(t(c.lang, "footerSponsor"))}</a>'
-        f'<a class="btn btn-sm" href="mailto:{esc(email)}">{esc(t(c.lang, "footerEmail"))}</a>'
-        f'</div></div>'
-    )
-    for idx, group in enumerate(site.get("footerNav", [])):
-        hid = f"footer-nav-{idx}"
-        lis = "".join(f'<li>{link(it, c)}</li>' for it in group["items"])
-        cols.append(
-            f'<nav class="footer-col" aria-labelledby="{hid}">'
-            f'<h2 class="footer-heading" id="{hid}">{ml_html(group["title"], c.lang)}</h2>'
-            f'<ul class="footer-list">{lis}</ul></nav>'
-        )
-    social_lis = "".join(f'<li>{link(l, c)}</li>' for l in site["links"])
-    cols.append(
-        f'<div class="footer-col">'
-        f'<h2 class="footer-heading">{esc(t(c.lang, "footerSocial"))}</h2>'
-        f'<ul class="footer-list">{social_lis}</ul></div>'
-    )
-    friends = "".join(link(l, c) for l in site["friends"])
+    def col(i, title, lis):
+        return f'<nav aria-labelledby="fn{i}"><h2 id="fn{i}">{title}</h2><ul>{lis}</ul></nav>'
+
+    groups = [(ml_html(g["title"], c.lang), g["items"]) for g in site.get("footerNav", [])]
+    groups += [(esc(t(c.lang, "footerSocial")), site["links"]), (esc(t(c.lang, "footerFriends")), site["friends"])]
+    cols = "".join(col(i, title, "".join(f"<li>{link(it, c)}</li>" for it in items)) for i, (title, items) in enumerate(groups))
     lic = "".join(link(x, c) if isinstance(x, dict) and "label" in x else ml_html(x, c.lang) for x in site["license"])
-    return (f'<footer class="site-footer" data-site-footer><div class="wrap">'
-            f'<div class="footer-grid">{"".join(cols)}</div>'
-            f'<div class="footer-friends"><span class="footer-label">{esc(t(c.lang, "footerFriends"))}</span>{friends}</div>'
-            f'<div class="footer-legal">'
-            f'<small>{ml_html(site["disclaimer"], c.lang)}</small>'
-            f'<small>{lic}</small>'
-            f'<small>© <span data-year>{year}</span> {ml_html(site["name"], c.lang)}</small>'
-            f'</div></div></footer>')
+    return (f'<footer class="foot" data-site-footer>{cols}<div class="fine"><p class="acts">'
+            f'<a class="btn main" href="{esc(clean(c.lbase + "sponsor.html"))}">{esc(t(c.lang, "footerSponsor"))}</a>'
+            f'<a class="btn" href="mailto:{esc(site["email"])}">{esc(t(c.lang, "footerEmail"))}</a></p>'
+            f'<p>{ml_html(site["disclaimer"], c.lang)}</p><p>{lic}</p>'
+            f'<p>© <span data-year>{year}</span> {ml_html(site["name"], c.lang)}</p></div></footer>')
 
 
 def shell_pages():
@@ -280,62 +268,243 @@ def article_nav(slug: str, local: list) -> str:
     i = next((n for n, a in enumerate(local) if a["slug"] == slug), None)
     links = ""
     if i is not None:
-        for cls, lbl, j in (("prev", "← 上一篇", i + 1), ("next", "下一篇 →", i - 1)):
+        for lbl, j in (("上一篇", i + 1), ("下一篇", i - 1)):
             if 0 <= j < len(local):
-                links += (f'<a class="{cls}" href="../articles/{esc(local[j]["slug"])}">'
-                          f'<small>{lbl}</small>{esc(local[j]["title"])}</a>')
+                links += f'<li><a href="../articles/{esc(local[j]["slug"])}"><span>{lbl}</span>{esc(local[j]["title"])}</a></li>'
     if not links:
         return "<div data-article-nav></div>"
-    return f'<nav class="article-nav" data-article-nav aria-label="上一篇與下一篇">{links}</nav>'
+    return f'<nav class="nbs" data-article-nav aria-label="上一篇與下一篇"><ul>{links}</ul></nav>'
 
 
-# ---------- 卡片與清單渲染 ----------
-# 文章、專案、倡議、時間軸的標記只在這裡產生；site.js 依 data-category／data-tags／data-search 切換顯示，不再重畫。
-# 例外：行程卡片（event_card）在 site.js 另有一份，月曆互動會重畫，兩邊要一起改。
-
-def card(a: dict, c: Ctx) -> str:
-    """文章卡片。文章內文只有中文，所以外語版的標題與簡介維持中文（包 lang），不顯示 i18n 譯文；
-    譯文放在 data-search，讓外語讀者仍搜尋得到。"""
-    lang = c.lang
-    cover = (f'<img class="card-cover" src="{esc(c.rbase + a["cover"])}" alt="" aria-hidden="true" loading="lazy">'
-             if a.get("cover") and not a.get("adult") else "")
-    rt = f' · {esc(t(lang, "readingTime", n=a["readingTime"]))}' if a.get("readingTime") else ""
-    site = f' · {tr_html(a, "externalSite", lang)}' if a.get("externalSite") else ""
-    zh_text = (lambda v: zh_span(v)) if c.foreign else esc
-    summary = esc(t(lang, "adultSummary")) if a.get("adult") else zh_text(a.get("summary") or "")
-    chips = ""
-    if a.get("adult"):
-        chips += '<span class="tag tag-adult">18+</span>'
-    if a.get("category"):
-        chips += (f'<a class="tag" href="{esc(c.lbase)}articles?category={urllib.parse.quote(a["category"], safe="")}">'
-                  f'{esc(label(lang, a["category"]))}</a>')
-    cover = f"\n    {cover}" if cover else ""
-    title = zh_text(a["title"])
-    note = c.zh_note(c.foreign)
-    data = f' data-category="{esc(a.get("category") or "")}" data-tags="{esc("|".join(a.get("tags") or []))}"'
-    if c.foreign:
-        tx = (a.get("i18n") or {}).get(lang) or {}
-        hidden = " ".join(v for v in (tx.get("title"), None if a.get("adult") else tx.get("summary")) if v)
-        if hidden:
-            data += f' data-search="{esc(hidden)}"'
-    if a.get("externalUrl"):
-        title_link = f'<a href="{esc(a["externalUrl"])}" target="_blank" rel="noopener"{c.zh_attr(c.foreign)}>{title}{note}{c.ext()}</a>'
-    else:
-        title_link = f'<a href="{esc(c.rbase)}articles/{esc(a["slug"])}"{c.zh_attr(c.foreign)}>{title}{note}</a>'
-    return (f'<article class="card"{data}>{cover}\n    <div class="meta">{fmt_date(lang, a["date"])}{rt}{site}</div>\n'
-            f'    <h3>{title_link}</h3>\n    <p>{summary}</p>\n'
-            f'    <div class="chips">{chips}</div>\n  </article>')
+H2_RE = re.compile(r"<h2\b([^>]*)>(.*?)</h2>", re.S)
 
 
-def tag_index_html(articles: list, c: Ctx) -> str:
+def apply_toc(rel: str, text: str) -> str:
+    """文章的段落目錄：替 .prose 裡沒有 id 的 h2 補上錨點，並把兩個以上的 h2 列進 data-article-toc。"""
+    a = text.find('<div class="prose">')
+    b = text.find("</article>", a)
+    b = text.find('<aside class="article-sources"', a, b) if '<aside class="article-sources"' in text[a:b] else b
+    if a < 0 or b < 0:
+        sys.exit(f"{rel}：找不到 <div class=\"prose\">")
+    body, used, items = text[a:b], set(re.findall(r'\sid="([^"]+)"', text)), []
+
+    def lang_at(pos: int) -> str:
+        """這個位置在哪個 <div lang> 裡；都不在就是空字串。"""
+        stack = []
+        for m in re.finditer(r"<div\b([^>]*)>|</div>", body[:pos]):
+            if m[0] == "</div>":
+                stack.pop()
+            else:
+                stack.append(re.search(r'\slang="([^"]+)"', m[1]))
+        return next((x[1] for x in reversed(stack) if x), "")
+
+    def one(m):
+        attrs, inner = m[1], m[2]
+        found = re.search(r'\sid="([^"]+)"', attrs)
+        if found:
+            hid = found[1]
+        else:
+            n = len(items) + 1
+            while f"s{n}" in used:
+                n += 1
+            hid = f"s{n}"
+            used.add(hid)
+            attrs += f' id="{hid}"'
+        items.append((hid, re.sub(r"<[^>]+>", "", wrap.strip(inner)).strip(), lang_at(m.start())))
+        return f"<h2{attrs}>{inner}</h2>"
+
+    text = text[:a] + H2_RE.sub(one, body) + text[b:]
+    toc = "<div data-article-toc></div>"
+    if len(items) > 1:
+        lis = "".join(f'<li><a href="#{hid}"{f" lang={chr(34)}{lg}{chr(34)}" if lg else ""}>{title}</a></li>' for hid, title, lg in items)
+        toc = f'<nav class="toc" data-article-toc aria-labelledby="toc-title"><h2 id="toc-title">本文段落</h2><ol>{lis}</ol></nav>'
+    text, n = TOC_RE.subn(lambda m: toc, text, count=1)
+    if not n:
+        sys.exit(f"{rel}：找不到 data-article-toc 掛載點")
+    return text
+
+
+# ---------- 標題 ----------
+CN = "〇一二三四五六七八九"
+
+
+def cn(n: int) -> str:
+    """1–31 的中文數字。"""
+    tens, ones = divmod(n, 10)
+    return ("" if not tens else "十" if tens == 1 else CN[tens] + "十") + (CN[ones] if ones or not tens else "")
+
+
+def cy(y) -> str:
+    return "".join(CN[int(x)] for x in str(y))
+
+
+def period(lang: str, y: int, m: int | None = None) -> str:
+    """分組標題：中日文用漢字數字（直排好讀），英文照一般寫法。"""
+    if lang == "en":
+        return t(lang, "dateMonthYear", **date_parts(lang, y, m, 1)) if m else str(y)
+    return f"{cy(y)}年" + (f"{cn(m)}月" if m else "")
+
+
+def spine_size(text: str, lang: str) -> str:
+    n = len(text) / (2 if lang == "en" else 1)
+    return "t-s" if n <= 5 else "t-m" if n <= 9 else "t-l" if n <= 20 else "t-x"
+
+
+def spine(title: str, lang: str) -> str:
+    return f'<header class="spine {spine_size(title, lang)}"><h1>{esc(title)}</h1></header>'
+
+
+HEAD_RE = re.compile(r'<(h[1-4]|a class="btn)\b[^>]*>(.*?)</(?:h[1-4]|a)>', re.S)
+
+
+def polish(text: str, lang: str) -> str:
+    """<main> 裡的標題與按鈕：加換行點、處理直排數字、依長度決定直排標題的字級。重複執行結果不變。"""
+    a, b = text.find("<main"), text.find("</main>")
+    if a < 0:
+        return text
+    body = text[a:b]
+
+    def fix(inner: str, vertical: bool) -> str:
+        if lang == ZH:
+            return wrap.apply(inner, vertical)
+        if vertical:
+            inner = wrap.numbers(inner)
+        # 外語頁只處理夾在裡面的中文；日文由瀏覽器斷詞
+        return re.sub(r'(<span lang="zh-Hant-TW">)(.*?)(</span>)', lambda m: m[1] + wrap.apply(m[2]) + m[3], inner, flags=re.S)
+
+    def spine_fix(m):
+        plain = html_unescape(re.sub(r"<[^>]+>", "", wrap.strip(m[2]))).strip()
+        return f'<header class="spine {spine_size(plain, lang)}"><h1{m[1]}>{fix(m[2], lang != "en")}</h1>'
+
+    def head_fix(m):
+        vertical = lang != "en" and (m[3].startswith("<span>") or 'class="tcy"' in m[3] or 'class="up"' in m[3])
+        return f"<{m[1]}{m[2]}>{fix(m[3], vertical)}</{m[1]}>"
+
+    body = re.sub(r'<header class="spine[^"]*">\s*<h1([^>]*)>(.*?)</h1>', spine_fix, body, flags=re.S)
+    body = re.sub(r"<(h[2-4])\b([^>]*)>(.*?)</\1>", head_fix, body, flags=re.S)
+    if lang == ZH:
+        body = re.sub(r'(<a class="btn[^>]*>)(.*?)(</a>)', lambda m: m[1] + wrap.apply(m[2]) + m[3], body, flags=re.S)
+    return text[:a] + body + text[b:]
+
+
+# ---------- 清單 ----------
+# 標記只在這裡產生；site.js 依 data-category／data-tags／data-search 等切換顯示，行程頁則搬動既有節點，都不重畫。
+
+ARTICLE_ORDER = ["心得分享", "技術教學", "Podcast"]
+TIMELINE_ORDER = ["社會倡議", "政策參與", "社會服務", "研習", "研究", "組織參與"]
+PROJECT_ORDER = ["開源工具", "社群與機器人", "網站建置"]
+ADVOCACY_ORDER = ["附議進行中", "政策研商", "持續倡議"]
+EVENT_ORDER = ["擺攤駐點", "確定出席", "預計前往", "講者／志工", "非實體活動", "未出席"]
+
+
+def box(hid: str, title: str, body: str, cls: str = "", attrs: str = "", tag: str = "section") -> str:
+    """欄名＋內容。title 是已跳脫的 HTML。"""
+    return (f'<{tag} class="box{" " + cls if cls else ""}" aria-labelledby="{hid}"{attrs}><h2 id="{hid}"><span>{title}</span></h2>'
+            f'<div class="cell">{body}</div></{tag}>')
+
+
+def table(caption: str, heads: list, rows: list, cls: str) -> str:
+    """真正的表格；窄螢幕會用 CSS 改排成一筆一塊，所以把角色寫明，報讀器仍當表格讀。"""
+    th = "".join(f'<th scope="col" role="columnheader">{esc(h)}</th>' for h in heads)
+    return (f'<table class="reg {cls}" role="table"><caption class="sr-only">{caption}</caption>'
+            f'<thead role="rowgroup"><tr role="row">{th}</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table>')
+
+
+def td(inner: str, cls: str = "") -> str:
+    return f'<td role="cell"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>{inner}</td>'
+
+
+def grouped(items: list, key) -> list:
+    """保留順序分組。"""
+    out = []
+    for x in items:
+        k = key(x)
+        if not out or out[-1][0] != k:
+            out.append((k, []))
+        out[-1][1].append(x)
+    return out
+
+
+def chooser(c: Ctx, legend: str, items: list, field: str, order: list, more: str = "") -> str:
+    """篩選表單：圈選格附筆數。沒有 JavaScript 時由 style.css 隱藏（見 HEAD_SCRIPT 的 data-js）。"""
+    counts = Counter(x[field] for x in items if x.get(field))
+    opts = vote(field, "", f'{esc(t(c.lang, "all"))} <b>{len(items)}</b>', True)
+    opts += "".join(vote(field, v, f"{esc(label(c.lang, v))} <b>{counts[v]}</b>") for v in order if counts[v])
+    return (f'<form class="choose" data-filter autocomplete="off"><fieldset><legend>{esc(t(c.lang, legend))}</legend><div class="votes">{opts}</div></fieldset>'
+            f'{more}<p class="count" data-count></p></form>')
+
+
+def article_chooser(articles: list, c: Ctx) -> str:
     counts = Counter(tg for a in articles if not a.get("adult") for tg in a.get("tags", []))
-    ordered = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
-    def name(tag):
-        return zh_span(tag) if c.foreign else esc(tag)
-    return "".join(
-        f'<a class="tag" href="{esc(c.lbase)}articles?tag={urllib.parse.quote(tag, safe="")}">{name(tag)} <span class="tag-count">{cnt}</span></a>'
-        for tag, cnt in ordered
-    )
+    zh = f' lang="{ZH}"' if c.foreign else ""
+    opts = "".join(f'<option value="{esc(tag)}"{zh}>{esc(tag)}（{n}）</option>' for tag, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
+    more = (f'<p class="find"><label for="article-search">{esc(t(c.lang, "searchArticles"))}</label>'
+            f'<input id="article-search" name="q" type="search" autocomplete="off"></p>'
+            f'<p class="find"><label for="article-tag">{esc(t(c.lang, "tagLabel"))}</label>'
+            f'<select id="article-tag" name="tag"><option value="">{esc(t(c.lang, "tagAll"))}</option>{opts}</select></p>')
+    return chooser(c, "filterArticles", articles, "category", ARTICLE_ORDER, more)
+
+
+def article_link(a: dict, c: Ctx, vertical: bool = False) -> str:
+    """文章內文只有中文，所以外語版的標題維持中文（包 lang），並附「（中文）」提示。"""
+    title = f'<span lang="{ZH}">{esc(a["title"])}</span>' if c.foreign else wrap.apply(esc(a["title"]), vertical)
+    note = c.zh_note(c.foreign)
+    if a.get("externalUrl"):
+        return f'<a href="{esc(a["externalUrl"])}" target="_blank" rel="noopener"{c.zh_attr(c.foreign)}>{title}{note}{c.ext()}</a>'
+    return f'<a href="{esc(c.rbase)}articles/{esc(a["slug"])}"{c.zh_attr(c.foreign)}>{title}{note}</a>'
+
+
+def article_summary(a: dict, c: Ctx) -> str:
+    if a.get("adult"):
+        return f'<strong>18+</strong> {esc(t(c.lang, "adultSummary"))}'
+    return zh_span(a["summary"]) if c.foreign else esc(a["summary"])
+
+
+def article_length(a: dict, c: Ctx) -> str:
+    parts = []
+    if a.get("readingTime"):
+        parts.append(esc(t(c.lang, "readingTime", n=a["readingTime"])))
+    if a.get("externalSite"):
+        parts.append(tr_html(a, "externalSite", c.lang))
+    return "<br>".join(parts)
+
+
+def latest_item(a: dict, c: Ctx) -> str:
+    """首頁最新文章。中文頁寬螢幕是直排，日期用中文數字。"""
+    _y, m, d = (int(x) for x in a["date"].split("-"))
+    day = f"{cn(m)}月{cn(d)}日" if c.lang == ZH else esc(t(c.lang, "dateMonthDay", **date_parts(c.lang, _y, m, d)))
+    length = article_length(a, c).replace("<br>", "　")
+    if c.lang == ZH:
+        length = wrap.numbers(length)
+    adult = ' data-adult' if a.get("adult") else ""
+    return (f'<li{adult}><h3>{article_link(a, c, True)}</h3><p>{article_summary(a, c)}</p>'
+            f'<p class="m"><time datetime="{esc(a["date"])}">{day}</time>　{esc(label(c.lang, a["category"]))}'
+            f'{"　" + length if length else ""}</p></li>')
+
+
+def articles_html(articles: list, c: Ctx) -> str:
+    heads = [t(c.lang, k) for k in ("thDate", "thCategory", "thArticle", "thLength")]
+    out = ""
+    for (y, m), xs in grouped(articles, lambda a: tuple(int(x) for x in a["date"].split("-")[:2])):
+        rows = []
+        for a in xs:
+            data = f' data-category="{esc(a["category"])}" data-tags="{esc("|".join(a.get("tags") or []))}"'
+            if a.get("adult"):
+                data += " data-adult"
+            if c.foreign:   # 譯文不顯示，只供外語讀者搜尋
+                tx = (a.get("i18n") or {}).get(c.lang) or {}
+                hidden = " ".join(v for v in (tx.get("title"), None if a.get("adult") else tx.get("summary")) if v)
+                if hidden:
+                    data += f' data-search="{esc(hidden)}"'
+            day = f'{int(a["date"][5:7])}/{int(a["date"][8:])}'
+            rows.append(f'<tr role="row"{data}>' + td(f'<time datetime="{esc(a["date"])}">{day}</time>', "date")
+                        + td(esc(label(c.lang, a["category"])), "kind")
+                        + td(f"<h3>{article_link(a, c)}</h3><p>{article_summary(a, c)}</p>", "main")
+                        + td(article_length(a, c), "len") + "</tr>")
+        title = period(c.lang, y, m)
+        out += box(f"m{y}{m:02d}", title, table(esc(t(c.lang, "capArticles", t=t(c.lang, "dateMonthYear", **date_parts(c.lang, y, m, 1)))), heads, rows, "arts"),
+                   "flush", " data-group")
+    return out or f'<p class="open">{esc(t(c.lang, "noArticles"))}</p>'
 
 
 def link_label(item: dict, j: int, c: Ctx) -> str:
@@ -350,84 +519,71 @@ def link_label(item: dict, j: int, c: Ctx) -> str:
     return esc(lnk["label"])
 
 
-def action_btn(item: dict, j: int, c: Ctx) -> str:
+def action_btn(item: dict, j: int, c: Ctx, of: str = "") -> str:
+    """of：同一頁有好幾個同名連結時，補給報讀器聽的對象。"""
     lnk = item["links"][j]
-    cls = "btn btn-sm btn-primary" if lnk.get("primary") else "btn btn-sm"
-    text = link_label(item, j, c)
+    cls = "btn main" if lnk.get("primary") else "btn"
+    text = link_label(item, j, c) + (f'<span class="sr-only">{esc(t(c.lang, "srSep"))}{of}</span>' if of else "")
     if lnk.get("path"):
         href, zh_only = c.href(lnk["path"])
         return f'<a class="{cls}" href="{esc(href)}"{c.zh_attr(zh_only)}>{text}{c.zh_note(zh_only)}</a>'
     return f'<a class="{cls}" href="{esc(lnk["url"])}" target="_blank" rel="noopener">{text}{c.ext()}</a>'
 
 
-def actions_of(item: dict, c: Ctx) -> str:
-    return "".join(action_btn(item, j, c) for j in range(len(item.get("links", []))))
+def acts(item: dict, c: Ctx, of: str = "", more: str = "") -> str:
+    btns = "".join(action_btn(item, j, c, of) for j in range(len(item.get("links", [])))) + more
+    return f'<p class="acts">{btns}</p>' if btns else ""
 
 
-def list_html(item: dict, field: str, c: Ctx, tag: str, cls: str = "") -> list[str]:
+def list_html(item: dict, field: str, c: Ctx) -> list[str]:
     vals, fb = tr(item, field, c.lang)
-    attr = f' class="{cls}"' if cls else ""
-    return [f'<{tag}{attr}>{zh_span(v) if fb else esc(v)}</{tag}>' for v in (vals or [])]
+    return [zh_span(v) if fb else esc(v) for v in (vals or [])]
 
 
-def project_card(p: dict, c: Ctx) -> str:
-    badges = f'<span class="chip chip-neutral">{esc(label(c.lang, p["category"]))}</span>'
-    if p.get("highlight"):
-        badges += f'<span class="chip chip-hot">{tr_html(p, "highlight", c.lang)}</span>'
-    badges += "".join(list_html(p, "badges", c, "span", "chip"))
-    actions = actions_of(p, c)
-    actions_html = f'<div class="card-actions">{actions}</div>' if actions else ""
-    # 中文原標題是純英文（如 claude-queue）時用等寬字型；依中文原標題判斷，外語頁的譯名不受影響
-    title_cls = ' class="title-code"' if p["title"].isascii() else ""
-    return (f'<article class="panel-card" data-category="{esc(p["category"])}">'
-            f'<div class="card-top">{badges}</div>'
-            f'<h3{title_cls}>{tr_html(p, "title", c.lang)}</h3>'
-            f'<p>{tr_html(p, "summary", c.lang)}</p>'
-            f'{actions_html}'
-            f'</article>')
+def project_item(p: dict, c: Ctx) -> str:
+    badges = ([tr_html(p, "highlight", c.lang)] if p.get("highlight") else []) + list_html(p, "badges", c)
+    title = tr_html(p, "title", c.lang)
+    badge_html = f'<p class="badges">{"　".join(badges)}</p>' if badges else ""
+    return (f'<li data-category="{esc(p["category"])}"><p class="kind">{esc(label(c.lang, p["category"]))}</p><h2>{title}</h2>'
+            f'{badge_html}<p>{tr_html(p, "summary", c.lang)}</p>{acts(p, c, title)}</li>')
 
 
-def advocacy_card(item: dict, c: Ctx) -> str:
-    st = item["status"]
-    st_cls = "chip chip-hot" if st == "附議進行中" else ("chip" if st == "政策研商" else "chip chip-neutral")
-    upd = item["updated"].replace("-", "/")
-    top = (f'<span class="{st_cls}">{esc(label(c.lang, st))}</span>'
-           f'<span class="chip">{tr_html(item, "topic", c.lang)}</span>'
-           f'<span class="card-date">{esc(t(c.lang, "updated"))}{esc(upd)}</span>')
-    ms = "".join(list_html(item, "milestones", c, "li"))
-    return (f'<article class="panel-card" data-category="{esc(st)}">'
-            f'<div class="card-top">{top}</div>'
-            f'<h3>{tr_html(item, "title", c.lang)}</h3>'
-            f'<p>{tr_html(item, "summary", c.lang)}</p>'
-            f'<ul class="milestone-list">{ms}</ul>'
-            f'<div class="card-actions">{actions_of(item, c)}</div>'
-            f'</article>')
+def advocacy_item(item: dict, c: Ctx) -> str:
+    slug, title = esc(item["slug"]), tr_html(item, "title", c.lang)
+    rows = []
+    vals, fb = tr(item, "milestones", c.lang)
+    for m in vals:
+        when, sep, what = re.match(r"([^：:]{1,24})?(：|: )?(.*)", m, re.S).groups()   # 「2026/09/26：內容」拆成日期與內容兩欄
+        if not (when and sep):
+            when, what = "", m
+        wrap_zh = zh_span if fb else esc
+        rows.append(f'<tr role="row">{td(esc(when), "date")}{td(wrap_zh(what))}</tr>')
+    facts = [(t(c.lang, "evStage"), esc(label(c.lang, item["status"]))), (t(c.lang, "evTopic"), tr_html(item, "topic", c.lang)),
+             (t(c.lang, "thUpdated"), f'<time datetime="{esc(item["updated"])}">{esc(item["updated"].replace("-", "/"))}</time>')]
+    dl = "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in facts)
+    prog = table(re.sub(r"<[^>]+>", "", t(c.lang, "capProgress", t=title)), [t(c.lang, "thDate"), t(c.lang, "thProgress")], rows, "steps-t")
+    return box(f"{slug}-title", title, f'<dl class="form three">{dl}</dl><p class="say">{tr_html(item, "summary", c.lang)}</p>{prog}{acts(item, c)}',
+               "plank", f' id="{slug}" data-category="{esc(item["status"])}"', "article")
 
 
 def timeline_html(items: list, c: Ctx) -> str:
-    shown = sorted(items, key=lambda i: i["date"], reverse=True)
-    years = list(dict.fromkeys(i["date"][:4] for i in shown))
-    parts = []
-    for y in years:
-        lis = []
-        for i in shown:
-            if not i["date"].startswith(y):
-                continue
-            url = i.get("url") or ""
+    heads = [t(c.lang, k) for k in ("thDate", "thKind", "thEntry", "thRole")]
+    out = ""
+    for y, xs in grouped(items, lambda i: int(i["date"][:4])):
+        rows = []
+        for i in xs:
             title = tr_html(i, "title", c.lang)
-            if url.startswith("https://"):
-                title = f'<a href="{esc(url)}" target="_blank" rel="noopener">{title}{c.ext()}</a>'
-            role = f'\n            <div class="tl-role">{tr_html(i, "role", c.lang)}</div>' if i.get("role") else ""
-            lis.append(
-                f'<li class="tl-item" data-category="{esc(i["category"])}">\n'
-                f'            <div class="tl-meta"><span>{esc(i["display"])}</span><span class="chip">{esc(label(c.lang, i["category"]))}</span></div>\n'
-                f'            <div class="tl-title">{title}</div>{role}\n'
-                f'          </li>'
-            )
-        # 每年各包一層：年份標題的 sticky 範圍才會止於自己那年，不會跟下一年疊在一起
-        parts.append(f'<div class="tl-group"><h2 class="tl-year">{y}</h2><ol class="tl-list">{"".join(lis)}</ol></div>')
-    return "".join(parts) or f'<p class="empty">{esc(t(c.lang, "noMatchTimeline"))}</p>'
+            if (i.get("url") or "").startswith("https://"):
+                title = f'<a href="{esc(i["url"])}" target="_blank" rel="noopener">{title}{c.ext()}</a>'
+            rows.append(f'<tr role="row" data-category="{esc(i["category"])}">'
+                        + td(f'<time datetime="{esc(i["date"])}">{esc(re.sub(r"^\d{4}/", "", i["display"]))}</time>', "date")
+                        + td(esc(label(c.lang, i["category"])), "kind") + td(title, "main")
+                        + td(tr_html(i, "role", c.lang) if i.get("role") else "", "len") + "</tr>")
+        out += box(f"y{y}", period(c.lang, y), table(esc(t(c.lang, "capTimeline", y=y)), heads, rows, "past"), "flush year", " data-group")
+    return out
 
+
+# ---------- 行程 ----------
 
 def _ev_date_obj(iso: str) -> dt.date:
     y, m, d = (int(x) for x in iso.split("-"))
@@ -459,64 +615,49 @@ def _ev_time_html(ev: dict, lang: str) -> str:
 
 def _ev_time_text(ev: dict) -> str:
     """中文純文字（單場頁 meta、分享圖、行事曆）。"""
-    import html as _h
-    return _h.unescape(_ev_time_html(ev, ZH))
+    return html_unescape(_ev_time_html(ev, ZH))
 
 
-def _ev_status_cls(st: str) -> str:
-    return "chip chip-hot" if st in ("擺攤駐點", "確定出席") else ("chip chip-teal" if st == "講者／志工" else ("chip chip-neutral" if st in ("非實體活動", "未出席") else "chip"))
+# 出席狀態 → 圈選格的樣子：圈選章、橫線、圓點；沒列到的是空格
+EV_MARK = {"擺攤駐點": "yes", "確定出席": "yes", "講者／志工": "yes", "未出席": "no", "非實體活動": "na"}
 
 
-def _ev_meetup_html(ev: dict, c: Ctx) -> str:
-    """現場交流或未出席說明。未出席時不顯示現場交流（已不成立）。"""
-    if ev["status"] == "未出席":
-        note = esc(t(c.lang, "srSep")) + tr_html(ev, "absentNote", c.lang) if ev.get("absentNote") else ""
-        return f'<p class="event-meetup event-absent"><strong>{esc(t(c.lang, "evAbsent"))}</strong>{note}</p>'
-    if ev.get("meetupNote"):
-        return f'<p class="event-meetup"><strong>{esc(t(c.lang, "evMeetup"))}</strong>{tr_html(ev, "meetupNote", c.lang)}</p>'
-    return ""
-
-
-def _ev_box(d: dt.date, lang: str) -> list[str]:
-    dp = _dp(lang, d)
-    return [esc(t(lang, "boxMonth", **dp)), f"{d.day:02d}", esc(t(lang, "boxWeek", **dp))]
-
-
-def _ev_meta_rows(ev: dict, c: Ctx) -> list[str]:
-    rows = [
-        f'<div><dt>{esc(t(c.lang, "evTime"))}</dt><dd>{_ev_time_html(ev, c.lang)}</dd></div>',
-        f'<div><dt>{esc(t(c.lang, "evPlace"))}</dt><dd>{tr_html(ev, "location", c.lang)}</dd></div>',
-    ]
+def event_item(ev: dict, c: Ctx, solo: bool = False) -> str:
+    """一場行程。solo：單場頁（標題在頁首，不重複；按鈕改連回全部行程）。"""
+    d, lang, slug = _ev_date_obj(ev["date"]), c.lang, esc(ev["slug"])
+    facts = [("evTime", _ev_time_html(ev, lang)), ("evPlace", tr_html(ev, "location", lang))]
     if ev.get("organizer"):
-        rows.append(f'<div><dt>{esc(t(c.lang, "evOrganizer"))}</dt><dd>{tr_html(ev, "organizer", c.lang)}</dd></div>')
-    return rows
+        facts.append(("evOrganizer", tr_html(ev, "organizer", lang)))
+    dl = "".join(f"<div><dt>{esc(t(lang, k))}</dt><dd>{v}</dd></div>" for k, v in facts)
+    note = ""   # 現場交流或未出席說明；未出席時不顯示現場交流（已不成立）
+    if ev["status"] == "未出席":
+        why = esc(t(lang, "srSep")) + tr_html(ev, "absentNote", lang) if ev.get("absentNote") else ""
+        note = f'<p class="meetup"><strong>{esc(t(lang, "evAbsent"))}</strong>{why}</p>'
+    elif ev.get("meetupNote"):
+        note = f'<p class="meetup"><strong>{esc(t(lang, "evMeetup"))}</strong>{tr_html(ev, "meetupNote", lang)}</p>'
+    sr = f'<span class="sr-only">{esc(t(lang, "srSep"))}{tr_html(ev, "title", lang)}</span>'
+    if solo:
+        more = (f'<a class="btn" href="{slug}" data-event-share>複製分享連結{sr}</a>'
+                f'<a class="btn" href="../events#event-{slug}">查看全部行程</a>')
+    else:
+        more = f'<a class="btn" href="{esc(c.rbase)}events/{slug}"{c.zh_attr(c.foreign)} data-event-share>{esc(t(lang, "evShare"))}{c.zh_note(c.foreign)}{sr}</a>'
+    title = "" if solo else f'<h3>{tr_html(ev, "title", lang)}</h3>'
+    body = (f'<p class="day"><time datetime="{esc(ev["date"])}">{d.month}/{d.day}</time><span>{esc(t(lang, "boxWeek", **_dp(lang, d)))}</span></p>'
+            f'<div class="what">{title}<dl class="form">{dl}</dl><p>{tr_html(ev, "summary", lang)}</p>{note}{acts(ev, c, more=more)}</div>'
+            f'<p class="mark {EV_MARK.get(ev["status"], "maybe")}"><span>{esc(label(lang, ev["status"]))}</span><span>{esc(label(lang, ev["category"]))}</span><span data-rel hidden></span></p>')
+    data = f' data-start="{esc(ev["date"])}" data-end="{esc(ev.get("endDate") or ev["date"])}"'
+    if solo:
+        return f'<div class="ev solo"{data}>{body}</div>'
+    return f'<li class="ev" id="event-{slug}"{data} data-status="{esc(ev["status"])}" data-title="{esc(tr(ev, "title", lang)[0])}">{body}</li>'
 
 
-def event_card(ev: dict, c: Ctx) -> str:
-    d = _ev_date_obj(ev["date"])
-    st = ev["status"]
-    top = (f'<span class="{_ev_status_cls(st)}">{esc(label(c.lang, st))}</span>'
-           f'<span class="chip">{esc(label(c.lang, ev["category"]))}</span>'
-           f'<span class="card-date">{esc(t(c.lang, "dateSlash", **_dp(c.lang, d)))}</span>')
-    meetup = _ev_meetup_html(ev, c)
-    share = (f'<a class="btn btn-sm" href="{esc(c.rbase)}events/{esc(ev["slug"])}"{c.zh_attr(c.foreign)} data-event-share>'
-             f'{esc(t(c.lang, "evShare"))}{c.zh_note(c.foreign)}'
-             f'<span class="sr-only">{esc(t(c.lang, "srSep"))}{tr_html(ev, "title", c.lang)}</span></a>')
-    box = _ev_box(d, c.lang)
-    return (f'<article class="panel-card event-card" id="event-{esc(ev["slug"])}" data-event-date="{esc(ev["date"])}">'
-            f'<div class="event-date-box" aria-hidden="true">'
-            f'<span class="event-date-month">{box[0]}</span>'
-            f'<span class="event-date-day">{box[1]}</span>'
-            f'<span class="event-date-week">{box[2]}</span>'
-            f'</div>'
-            f'<div class="event-body">'
-            f'<div class="card-top">{top}</div>'
-            f'<h3>{tr_html(ev, "title", c.lang)}</h3>'
-            f'<dl class="event-meta">{"".join(_ev_meta_rows(ev, c))}</dl>'
-            f'<p>{tr_html(ev, "summary", c.lang)}</p>'
-            f'{meetup}'
-            f'<div class="card-actions">{actions_of(ev, c)}{share}</div>'
-            f'</div></article>')
+def events_html(events: list, c: Ctx) -> str:
+    """events：新到舊。沒有 JavaScript 時依月份全部列出；site.js 會把已結束的搬進收合區。"""
+    out = ""
+    for (y, m), xs in grouped(events, lambda e: tuple(int(x) for x in e["date"].split("-")[:2])):
+        out += box(f"m{y}{m:02d}", period(c.lang, y, m), f'<ol class="evs">{"".join(event_item(e, c) for e in xs)}</ol>',
+                   "flush", f' data-month="{y}-{m:02d}"')
+    return out
 
 
 def _ics_esc(s: str) -> str:
@@ -618,16 +759,6 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
     img_alt = f"{title}｜{time_text}（{short_loc}）"
 
     st = ev["status"]
-    top = (f'<span class="{_ev_status_cls(st)}">{esc(st)}</span>'
-           f'<span class="chip">{esc(ev["category"])}</span>'
-           f'<span class="card-date">{esc(t(ZH, "dateSlash", **_dp(ZH, d)))}</span>')
-    meetup = _ev_meetup_html(ev, c)
-    meetup = f"\n            {meetup}" if meetup else ""
-    actions = actions_of(ev, c)
-    share = (f'<a class="btn btn-sm" href="{esc(slug)}" data-event-share>複製分享連結'
-             f'<span class="sr-only">：{esc(title)}</span></a>')
-    back_btn = f'<a class="btn btn-sm" href="../events#event-{esc(slug)}">查看全部行程</a>'
-    box = _ev_box(d, ZH)
 
     # noindex：不開放大眾參加的個人行程（面試、放榜）。頁面照常可分享，但不進搜尋結果，也不宣告成 Event
     robots = "noindex, follow" if ev.get("noindex") else "index, follow, max-image-preview:large"
@@ -675,7 +806,7 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         f'  <meta name="author" content="{esc(site_name)}">\n'
         f'  <meta name="robots" content="{robots}">\n'
         f'  <meta name="theme-color" content="#f8f6ec" media="(prefers-color-scheme: light)">\n'
-        f'  <meta name="theme-color" content="#1a1612" media="(prefers-color-scheme: dark)">\n'
+        f'  <meta name="theme-color" content="#1a1b13" media="(prefers-color-scheme: dark)">\n'
         f'  <meta property="og:site_name" content="{esc(site_name)}">\n'
         f'  <meta property="og:locale" content="zh_TW">\n'
         f'  <meta property="og:type" content="website">\n'
@@ -701,37 +832,24 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         f'  <link rel="manifest" href="/manifest.webmanifest">\n'
         f'  <link rel="stylesheet" href="../assets/fonts/fonts.css?v={_asset_ver("assets/fonts/fonts.css")}">\n'
         f'  <link rel="stylesheet" href="../assets/css/style.css?v={css_ver}">\n'
-        f'  <script>try{{var t=localStorage.getItem(\'theme\');if(t)document.documentElement.setAttribute(\'data-theme\',t)}}catch(e){{}}</script>\n'
+        f'  {HEAD_SCRIPT}\n'
         f'</head>\n'
         f'<body>\n'
         f'  <a class="skip" href="#main">跳到主要內容</a>\n'
+        f'  <div class="frame">\n'
         f'  {head_html}\n'
         f'\n'
         f'  <main id="main">\n'
-        f'    <div class="wrap">\n'
-        f'      <div class="page-head">\n'
-        f'        <h1 class="page-title">{esc(title)}</h1>\n'
+        f'    <div class="inner">\n'
+        f'      {spine(title, ZH)}\n'
+        f'      <div class="body">\n'
+        f'        {event_item(ev, c, solo=True)}\n'
         f'      </div>\n'
-        f'\n'
-        f'      <section class="section section--tight" aria-label="活動詳情">\n'
-        f'        <article class="panel-card event-card" data-event-date="{esc(ev["date"])}">\n'
-        f'          <div class="event-date-box" aria-hidden="true">\n'
-        f'            <span class="event-date-month">{box[0]}</span>\n'
-        f'            <span class="event-date-day">{box[1]}</span>\n'
-        f'            <span class="event-date-week">{box[2]}</span>\n'
-        f'          </div>\n'
-        f'          <div class="event-body">\n'
-        f'            <div class="card-top">{top}</div>\n'
-        f'            <dl class="event-meta">{"".join(_ev_meta_rows(ev, c))}</dl>\n'
-        f'            <p>{esc(ev["summary"])}</p>{meetup}\n'
-        f'            <div class="card-actions">{actions}{share}{back_btn}</div>\n'
-        f'          </div>\n'
-        f'        </article>\n'
-        f'      </section>\n'
         f'    </div>\n'
         f'  </main>\n'
         f'\n'
         f'  {foot_html}\n'
+        f'  </div>\n'
         f'  <script src="../assets/js/site.js?v={js_ver}"></script>\n'
         f'</body>\n'
         f'</html>\n'
@@ -765,6 +883,7 @@ def apply_marker_block(text: str, attr: str, inner: str, start_m: str = START, e
 
 def main() -> None:
     check = "--check" in sys.argv
+    words_before = wrap.CACHE.read_bytes()
     site = json.loads((ROOT / "authoring" / "site.json").read_text(encoding="utf-8"))
     domain = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
     data = json.loads((ROOT / "data" / "articles.json").read_text(encoding="utf-8"))
@@ -780,15 +899,19 @@ def main() -> None:
     local = [a for a in articles if not a.get("externalUrl")]
 
     def rendered_lists(c: Ctx) -> dict:
-        empty = f'<p class="empty">{esc(t(c.lang, "noArticles"))}</p>'
+        """檔名 → [(掛載點, 內容, 起訖標記)]"""
+        L, F = (START, END), (FSTART, FEND)
+        tl = sorted(timeline_data, key=lambda i: i["date"], reverse=True)
         return {
-            "index.html": ("data-latest-articles", "".join(card(a, c) for a in articles[:3]) or empty),
-            "articles.html": ("data-article-list", "".join(card(a, c) for a in articles) or empty),
-            "timeline.html": ("data-timeline", timeline_html(timeline_data, c)),
-            "projects.html": ("data-project-list", "".join(project_card(p, c) for p in projects_data)),
-            "advocacy.html": ("data-advocacy-list", "".join(advocacy_card(it, c) for it in advocacy_data)),
-            "events.html": ("data-events-list", "".join(event_card(ev, c) for ev in events_sorted)
-                            or f'<p class="empty">{esc(t(c.lang, "evEmpty"))}</p>'),
+            "index.html": [("data-latest-articles", "".join(latest_item(a, c) for a in articles[:3]), L)],
+            "articles.html": [("data-article-list", articles_html(articles, c), L), ("data-chooser", article_chooser(articles, c), F)],
+            "timeline.html": [("data-timeline", timeline_html(tl, c), L), ("data-chooser", chooser(c, "filterTimeline", tl, "category", TIMELINE_ORDER), F)],
+            "projects.html": [("data-project-list", "".join(project_item(p, c) for p in projects_data), L),
+                              ("data-chooser", chooser(c, "filterProjects", projects_data, "category", PROJECT_ORDER), F)],
+            "advocacy.html": [("data-advocacy-list", "".join(advocacy_item(it, c) for it in advocacy_data), L),
+                              ("data-chooser", chooser(c, "filterAdvocacy", advocacy_data, "status", ADVOCACY_ORDER), F)],
+            "events.html": [("data-events-list", events_html(events_sorted[::-1], c), L),
+                            ("data-chooser", chooser(c, "filterEvents", events_sorted, "status", EVENT_ORDER), F)],
         }
 
     stale = []
@@ -810,6 +933,9 @@ def main() -> None:
         rel = f"events/{ev['slug']}.html"
         p = ROOT / rel
         new = event_page(ev, site, domain, year, css_ver, js_ver)
+        if not check:
+            wrap.learn(m[2] for m in HEAD_RE.finditer(new))
+        new = polish(new, ZH)
         old = p.read_text(encoding="utf-8") if p.exists() else ""
         if new != old:
             stale.append(rel)
@@ -847,21 +973,24 @@ def main() -> None:
             new, n = NAV_RE.subn(lambda m: block, new, count=1)
             if not n:
                 sys.exit(f"{rel}：找不到 data-article-nav 掛載點")
+            new = apply_toc(rel, new)
         new = apply_alert(new, alert_block(site, c) if current and not is_art else None)
         if not is_art and current:
             new = apply_hreflang(rel, new, hreflang_block(current, domain))
             if c.lang not in lists_by_lang:
                 lists_by_lang[c.lang] = rendered_lists(c)
-            if current in lists_by_lang[c.lang]:
-                attr, inner = lists_by_lang[c.lang][current]
-                new = apply_marker_block(new, attr, inner)
-            if current == "articles.html" and "data-tag-index" in new:
-                new = apply_marker_block(new, "data-tag-index", tag_index_html(articles, c), TSTART, TEND)
+            for attr, inner, marks in lists_by_lang[c.lang].get(current, []):
+                new = apply_marker_block(new, attr, inner, *marks)
+        if not check:
+            wrap.learn(m[2] for m in HEAD_RE.finditer(new))
+        new = polish(new, c.lang)
         if new != old:
             stale.append(rel)
             if not check:
                 p.write_text(new, encoding="utf-8")
                 print(rel)
+    if words_before != wrap.CACHE.read_bytes():
+        print(wrap.CACHE.relative_to(ROOT).as_posix())
     if check and stale:
         print("靜態頁首頁尾或預渲染清單過期：", "、".join(stale), "（請執行 python3 authoring/build-static.py）", file=sys.stderr)
         sys.exit(1)
