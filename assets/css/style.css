@@ -475,9 +475,10 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 .tl-title a { color: var(--text); text-decoration-color: var(--link); text-decoration-thickness: 2px; }
 .tl-role { margin: 0; color: var(--muted); }
 @media (min-width: 900px) {
-  .timeline { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 0 48px; }
-  .timeline > * { grid-column: 2; }
-  .timeline > .tl-year { grid-column: 1; position: sticky; top: 104px; align-self: start; }
+  /* 格線放在每年自己的 .tl-group，不能放在 .timeline：sticky 會在整個格線容器內移動，前一年的標題會疊到下一年 */
+  .tl-group { display: grid; grid-template-columns: 17rem minmax(0, 1fr); column-gap: 48px; }
+  .tl-group > .tl-year { position: sticky; top: 104px; align-self: start; }
+  .timeline > .empty { margin-left: calc(17rem + 48px); }
   .tl-list { margin-top: 10px; }
   .tl-item { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 24px; }
   .tl-item > * { grid-column: 2; }
