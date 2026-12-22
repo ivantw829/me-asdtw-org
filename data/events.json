@@ -477,14 +477,13 @@
     "date": "2026-12-20",
     "startTime": "10:00",
     "endTime": "12:00",
-    "timeNote": "10:00 集結（結束時間尚未公布）",
+    "timeNote": "10:00 集結",
     "status": "確定出席",
     "category": "集會遊行",
     "location": "台北車站東一門外火車頭小廣場",
     "shortLocation": "台北車站東一門外火車頭小廣場",
     "organizer": "台灣照顧勞動產業工會（SBIPT）主辦・台灣移工聯盟（MENT）協辦・福爾摩沙自閉大公社等團體聯合聲援",
     "summary": "由在台印尼籍家務與家庭看護移工組成的工會發起之示威遊行／集結抗議，主要訴求為合理且公平地調漲家務移工／家庭看護工薪資（台灣最低工資 2027 年起將調升至 30,900 元，家務移工目前仍為 20,000 元），並確實落實與尊重休假權益。",
-    "meetupNote": "目前正在福爾摩沙自閉大公社召集這場聲援行動，當天會到場參與（現場認明 SBIPT 旗幟）。歡迎自備中文聲援板、鍋碗瓢盆或攜帶團體旗幟、標語到場，也歡迎傳訊息約碰面或現場打聲招呼！",
     "links": [
       {
         "label": "活動資訊整理",
@@ -495,24 +494,22 @@
     "i18n": {
       "en": {
         "title": "SBIPT (台灣照顧勞動產業工會) protest march at Taipei Main Station",
-        "timeNote": "Assemble at 10:00 (end time not yet announced)",
+        "timeNote": "Assemble at 10:00",
         "location": "Small locomotive plaza outside the East 1 entrance, Taipei Main Station",
         "shortLocation": "Locomotive plaza, Taipei Main Station (East 1 entrance)",
         "organizer": "The care workers' union SBIPT (台灣照顧勞動產業工會), co-organized by the Migrants Empowerment Network in Taiwan (MENT), with Formosa Autistic Commune and other groups in solidarity",
         "summary": "A protest march and rally called by a union of Indonesian migrant workers who do domestic work and home care in Taiwan. Its main demands are a fair and reasonable raise for migrant domestic workers and home caregivers (Taiwan's minimum wage goes up to NT$30,900 in 2027, while migrant domestic workers are still paid NT$20,000), and that their right to time off be genuinely honored and respected.",
-        "meetupNote": "I'm rallying support for this action through Formosa Autistic Commune and will be there on the day (look for the SBIPT flag). Bring a sign in Chinese, pots and pans to bang, or your group's flag and banners. You're welcome to message me to arrange to meet, or just come up and say hi!",
         "links": [
           "Event details (in Chinese)"
         ]
       },
       "ja": {
         "title": "台灣照顧勞動產業工會（SBIPT）台北駅での抗議デモ",
-        "timeNote": "10:00 集合（終了時刻は未発表）",
+        "timeNote": "10:00 集合",
         "location": "台北駅東一門外の機関車広場",
         "shortLocation": "台北駅東一門外の機関車広場",
         "organizer": "台灣照顧勞動產業工會（SBIPT）主催・台灣移工聯盟（MENT）協力・福爾摩沙自閉大公社などの団体が連帯",
         "summary": "台湾で家事労働や在宅介護に従事するインドネシア出身の移住労働者でつくる労働組合が呼びかけた、デモ行進と抗議集会です。主な要求は、移住家事労働者・在宅介護労働者の賃金を合理的かつ公平に引き上げること（台湾の最低賃金は2027年から30,900台湾ドルに上がりますが、移住家事労働者の賃金はいまも20,000台湾ドルのままです）、そして休暇を取る権利を確実に守り、尊重することです。",
-        "meetupNote": "いま福爾摩沙自閉大公社でこの行動への連帯を呼びかけていて、当日はわたしも参加します（SBIPT の旗が目印です）。中国語の応援ボードや鍋・フライパンなどの鳴らし物、団体の旗やプラカードの持ち込みも歓迎です。事前にメッセージで待ち合わせを決めても、会場で声をかけてくださっても大丈夫です！",
         "links": [
           "イベント情報（中国語）"
         ]
