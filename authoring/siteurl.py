@@ -3,7 +3,11 @@
 檔名與 authoring/*.json、data/*.json 裡的站內 path 仍寫 .html，輸出成連結時才用 clean() 轉換。
 assets/js/site.js 有同樣規則的 clean()，兩邊要一致。
 """
+import json
+import pathlib
 import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def clean(url: str) -> str:
@@ -14,3 +18,15 @@ def clean(url: str) -> str:
     elif path.endswith(".html"):
         path = path[: -len(".html")]
     return path + sep + rest
+
+
+def moved_articles() -> list:
+    """曾經刊在本站、後來搬到別的網站的文章（data/articles.json 的 moved: true）。"""
+    data = json.loads((ROOT / "data" / "articles.json").read_text(encoding="utf-8"))
+    return [a for a in data if a.get("moved")]
+
+
+def article_pages() -> list:
+    """articles/*.html 裡真正的文章頁；不含 build-static.py 為搬走的文章產生的轉址頁。"""
+    skip = {a["slug"] for a in moved_articles()}
+    return [p for p in sorted((ROOT / "articles").glob("*.html")) if p.stem not in skip]

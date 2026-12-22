@@ -39,6 +39,8 @@ import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 
+from siteurl import article_pages
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "authoring" / "fonts.json"
 FONT_DIR = ROOT / "assets" / "fonts"
@@ -256,7 +258,7 @@ def needed() -> dict:
     rules, content = font_rules()
     need = {f: set() for f in FACE_IDS}
     for pattern in PAGE_GLOBS:
-        for page in sorted(ROOT.glob(pattern)):
+        for page in article_pages() if pattern == "articles/*.html" else sorted(ROOT.glob(pattern)):
             c = Collector(rules, need)
             c.feed(page.read_text(encoding="utf-8"))
             c.close()

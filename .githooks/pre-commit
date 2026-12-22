@@ -15,10 +15,11 @@ if [ "$branch" = "main" ] && [ -z "$ALLOW_MAIN_COMMIT" ]; then
 fi
 # 文章圖片：寬度超過 800px 的補上 800px 版本與 srcset／sizes（手動複製範本寫的文章也會被補上；缺小圖時才需要 cwebp）
 python3 authoring/build-srcset.py | while read -r f; do git add "$f"; done
-python3 authoring/build-sitemap.py >/dev/null && git add sitemap.xml
 python3 authoring/build-feed.py >/dev/null && git add feed.xml
 # 靜態頁首頁尾（authoring/site.json）、各頁預渲染清單與單場公開行程頁（events/*.html）
 python3 authoring/build-static.py | while read -r f; do git add -A "$f"; done
+# sitemap 的更新日期取自各頁內容，所以排在清單與行程頁都寫好之後
+python3 authoring/build-sitemap.py >/dev/null && git add sitemap.xml data/lastmod.json
 # 文章出現新字時向 emfont 補字型子集（authoring/fonts.json、assets/fonts/fonts.css）；用字沒變就不連網。
 # 連不上時這裡只會印出提示，下面的 check.py 會擋下（急著發布：ALLOW_STALE_FONTS=1 git commit …）
 python3 authoring/build-fonts.py | while read -r f; do git add "$f"; done

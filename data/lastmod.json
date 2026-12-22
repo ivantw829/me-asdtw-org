@@ -1,0 +1,182 @@
+{
+  "about.html": {
+    "date": "2026-12-22",
+    "hash": "9de614fda151ddbb"
+  },
+  "advocacy.html": {
+    "date": "2026-12-11",
+    "hash": "ef69e155ad6cb30b"
+  },
+  "articles.html": {
+    "date": "2026-12-22",
+    "hash": "919f99d871736da0"
+  },
+  "en/about.html": {
+    "date": "2026-12-22",
+    "hash": "17aa19cb1f9c439f"
+  },
+  "en/advocacy.html": {
+    "date": "2026-12-14",
+    "hash": "297b2154e350575c"
+  },
+  "en/articles.html": {
+    "date": "2026-12-22",
+    "hash": "698b3857b2ee7ce0"
+  },
+  "en/events.html": {
+    "date": "2026-12-22",
+    "hash": "be1c7ebc8fe89ad6"
+  },
+  "en/index.html": {
+    "date": "2026-12-22",
+    "hash": "c125b14616c360d9"
+  },
+  "en/join.html": {
+    "date": "2026-12-14",
+    "hash": "f0ecaed165eb4dd6"
+  },
+  "en/now.html": {
+    "date": "2026-12-22",
+    "hash": "1b734ea05658d016"
+  },
+  "en/press.html": {
+    "date": "2026-12-11",
+    "hash": "48f5df8066abe5d0"
+  },
+  "en/projects.html": {
+    "date": "2026-12-15",
+    "hash": "7ac154026eb7f7d0"
+  },
+  "en/sponsor.html": {
+    "date": "2026-12-14",
+    "hash": "964874e13548dbbb"
+  },
+  "en/timeline.html": {
+    "date": "2026-12-22",
+    "hash": "7809ac1ae60ef50a"
+  },
+  "en/uses.html": {
+    "date": "2026-12-15",
+    "hash": "e6742077be6d7384"
+  },
+  "events.html": {
+    "date": "2026-12-22",
+    "hash": "e66e9fea8f5da98e"
+  },
+  "events/2026-10-30-taiwan-trans-march.html": {
+    "date": "2026-12-08",
+    "hash": "d7c30c7b3ae3374c"
+  },
+  "events/2026-10-31-taiwan-lgbt-pride.html": {
+    "date": "2026-12-08",
+    "hash": "86d691a35f14a66c"
+  },
+  "events/2026-11-07-vagabond-festival-tywd.html": {
+    "date": "2026-12-08",
+    "hash": "6e02388eb289ced8"
+  },
+  "events/2026-11-16-tsu-water-balloon-hearing.html": {
+    "date": "2026-12-08",
+    "hash": "dab24daed57eeee5"
+  },
+  "events/2026-11-22-tsa-annual-meeting.html": {
+    "date": "2026-12-08",
+    "hash": "3c081caa777a9dc8"
+  },
+  "events/2026-12-10-walk-for-chiou-ho-shun.html": {
+    "date": "2026-12-09",
+    "hash": "09adb39259252dc7"
+  },
+  "events/2026-12-12-human-rights-market.html": {
+    "date": "2026-12-12",
+    "hash": "ab481d302e1094db"
+  },
+  "events/2026-12-12-palestine-solidarity-march.html": {
+    "date": "2026-12-12",
+    "hash": "e71367d18d87b5e4"
+  },
+  "events/2026-12-20-sbipt-rally.html": {
+    "date": "2026-12-22",
+    "hash": "64e6dc4d70fcca25"
+  },
+  "index.html": {
+    "date": "2026-12-22",
+    "hash": "f4be88f67ac20f56"
+  },
+  "ja/about.html": {
+    "date": "2026-12-22",
+    "hash": "6ddd3df4f0f50c37"
+  },
+  "ja/advocacy.html": {
+    "date": "2026-12-14",
+    "hash": "dfbde49d257dc90e"
+  },
+  "ja/articles.html": {
+    "date": "2026-12-22",
+    "hash": "be389d323357b4cc"
+  },
+  "ja/events.html": {
+    "date": "2026-12-22",
+    "hash": "5edd899615fdacf0"
+  },
+  "ja/index.html": {
+    "date": "2026-12-22",
+    "hash": "eb1cd97e6676d3aa"
+  },
+  "ja/join.html": {
+    "date": "2026-12-14",
+    "hash": "b53f9ef795a99a12"
+  },
+  "ja/now.html": {
+    "date": "2026-12-22",
+    "hash": "2fd1f054e130c107"
+  },
+  "ja/press.html": {
+    "date": "2026-12-11",
+    "hash": "e631e63bb6839a1f"
+  },
+  "ja/projects.html": {
+    "date": "2026-12-15",
+    "hash": "7f1315b9af75bc90"
+  },
+  "ja/sponsor.html": {
+    "date": "2026-12-14",
+    "hash": "e52ab76de86dedd4"
+  },
+  "ja/timeline.html": {
+    "date": "2026-12-22",
+    "hash": "39d07e51459b8a77"
+  },
+  "ja/uses.html": {
+    "date": "2026-12-15",
+    "hash": "5023420ae8b5b406"
+  },
+  "join.html": {
+    "date": "2026-12-10",
+    "hash": "f8562cd45e20fb20"
+  },
+  "now.html": {
+    "date": "2026-12-22",
+    "hash": "6f38372b80888285"
+  },
+  "press.html": {
+    "date": "2026-12-11",
+    "hash": "65f12920e4250ac0"
+  },
+  "projects.html": {
+    "date": "2026-12-15",
+    "hash": "58940df5877879e1"
+  },
+  "sponsor.html": {
+    "date": "2026-12-14",
+    "hash": "2c9b67ac0fdd08ed"
+  },
+  "timeline.html": {
+    "date": "2026-12-22",
+    "hash": "83f0108efa4067c5"
+  },
+  "uses.html": {
+    "date": "2026-12-15",
+    "hash": "4a013aeaf98d0f0a"
+  }
+}
