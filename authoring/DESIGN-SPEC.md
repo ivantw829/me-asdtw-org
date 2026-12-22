@@ -33,7 +33,7 @@
 ### 角色識別（來自角色設定圖，不得更動）
 - 設計概念是「舉牌」：每個議題、頁面橫幅、主要按鈕都是一塊瓦楞板手舉牌。色票全部取自角色「IVAN」身上的顏色。
 - 裝飾語彙：手舉牌、木棍、瓦楞板直紋、微微歪斜。**文章內文不使用歪斜與木棍裝飾**（分隔線除外），只在首頁與版面元件使用。
-- 圖片位置：`assets/img/`（hero.webp、avatar.webp、favicon.png、apple-touch-icon.png、icon-*.png（App 圖示）、og.jpg），文章不得更換。角色圖不可修改，也不可用 AI 二次創作。
+- 圖片位置：`assets/img/`（hero.webp 是去背全身圖，avatar.webp 由它裁切、襯 --yellow 純色底，供媒體頁下載；另有 favicon.png、apple-touch-icon.png、icon-*.png（App 圖示）、og.jpg），文章不得更換。角色圖不可修改，也不可用 AI 二次創作。
 
 ## 3. 版面
 

@@ -202,6 +202,15 @@ main { min-height: 60vh; overflow-x: clip; } /* 滿版橫幅與歪斜的牌子�
 .page-head .section-sub + * { margin-top: 28px; }
 .page-head:has(.subnav) { padding-bottom: 0; }
 
+/* 關於我：去背角色站在橫幅裡，下半身由橫幅下緣裁掉。窄螢幕放不下就不顯示（首頁已有同一張） */
+.me { display: none; }
+@media (min-width: 960px) {
+  .page-head--me { position: relative; min-height: 400px; display: flex; flex-direction: column; justify-content: space-between; }
+  .me { display: block; position: absolute; right: -110px; /* 圖檔右側有約 1/4 透明留白 */ bottom: 0; width: 500px; height: 372px; overflow: hidden; pointer-events: none; }
+  .me img { display: block; width: 100%; height: auto; }
+  .page-head--me .subnav { position: relative; }
+}
+
 /* 群組次導覽：貼在橫幅下緣的分頁，目前頁面的分頁與下方內容連成一片 */
 .subnav { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 40px 0 0 -18px; }
 .subnav a {
@@ -455,7 +464,7 @@ ul.chips { list-style: none; margin: 0; padding: 0; }
 /* ---------- 關於我 ---------- */
 .about { display: grid; gap: 32px; padding-block: 56px 40px; }
 .section .about { padding-block: 20px 0; }
-.about-photo { width: 180px; height: 180px; object-fit: cover; }
+.about-photo { width: 180px; height: 180px; object-fit: cover; rotate: -2deg; }
 @media (min-width: 900px) { .about { grid-template-columns: 256px minmax(0, 1fr); gap: 64px; } .about-photo { width: 256px; height: 256px; position: sticky; top: 104px; } }
 
 /* ---------- 經歷時間軸 ---------- */
@@ -558,6 +567,7 @@ main:has(.contact) + .site-footer { margin-top: 0; }
   .page-head + .prose > * { grid-column: 2; }
   .page-head + .prose > h2 { grid-column: 1; margin: 56px 0 0; font-size: 1.6rem; }
   .page-head + .prose > h2 + * { margin-top: 56px; }
+  .page-head + .prose > p:first-child { grid-column: 1 / -1; max-width: 46rem; font-size: 1.35rem; line-height: 1.8; margin-bottom: 0; }
   .page-head + .prose > h2:first-child, .page-head + .prose > h2:first-child + * { margin-top: 0; }
 }
 .article a, .prose p, .prose li { overflow-wrap: anywhere; }  /* 裸網址、連續指令要能換行，否則手機版整頁被撐寬 */
