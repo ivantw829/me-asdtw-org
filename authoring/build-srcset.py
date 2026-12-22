@@ -8,6 +8,8 @@
   images/articles/<slug>/<檔名>.webp（寬 > 800）→ 另存 <檔名>-800.webp（寬 800，等比例）
   <img src="…/<檔名>.webp" width="W" …> → 加上 srcset="…-800.webp 800w, ….webp Ww" 與 sizes
   寬度 800px 以下的圖不處理。冪等：已經是最新就不寫檔。
+  另外，一打開文章就看得到的第一張圖（前面不到 TOP_CHARS 個字）拿掉 loading="lazy"、加上 fetchpriority="high"：
+  延遲載入第一屏的主圖會拖慢最大內容繪製（LCP）。其他圖維持原樣。
 
 用法：
   python3 authoring/build-srcset.py            處理全部文章（pre-commit 會自動執行；缺小圖時才需要 cwebp）
@@ -29,6 +31,9 @@ QUALITY = "80"
 # 版面寬度來自 assets/css/style.css：內文欄 --prose-w 40rem（640px）、封面 52rem（832px），左右各留 16px
 SIZES = {"prose": "(max-width: 672px) calc(100vw - 32px), 640px",
          "cover": "(max-width: 864px) calc(100vw - 32px), 832px"}
+
+# 第一張圖前面的文字（標籤、標題、摘要、日期與開頭段落）少於這個字數，就當作第一屏看得到
+TOP_CHARS = 300
 
 IMG = re.compile(r'<img\b[^>]*>')
 SRC = re.compile(r'\bsrc="(\.\./images/articles/([^"/]+)/([^"/]+)\.webp)"')
@@ -55,6 +60,17 @@ def desired(tag: str, wide: bool = False):
     new = bare.replace(m.group(0), m.group(0) + extra, 1)
     folder = ROOT / "images" / "articles" / slug
     return new, folder / f"{stem}.webp", folder / f"{stem}{SUFFIX}.webp"
+
+
+def prioritize(text: str) -> str:
+    """第一屏的主圖立即載入，並提高下載優先順序。"""
+    start = text.find("<article")
+    m = IMG.search(text, start) if start >= 0 else None
+    if not m or len(re.sub(r"<[^>]*>|\s", "", text[start:m.start()])) >= TOP_CHARS:
+        return text
+    tag = re.sub(r'\s+(?:loading|fetchpriority)="[^"]*"', "", m.group(0))
+    tag = tag[:-1].rstrip() + ' fetchpriority="high">'
+    return text[:m.start()] + tag + text[m.end():]
 
 
 def make_small(src: pathlib.Path, dst: pathlib.Path) -> None:
@@ -94,7 +110,9 @@ def main() -> int:
                 stale.append(f"{rel}：{src.name} 的 <img> 缺少最新的 srcset／sizes")
             return new
 
-        new_text = IMG.sub(fix, text)
+        new_text = prioritize(IMG.sub(fix, text))
+        if check and new_text != text and not any(s.startswith(rel) for s in stale):
+            stale.append(f"{rel}：第一張圖應立即載入（不要 loading=\"lazy\"，要有 fetchpriority=\"high\"）")
         if new_text != text and not check:
             page.write_text(new_text, encoding="utf-8")
             changed.append(rel)

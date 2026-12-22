@@ -15,6 +15,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "authoring"))
 from i18n import ZH, LANGS, PREFIX, OG_LOCALE, TRANSLATABLE, lang_of  # noqa: E402
+from siteurl import article_pages  # noqa: E402
 
 errors: list[str] = []
 # 多語頁面：英文 en/、日文 ja/，檔名與根目錄中文頁相同
@@ -80,6 +81,8 @@ for i, a in enumerate(articles):
         err(f"{where}：cover 檔案不存在（{a['cover']}）")
     if a.get("externalUrl") and not str(a["externalUrl"]).startswith("https://"):
         err(f"{where}：externalUrl 必須以 https:// 開頭")
+    if "moved" in a and (a["moved"] is not True or not a.get("externalUrl")):
+        err(f"{where}：moved 只能是 true，而且要有 externalUrl（文章搬去的網址）")
     if "publishAt" in a:  # 排程發布：到期前等同草稿，由 scheduled-publish.yml 公開（已過期但尚未公開不算錯）
         pa = str(a["publishAt"])
         m = PUBLISH_AT.match(pa)
@@ -192,6 +195,8 @@ for i, ev in enumerate(events):
         err(f"{where}：absentNote 只能用在 status「未出席」的行程")
     if ev.get("category") not in EVENT_CATEGORIES:
         err(f"{where}：category「{ev.get('category')}」不在允許清單 {sorted(EVENT_CATEGORIES)}")
+    if "noindex" in ev and ev["noindex"] is not True:
+        err(f"{where}：noindex 只能是 true（不開放大眾參加的個人行程）；不需要時請拿掉整個欄位")
     if "links" in ev:
         check_item_links(where, ev.get("links", []), allow_empty=True)
 
@@ -246,12 +251,12 @@ for a in articles:
     slug = a.get("slug")
     page = ROOT / "articles" / f"{slug}.html"
     if a.get("externalUrl"):
-        if page.exists():
-            err(f"articles/{slug}.html：跨站文章（externalUrl）不應有站內文章頁")
+        if page.exists() and not a.get("moved"):
+            err(f"articles/{slug}.html：跨站文章（externalUrl）不應有站內文章頁（從本站搬走的文章請在 articles.json 加 \"moved\": true，舊網址會變成轉址頁）")
     elif not page.exists():
         err(f"articles/{slug}.html：articles.json 有登錄但檔案不存在")
 
-for page in sorted((ROOT / "articles").glob("*.html")):
+for page in article_pages():
     rel = page.relative_to(ROOT).as_posix()
     text = page.read_text(encoding="utf-8")
     slug = page.stem
@@ -295,7 +300,7 @@ for ep in event_pages:
     if ep.stem not in seen_ev:
         err(f"events/{ep.name}：檔案存在但沒有登錄在 data/events.json（請執行 python3 authoring/build-static.py）")
 
-pages = [p for p in ROOT.glob("*.html")] + LOCALE_PAGES + list((ROOT / "articles").glob("*.html")) + event_pages
+pages = [p for p in ROOT.glob("*.html")] + LOCALE_PAGES + article_pages() + event_pages
 for page in sorted(pages):
     rel = page.relative_to(ROOT).as_posix()
     text = page.read_text(encoding="utf-8")
@@ -390,7 +395,7 @@ for rel, pat in (("assets/css/style.css", r'href="[^"?#]*assets/css/style\.css(\
                  ("assets/js/site.js", r'src="[^"?#]*assets/js/site\.js(\?v=[0-9a-f]{8})?"'),
                  ("assets/fonts/fonts.css", r'href="[^"?#]*assets/fonts/fonts\.css(\?v=[0-9a-f]{8})?"')):
     ver = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:8]
-    for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + sorted((ROOT / "articles").glob("*.html")) + event_pages:
+    for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + article_pages() + event_pages:
         for m in re.finditer(pat, page.read_text(encoding="utf-8")):
             if m.group(1) != f"?v={ver}":
                 err(f"{page.relative_to(ROOT).as_posix()}：{rel} 的版本碼不是最新（應為 ?v={ver}），請執行 python3 authoring/build-assets.py")
@@ -399,7 +404,7 @@ for rel, pat in (("assets/css/style.css", r'href="[^"?#]*assets/css/style\.css(\
 _r = subprocess.run([sys.executable, str(ROOT / "authoring" / "build-srcset.py"), "--check"], capture_output=True, text=True)
 if _r.returncode != 0:
     err(_r.stderr.strip() or _r.stdout.strip() or "build-srcset.py --check 失敗")
-for page in sorted((ROOT / "articles").glob("*.html")):
+for page in article_pages():
     for _set in re.findall(r'\bsrcset="([^"]*)"', page.read_text(encoding="utf-8")):
         for _cand in _set.split(","):
             _url = _cand.strip().split(" ")[0]
@@ -417,7 +422,7 @@ if _r.returncode != 0:
     else:
         err(_msg)
 _ja_dir = ROOT / PREFIX["ja"]
-for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + sorted((ROOT / "articles").glob("*.html")) + event_pages + [ROOT / "authoring" / "article-template.html"]:
+for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + article_pages() + event_pages + [ROOT / "authoring" / "article-template.html"]:
     if _ja_dir in page.parents:
         continue
     _text = page.read_text(encoding="utf-8")
@@ -463,13 +468,16 @@ else:
         sitemap = sm_file.read_text(encoding="utf-8")
         need = [f"https://{domain}/{pg['path']}" for pg in PAGE_LIST]
         need += [f"https://{domain}/articles/{a['slug']}" for a in published if not a.get("adult") and not a.get("externalUrl")]
-        need += [f"https://{domain}/events/{ev['slug']}" for ev in events]
+        need += [f"https://{domain}/events/{ev['slug']}" for ev in events if not ev.get("noindex")]
         for a in published:
             if a.get("adult") and f"/articles/{a['slug']}</loc>" in sitemap:
                 err(f"sitemap.xml：成人文章 {a['slug']} 不應出現在 sitemap")
         for url in need:
             if f"<loc>{url}</loc>" not in sitemap:
                 err(f"sitemap.xml：缺少 {url}（請執行 python3 authoring/build-sitemap.py）")
+        _r = subprocess.run([sys.executable, str(ROOT / "authoring" / "build-sitemap.py"), "--check"], capture_output=True, text=True)
+        if _r.returncode != 0:
+            err(_r.stderr.strip() or "build-sitemap.py --check 失敗")
 
 # ---------- 4.5 IndexNow 金鑰檔 ----------
 keys = [f for f in ROOT.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", f.stem)]
@@ -509,7 +517,7 @@ if domain:
             if _r.returncode != 0:
                 err(_r.stderr.strip() or _r.stdout.strip() or "build-feed.py --check 失敗")
     FEED_TAG = f'<link rel="alternate" type="application/atom+xml" title="賴奕帆｜文章" href="https://{domain}/feed.xml">'
-    for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + sorted((ROOT / "articles").glob("*.html")) + event_pages:
+    for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + article_pages() + event_pages:
         if FEED_TAG not in page.read_text(encoding="utf-8"):
             err(f"{page.relative_to(ROOT).as_posix()}：缺少 Atom 訂閱源的 autodiscovery <link>（見 index.html 的 <head>）")
 
@@ -540,7 +548,7 @@ if manifest is not None:
     sizes = {i.get("sizes") for i in manifest.get("icons", []) if "maskable" in i.get("purpose", "any")}
     if "512x512" not in sizes:
         err("manifest.webmanifest：缺少 512x512 的 maskable 圖示（Android 安裝用）")
-for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + sorted((ROOT / "articles").glob("*.html")) + event_pages:
+for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + article_pages() + event_pages:
     if MANIFEST_TAG not in page.read_text(encoding="utf-8"):
         err(f"{page.relative_to(ROOT).as_posix()}：<head> 缺少 {MANIFEST_TAG}（見 index.html）")
 
@@ -671,10 +679,27 @@ if domain:
             want_img = f"{base}/images/og/events/{page.stem}.jpg"
             if meta(text, "og:image") != want_img:
                 err(f"{rel}：og:image 應為 {want_img}")
-            if '"@type":"Event"' not in text:
-                err(f"{rel}：缺少 Event 結構化資料（ld+json）")
+            if ('"@type":"Event"' in text) == bool(ev.get("noindex")):
+                err(f"{rel}：Event 結構化資料（ld+json）應該{'拿掉（noindex 行程）' if ev.get('noindex') else '存在'}")
             if '"@type":"BreadcrumbList"' not in text:
                 err(f"{rel}：缺少 BreadcrumbList 結構化資料（ld+json）")
+
+# 關於頁的 ProfilePage 與同語言首頁描述的是同一個人，姓名、職稱、社群連結等必須一致
+def ld_person(rel: str) -> dict:
+    for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', (ROOT / rel).read_text(encoding="utf-8"), re.S):
+        try:
+            obj = json.loads(blob)
+        except json.JSONDecodeError:
+            continue
+        for node in obj.get("@graph", [obj.get("mainEntity") or {}]):
+            if node.get("@type") == "Person":
+                return {k: v for k, v in node.items() if k != "description"}
+    return {}
+
+
+for lg in LANGS:
+    if not ld_person(f"{PREFIX[lg]}about.html") or ld_person(f"{PREFIX[lg]}about.html") != ld_person(f"{PREFIX[lg]}index.html"):
+        err(f"{PREFIX[lg]}about.html：ProfilePage 的 Person 與 {PREFIX[lg]}index.html 不一致")
 
 # 靜態頁首頁尾（authoring/site.json）與預渲染清單必須是最新產物
 _r = subprocess.run([sys.executable, str(ROOT / "authoring" / "build-static.py"), "--check"], capture_output=True, text=True)

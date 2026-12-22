@@ -561,9 +561,9 @@ def main() -> None:
     # 寬度超過 800px 的圖另存 800px 版本並補上 srcset／sizes（重跑同一篇時連小圖一起重產）
     subprocess.run([py, str(ROOT / "authoring" / "build-srcset.py"), "--force", slug], check=True, stdout=subprocess.DEVNULL)
     subprocess.run([py, str(ROOT / "authoring" / "build-og.py"), slug], check=True)
-    subprocess.run([py, str(ROOT / "authoring" / "build-sitemap.py")], check=True)
     subprocess.run([py, str(ROOT / "authoring" / "build-feed.py")], check=True)
     subprocess.run([py, str(ROOT / "authoring" / "build-static.py")], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([py, str(ROOT / "authoring" / "build-sitemap.py")], check=True)
     # 新文章若有全站沒用過的字，向 emfont 補字型子集；連不上時不中斷，交給後面的 check.py 回報
     subprocess.run([py, str(ROOT / "authoring" / "build-fonts.py")], stdout=subprocess.DEVNULL)
     subprocess.run([py, str(ROOT / "authoring" / "build-assets.py")], check=True, stdout=subprocess.DEVNULL)

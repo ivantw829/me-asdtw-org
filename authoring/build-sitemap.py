@@ -1,62 +1,88 @@
 #!/usr/bin/env python3
-"""依 data/articles.json 重新產生 sitemap.xml（只用標準函式庫）。
+"""重新產生 sitemap.xml，並維護各頁「內容最後更新日」的紀錄 data/lastmod.json（只用標準函式庫）。
 
-lastmod 規則（可重現，沒改內容就不會變）：
+lastmod 只反映內容更新。Google 只在 lastmod 持續準確時才採用，所以改版面、CSS／JS 版本碼、
+共用頁首頁尾都不算更新：
   - 文章：更新日期（updated），沒有就用文章日期
-  - 一般頁面：相關檔案最後一次 commit 的日期；若檔案正在被修改或已 staged，則為今天
-本機 pre-commit hook 會自動執行本腳本，一般不需要手動跑。
-用法：python3 authoring/build-sitemap.py
+  - 站台頁面與單場行程：data/lastmod.json 記著每頁的內容雜湊與日期。雜湊取自標題、摘要、結構化資料，
+    以及 <main> 裡的文字、連結與圖片；雜湊變了才把日期改成今天（台灣時間）
+不看 git 歷史，所以 CI 的淺層 clone 也能得到相同結果。
+要在 build-static.py 之後執行（各頁清單由它寫入）；pre-commit 會自動跑，一般不需要手動跑。
+用法：python3 authoring/build-sitemap.py [--check]   （--check 只檢查是否最新，過期回傳 1）
 """
 import datetime
+import hashlib
 import json
 import pathlib
-import subprocess
+import re
+import sys
 
-root = pathlib.Path(__file__).resolve().parent.parent
-today = datetime.date.today().isoformat()
-domain = (root / "CNAME").read_text(encoding="utf-8").strip()
-DOMAIN = f"https://{domain}"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RECORD = ROOT / "data" / "lastmod.json"
+SITEMAP = ROOT / "sitemap.xml"
+TAIPEI = datetime.timezone(datetime.timedelta(hours=8))
 
-
-def git(*args: str) -> str:
-    try:
-        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return ""
+SUBNAV = re.compile(r"<nav\b[^>]*\bdata-site-subnav\b.*?</nav>", re.S)
+KEEP_ATTR = re.compile(r'\s(?:href|src|alt)="([^"]*)"')
 
 
-# 有未提交變更（工作區或 staged）的檔案視為「今天修改」
-dirty = {line[3:].strip().strip('"') for line in git("status", "--porcelain").splitlines()}
+def fingerprint(text: str) -> str:
+    """一頁的內容雜湊：只看讀者與搜尋引擎在意的內容，不看標記、class 與共用外框。"""
+    parts = re.findall(r"<title>.*?</title>", text, re.S)[:1]
+    parts += re.findall(r'<meta name="description" content="[^"]*"', text)
+    parts += re.findall(r'<script type="application/ld\+json">.*?</script>', text, re.S)
+    main = re.search(r"<main\b.*?</main>", text, re.S)
+    body = SUBNAV.sub("", main.group(0)) if main else ""
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r"<[^>]*>", lambda m: " ".join(["", *KEEP_ATTR.findall(m.group(0)), ""]), body)
+    parts.append(re.sub(r"\s+", " ", body).strip())
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
-def lastmod(*files: str) -> str:
-    dates = []
-    for f in files:
-        d = today if f in dirty else git("log", "-1", "--format=%cs", "--", f)
-        dates.append(d or today)
-    return max(dates)
+def load(rel: str):
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
 
 
-# 頁面清單的單一來源：authoring/pages.json（path、priority、會影響 lastmod 的檔案）
-pages = [(pg["path"], pg["priority"], pg["lastmod"])
-         for pg in json.loads((root / "authoring" / "pages.json").read_text(encoding="utf-8"))]
-urls = [(f"{DOMAIN}/{p}", lastmod(*files), pr) for p, pr, files in pages]
+def main() -> None:
+    check = "--check" in sys.argv[1:]
+    today = datetime.datetime.now(TAIPEI).date().isoformat()
+    base = f"https://{(ROOT / 'CNAME').read_text(encoding='utf-8').strip()}"
+    old = json.loads(RECORD.read_text(encoding="utf-8")) if RECORD.exists() else {}
+    record, stale = {}, []
 
-articles = json.loads((root / "data" / "articles.json").read_text(encoding="utf-8"))
-for a in sorted(articles, key=lambda a: a["date"], reverse=True):
-    if a.get("draft") or a.get("adult") or a.get("externalUrl"):
-        continue
-    urls.append((f"{DOMAIN}/articles/{a['slug']}", a.get("updated") or a["date"], "0.7"))
+    def lastmod(rel: str) -> str:
+        h = fingerprint((ROOT / rel).read_text(encoding="utf-8"))
+        prev = old.get(rel)
+        if not prev or prev["hash"] != h:
+            stale.append(rel)
+            prev = {"date": today, "hash": h}
+        record[rel] = prev
+        return prev["date"]
 
-events = json.loads((root / "data" / "events.json").read_text(encoding="utf-8"))
-ev_mod = lastmod("data/events.json")
-for ev in sorted(events, key=lambda e: (e["date"], e.get("startTime") or ""), reverse=True):
-    urls.append((f"{DOMAIN}/events/{ev['slug']}", ev_mod, "0.6"))
+    # 站台頁面的單一來源：authoring/pages.json
+    urls = [(pg["path"], lastmod(pg["file"]), pg["priority"]) for pg in load("authoring/pages.json")]
+    for a in sorted(load("data/articles.json"), key=lambda a: a["date"], reverse=True):
+        if not (a.get("draft") or a.get("adult") or a.get("externalUrl")):
+            urls.append((f"articles/{a['slug']}", a.get("updated") or a["date"], "0.7"))
+    for ev in sorted(load("data/events.json"), key=lambda e: (e["date"], e.get("startTime") or ""), reverse=True):
+        if not ev.get("noindex"):
+            urls.append((f"events/{ev['slug']}", lastmod(f"events/{ev['slug']}.html"), "0.6"))
 
-out = ['<?xml version="1.0" encoding="UTF-8"?>',
-       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for loc, mod, pr in urls:
-    out.append(f"  <url><loc>{loc}</loc><lastmod>{mod}</lastmod><priority>{pr}</priority></url>")
-out.append("</urlset>")
-(root / "sitemap.xml").write_text("\n".join(out) + "\n", encoding="utf-8")
-print(f"sitemap.xml：{len(urls)} 個網址")
+    sitemap = "\n".join(['<?xml version="1.0" encoding="UTF-8"?>',
+                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+                         *(f"  <url><loc>{base}/{p}</loc><lastmod>{mod}</lastmod><priority>{pr}</priority></url>" for p, mod, pr in urls),
+                         "</urlset>"]) + "\n"
+    if check:
+        if stale or record.keys() != old.keys():
+            what = "、".join(stale) or "有頁面已移除"
+            sys.exit(f"data/lastmod.json 不是最新（{what}），請執行 python3 authoring/build-sitemap.py")
+        if not SITEMAP.exists() or SITEMAP.read_text(encoding="utf-8") != sitemap:
+            sys.exit("sitemap.xml 不是最新，請執行 python3 authoring/build-sitemap.py")
+        return
+    RECORD.write_text(json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    SITEMAP.write_text(sitemap, encoding="utf-8")
+    print(f"sitemap.xml：{len(urls)} 個網址" + (f"；內容有更新：{'、'.join(stale)}" if stale else ""))
+
+
+if __name__ == "__main__":
+    main()

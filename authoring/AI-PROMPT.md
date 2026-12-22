@@ -127,7 +127,7 @@
 2. 寫好原稿 → 貼給 AI（含範本與規範）。
 3. 把 AI 輸出的 HTML 存成 `articles/<slug>.html`。
 4. 圖片依「圖片清單」放進 `images/articles/<slug>/`（轉成 webp、壓縮到 300KB 以下）。
-5. 把 JSON 那一筆加進 `data/articles.json`，接著執行 `python3 authoring/build-sitemap.py`。
+5. 把 JSON 那一筆加進 `data/articles.json`，接著依序執行 `python3 authoring/build-static.py` 與 `python3 authoring/build-sitemap.py`。
 6. `python3 authoring/check.py` 檢查；`python3 authoring/serve.py 8000` 本機預覽。
 7. `git add -A && git commit`（訊息：`content(article): 新增〈標題〉`）→ `git push` → `gh pr create --fill`。
 8. CI 通過後 `gh pr merge --squash`，GitHub Pages 自動更新。

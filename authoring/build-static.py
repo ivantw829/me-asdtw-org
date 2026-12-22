@@ -18,6 +18,7 @@
    卡片結構與 assets/js/site.js 完全一致：JS 載入後接手篩選與搜尋，畫面不會跳動。
 3. 上一篇／下一篇：articles/*.html 的 data-article-nav 元素（僅限本站全文文章）。
 4. 公開行程：events.ics 與 events/<slug>.html（只有中文）。
+5. 搬到別的網站的文章（articles.json 的 moved: true）：在舊網址 articles/<slug>.html 放轉址頁。
 
 用法：python3 authoring/build-static.py [--check]   （--check 只檢查是否最新，過期回傳 1）
 """
@@ -32,7 +33,7 @@ import re
 import sys
 import urllib.parse
 
-from siteurl import clean
+from siteurl import article_pages, clean, moved_articles
 from i18n import (ZH, LANGS, PREFIX, esc, lang_of, t, label, ml, ml_html, zh_span, tr, tr_html,
                   date_parts, fmt_date)
 
@@ -234,7 +235,7 @@ def shell_pages():
             continue
         for p in sorted((ROOT / PREFIX[lang]).glob("*.html")):
             yield f"{PREFIX[lang]}{p.name}", Ctx(lang, "", "../"), p.name, False
-    for p in sorted((ROOT / "articles").glob("*.html")):
+    for p in article_pages():
         yield f"articles/{p.name}", Ctx(ZH, "../", "../"), "articles.html", True
 
 
@@ -627,6 +628,8 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
     back_btn = f'<a class="btn btn-sm" href="../events#event-{esc(slug)}">查看全部行程</a>'
     box = _ev_box(d, ZH)
 
+    # noindex：不開放大眾參加的個人行程（面試、放榜）。頁面照常可分享，但不進搜尋結果，也不宣告成 Event
+    robots = "noindex, follow" if ev.get("noindex") else "index, follow, max-image-preview:large"
     ld_event: dict = {
         "@context": "https://schema.org",
         "@type": "Event",
@@ -669,7 +672,7 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         f'  <meta name="description" content="{esc(desc)}">\n'
         f'  <link rel="canonical" href="{esc(url)}">\n'
         f'  <meta name="author" content="{esc(site_name)}">\n'
-        f'  <meta name="robots" content="index, follow, max-image-preview:large">\n'
+        f'  <meta name="robots" content="{robots}">\n'
         f'  <meta name="theme-color" content="#f8f6ec" media="(prefers-color-scheme: light)">\n'
         f'  <meta name="theme-color" content="#1a1612" media="(prefers-color-scheme: dark)">\n'
         f'  <meta property="og:site_name" content="{esc(site_name)}">\n'
@@ -688,14 +691,13 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         f'  <meta name="twitter:description" content="{esc(desc)}">\n'
         f'  <meta name="twitter:image" content="{esc(img)}">\n'
         f'  <meta name="twitter:image:alt" content="{esc(img_alt)}">\n'
-        f'  <script type="application/ld+json">{_ld_json(ld_event)}</script>\n'
+        + ("" if ev.get("noindex") else f'  <script type="application/ld+json">{_ld_json(ld_event)}</script>\n') +
         f'  <script type="application/ld+json">{_ld_json(ld_crumb)}</script>\n'
         f'  <link rel="alternate" type="application/atom+xml" title="{esc(site_name)}｜文章" href="https://{esc(domain)}/feed.xml">\n'
         f'  <link rel="icon" href="../favicon.ico" sizes="48x48">\n'
         f'  <link rel="icon" href="../assets/img/favicon.png">\n'
         f'  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">\n'
         f'  <link rel="manifest" href="/manifest.webmanifest">\n'
-        f'  <link rel="preconnect" href="https://font.emtech.cc" crossorigin>\n'
         f'  <link rel="stylesheet" href="../assets/fonts/fonts.css?v={_asset_ver("assets/fonts/fonts.css")}">\n'
         f'  <link rel="stylesheet" href="../assets/css/style.css?v={css_ver}">\n'
         f'  <script>try{{var t=localStorage.getItem(\'theme\');if(t)document.documentElement.setAttribute(\'data-theme\',t)}}catch(e){{}}</script>\n'
@@ -733,6 +735,18 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         f'</body>\n'
         f'</html>\n'
     )
+
+
+def redirect_page(a: dict) -> str:
+    """搬走的文章在舊網址留下的轉址頁。GitHub Pages 不能設 301；0 秒的 meta refresh 加 canonical，Google 視同永久轉址。"""
+    url, title, where = esc(a["externalUrl"]), esc(a["title"]), esc(a.get("externalSite") or "新網址")
+    return (f'<!doctype html>\n<html lang="{ZH}">\n<head>\n  <meta charset="utf-8">\n'
+            f'  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f'  <title>{title}</title>\n'
+            f'  <meta http-equiv="refresh" content="0; url={url}">\n'
+            f'  <link rel="canonical" href="{url}">\n</head>\n<body>\n'
+            f'  <main id="main">\n    <h1>{title}</h1>\n'
+            f'    <p>這篇文章已移到{where}：<a href="{url}">{url}</a></p>\n  </main>\n</body>\n</html>\n')
 
 
 def apply_marker_block(text: str, attr: str, inner: str, start_m: str = START, end_m: str = END) -> str:
@@ -810,6 +824,16 @@ def main() -> None:
                 if not check:
                     existing.unlink()
                     print(rel)
+
+    for a in moved_articles():
+        rel = f"articles/{a['slug']}.html"
+        p = ROOT / rel
+        new = redirect_page(a)
+        if not p.exists() or p.read_text(encoding="utf-8") != new:
+            stale.append(rel)
+            if not check:
+                p.write_text(new, encoding="utf-8")
+                print(rel)
 
     lists_by_lang = {}
     for rel, c, current, is_art in shell_pages():

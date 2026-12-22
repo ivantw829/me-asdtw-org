@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 python3 authoring/serve.py 8000    # 本機預覽（支援不帶 .html 的網址；站長本機的 .claude/launch.json 有名為 site 的同一設定，但 .claude/ 不進 git，新 clone 沒有）；不能直接開 file://，因為頁面用 fetch 讀 data/*.json
 python3 authoring/check.py         # 唯一的「測試」：資料、文章規範、站內連結、sitemap。CI 與 pre-commit 都會跑
-python3 authoring/build-sitemap.py # 重新產生 sitemap.xml（pre-commit 會自動跑並 stage，通常不用手動）
+python3 authoring/build-sitemap.py # 重新產生 sitemap.xml 與 data/lastmod.json（要在 build-static.py 之後跑；pre-commit 會自動跑並 stage，check.py 以 --check 驗證，通常不用手動）
 python3 authoring/build-feed.py    # 重新產生 Atom 訂閱源 feed.xml（含全文：取自文章頁 .prose 與延伸閱讀，站內網址改為完整網址；排除草稿與 18+；pre-commit 自動跑並 stage，check.py 以 --check 驗證是否最新）
 python3 authoring/build-static.py # 依 authoring/site.json 把頁首頁尾寫進每頁，並把文章卡片寫進 index.html／articles.html 的 <!--lists:start-->…<!--lists:end-->，並寫入文章頁的上一篇／下一篇，以及其他 JSON 清單、events.ics 與 events/*.html（給不執行 JS 的爬蟲與檢測工具；文章、專案、倡議、時間軸的卡片標記只在這裡產生，site.js 只切換顯示；pre-commit 與 md2article 自動跑，check.py 驗證）
 python3 authoring/build-fonts.py  # 依全站用字向 emfont（font.emtech.cc）切出思源黑體與霞鶩漫黑子集，下載成 assets/fonts/*.woff2，寫出 authoring/fonts.json 與 assets/fonts/fonts.css；用字沒變就不連網（pre-commit 與 md2article 自動跑，check.py 以 --check 離線驗證；--rebase 重新凍結、--stats 看字數）
@@ -44,7 +44,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 **文章圖片有兩個尺寸。** 原圖最寬 1600px；`build-srcset.py` 會替寬度超過 800px 的圖產生 `<檔名>-800.webp`，並在 `<img>` 加上 `srcset`／`sizes`（`sizes` 的數值對應 `style.css` 的內文欄寬 `--prose-w` 40rem 與封面 52rem，改版面寬度時要一起改腳本裡的 `SIZES`）。寫文章或範本時只要寫一般的 `<img src width height>`，不要手寫 `srcset`；`-800.webp` 是產物，不要手動編輯或在文章裡直接引用。`feed.xml` 會拿掉 `srcset`（相對網址在訂閱器裡無法解析）。
 
-**文章頁是範本產物，不是自由排版。** 新文章用 `authoring/md2article.py` 從 Markdown 產生（套 `authoring/article-template.html`，所以改範本後舊文章不會自動更新）；也可手動複製範本，規範在 `authoring/DESIGN-SPEC.md`，給 AI 的提示詞在 `authoring/AI-PROMPT.md`。`check.py` 會強制：不得有 `style=`／`<style>`、`<script>` 恰好 2 個、恰好一個 `<h1>`、`<img>` 必須有 `alt`、不得殘留 `{{…}}`、`data-slug` 與檔名及 JSON 一致、每個 `articles/*.html` 都要登錄在 JSON。`articles.json` 每篇必填 `category`（主標籤／分類：`心得分享`／`技術教學`／`Podcast`，`ARTICLE_CATEGORIES` 在 `check.py` 與 `md2article.py` 各定義一份，改分類要兩邊同步；articles 頁篩選列與卡片只顯示它）；`tags` 是 1～3 個副標籤，只出現在文章頁（點了會到 `articles.html?tag=…` 列出同標籤的所有文章）與 meta，不放進篩選列。**新增文章選副標籤前，必須先讀 `data/articles.json` 現有的 tags，意思相同或相近的一律沿用既有用詞，不要另造新詞**（因為多數標籤只有一篇，沿用才會讓副標籤頁有東西可看），另有選填的 `updated`（頁面顯示「更新於」、ld+json `dateModified` 與 sitemap `lastmod` 用它）、`draft`（頁面 noindex，`check.py` 驗證）、`adult`。時間軸的 `category` 只能是固定六類（社會倡議／政策參與／社會服務／研習／研究／組織參與，定義在 `check.py` 的 `CATEGORIES`，改分類要同步改 `check.py` 與 `site.js` 篩選排序）。
+**文章頁是範本產物，不是自由排版。** 新文章用 `authoring/md2article.py` 從 Markdown 產生（套 `authoring/article-template.html`，所以改範本後舊文章不會自動更新）；也可手動複製範本，規範在 `authoring/DESIGN-SPEC.md`，給 AI 的提示詞在 `authoring/AI-PROMPT.md`。`check.py` 會強制：不得有 `style=`／`<style>`、`<script>` 恰好 2 個、恰好一個 `<h1>`、`<img>` 必須有 `alt`、不得殘留 `{{…}}`、`data-slug` 與檔名及 JSON 一致、每個 `articles/*.html` 都要登錄在 JSON。`articles.json` 每篇必填 `category`（主標籤／分類：`心得分享`／`技術教學`／`Podcast`，`ARTICLE_CATEGORIES` 在 `check.py` 與 `md2article.py` 各定義一份，改分類要兩邊同步；articles 頁篩選列與卡片只顯示它）；`tags` 是 1～3 個副標籤，只出現在文章頁（點了會到 `articles.html?tag=…` 列出同標籤的所有文章）與 meta，不放進篩選列。**新增文章選副標籤前，必須先讀 `data/articles.json` 現有的 tags，意思相同或相近的一律沿用既有用詞，不要另造新詞**（因為多數標籤只有一篇，沿用才會讓副標籤頁有東西可看），另有選填的 `moved`（見下方「搜尋引擎最佳化」）、`updated`（頁面顯示「更新於」、ld+json `dateModified` 與 sitemap `lastmod` 用它）、`draft`（頁面 noindex，`check.py` 驗證）、`adult`。時間軸的 `category` 只能是固定六類（社會倡議／政策參與／社會服務／研習／研究／組織參與，定義在 `check.py` 的 `CATEGORIES`，改分類要同步改 `check.py` 與 `site.js` 篩選排序）。
 
 **網域以 `CNAME`（`me.asdtw.org`）為唯一來源，但 HTML 裡有大量寫死的完整網址。** `build-sitemap.py` 與 `check.py` 都讀 `CNAME`；`robots.txt` 的 Sitemap 行、每頁的 `canonical`／`og:url`／`og:image`／`twitter:image`、文章範本與 JSON-LD 則是寫死的，換網域時要全站取代，`check.py` 會逐頁驗證它們與 `CNAME` 一致。
 
@@ -81,6 +81,14 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 
 **錯誤狀態與無 JS 後備。** GitHub Pages 只能自訂 `404.html`。資料載入失敗一律走 `site.js` 的 `renderError`（附重試，`file://` 才顯示預覽提示）。各列表頁的無 JS 後備是 `build-static.py` 寫入的靜態清單（`check.py` 以 `--check` 驗證是否最新）；只有 `404.html` 靠 `<noscript>`，沒有自動檢查，改版時勿移除。
 
+**搜尋引擎最佳化（2026-12-22 站長決定）。**
+
+- **sitemap 的 `lastmod` 只反映內容更新。** `data/lastmod.json` 記錄每個站台頁與單場行程的內容雜湊（標題、摘要、ld+json、`<main>` 的文字、連結、圖片）與日期，雜湊變了才改成今天；改 CSS、版本碼、頁首頁尾不會動到日期。這是產物，不要手改。文章仍用 `updated`／`date`。
+- **不開放大眾參加的個人行程**（面試、放榜）在 `data/events.json` 加 `"noindex": true`：單場頁照常可分享，但 noindex、不進 sitemap、不輸出 `Event` 結構化資料（Google 要求活動開放大眾參加）。
+- **搬到別的網站的文章**：該筆除了 `externalUrl` 再加 `"moved": true`，`build-static.py` 會在舊網址 `articles/<slug>.html` 產生轉址頁（0 秒 meta refresh 加 canonical；GitHub Pages 不能設 301）。要列出文章頁時用 `authoring/siteurl.py` 的 `article_pages()`，它會排除轉址頁，不要直接 glob。
+- **第一屏主圖不延遲載入**：`build-srcset.py` 會替文章第一張圖（前面不到 300 字時）拿掉 `loading="lazy"` 並加 `fetchpriority="high"`。
+- 三語 `about.html` 的頭像在手機版隱藏，保留 `loading="lazy"` 才不會白白下載。這三頁有 `ProfilePage` 結構化資料，`Person` 內容與同語言首頁一致，改社群連結時兩邊都要改（`check.py` 會比對）。
+
 **搜尋引擎擁有權驗證：** `index.html` 的 `<meta name="msvalidate.01" …>` 是 Bing Webmaster Tools 的網站驗證，必須永久保留，改版或改首頁 `<head>` 時不可移除。
 
 **IndexNow（Bing 等）。** 根目錄的 `<32 位十六進位>.txt` 是公開的 IndexNow 金鑰檔（內容等於檔名，`check.py` 驗證恰好一個），不是祕密，不要刪。`.github/workflows/indexnow.yml` 在 `articles/*.html` 變動合併到 `main` 時執行 `authoring/indexnow.py`：等頁面上線後送出，排除草稿與 18+ 文章。
@@ -92,7 +100,7 @@ bash authoring/setup-github.sh     # 一次性：squash only、auto-merge、保�
 - 本機 hooks 在 `.githooks/`，**每個 clone 要自己啟用**：`git config core.hooksPath .githooks`。commit-msg 檢查約定式 commit 格式（描述限 72 字；但 Claude Code 的 shell 沒設 `LANG`，`grep` 以位元組計算，中文一字 3 位元組，描述實際只能寫約 24 個中文字，超過會被擋；CI 的 `pr-title` 不限長度）；pre-commit 在 `main` 上只擋 PR 限定檔案、自動重建並 stage `sitemap.xml`、補缺少或過期的分享圖（需 Chrome，沒有需要時不會啟動）、再執行 `check.py`；pre-push 推 `main` 時同樣擋 PR 限定檔案（緊急用 `ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1`）。
 - 提交信箱使用 GitHub noreply 位址（repo local config）。推送會動到 `.github/workflows/` 時，`gh` 的 token 需要 `workflow` scope。
 - Dependabot 每月只對 GitHub Actions 開 PR，標題前綴固定為 `ci(deps):` 才能通過 `pr-title` 檢查；CI 在 PR 上用新版本實際執行，所以通過即可直接合併。
-- 多個工作區／分支並行時，產物檔案（各頁 `?v=` 版本碼、`sitemap.xml`、`feed.xml`、`events.ics`、`events/*.html`、`images/og/.manifest.json`、`authoring/fonts.json`、`assets/fonts/fonts.css`）會互相衝突。`ship.sh` 推送前與等待 CI 期間（分支落後 `main`）會呼叫 `authoring/merge-main.py`：把 `origin/main` 併入並自動解決這類衝突、重建產物；只有真正的內容衝突（例如兩邊都改 `data/articles.json` 同一處）才中止並列出檔案，需手動處理。手動開 PR 時可自己跑 `python3 authoring/merge-main.py`。
+- 多個工作區／分支並行時，產物檔案（各頁 `?v=` 版本碼、`sitemap.xml`、`data/lastmod.json`、`feed.xml`、`events.ics`、`events/*.html`、`images/og/.manifest.json`、`authoring/fonts.json`、`assets/fonts/fonts.css`）會互相衝突。`ship.sh` 推送前與等待 CI 期間（分支落後 `main`）會呼叫 `authoring/merge-main.py`：把 `origin/main` 併入並自動解決這類衝突、重建產物；只有真正的內容衝突（例如兩邊都改 `data/articles.json` 同一處）才中止並列出檔案，需手動處理。手動開 PR 時可自己跑 `python3 authoring/merge-main.py`。
 
 ## 內容守則（來自站長的明確決定）
 

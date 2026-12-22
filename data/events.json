@@ -228,7 +228,8 @@
         "organizer": "東呉大学ソーシャルワーク学科",
         "summary": "東呉大学ソーシャルワーク学科の116学年度（2027年度入学）特別選抜（特殊選才）の面接です。"
       }
-    }
+    },
+    "noindex": true
   },
   {
     "slug": "2026-12-05-scu-sociology-interview",
@@ -252,7 +253,8 @@
         "organizer": "東呉大学社会学科",
         "summary": "東呉大学社会学科の116学年度（2027年度入学）特別選抜（特殊選才）の面接です。"
       }
-    }
+    },
+    "noindex": true
   },
   {
     "slug": "2026-12-05-thu-sociology-interview",
@@ -276,7 +278,8 @@
         "organizer": "東海大学（台湾）社会学科",
         "summary": "東海大学（台湾）社会学科の116学年度（2027年度入学）特別選抜（特殊選才）の面接です。"
       }
-    }
+    },
+    "noindex": true
   },
   {
     "slug": "2026-12-10-walk-for-chiou-ho-shun",
@@ -465,7 +468,8 @@
           "合格の報告記事"
         ]
       }
-    }
+    },
+    "noindex": true
   },
   {
     "slug": "2026-12-20-sbipt-rally",
@@ -537,7 +541,8 @@
         "organizer": "東呉大学ソーシャルワーク学科",
         "summary": "東呉大学ソーシャルワーク学科の合格発表日です。"
       }
-    }
+    },
+    "noindex": true
   },
   {
     "slug": "2026-12-22-scu-sociology-results",
@@ -561,6 +566,7 @@
         "organizer": "東呉大学社会学科",
         "summary": "東呉大学社会学科の合格発表日です。"
       }
-    }
+    },
+    "noindex": true
   }
 ]
