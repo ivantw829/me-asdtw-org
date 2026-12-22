@@ -424,7 +424,8 @@ def timeline_html(items: list, c: Ctx) -> str:
                 f'            <div class="tl-title">{title}</div>{role}\n'
                 f'          </li>'
             )
-        parts.append(f'<h2 class="tl-year">{y}</h2><ol class="tl-list">{"".join(lis)}</ol>')
+        # 每年各包一層：年份標題的 sticky 範圍才會止於自己那年，不會跟下一年疊在一起
+        parts.append(f'<div class="tl-group"><h2 class="tl-year">{y}</h2><ol class="tl-list">{"".join(lis)}</ol></div>')
     return "".join(parts) or f'<p class="empty">{esc(t(c.lang, "noMatchTimeline"))}</p>'
 
 
