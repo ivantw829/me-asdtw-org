@@ -215,31 +215,18 @@
     "location": "東吳大學外雙溪校區",
     "organizer": "東吳大學社會工作學系",
     "summary": "東吳大學社會工作學系 116 學年度特殊選才面試。",
-    "links": [
-      {
-        "label": "面試心得文章",
-        "path": "articles/116-scu-social-work-interview.html",
-        "primary": true
-      }
-    ],
     "i18n": {
       "en": {
         "title": "Special talent admission interview: Department of Social Work, Soochow University (2027 entry)",
         "location": "Waishuangxi Campus, Soochow University",
         "organizer": "Department of Social Work, Soochow University",
-        "summary": "Interview for special talent admission (特殊選才) to the Department of Social Work at Soochow University, for the 2027 academic year (year 116 in Taiwan's calendar).",
-        "links": [
-          "My interview write-up"
-        ]
+        "summary": "Interview for special talent admission (特殊選才) to the Department of Social Work at Soochow University, for the 2027 academic year (year 116 in Taiwan's calendar)."
       },
       "ja": {
         "title": "東呉大学ソーシャルワーク学科 116学年度 特別選抜の面接",
         "location": "東呉大学 外双渓キャンパス",
         "organizer": "東呉大学ソーシャルワーク学科",
-        "summary": "東呉大学ソーシャルワーク学科の116学年度（2027年度入学）特別選抜（特殊選才）の面接です。",
-        "links": [
-          "面接体験記"
-        ]
+        "summary": "東呉大学ソーシャルワーク学科の116学年度（2027年度入学）特別選抜（特殊選才）の面接です。"
       }
     }
   },
@@ -252,31 +239,18 @@
     "location": "東吳大學外雙溪校區",
     "organizer": "東吳大學社會學系",
     "summary": "東吳大學社會學系 116 學年度特殊選才面試。",
-    "links": [
-      {
-        "label": "面試心得文章",
-        "path": "articles/116-scu-sociology-interview.html",
-        "primary": true
-      }
-    ],
     "i18n": {
       "en": {
         "title": "Special talent admission interview: Department of Sociology, Soochow University (2027 entry)",
         "location": "Waishuangxi Campus, Soochow University",
         "organizer": "Department of Sociology, Soochow University",
-        "summary": "Interview for special talent admission (特殊選才) to the Department of Sociology at Soochow University, for the 2027 academic year (year 116 in Taiwan's calendar).",
-        "links": [
-          "My interview write-up"
-        ]
+        "summary": "Interview for special talent admission (特殊選才) to the Department of Sociology at Soochow University, for the 2027 academic year (year 116 in Taiwan's calendar)."
       },
       "ja": {
         "title": "東呉大学社会学科 116学年度 特別選抜の面接",
         "location": "東呉大学 外双渓キャンパス",
         "organizer": "東呉大学社会学科",
-        "summary": "東呉大学社会学科の116学年度（2027年度入学）特別選抜（特殊選才）の面接です。",
-        "links": [
-          "面接体験記"
-        ]
+        "summary": "東呉大学社会学科の116学年度（2027年度入学）特別選抜（特殊選才）の面接です。"
       }
     }
   },
