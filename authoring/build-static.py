@@ -121,6 +121,14 @@ def lang_switch(rel: str, c: Ctx) -> str:
             f'<nav class="lang-switch" aria-label="{esc(t(c.lang, "navLang"))}">{"".join(parts)}</nav></details>')
 
 
+def section_of(site: dict, current: str | None) -> str:
+    """目前頁面屬於哪個主導覽區塊（home、about、articles…），style.css 依它決定頁首與頁面橫幅的顏色。"""
+    for n in site["nav"]:
+        if current and (n["path"] == current or current in n.get("children", [])):
+            return "home" if n["path"] == "index.html" else n["path"].removesuffix(".html")
+    return "none"
+
+
 def header(site: dict, c: Ctx, rel: str, current: str | None, is_detail: bool = False) -> str:
     nav_parts = []
     for n in site["nav"]:
@@ -131,7 +139,7 @@ def header(site: dict, c: Ctx, rel: str, current: str | None, is_detail: bool = 
             attr = ' class="is-section"'
         nav_parts.append(f'<a href="{esc(clean(c.lbase + n["path"]))}"{attr}>{ml_html(n["label"], c.lang)}</a>')
     nav = "".join(nav_parts)
-    return (f'<header class="site-header" data-site-header><div class="wrap">'
+    return (f'<header class="site-header" data-site-header data-section="{section_of(site, current)}"><div class="wrap">'
             f'<a class="brand" href="{esc(clean(c.lbase + "index.html"))}">{ml_html(site["name"], c.lang)}</a>'
             f'<nav class="nav" aria-label="{esc(t(c.lang, "navMain"))}">{nav}</nav>'
             f'{lang_switch(rel, c)}'
@@ -662,8 +670,8 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         f'  <link rel="canonical" href="{esc(url)}">\n'
         f'  <meta name="author" content="{esc(site_name)}">\n'
         f'  <meta name="robots" content="index, follow, max-image-preview:large">\n'
-        f'  <meta name="theme-color" content="#f8f6ec" media="(prefers-color-scheme: light)">\n'
-        f'  <meta name="theme-color" content="#1a1612" media="(prefers-color-scheme: dark)">\n'
+        f'  <meta name="theme-color" content="#f4dfd8" media="(prefers-color-scheme: light)">\n'
+        f'  <meta name="theme-color" content="#1d2018" media="(prefers-color-scheme: dark)">\n'
         f'  <meta property="og:site_name" content="{esc(site_name)}">\n'
         f'  <meta property="og:locale" content="zh_TW">\n'
         f'  <meta property="og:type" content="website">\n'
@@ -699,7 +707,6 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         f'  <main id="main">\n'
         f'    <div class="wrap">\n'
         f'      <div class="page-head">\n'
-        f'        <p class="eyebrow">EVENT</p>\n'
         f'        <h1 class="page-title">{esc(title)}</h1>\n'
         f'      </div>\n'
         f'\n'

@@ -252,6 +252,31 @@ const SITE = {
     document.querySelectorAll(".prose pre").forEach((el, i) => watch(el, `程式碼 ${i + 1}`));
   }
 
+  /* ---------- 文章頁：長文目錄（h2 達 3 個才產生）。只在寬螢幕顯示於左欄（style.css 的 .toc）；
+     成人文章未確認年齡前不產生，避免標題外露；內文已自帶目錄連結的文章不重複放 ---------- */
+  const tocArt = document.querySelector(".article[data-slug]:not([data-age-gate])");
+  const tocHeads = tocArt ? [...tocArt.querySelectorAll(".prose > h2")] : [];
+  if (tocHeads.length >= 3 && tocArt.querySelectorAll('.prose a[href^="#"]').length < 3) {
+    const nav = document.createElement("nav");
+    nav.className = "toc";
+    nav.setAttribute("aria-labelledby", "toc-title");
+    nav.innerHTML = `<p class="toc-title" id="toc-title">這篇的段落</p><ol>${tocHeads.map((h, i) => {
+      if (!h.id) h.id = `section-${i + 1}`;
+      return `<li><a href="#${esc(h.id)}">${esc(h.textContent.trim())}</a></li>`;
+    }).join("")}</ol>`;
+    tocArt.querySelector(".article-head").after(nav);
+    const links = [...nav.querySelectorAll("a")];
+    let ticking = false;
+    const mark = () => {
+      ticking = false;
+      let cur = -1;
+      tocHeads.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) cur = i; });
+      links.forEach((a, i) => (i === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    };
+    document.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
+  }
+
   /* ---------- 文章頁：頂端的「分享」小按鈕，複製文章網址（canonical，不帶查詢字串與錨點）。
      只有能複製時才由 JS 插入，所以停用 JS 的掃描（Freego）不會看到無作用的按鈕；文章只有中文，字串直接寫中文 ---------- */
   const artTags = document.querySelector(".article[data-slug] .article-tags");

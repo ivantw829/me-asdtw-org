@@ -9,60 +9,62 @@
 <title>og card</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=LXGW+Marker+Gothic&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f8f6ec; --ink:#26281f; --teal:#4a7b7f; --accent:#f2c230; --muted:#6b6254; --soft:#fbeccb; --brown:#8f5500; }
+  :root { --pink:#e8c8bd; --ink:#23261d; --cream:#fff1eb; --red:#b92b1a; --yellow:#ecb033; --olive:#3d4532; --rust:#74402f; --stick:#b07f5c;
+    --flute: repeating-linear-gradient(90deg, rgb(255 255 255 / .07) 0 2px, transparent 2px 10px); }
   * { box-sizing: border-box; margin: 0; }
-  html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); }
-  body { font-family: "Noto Sans TC", sans-serif; color: var(--ink); position: relative; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { --band: var(--pink); --on: var(--ink); background: var(--band); color: var(--on); font-family: "Noto Sans TC", sans-serif; position: relative; }
+  body.article { --band: var(--red); --on: var(--cream); }
+  body.event { --band: var(--rust); --on: var(--cream); }
 
-  /* ---- 右側角色 ---- */
-  .circle { position: absolute; right: 70px; top: 86px; width: 470px; height: 470px; border-radius: 50%; background: var(--teal); }
-  .outline { position: absolute; right: 30px; bottom: 6px; font: 900 190px/1 "Noto Sans TC", sans-serif; color: transparent; -webkit-text-stroke: 3px var(--teal); letter-spacing: 4px; }
-  .hero { position: absolute; right: 62px; bottom: 0; height: 600px; filter: drop-shadow(14px 10px 0 var(--accent)); }
-  .xs { position: absolute; right: 26px; top: 70px; display: grid; gap: 4px; color: var(--accent); font: 700 46px/1 "Noto Sans TC"; }
-  .barcode { position: absolute; right: 360px; top: 52px; width: 120px; height: 56px; opacity: .8;
-    background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 6px, var(--ink) 6px 8px, transparent 8px 12px, var(--ink) 12px 16px, transparent 16px 19px); }
+  /* ---- 右側：角色與背後的手舉牌 ---- */
+  .board { position: absolute; background: var(--flute) var(--c); }
+  .board::after { content: ""; position: absolute; left: calc(50% - 8px); top: 100%; width: 16px; height: 900px; background: var(--stick); }
+  .b1 { --c: var(--yellow); left: 742px; top: 58px; width: 190px; height: 120px; rotate: -6deg; }
+  .b2 { --c: var(--olive); left: 1010px; top: 34px; width: 170px; height: 112px; rotate: 5deg; }
+  .b3 { --c: var(--cream); left: 1046px; top: 226px; width: 150px; height: 100px; rotate: -4deg; }
+  body.article .b2 { --c: var(--ink); }
+  .hero { position: absolute; right: 44px; bottom: -14px; height: 600px; }
 
   /* ---- 左側文字 ---- */
-  .left { position: absolute; left: 72px; top: 64px; bottom: 64px; width: 640px; display: flex; flex-direction: column; }
-  .eyebrow { font: 700 26px/1 "Noto Sans TC"; letter-spacing: .18em; color: var(--brown); }
+  .left { position: absolute; left: 64px; top: 60px; bottom: 56px; width: 690px; display: flex; flex-direction: column; }
+  .eyebrow { font: 700 28px/1.3 "Noto Sans TC"; }
   .main { margin: auto 0; }
-  .label { display: inline-block; background: var(--ink); color: var(--bg); font: 900 112px/1.15 "Noto Serif TC", serif; letter-spacing: .3em; padding: 0 .12em 0 .22em; }
-  .tagline { display: flex; align-items: center; gap: 18px; margin-top: 26px; font: 700 44px/1.2 "Noto Serif TC", serif; color: var(--muted); }
-  .tagline::before { content: ""; width: 64px; height: 10px; border-radius: 5px; background: var(--ink); }
-  .title { font: 900 76px/1.22 "Noto Serif TC", serif; letter-spacing: .01em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  .title.long { font-size: 60px; }
-  .title.xlong { font-size: 48px; }
-  .sub { margin-top: 22px; font: 500 32px/1.5 "Noto Sans TC"; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .tags { display: flex; gap: 12px; margin-top: 26px; }
-  .tag { background: var(--soft); color: var(--brown); font: 700 26px/1 "Noto Sans TC"; padding: 11px 22px; border-radius: 999px; }
-  .foot { display: flex; align-items: center; gap: 16px; font: 700 28px/1 "Noto Sans TC"; }
-  .foot .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--soft); }
-  .foot .url { color: var(--muted); font-weight: 500; margin-left: 6px; }
-  /* 日文用日本字形；英文標題字距收緊 */
+  .label, .title, .tagline, .foot { font-family: "LXGW Marker Gothic", "Noto Sans TC", sans-serif; font-weight: 400; }
+  .label { font-size: 212px; line-height: 1; margin-left: -8px; white-space: nowrap; }
+  .tagline { margin-top: 22px; font-size: 46px; line-height: 1.2; }
+  .title { font-size: 92px; line-height: 1.18; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .title.long { font-size: 64px; }
+  .title.xlong { font-size: 54px; }
+  .sub { margin-top: 20px; font: 500 30px/1.5 "Noto Sans TC"; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tags { display: flex; gap: 10px; margin-top: 26px; }
+  .tag { background: color-mix(in srgb, var(--on) 16%, transparent); font: 700 26px/1 "Noto Sans TC"; padding: 12px 18px; border-radius: 3px; }
+  .foot { display: flex; align-items: baseline; gap: 18px; font-size: 36px; line-height: 1; }
+  .foot .url { font: 500 26px/1 "Noto Sans TC"; }
+  /* 日文用日本字形 */
   body.ja, body.ja .eyebrow, body.ja .sub, body.ja .tag { font-family: "Noto Sans JP", "Noto Sans TC", sans-serif; }
-  body.ja .title, body.ja .tagline { font-family: "Noto Serif JP", "Noto Serif TC", serif; }
-  body.en .title { letter-spacing: 0; }
-  body.en .sub, body.ja .sub, body.en .tagline, body.ja .tagline { max-width: 570px; }
+  body.ja .title, body.ja .tagline { font-family: "LXGW Marker Gothic", "Noto Sans JP", sans-serif; word-break: auto-phrase; }
+  body.en .title.long { font-size: 74px; }
 </style>
 </head>
 <body>
-  <div class="circle"></div>
-  <div class="outline">IVAN</div>
+  <div class="board b1"></div>
+  <div class="board b2"></div>
+  <div class="board b3"></div>
   <img class="hero" src="../../assets/img/hero.webp" alt="">
-  <div class="xs"><span>×</span><span>×</span><span>×</span></div>
-  <div class="barcode"></div>
 
   <div class="left">
     <div class="eyebrow" id="eyebrow"></div>
     <div class="main" id="main"></div>
-    <div class="foot"><span class="dot"></span><span>賴奕帆</span><span class="url">me.asdtw.org</span></div>
+    <div class="foot"><span>賴奕帆</span><span class="url">me.asdtw.org</span></div>
   </div>
 
 <script>
   const q = new URLSearchParams(location.search);
   const kind = q.get('kind') || 'site';
+  document.body.classList.add(kind);
   const lang = q.get('lang') || 'zh-Hant-TW';
   if (lang !== 'zh-Hant-TW') {
     document.documentElement.lang = lang;
@@ -70,7 +72,7 @@
     if (lang === 'ja') {
       const l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap';
+      l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap';
       document.head.appendChild(l);
     }
   }
@@ -80,7 +82,7 @@
   const title = q.get('title') || '', sub = q.get('sub') || '', date = q.get('date') || '';
   const tags = (q.get('tags') || '').split(',').filter(Boolean);
   const hello = { 'zh-Hant-TW': 'HELLO，我是', en: "HELLO, I'M", ja: 'HELLO、わたしは' }[lang] || 'HELLO，我是';
-  document.getElementById('eyebrow').textContent = q.get('eyebrow') || (kind === 'site' ? hello : '');
+  document.getElementById('eyebrow').textContent = kind === 'site' ? hello : (/^\d/.test(q.get('eyebrow') || '') ? q.get('eyebrow') : '');
   let html;
   if (kind === 'site') {
     html = `<div><span class="label">賴奕帆</span></div><div class="tagline">${esc(title || '多元平權倡議者')}</div>`;
@@ -94,9 +96,9 @@
   document.getElementById('main').innerHTML = html;
   if (kind === 'article' && date) {
     const [y, m, d] = date.split('-');
-    document.getElementById('eyebrow').textContent = `ARTICLE　${y}.${m}.${d}`;
+    document.getElementById('eyebrow').textContent = `${y}.${m}.${d}`;
   } else if (kind === 'event' && date) {
-    document.getElementById('eyebrow').textContent = `EVENT　${date}`;
+    document.getElementById('eyebrow').textContent = date;
   }
 </script>
 </body>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""依全站實際用字，向 emfont（https://font.emtech.cc）產生思源黑體／宋體的子集字型，並寫出 assets/fonts/fonts.css。只用標準函式庫。
+"""依全站實際用字，向 emfont（https://font.emtech.cc）產生思源黑體與霞鶩漫黑的子集字型，並寫出 assets/fonts/fonts.css。只用標準函式庫。
 
 為什麼：Google Fonts 的中文字型是切片下載，首頁首次造訪就要約 2.8 MB；全站其實只用到約 1,700 個字，
         請 emfont 只切這些字，五個字重合計不到 1 MB，而且整站只下載一次。
@@ -53,13 +53,15 @@ FACES = [
     ("sans-400", "NotoSansTC", 400, "Noto Sans TC"),
     ("sans-500", "NotoSansTC", 500, "Noto Sans TC"),
     ("sans-700", "NotoSansTC", 700, "Noto Sans TC"),
-    ("serif-500", "NotoSerifTC", 500, "Noto Serif TC"),
-    ("serif-700", "NotoSerifTC", 700, "Noto Serif TC"),
+    ("marker", "LXGWMarkerGothic", 400, "LXGW Marker Gothic"),  # 標題用的麥克筆黑體，只有一個字重
 ]
 FACE_IDS = [f[0] for f in FACES]
 
 # 每個字重都收：半形可列印字元與常用全形標點（JS 產生的數字、日期、括號等不必逐一追蹤）
 ALWAYS = "".join(chr(c) for c in range(0x20, 0x7F)) + " ，。、；：？！…—–·「」『』（）《》〈〉【】／～％＋×→←↗✕"
+
+# 霞鶩漫黑的全形標點靠左下（日式），且沒有這幾個符號；不收進子集，瀏覽器會改用思源黑體的置中標點
+MARKER_SKIP = set("，。、；：？！…↗✕✓☀☾⚙⟳⇧⌘⌥😛")
 
 PAGE_GLOBS = ("*.html", "en/*.html", "articles/*.html", "events/*.html")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -79,8 +81,8 @@ def _weight(tok: str):
 
 
 def _family(value: str):
-    if "--font-serif" in value:
-        return "serif"
+    if "--font-marker" in value:
+        return "marker"
     if "--font-sans" in value:
         return "sans"
     if re.search(r"\binherit\b", value):
@@ -162,8 +164,8 @@ def _match(selector, stack) -> bool:
 def face_of(family: str, weight: int):
     if family == "sans":
         return "sans-400" if weight <= 450 else ("sans-500" if weight < 600 else "sans-700")
-    if family == "serif":
-        return "serif-500" if weight < 600 else "serif-700"
+    if family == "marker":
+        return "marker"
     return None
 
 
@@ -258,9 +260,10 @@ def needed() -> dict:
             c = Collector(rules, need)
             c.feed(page.read_text(encoding="utf-8"))
             c.close()
+    need["marker"] -= MARKER_SKIP
     everywhere = set(ALWAYS) | {c for c in content if not c.isspace()} | dynamic_chars()
     for f in FACE_IDS:
-        need[f] |= everywhere
+        need[f] |= everywhere - MARKER_SKIP if f == "marker" else everywhere
     return need
 
 
@@ -292,12 +295,13 @@ def render_css(manifest: dict) -> str:
              "base 是凍結的用字，extra 是之後才出現的新字。 */"]
     for face_id, _font, weight, family in FACES:
         entry = manifest["faces"].get(face_id) or {}
+        css_weight = "400 700" if face_id == "marker" else weight  # 單一字重，宣告成範圍以免瀏覽器合成假粗體
         for tier in ("base", "extra"):
             t = entry.get(tier) or {}
             if not t.get("file"):
                 continue
             rng = f" unicode-range: {unicode_range(t['chars'])};" if tier == "extra" else ""
-            lines.append(f'@font-face {{ font-family: "{family}"; font-style: normal; font-weight: {weight}; font-display: swap; '
+            lines.append(f'@font-face {{ font-family: "{family}"; font-style: normal; font-weight: {css_weight}; font-display: swap; '
                          f'src: url("{t["file"]}") format("woff2");{rng} }}')
     return "\n".join(lines) + "\n"
 
