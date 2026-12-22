@@ -9,58 +9,48 @@
 <title>og card</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=LXGW+Marker+Gothic&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f8f6ec; --ink:#26281f; --white:#fffdf8; --yellow:#f2c230; --teal:#4a7b7f; --stick:#b58f5e;
-    --flute: repeating-linear-gradient(90deg, rgb(255 255 255 / .07) 0 2px, transparent 2px 10px); }
+  /* 公報：外粗內細的版框、黑底欄名、右側直排名字；角色站在黃底的照片格 */
+  @font-face { font-family: "ZevHei"; src: url("../../assets/fonts/zevhei-digits.woff2") format("woff2"); unicode-range: U+2D-3A, U+2013; }
+  :root { --paper: #f8f6ec; --ink: #26281f; --yellow: #f2c230; --teal: #3b6c70; --ming: "GenRyuMin2 TW", "GenRyuMin TW", "Noto Serif TC", serif; }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body { --band: var(--bg); --on: var(--ink); background: var(--band); color: var(--on); font-family: "Noto Sans TC", sans-serif; position: relative; }
-  body.article { --band: var(--teal); --on: var(--white); }
-  body.event { --band: var(--yellow); --on: var(--ink); }
-
-  /* ---- 右側：角色與背後的手舉牌 ---- */
-  .board { position: absolute; background: var(--flute) var(--c); }
-  .board::after { content: ""; position: absolute; left: calc(50% - 8px); top: 100%; width: 16px; height: 900px; background: var(--stick); }
-  .b1 { --c: var(--yellow); left: 742px; top: 58px; width: 190px; height: 120px; rotate: -6deg; }
-  .b2 { --c: var(--ink); left: 1010px; top: 34px; width: 170px; height: 112px; rotate: 5deg; }
-  .b3 { --c: var(--teal); left: 1046px; top: 226px; width: 150px; height: 100px; rotate: -4deg; }
-  body.article .b3 { --c: var(--white); }
-  body.event .b1 { --c: var(--white); }
-  .hero { position: absolute; right: 44px; bottom: -14px; height: 600px; }
-
-  /* ---- 左側文字 ---- */
-  .left { position: absolute; left: 64px; top: 60px; bottom: 56px; width: 690px; display: flex; flex-direction: column; }
-  .eyebrow { font: 700 28px/1.3 "Noto Sans TC"; }
+  body { padding: 14px; background: var(--paper); color: var(--ink); font-family: var(--ming); font-weight: 700; }
+  .out { height: 100%; padding: 6px; border: 8px solid var(--ink); }
+  .in { height: 100%; border: 2px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) 316px 104px; }
+  .left { padding: 30px 34px 26px 38px; display: flex; flex-direction: column; min-width: 0; }
+  .eyebrow { font: 700 42px/1.1 "ZevHei", var(--ming); min-height: 46px; }
   .main { margin: auto 0; }
-  .label, .title, .tagline, .foot { font-family: "LXGW Marker Gothic", "Noto Sans TC", sans-serif; font-weight: 400; }
-  .label { font-size: 212px; line-height: 1; margin-left: -8px; white-space: nowrap; }
-  .tagline { margin-top: 22px; font-size: 46px; line-height: 1.2; }
-  .title { font-size: 92px; line-height: 1.18; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  .title.long { font-size: 64px; }
-  .title.xlong { font-size: 54px; }
-  .sub { margin-top: 20px; font: 500 30px/1.5 "Noto Sans TC"; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .tags { display: flex; gap: 10px; margin-top: 26px; }
-  .tag { background: color-mix(in srgb, var(--on) 16%, transparent); font: 700 26px/1 "Noto Sans TC"; padding: 12px 18px; border-radius: 3px; }
-  .foot { display: flex; align-items: baseline; gap: 18px; font-size: 36px; line-height: 1; }
-  .foot .url { font: 500 26px/1 "Noto Sans TC"; }
-  /* 日文用日本字形 */
-  body.ja, body.ja .eyebrow, body.ja .sub, body.ja .tag { font-family: "Noto Sans JP", "Noto Sans TC", sans-serif; }
-  body.ja .title, body.ja .tagline { font-family: "LXGW Marker Gothic", "Noto Sans JP", sans-serif; word-break: auto-phrase; }
-  body.en .title.long { font-size: 74px; }
+  .label { font-size: 190px; line-height: 1.08; font-weight: 900; margin-left: -8px; white-space: nowrap; }
+  .tagline { margin-top: 18px; font-size: 40px; line-height: 1.3; }
+  .title { font-weight: 900; font-size: 84px; line-height: 1.24; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .title.long { font-size: 60px; } .title.xlong { font-size: 50px; }
+  .sub { margin-top: 18px; font-size: 28px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tags { display: flex; flex-wrap: wrap; margin-top: 24px; }
+  .tag { display: flex; align-items: center; margin: 0 -2px -2px 0; border: 2px solid var(--ink); font-size: 26px; line-height: 1; padding: 12px 18px; }
+  .foot { font-size: 28px; line-height: 1; }
+  .photo { position: relative; border-inline: 2px solid var(--ink); background: var(--yellow); overflow: hidden; }
+  .hero { position: absolute; left: 50%; bottom: -8px; height: 520px; translate: -50% 0; }
+  .name { background: var(--ink); color: var(--paper); writing-mode: vertical-rl; display: flex; align-items: center; padding: 26px 0; font-weight: 900; font-size: 62px; letter-spacing: .06em; }
+  body.site .in { grid-template-columns: minmax(0, 1fr) 316px 104px; }
+  .stamp { margin-top: auto; width: 68px; height: 68px; }
+  body.ja { --ming: "Noto Serif JP", "Noto Serif TC", serif; } body.ja .title, body.ja .tagline { word-break: auto-phrase; }
+  body.ja .tagline, body.en .tagline { font-size: 34px; } body.en .title.long { font-size: 66px; }
 </style>
 </head>
 <body>
-  <div class="board b1"></div>
-  <div class="board b2"></div>
-  <div class="board b3"></div>
-  <img class="hero" src="../../assets/img/hero.webp" alt="">
-
-  <div class="left">
-    <div class="eyebrow" id="eyebrow"></div>
-    <div class="main" id="main"></div>
-    <div class="foot"><span>賴奕帆</span><span class="url">me.asdtw.org</span></div>
-  </div>
+  <div class="out"><div class="in">
+    <div class="left">
+      <div class="eyebrow" id="eyebrow"></div>
+      <div class="main" id="main"></div>
+      <div class="foot">me.asdtw.org</div>
+    </div>
+    <div class="photo"><img class="hero" src="../../assets/img/hero.webp" alt=""></div>
+    <div class="name"><span id="name">賴奕帆</span>
+      <svg class="stamp" viewBox="0 0 40 40" fill="none" stroke="#a9d3d0" stroke-linecap="round"><g transform="rotate(-14 20 20)"><circle cx="20" cy="20" r="15.6" stroke-width="4.8"/><path d="M20 6V34M20 19.5 30.5 28" stroke-width="4.4"/></g></svg>
+    </div>
+  </div></div>
 
 <script>
   const q = new URLSearchParams(location.search);
@@ -73,7 +63,7 @@
     if (lang === 'ja') {
       const l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap';
+      l.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&display=swap';
       document.head.appendChild(l);
     }
   }
@@ -94,10 +84,11 @@
       (sub ? `<div class="sub">${esc(sub)}</div>` : '') +
       (tags.length ? `<div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : '');
   }
+  if (kind === 'site') document.getElementById('name').textContent = ''; // 首頁左邊已經有大名字
   document.getElementById('main').innerHTML = html;
   if (kind === 'article' && date) {
     const [y, m, d] = date.split('-');
-    document.getElementById('eyebrow').textContent = `${y}.${m}.${d}`;
+    document.getElementById('eyebrow').textContent = `${y}/${m}/${d}`;
   } else if (kind === 'event' && date) {
     document.getElementById('eyebrow').textContent = date;
   }

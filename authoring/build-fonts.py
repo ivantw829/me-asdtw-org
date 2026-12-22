@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""依全站實際用字，向 emfont（https://font.emtech.cc）產生思源黑體與霞鶩漫黑的子集字型，並寫出 assets/fonts/fonts.css。只用標準函式庫。
+"""依全站實際用字，向 emfont（https://font.emtech.cc）產生源流明體與思源黑體的子集字型，並寫出 assets/fonts/fonts.css。只用標準函式庫。
 
 為什麼：Google Fonts 的中文字型是切片下載，首頁首次造訪就要約 2.8 MB；全站其實只用到約 1,700 個字，
-        請 emfont 只切這些字，五個字重合計不到 1 MB，而且整站只下載一次。
+        請 emfont 只切這些字，整站只下載一次；思源黑體只有把內文改成黑體的讀者才會下載。
         切好的 woff2 下載進 assets/fonts/（檔名帶內容雜湊），由本站自己提供：與頁面同一個來源，
         不必另外連線、沒有跨來源（CORS）問題，也不受 emfont 的 CDN 狀況影響
         （2026-12-17 它曾把錯誤頁快取在帶本站 Origin 的請求上，整站退回系統字型）。emfont 只在建置時用到。
@@ -10,6 +10,8 @@
 怎麼算用字：
   掃根目錄、en/、articles/、events/ 的 HTML（日文頁 ja/ 維持 Google Fonts，不在此列），
   依 assets/css/style.css 裡宣告 font-family／font-weight 的規則，推導每段文字會用到哪個字重（寧可多算）。
+  內文（--text）可以由讀者改成黑體，所以明體與黑體都收。
+  數字用的 zevhei-digits.woff2 是固定的檔案（只有數字與日期符號），由 style.css 直接宣告，不歸這支程式管。
   JS 才會顯示的字（data/i18n.json、site.js 裡的中文字串）與 CSS content 的字，每個字重都收。
 
 兩層子集（避免每次發文都讓訪客重新下載全部字型）：
@@ -50,20 +52,19 @@ API = "https://font.emtech.cc/g/"
 UA = "me.asdtw.org build-fonts"
 EXTRA_WARN = 150
 
-# (代號, emfont 字型 ID, 字重, CSS family 名稱)。family 名稱沿用原本 Google Fonts 的，style.css 不必改。
+# (代號, emfont 字型 ID, 字重, CSS family 名稱)
 FACES = [
+    ("ming-500", "GenRyuMinTW", 500, "GenRyuMin TW"),
+    ("ming-700", "GenRyuMinTW", 700, "GenRyuMin TW"),
+    ("ming-900", "GenRyuMinTW", 900, "GenRyuMin TW"),
     ("sans-400", "NotoSansTC", 400, "Noto Sans TC"),
-    ("sans-500", "NotoSansTC", 500, "Noto Sans TC"),
     ("sans-700", "NotoSansTC", 700, "Noto Sans TC"),
-    ("marker", "LXGWMarkerGothic", 400, "LXGW Marker Gothic"),  # 標題用的麥克筆黑體，只有一個字重
 ]
 FACE_IDS = [f[0] for f in FACES]
+FIXED = {"zevhei-digits.woff2"}
 
 # 每個字重都收：半形可列印字元與常用全形標點（JS 產生的數字、日期、括號等不必逐一追蹤）
 ALWAYS = "".join(chr(c) for c in range(0x20, 0x7F)) + " ，。、；：？！…—–·「」『』（）《》〈〉【】／～％＋×→←↗✕"
-
-# 霞鶩漫黑的全形標點靠左下（日式），且沒有這幾個符號；不收進子集，瀏覽器會改用思源黑體的置中標點
-MARKER_SKIP = set("，。、；：？！…↗✕✓☀☾⚙⟳⇧⌘⌥😛")
 
 PAGE_GLOBS = ("*.html", "en/*.html", "articles/*.html", "events/*.html")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -79,14 +80,17 @@ def _weight(tok: str):
         return 700
     if tok == "normal":
         return 400
+    if tok == "var(--wt)":  # 內文字重：明體 500、黑體 400，由 face_of 各自取最接近的
+        return 500
     return int(tok) if re.fullmatch(r"[1-9]00|950", tok) else None
 
 
 def _family(value: str):
-    if "--font-marker" in value:
-        return "marker"
-    if "--font-sans" in value:
-        return "sans"
+    for name in ("text", "sans"):
+        if f"--{name}" in value:
+            return name
+    if "--ming" in value or "--num" in value:  # --num 缺的字會退回明體
+        return "ming"
     if re.search(r"\binherit\b", value):
         return None
     return "other"  # 等寬字等，不使用網頁字型
@@ -106,6 +110,28 @@ def _selector(sel: str):
     sel = re.sub(r"\s*[>+~]\s*", " ", sel.strip())
     parts = [p for p in sel.split() if p]
     return [_compound(p) for p in parts]
+
+
+def _split(sels: str) -> list:
+    """選擇器清單 → 個別選擇器：只在最外層的逗號切開，並把 :is(a, b) 展開成兩條。"""
+    out, depth, cur = [], 0, ""
+    for ch in sels:
+        depth += (ch == "(") - (ch == ")")
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    done = []
+    while out:
+        sel = out.pop(0)
+        m = re.search(r":is\(([^()]*(?:\([^()]*\)[^()]*)*)\)", sel)
+        if m:
+            out += [sel[:m.start()] + x.strip() + sel[m.end():] for x in _split(m[1])]
+        else:
+            done.append(sel)
+    return done
 
 
 def font_rules():
@@ -134,9 +160,9 @@ def font_rules():
                     content |= set("".join(s))
         if fam is None and wt is None:
             continue
-        for sel in sels.split(","):
+        for sel in _split(sels):
             sel = sel.strip()
-            if not sel or sel.startswith("@") or PSEUDO_ELEMENT.search(sel):
+            if not sel or sel.startswith("@") or PSEUDO_ELEMENT.search(sel) or ":lang(ja)" in sel:
                 continue  # 虛擬元素的字來自 content，已另外收進每個字重
             parsed = _selector(sel)
             if parsed:
@@ -163,12 +189,13 @@ def _match(selector, stack) -> bool:
     return True
 
 
-def face_of(family: str, weight: int):
-    if family == "sans":
-        return "sans-400" if weight <= 450 else ("sans-500" if weight < 600 else "sans-700")
-    if family == "marker":
-        return "marker"
-    return None
+def faces_of(family: str, weight: int) -> list:
+    out = []
+    if family in ("ming", "text"):
+        out.append("ming-500" if weight < 600 else ("ming-700" if weight < 800 else "ming-900"))
+    if family in ("sans", "text"):
+        out.append("sans-400" if weight < 600 else "sans-700")
+    return out
 
 
 # ---------- HTML → 各字重用字 ----------
@@ -182,17 +209,17 @@ class Collector(HTMLParser):
         chars = {c for c in text if not c.isspace()}
         if not chars:
             return
-        self.need["sans-400"] |= chars  # 內文字重收全部用字，當作保險
+        self.need["ming-500"] |= chars  # 內文字重收全部用字，當作保險
+        self.need["sans-400"] |= chars
         for fam in families:
             for w in weights:
-                face = face_of(fam, w)
-                if face:
+                for face in faces_of(fam, w):
                     self.need[face] |= chars
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         el = {"tag": tag, "classes": set((a.get("class") or "").split()), "id": a.get("id")}
-        parent = self.stack[-1] if self.stack else {"fam": {"sans"}, "wt": {400}, "skip": False}
+        parent = self.stack[-1] if self.stack else {"fam": {"text"}, "wt": {500}, "skip": False}
         self.stack.append(el)
         fams, wts = set(), set()
         for selector, fam, wt in self.rules:
@@ -262,10 +289,9 @@ def needed() -> dict:
             c = Collector(rules, need)
             c.feed(page.read_text(encoding="utf-8"))
             c.close()
-    need["marker"] -= MARKER_SKIP
     everywhere = set(ALWAYS) | {c for c in content if not c.isspace()} | dynamic_chars()
     for f in FACE_IDS:
-        need[f] |= everywhere - MARKER_SKIP if f == "marker" else everywhere
+        need[f] |= everywhere
     return need
 
 
@@ -297,13 +323,12 @@ def render_css(manifest: dict) -> str:
              "base 是凍結的用字，extra 是之後才出現的新字。 */"]
     for face_id, _font, weight, family in FACES:
         entry = manifest["faces"].get(face_id) or {}
-        css_weight = "400 700" if face_id == "marker" else weight  # 單一字重，宣告成範圍以免瀏覽器合成假粗體
         for tier in ("base", "extra"):
             t = entry.get(tier) or {}
             if not t.get("file"):
                 continue
             rng = f" unicode-range: {unicode_range(t['chars'])};" if tier == "extra" else ""
-            lines.append(f'@font-face {{ font-family: "{family}"; font-style: normal; font-weight: {css_weight}; font-display: swap; '
+            lines.append(f'@font-face {{ font-family: "{family}"; font-style: normal; font-weight: {weight}; font-display: swap; '
                          f'src: url("{t["file"]}") format("woff2");{rng} }}')
     return "\n".join(lines) + "\n"
 
@@ -399,7 +424,7 @@ def cmd_check() -> int:
         bad = file_ok(name)
         if bad:
             problems.append(bad)
-    stray = sorted(p.name for p in FONT_DIR.glob("*.woff2") if p.name not in referenced(manifest))
+    stray = sorted(p.name for p in FONT_DIR.glob("*.woff2") if p.name not in referenced(manifest) | FIXED)
     if stray:
         problems.append("assets/fonts/ 有沒被引用的字型檔：" + "、".join(stray))
     if not CSS_OUT.exists() or CSS_OUT.read_text(encoding="utf-8") != render_css(manifest):
@@ -435,7 +460,7 @@ def cmd_build(rebase: bool) -> int:
         print(f"✗ {e}\n  字型沒有更新。稍後重跑 python3 authoring/build-fonts.py；"
               "急著發布可用 ALLOW_STALE_FONTS=1（缺的字會以系統字型顯示）。", file=sys.stderr)
         return 1
-    keep = referenced(manifest)
+    keep = referenced(manifest) | FIXED
     for path in sorted(FONT_DIR.glob("*.woff2")):
         if path.name not in keep:
             path.unlink()

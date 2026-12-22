@@ -21,7 +21,7 @@
   summary: 80～120 字摘要，會同時用在 description／og:description／articles.json
   lead: 一句話摘要（30～60 字），顯示在標題下
   readingTime: 6              # 選填，沒填就以每分鐘 400 字估算
-  updated: 2026-12-01         # 選填：發布後修改過才填。寫入「更新於」、dateModified 與 sitemap lastmod
+  updated: 2026-12-01         # 選填：發布後修改過才填。寫入「更新」、dateModified 與 sitemap lastmod
   draft: true                 # 選填：草稿。不進列表／sitemap／feed，頁面 noindex；拿掉後重跑就是正式發布
   publish: 2026-12-15 20:00   # 選填：排程發布（台灣時間）。時間未到前等同草稿，到期後由 GitHub Actions
                               #   （scheduled-publish.yml，每 15 分鐘檢查）自動公開；date 可省略，會取公開日
@@ -37,7 +37,7 @@
     [[金句：一句話]]
     [[影片：https://youtu.be/影片ID｜影片標題]]  # 嵌入 YouTube（youtube-nocookie），下方附「在 YouTube 觀看」連結
     [[表格標題：…]]           # 放在表格前一行，成為表格的 <caption>（建議每張表都給）
-    [[目錄]]                  # 在第一個大標前產生目錄
+    [[目錄]]                  # 舊寫法，會被忽略：目錄由 build-static.py 依大標自動產生
     [[語言：en]] … [[語言：結束]]  # 包成 <div lang="en" id="en">，同頁雙語時給另一種語言的段落用（id 可當錨點 #en）
     `code`、**粗體**、[文字](網址)、裸網址（自動變連結）
     最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊
@@ -236,7 +236,6 @@ def convert(body: str, slug: str, dims=None):
     caption = None
     cover = None
     sources = None
-    want_toc = False
     i = 0
 
     def figure(alt, fname):
@@ -261,8 +260,7 @@ def convert(body: str, slug: str, dims=None):
             i += 1
             out.append("<pre><code>" + html.escape("\n".join(code), quote=False) + "</code></pre>")
             continue
-        if s == "[[目錄]]":
-            want_toc = True
+        if s == "[[目錄]]":  # 目錄改由 build-static.py 產生；舊原稿照樣能用
             i += 1
             continue
         m = re.match(r"\[\[語言：([a-zA-Z-]+|結束)\]\]$", s)
@@ -331,8 +329,6 @@ def convert(body: str, slug: str, dims=None):
                 sources = items
                 continue
             h2s.append(title)
-            if len(h2s) == 1 and want_toc:
-                out.append("@@TOC@@")
             out.append(f'<h2 id="s{len(h2s)}">{inline(title)}</h2>')
             i += 1
             continue
@@ -384,14 +380,7 @@ def convert(body: str, slug: str, dims=None):
         out.append(f"<p>{inline(s)}</p>")
         i += 1
 
-    toc = ""
-    if want_toc and h2s:
-        toc = ('<div class="callout">\n  <p class="callout-title">本文目錄</p>\n  <ol>\n'
-               + "\n".join(f'    <li><a href="#s{n + 1}">{html.escape(t, quote=False)}</a></li>'
-                           for n, t in enumerate(h2s))
-               + "\n  </ol>\n</div>")
-    main = "\n\n".join(out).replace("@@TOC@@", toc)
-    return main, cover, sources, images
+    return "\n\n".join(out), cover, sources, images
 
 
 def build(fm, body, slug, dims=None):
@@ -405,7 +394,7 @@ def build(fm, body, slug, dims=None):
     t = TEMPLATE.read_text(encoding="utf-8")
     t = re.sub(r"[ \t]*<!--(?!\s*社群分享).*?-->\n?", "", t, flags=re.S)
     a = t.index('<div class="prose">')
-    b = t.rindex("      </div>\n", a, t.index("    </article>")) + len("      </div>\n")
+    b = t.index("\n      </div>\n", a) + len("\n      </div>\n")
     pres = []
     main = re.sub(r"<pre>.*?</pre>", lambda m: pres.append(m.group(0)) or f"@@PRE{len(pres) - 1}@@", main, flags=re.S)
     main = indent(main, 8)
@@ -431,8 +420,8 @@ def build(fm, body, slug, dims=None):
         uy, um, ud = updated.split("-")
         t = (t.replace("{{更新日期}}", updated)
               .replace("{{YYYY 年 M 月 D 日（更新）}}", f"{uy} 年 {int(um)} 月 {int(ud)} 日"))
-    else:  # 沒改過：整段移除「更新於」，dateModified 回到發布日期
-        t = re.sub(r'\s*<span aria-hidden="true">·</span>\s*<span>更新於[^\n]*</span>', "", t)
+    else:  # 沒改過：整行移除「更新」，dateModified 回到發布日期
+        t = re.sub(r"[ \t]*<div><dt>更新</dt>[^\n]*\n", "", t)
         t = t.replace("{{更新日期}}", fm["date"])
     if fm.get("draft", "").lower() == "true":
         t = t.replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow"', 1)
@@ -448,11 +437,11 @@ def build(fm, body, slug, dims=None):
     t = t.replace("  <meta property=\"article:tag\" content=\"{{標籤1}}\">\n  <meta property=\"article:tag\" content=\"{{標籤2}}\">",
                   "\n".join(f'  <meta property="article:tag" content="{html.escape(x)}">' for x in tags))
     cat = fm["category"]
-    t = t.replace('<a class="tag" href="../articles?category={{分類}}">{{分類}}</a>',
-                  f'<a class="tag" href="../articles?category={urllib.parse.quote(cat)}">{html.escape(cat)}</a>')
-    t = t.replace('<a class="tag" href="../articles?tag={{標籤1}}">{{標籤1}}</a>\n          '
-                  '<a class="tag" href="../articles?tag={{標籤2}}">{{標籤2}}</a>',
-                  "\n          ".join(f'<a class="tag" href="../articles?tag={urllib.parse.quote(x)}">{html.escape(x)}</a>'
+    t = t.replace('<a href="../articles?category={{分類}}">{{分類}}</a>',
+                  f'<a href="../articles?category={urllib.parse.quote(cat)}">{html.escape(cat)}</a>')
+    t = t.replace('<a href="../articles?tag={{標籤1}}">{{標籤1}}</a>、'
+                  '<a href="../articles?tag={{標籤2}}">{{標籤2}}</a>',
+                  "、".join(f'<a href="../articles?tag={urllib.parse.quote(x)}">{html.escape(x)}</a>'
                                       for x in tags))
     t = re.sub(r"\n[ \t]+\n", "\n\n", t)
     t = re.sub(r"\n{3,}", "\n\n", t)

@@ -6,6 +6,7 @@
 - sitemap.xml、data/lastmod.json、feed.xml → 取目前分支，之後重新產生
 - 靜態頁首頁尾、index.html／articles.html 內的文章卡片 → 取目前分支，之後 build-static 重新產生
 - images/og/.manifest.json → 兩邊的雜湊表取聯集
+- authoring/words.json（標題斷詞）→ 取目前分支，之後 build-static 補上缺的詞
 - authoring/fonts.json、assets/fonts/fonts.css（字型子集）→ 取目前分支，之後 build-fonts 把對方新增的字補進 extra
 其餘衝突（真正的內容衝突，例如 data/articles.json）不處理：中止合併並列出檔案，exit 1。
 成功時 exit 0（已經是最新，或已合併並提交）。
@@ -16,7 +17,7 @@ def run(*a, check=True):
     return subprocess.run(a, capture_output=True, text=True, check=check)
 
 V = re.compile(r"\?v=[0-9a-f]{8}")
-GEN = {"sitemap.xml", "data/lastmod.json", "feed.xml", "events.ics", "authoring/fonts.json", "assets/fonts/fonts.css"}
+GEN = {"sitemap.xml", "data/lastmod.json", "feed.xml", "events.ics", "authoring/fonts.json", "assets/fonts/fonts.css", "authoring/words.json"}
 MANIFEST = "images/og/.manifest.json"
 
 def resolve_html(path):
@@ -31,7 +32,7 @@ def resolve_html(path):
         while not lines[k].startswith(">>>>>>> "): theirs.append(lines[k]); k += 1
         norm = lambda ls: [V.sub("?v=X", l) for l in ls]
         # 靜態頁首、次導覽、頁尾與各頁預渲染清單（build-static.py 的產物）：兩邊改動時必衝突 → 取目前分支，之後重新產生
-        generated = any(m in l for l in ours + theirs for m in ('class="card"', 'class="panel-card"', 'class="tl-list"', "<!--lists:", "<!--tags:", "data-site-header", "data-site-subnav", "data-site-footer", "data-article-nav", "<!--hreflang:"))
+        generated = any(m in l for l in ours + theirs for m in ("<!--lists:", "<!--filter:", 'class="ballot"', "data-category=", "data-article-toc", "data-site-header", "data-site-subnav", "data-site-footer", "data-article-nav", "<!--hreflang:"))
         if norm(ours) != norm(theirs) and not generated:
             return False
         out.extend(ours); i = k + 1

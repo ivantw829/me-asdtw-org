@@ -17,22 +17,24 @@ import pathlib
 import re
 import sys
 
+import wrap
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RECORD = ROOT / "data" / "lastmod.json"
 SITEMAP = ROOT / "sitemap.xml"
 TAIPEI = datetime.timezone(datetime.timedelta(hours=8))
 
-SUBNAV = re.compile(r"<nav\b[^>]*\bdata-site-subnav\b.*?</nav>", re.S)
+SHELL = re.compile(r"<nav\b[^>]*\bdata-(?:site-subnav|article-toc)\b.*?</nav>|<!--filter:start-->.*?<!--filter:end-->", re.S)
 KEEP_ATTR = re.compile(r'\s(?:href|src|alt)="([^"]*)"')
 
 
 def fingerprint(text: str) -> str:
-    """一頁的內容雜湊：只看讀者與搜尋引擎在意的內容，不看標記、class 與共用外框。"""
+    """一頁的內容雜湊：只看讀者與搜尋引擎在意的內容，不看標記、class、換行點、篩選表單與共用外框。"""
     parts = re.findall(r"<title>.*?</title>", text, re.S)[:1]
     parts += re.findall(r'<meta name="description" content="[^"]*"', text)
     parts += re.findall(r'<script type="application/ld\+json">.*?</script>', text, re.S)
     main = re.search(r"<main\b.*?</main>", text, re.S)
-    body = SUBNAV.sub("", main.group(0)) if main else ""
+    body = SHELL.sub("", wrap.strip(main.group(0))) if main else ""
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     body = re.sub(r"<[^>]*>", lambda m: " ".join(["", *KEEP_ATTR.findall(m.group(0)), ""]), body)
     parts.append(re.sub(r"\s+", " ", body).strip())

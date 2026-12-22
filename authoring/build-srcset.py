@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """文章圖片響應式：替 articles/*.html 裡寬度超過 800px 的站內圖片產生 800px 版本，並補上 srcset／sizes。只用標準函式庫＋cwebp。
 
-為什麼：文章圖一律輸出成最寬 1600px 的 webp。內文欄寬只有 640px，一般螢幕與多數手機用 800px 的版本就夠，
+為什麼：文章圖一律輸出成最寬 1600px 的 webp。內文欄寬約 716px，一般螢幕與多數手機用 800px 的版本就夠，
         不必下載整張 1600px；高解析螢幕仍會自動選原圖。
 
 做什麼：
@@ -28,9 +28,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SMALL_W = 800
 SUFFIX = f"-{SMALL_W}"
 QUALITY = "80"
-# 版面寬度來自 assets/css/style.css：內文欄 --prose-w 40rem（640px）、封面 52rem（832px），左右各留 16px
-SIZES = {"prose": "(max-width: 672px) calc(100vw - 32px), 640px",
-         "cover": "(max-width: 864px) calc(100vw - 32px), 832px"}
+# 版面寬度來自 assets/css/style.css（1rem 約 17px）：內文欄 .prose 39em（約 716px）、封面 .article-cover 52rem（約 882px），外框與留白共約 48px
+SIZES = {"prose": "(max-width: 764px) calc(100vw - 48px), 716px",
+         "cover": "(max-width: 930px) calc(100vw - 48px), 882px"}
 
 # 第一張圖前面的文字（標籤、標題、摘要、日期與開頭段落）少於這個字數，就當作第一屏看得到
 TOP_CHARS = 300

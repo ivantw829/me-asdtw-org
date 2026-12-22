@@ -14,6 +14,8 @@ import sys
 from urllib.parse import urljoin
 from xml.sax.saxutils import escape, quoteattr
 
+import wrap
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = f"https://{(ROOT / 'CNAME').read_text(encoding='utf-8').strip()}"
 TITLE = "賴奕帆｜文章"
@@ -42,7 +44,7 @@ def element(html: str, opening: str) -> str:
 
 
 def full_content(slug: str, url: str) -> str:
-    html = (ROOT / "articles" / f"{slug}.html").read_text(encoding="utf-8")
+    html = wrap.strip((ROOT / "articles" / f"{slug}.html").read_text(encoding="utf-8"))
     prose = element(html, '<div class="prose">')
     if not prose:
         raise SystemExit(f"build-feed：articles/{slug}.html 找不到 <div class=\"prose\">")

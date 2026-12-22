@@ -14,7 +14,9 @@
 | [經歷](https://me.asdtw.org/timeline) | 倡議、政策參與、社會服務與研習的時間軸 |
 | [贊助](https://me.asdtw.org/sponsor) | 我做什麼、贊助會用在哪裡、贊助方案與聯絡方式 |
 
-網站支援深色模式，可以用頁首的按鈕切換，預設跟隨裝置設定。
+頁首的「顯示」可以調整明暗、字級、內文字體與標題方向，預設跟隨裝置設定。網站有繁體中文、English、日本語三種版本（文章只有中文）。
+
+版面照臺灣選舉公報的體例設計；前一版「舉牌」設計保留在 [`archive/placard`](https://github.com/ivantw829/me-asdtw-org/tree/archive/placard) 分支。
 
 ## 訂閱與留言
 
@@ -44,12 +46,13 @@
 
 ## 授權
 
-本 repo 的內容分成三種授權：
+本 repo 的內容分成四種授權：
 
 | 範圍 | 授權 |
 |---|---|
 | 網站原始碼（HTML 結構、CSS、JavaScript 與 `authoring/` 的腳本） | [MIT 授權](LICENSE) |
 | 文章（`articles/` 與 `data/articles.json`） | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant)，著作權屬賴奕帆 |
+| 字型（`assets/fonts/`） | [SIL Open Font License 1.1](assets/fonts/OFL.txt) |
 | 角色圖與其他圖片、各頁文案與其他內容 | 保留所有權利；本站所有繪師皆不接受 AI 二次創作 |
 
 依 CC BY-NC-ND 4.0，你可以在非商業用途下完整轉載文章，但要標明作者、原文連結與授權方式，不得改寫或節錄後改作。商業使用或其他用途，請來信 <ouob@duck.com>。
