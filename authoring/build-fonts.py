@@ -14,20 +14,22 @@
   數字用的 zevhei-digits.woff2 是固定的檔案（只有數字與日期符號），由 style.css 直接宣告，不歸這支程式管。
   JS 才會顯示的字（data/i18n.json、site.js 裡的中文字串）與 CSS content 的字，每個字重都收。
 
-兩層子集（避免每次發文都讓訪客重新下載全部字型）：
-  base   凍結的用字。網址不變，瀏覽器可以一直沿用快取。
-  extra  凍結之後才出現的新字，很小；@font-face 帶 unicode-range，用不到的頁面不會下載。
+三層子集（避免每次發文都讓訪客重新下載全部字型，也不讓只看站台頁的人下載文章才有的字）：
+  base     凍結的用字：站台頁、單場行程頁與介面字串。網址不變，瀏覽器可以一直沿用快取。
+  article  凍結當時只出現在 articles/*.html 的字；@font-face 帶 unicode-range，用不到的頁面不會下載。
+  extra    凍結之後才出現的新字（不分頁面），很小，同樣帶 unicode-range。
+  base 與 article 只有 --rebase 時才重新分配。
   extra 太大時（EXTRA_WARN 字以上）會提示執行 --rebase 重新凍結。
 
 輸出：
-  authoring/fonts.json       每個字重的 base／extra 用字、emfont 來源網址與本站檔名（manifest，唯一來源）
-  assets/fonts/*.woff2       字型檔（<字重>-<base|extra>-<內容雜湊>.woff2；不再被引用的舊檔會自動刪除）
+  authoring/fonts.json       每個字重的 base／article／extra 用字、emfont 來源網址與本站檔名（manifest，唯一來源）
+  assets/fonts/*.woff2       字型檔（<字重>-<base|article|extra>-<內容雜湊>.woff2；不再被引用的舊檔會自動刪除）
   assets/fonts/fonts.css     @font-face（由 manifest 產生，勿手改）
 
 用法：
   python3 authoring/build-fonts.py            用字有新增才連網補 extra；沒有變動就不連網、不寫檔（pre-commit 會自動執行）
   python3 authoring/build-fonts.py --check    離線檢查：目前用字都在 manifest 裡、字型檔都在且內容相符、fonts.css 與 manifest 一致（check.py 會呼叫）
-  python3 authoring/build-fonts.py --rebase   以目前用字重新凍結 base（會讓所有訪客重新下載一次字型，不要常做）
+  python3 authoring/build-fonts.py --rebase   以目前用字重新凍結 base 與 article（會讓所有訪客重新下載一次字型，不要常做）
   python3 authoring/build-fonts.py --stats    只印出各字重的用字數
 stdout 只印「被修改或刪除的檔案路徑」（每行一個，給 pre-commit 用來 git add），說明印在 stderr。
 """
@@ -66,7 +68,8 @@ FIXED = {"zevhei-digits.woff2"}
 # 每個字重都收：半形可列印字元與常用全形標點（JS 產生的數字、日期、括號等不必逐一追蹤）
 ALWAYS = "".join(chr(c) for c in range(0x20, 0x7F)) + " ，。、；：？！…—–·「」『』（）《》〈〉【】／～％＋×→←↗✕"
 
-PAGE_GLOBS = ("*.html", "en/*.html", "articles/*.html", "events/*.html")
+SITE_GLOBS = ("*.html", "en/*.html", "events/*.html")
+TIERS = ("base", "article", "extra")  # 也是 @font-face 的輸出順序
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SKIP_TEXT = {"script", "style", "head", "template"}
 UA_BOLD = {"h1", "h2", "h3", "h4", "h5", "h6", "strong", "b", "th"}
@@ -281,18 +284,25 @@ def dynamic_chars() -> set:
     return {c for c in chars if not c.isspace()}
 
 
-def needed() -> dict:
+def needed() -> tuple:
+    """回傳 (site, article)：每個字重在站台頁（含介面字串）的用字，以及只有文章頁才用到的字。"""
     rules, content = font_rules()
-    need = {f: set() for f in FACE_IDS}
-    for pattern in PAGE_GLOBS:
-        for page in article_pages() if pattern == "articles/*.html" else sorted(ROOT.glob(pattern)):
+
+    def collect(pages) -> dict:
+        need = {f: set() for f in FACE_IDS}
+        for page in pages:
             c = Collector(rules, need)
             c.feed(page.read_text(encoding="utf-8"))
             c.close()
+        return need
+
+    site = collect(p for pattern in SITE_GLOBS for p in sorted(ROOT.glob(pattern)))
+    article = collect(article_pages())
     everywhere = set(ALWAYS) | {c for c in content if not c.isspace()} | dynamic_chars()
     for f in FACE_IDS:
-        need[f] |= everywhere
-    return need
+        site[f] |= everywhere
+        article[f] -= site[f]
+    return site, article
 
 
 # ---------- manifest 與 fonts.css ----------
@@ -320,14 +330,14 @@ def unicode_range(chars: str) -> str:
 
 def render_css(manifest: dict) -> str:
     lines = ["/* 由 authoring/build-fonts.py 產生，請勿手改。字型檔由 emfont（https://font.emtech.cc）依全站用字切出、放在本站；"
-             "base 是凍結的用字，extra 是之後才出現的新字。 */"]
+             "base 是站台頁的用字，article 是只有文章用到的字，extra 是之後才出現的新字。 */"]
     for face_id, _font, weight, family in FACES:
         entry = manifest["faces"].get(face_id) or {}
-        for tier in ("base", "extra"):
+        for tier in TIERS:
             t = entry.get(tier) or {}
             if not t.get("file"):
                 continue
-            rng = f" unicode-range: {unicode_range(t['chars'])};" if tier == "extra" else ""
+            rng = f" unicode-range: {unicode_range(t['chars'])};" if tier != "base" else ""
             lines.append(f'@font-face {{ font-family: "{family}"; font-style: normal; font-weight: {weight}; font-display: swap; '
                          f'src: url("{t["file"]}") format("woff2");{rng} }}')
     return "\n".join(lines) + "\n"
@@ -392,7 +402,7 @@ def file_ok(name: str) -> str | None:
 
 
 def referenced(manifest: dict) -> set:
-    return {t["file"] for e in manifest["faces"].values() for t in (e.get("base"), e.get("extra")) if t and t.get("file")}
+    return {t["file"] for e in manifest["faces"].values() for t in map(e.get, TIERS) if t and t.get("file")}
 
 
 def write_if_changed(path: pathlib.Path, text: str, changed: list) -> None:
@@ -402,12 +412,17 @@ def write_if_changed(path: pathlib.Path, text: str, changed: list) -> None:
         changed.append(path.relative_to(ROOT).as_posix())
 
 
-def missing(need: dict, manifest: dict) -> dict:
+def have(entry: dict) -> set:
+    """這個字重已經切好的字（各層合計）。"""
+    return {c for tier in TIERS for c in (entry.get(tier) or {}).get("chars", "")}
+
+
+def missing(manifest: dict) -> dict:
+    site, article = needed()
     out = {}
     for f in FACE_IDS:
         entry = manifest["faces"].get(f) or {}
-        have = set((entry.get("base") or {}).get("chars", "")) | set((entry.get("extra") or {}).get("chars", ""))
-        lack = need[f] - have
+        lack = (site[f] | article[f]) - have(entry)
         if lack or not (entry.get("base") or {}).get("file"):
             out[f] = lack
     return out
@@ -415,7 +430,7 @@ def missing(need: dict, manifest: dict) -> dict:
 
 def cmd_check() -> int:
     manifest = load_manifest()
-    lack = missing(needed(), manifest)
+    lack = missing(manifest)
     problems = []
     for f, chars in lack.items():
         sample = "".join(sorted(chars))[:20]
@@ -436,23 +451,24 @@ def cmd_check() -> int:
 
 
 def cmd_build(rebase: bool) -> int:
-    manifest, need, changed = load_manifest(), needed(), []
+    manifest, (site, article), changed = load_manifest(), needed(), []
     faces = manifest.setdefault("faces", {})
     try:
         for face_id, font, weight, _family in FACES:
             entry = faces.setdefault(face_id, {})
             if rebase or not (entry.get("base") or {}).get("url"):
-                chars = norm(need[face_id])
-                print(f"{face_id}：凍結 {len(chars)} 個字，向 emfont 產生中…", file=sys.stderr)
-                entry["base"] = {"chars": chars, "url": generate(font, weight, chars)}
-                entry.pop("extra", None)
+                entry.clear()
+                for tier, chars in (("base", norm(site[face_id])), ("article", norm(article[face_id]))):
+                    if chars:
+                        print(f"{face_id}：{tier} 凍結 {len(chars)} 個字，向 emfont 產生中…", file=sys.stderr)
+                        entry[tier] = {"chars": chars, "url": generate(font, weight, chars)}
             else:
-                lack = need[face_id] - set(entry["base"]["chars"]) - set((entry.get("extra") or {}).get("chars", ""))
+                lack = (site[face_id] | article[face_id]) - have(entry)
                 if lack:
                     chars = norm(set((entry.get("extra") or {}).get("chars", "")) | lack)  # extra 只增不減，檔名才不會來回變動
                     print(f"{face_id}：新增 {len(lack)} 個字（{''.join(sorted(lack))[:30]}），extra 共 {len(chars)} 個字", file=sys.stderr)
                     entry["extra"] = {"chars": chars, "url": generate(font, weight, chars)}
-            for tier in ("base", "extra"):
+            for tier in TIERS:
                 t = entry.get(tier)
                 if t and (not t.get("file") or file_ok(t["file"]) or not t["file"].startswith(f"{face_id}-{tier}-")):
                     t["file"] = save_font(face_id, tier, download(t["url"]), changed)
@@ -480,10 +496,11 @@ def cmd_build(rebase: bool) -> int:
 def main() -> int:
     args = sys.argv[1:]
     if "--stats" in args:
-        need, manifest = needed(), load_manifest()
+        (site, article), manifest = needed(), load_manifest()
         for f in FACE_IDS:
             e = manifest["faces"].get(f) or {}
-            print(f"{f}：需要 {len(need[f])} 字；base {len((e.get('base') or {}).get('chars', ''))}、extra {len((e.get('extra') or {}).get('chars', ''))}")
+            sizes = "、".join(f"{tier} {len((e.get(tier) or {}).get('chars', ''))}" for tier in TIERS)
+            print(f"{f}：站台頁 {len(site[f])} 字、只有文章用到 {len(article[f])} 字；已切 {sizes}")
         return 0
     if "--check" in args:
         return cmd_check()
