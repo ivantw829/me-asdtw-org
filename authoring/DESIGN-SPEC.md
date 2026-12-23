@@ -3,6 +3,8 @@
 所有文章頁都由 `article-template.html` 產生，樣式全部來自 `assets/css/style.css`。
 **文章裡不寫任何 CSS，也不寫 JavaScript。**
 
+這份文件只管文章的元件、圖片與排版；流程、譯文與資料欄位見 `CLAUDE.md` 第 5 節。色票表由 `check.py` 與 `style.css` 比對，其他數值改了樣式要手動更新。
+
 ## 1. 字體（由 emfont 依全站用字切子集，已在範本 head 引入，不得更換）
 
 | 用途 | 字體 | 字重 |
@@ -34,7 +36,7 @@
 - 設計概念是「公報」：照臺灣選舉公報的體例，外粗內細的版框、細格線、黑底欄名、直排標題、由右讀到左；圈選章蓋在哪一格，就是選了哪一格。識別色是奶白、黃、青綠、墨黑（取自角色「IVAN」設定圖），不另外加主題色。
 - 裝飾語彙只有格線、欄名與圈選章，**文章內文不加其他裝飾**。
 - 前一版「舉牌」設計保留在 `archive/placard` 分支。
-- 圖片位置：`assets/img/`（hero.webp 是去背全身圖，avatar.webp 由它裁切、襯 --yellow 純色底，供媒體頁下載；另有 favicon.png、favicon.svg、apple-touch-icon.png、icon-*.png（App 圖示）、og.jpg），文章不得更換。角色圖不可修改，也不可用 AI 二次創作。
+- 圖片位置：`assets/img/`（hero.webp 是去背全身圖，avatar.webp 由它裁切、襯黃色純色底，供媒體頁下載；另有 favicon.png、favicon.svg、apple-touch-icon.png、icon-*.png（App 圖示）、og.jpg），文章不得更換。角色圖不可修改，也不可用 AI 二次創作。
 
 ## 3. 版面
 
@@ -115,9 +117,9 @@
 ## 4.5 社群分享（Open Graph）
 
 - 每個頁面都有 canonical、`og:*`、`twitter:*`；文章另有 `article:published_time`、`article:author`、`article:tag` 與 `ld+json`（Article）。
-- **分享圖固定 1200×630 JPG**，由 `authoring/build-og.py` 依 `authoring/og/card.html` 自動產生，文章不得自備或更換：
-  文章 → `images/og/<slug>.jpg`；首頁 → `assets/img/og.jpg`；其他頁 → `images/og/<頁面>.jpg`。
-- 改了標題或標籤後，重新產生：`python3 authoring/build-og.py <slug>`；改了卡片設計：`--all`。
+- **分享圖固定 1200×630 JPG**，由 `authoring/build-og.py` 依 `authoring/og/card.html` 自動產生。只有站長決定自備時才在 `articles.json` 標 `customOg: true`（只管中文版），其餘不得更換：
+  文章 → `images/og/<slug>.jpg`；譯文 → `images/og/<en|ja>/articles/<slug>.jpg`；首頁 → `assets/img/og.jpg`；其他頁 → `images/og/<頁面>.jpg`，外語頁放在 `images/og/<en|ja>/`。
+- 改了標題、標籤、日期或卡片設計，commit 時會自動重產；想先看結果就跑 `python3 authoring/build-og.py <slug>`。
 - `og:title` 是文章標題（不含「｜賴奕帆」）；`og:description` 與 `<meta name="description">`、`articles.json` 的 `summary` 必須相同（建議 80～120 字）。
 - 發布後可用 Facebook Sharing Debugger、LINE 貼文、Discord 貼連結、opengraph.xyz 驗證預覽；各平台會快取舊預覽，需要時用除錯工具重新抓取。
 
@@ -147,7 +149,7 @@
 
 - 檔名＝ slug：全小寫英文、數字與連字號，例如 `my-first-rally.html`。
 - 日期格式：`YYYY-MM-DD`（`datetime` 屬性與 data/articles.json）；顯示用「2026 年 11 月 11 日」。
-- 標籤：1～3 個，用繁體中文，同一概念用同一個詞（例如固定用「身心障礙」，不要時而「身障」時而「障礙」）。
+- 標籤：1～3 個，用繁體中文；先看 `data/articles.json` 現有的標籤，同一概念用同一個詞（例如固定用「身心障礙」，不要時而「身障」時而「障礙」）。
 
 ## 7. 繁體中文排版
 
