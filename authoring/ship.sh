@@ -98,7 +98,7 @@ for _ in $(seq 1 60); do
   sleep 5
 done
 if [ "$state" != "MERGED" ]; then
-  echo "⚠ 5 分鐘內尚未合併，請查看：$url（gh pr checks $branch）" >&2
+  echo "⚠ 5 分鐘內尚未合併，請查看：${url}（gh pr checks ${branch}）" >&2
   gh pr checks "$branch" || true
   exit 1
 fi

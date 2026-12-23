@@ -24,7 +24,7 @@ failed=0
 while IFS=$'\t' read -r b at; do
   [ -n "$b" ] || continue
   if [ -n "$at" ]; then
-    echo "略過 $b：工作區使用中（$at）"
+    echo "略過 ${b}：工作區使用中（${at}）"
   elif git branch -D "$b" >/dev/null; then
     echo "已刪除本機分支：$b"
   else
