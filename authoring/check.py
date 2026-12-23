@@ -722,7 +722,8 @@ if domain:
             if not any(x.get("@type") == "BreadcrumbList" for x in lds):
                 err(f"{rel}：缺少 BreadcrumbList 結構化資料（ld+json）")
             # 中文版增刪段落、圖片或連結後，譯文要跟著改；文字修改檢查不出來
-            shape = lambda s: re.findall(r"<(h[2-4]|p|li|figure|hr|table)\b", s[s.find('<div class="copy">'):s.find("</article>")]) + re.findall(r'\bsrc="(?:\.\./)+(images/[^"]+)"', s)
+            # 圖裡有文字時各語言可用自己的圖，檔名結尾加 -zh／-en／-ja（例如 cover.webp 與 cover-en.webp），視為同一張
+            shape = lambda s: re.findall(r"<(h[2-4]|p|li|figure|hr|table)\b", s[s.find('<div class="copy">'):s.find("</article>")]) + [re.sub(r"-(?:zh|en|ja)(?=\.\w+$)", "", x) for x in re.findall(r'\bsrc="(?:\.\./)+(images/[^"]+)"', s)]
             if shape(text) != shape((ROOT / "articles" / page.name).read_text(encoding="utf-8")):
                 err(f"{rel}：段落或圖片的結構與 articles/{page.name} 不同（中文版改了，譯文要一起改）")
         # 單場公開行程頁專屬：與 data/events.json 一致

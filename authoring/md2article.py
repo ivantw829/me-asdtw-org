@@ -38,7 +38,7 @@
     [[影片：https://youtu.be/影片ID｜影片標題]]  # 嵌入 YouTube（youtube-nocookie），下方附「在 YouTube 觀看」連結
     [[表格標題：…]]           # 放在表格前一行，成為表格的 <caption>（建議每張表都給）
     [[目錄]]                  # 舊寫法，會被忽略：目錄由 build-static.py 依大標自動產生
-    [[語言：en]] … [[語言：結束]]  # 舊寫法，包成 <div lang="en" id="en">，只有 macbook-lock-broken-keys 還在用；新譯文不要用，改做獨立頁（見 CLAUDE.md「文章譯文」）
+    [[語言：en]] … [[語言：結束]]  # 舊寫法，包成 <div lang="en" id="en">，已經沒有文章在用；譯文不要用，改做獨立頁（見 CLAUDE.md「文章譯文」）
     `code`、**粗體**、[文字](網址)、裸網址（自動變連結）
     最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊
 """

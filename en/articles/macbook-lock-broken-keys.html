@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements | 賴奕帆</title>
+  <meta name="description" content="When a few keys on a MacBook&#x27;s built-in keyboard fire on their own or stop working, you don&#x27;t have to replace the whole keyboard. This guide uses the free app Karabiner-Elements to lock only the faulty keys on the built-in keyboard while an external keyboard keeps working, and covers the login window, when the lock doesn&#x27;t work and how to undo it, with diagrams.">
+  <link rel="canonical" href="https://me.asdtw.org/en/articles/macbook-lock-broken-keys">
+  <meta name="author" content="賴奕帆">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f8f6ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1b13" media="(prefers-color-scheme: dark)">
+  <!-- Open Graph / X (Twitter) Card -->
+  <meta property="og:site_name" content="賴奕帆">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://me.asdtw.org/en/articles/macbook-lock-broken-keys">
+  <meta property="og:title" content="Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements">
+  <meta property="og:description" content="When a few keys on a MacBook&#x27;s built-in keyboard fire on their own or stop working, you don&#x27;t have to replace the whole keyboard. This guide uses the free app Karabiner-Elements to lock only the faulty keys on the built-in keyboard while an external keyboard keeps working, and covers the login window, when the lock doesn&#x27;t work and how to undo it, with diagrams.">
+  <meta property="og:image" content="https://me.asdtw.org/images/og/en/articles/macbook-lock-broken-keys.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Share card for 賴奕帆&#39;s article: Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements (tags: MacBook, Tutorial)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements">
+  <meta name="twitter:description" content="When a few keys on a MacBook&#x27;s built-in keyboard fire on their own or stop working, you don&#x27;t have to replace the whole keyboard. This guide uses the free app Karabiner-Elements to lock only the faulty keys on the built-in keyboard while an external keyboard keeps working, and covers the login window, when the lock doesn&#x27;t work and how to undo it, with diagrams.">
+  <meta name="twitter:image" content="https://me.asdtw.org/images/og/en/articles/macbook-lock-broken-keys.jpg">
+  <meta name="twitter:image:alt" content="Share card for 賴奕帆&#39;s article: Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements (tags: MacBook, Tutorial)">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="https://me.asdtw.org/en/about">
+  <meta property="article:tag" content="MacBook">
+  <meta property="article:tag" content="Tutorial">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements","description":"When a few keys on a MacBook's built-in keyboard fire on their own or stop working, you don't have to replace the whole keyboard. This guide uses the free app Karabiner-Elements to lock only the faulty keys on the built-in keyboard while an external keyboard keeps working, and covers the login window, when the lock doesn't work and how to undo it, with diagrams.","datePublished":"2026-12-07","dateModified":"2026-12-23","inLanguage":"en","image":["https://me.asdtw.org/images/og/en/articles/macbook-lock-broken-keys.jpg"],"keywords":"MacBook, Tutorial","mainEntityOfPage":"https://me.asdtw.org/en/articles/macbook-lock-broken-keys","translationOfWork":{"@type":"Article","@id":"https://me.asdtw.org/articles/macbook-lock-broken-keys","inLanguage":"zh-Hant-TW"},"author":{"@type":"Person","@id":"https://me.asdtw.org/#person","name":"賴奕帆","url":"https://me.asdtw.org/en/about"},"publisher":{"@type":"Person","name":"賴奕帆","url":"https://me.asdtw.org/en/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://me.asdtw.org/en/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://me.asdtw.org/en/articles"},{"@type":"ListItem","position":3,"name":"Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements"}]}</script>
+  <!--hreflang:start--><link rel="alternate" hreflang="zh-Hant-TW" href="https://me.asdtw.org/articles/macbook-lock-broken-keys"><link rel="alternate" hreflang="en" href="https://me.asdtw.org/en/articles/macbook-lock-broken-keys"><link rel="alternate" hreflang="ja" href="https://me.asdtw.org/ja/articles/macbook-lock-broken-keys"><link rel="alternate" hreflang="x-default" href="https://me.asdtw.org/articles/macbook-lock-broken-keys"><!--hreflang:end-->
+  <link rel="alternate" type="application/atom+xml" title="賴奕帆｜文章" href="https://me.asdtw.org/feed.xml">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css?v=e4dba336">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2b3905a2">
+  <script>(function(r){r.setAttribute('data-js','');try{['theme','size','face','dir'].forEach(function(k){var v=localStorage.getItem(k);if(v)r.setAttribute('data-'+k,v)})}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="frame">
+  <header class="mast" data-site-header><p class="brand"><a href="../"><span lang="zh-Hant-TW">賴奕帆</span></a></p><p class="tag">Diversity and equality advocate</p><nav class="lang-switch" aria-label="Language"><a href="../../articles/macbook-lock-broken-keys" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文</a><a href="../../ja/articles/macbook-lock-broken-keys" lang="ja" hreflang="ja">日本語</a></nav><details class="prefs"><summary>Display</summary><div class="panel"><fieldset data-pref="theme"><legend>Theme</legend><div class="votes"><label class="vote" for="pref-theme-929260"><input type="radio" id="pref-theme-929260" name="pref-theme" value="auto" checked><span>System</span></label><label class="vote" for="pref-theme-99a702"><input type="radio" id="pref-theme-99a702" name="pref-theme" value="light"><span>Light</span></label><label class="vote" for="pref-theme-e6bb56"><input type="radio" id="pref-theme-e6bb56" name="pref-theme" value="dark"><span>Dark</span></label></div></fieldset><fieldset data-pref="size"><legend>Text size</legend><div class="votes"><label class="vote" for="pref-size-929260"><input type="radio" id="pref-size-929260" name="pref-size" value="auto" checked><span>Standard</span></label><label class="vote" for="pref-size-acac86"><input type="radio" id="pref-size-acac86" name="pref-size" value="l"><span>Large</span></label><label class="vote" for="pref-size-525a6f"><input type="radio" id="pref-size-525a6f" name="pref-size" value="xl"><span>Extra large</span></label></div></fieldset><fieldset data-pref="face"><legend>Body font</legend><div class="votes"><label class="vote" for="pref-face-929260"><input type="radio" id="pref-face-929260" name="pref-face" value="auto" checked><span>Serif</span></label><label class="vote" for="pref-face-098e33"><input type="radio" id="pref-face-098e33" name="pref-face" value="sans"><span>Sans serif</span></label></div></fieldset></div></details></header><nav class="ballot" aria-label="Main navigation"><ul><li><a class="vote" href="../"><span>Home</span></a></li><li><a class="vote" href="../about"><span>About</span></a></li><li><a class="vote" href="../articles" aria-current="true"><span>Articles</span></a></li><li><a class="vote" href="../advocacy"><span>Advocacy</span></a></li><li><a class="vote" href="../events"><span>Events</span></a></li><li><a class="vote" href="../projects"><span>Projects</span></a></li></ul></nav>
+
+  <main id="main">
+    <article class="article" data-slug="macbook-lock-broken-keys" data-copy="Copy article link" data-copied="Link copied">
+      <div class="inner">
+        <header class="spine t-x"><h1>Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements</h1></header>
+        <div class="body read">
+          <div class="side">
+          <p class="article-summary lead">Lock only the broken keys on the built-in keyboard, and keep typing on your external keyboard as usual.</p>
+          <dl class="form meta">
+            <div><dt>Category</dt><dd><a href="../articles?category=%E6%8A%80%E8%A1%93%E6%95%99%E5%AD%B8">Tech tutorials</a></dd></div>
+            <div><dt>Date</dt><dd><time datetime="2026-12-07">Dec 7, 2026</time></dd></div>
+            <div><dt>Updated</dt><dd><time datetime="2026-12-23">Dec 23, 2026</time></dd></div>
+            <div><dt>Length</dt><dd>8 min read</dd></div>
+            <div><dt>Tag</dt><dd><a href="../articles?tag=MacBook">MacBook</a>, <a href="../articles?tag=%E6%95%99%E5%AD%B8">Tutorial</a></dd></div>
+          </dl>
+          <nav class="toc" data-article-toc aria-labelledby="toc-title"><details data-fold><summary id="toc-title">On this page</summary><ol><li><a href="#s1">Find out which keys are broken</a></li><li><a href="#s2">How it works: intercept only those keys on the built-in keyboard</a></li><li><a href="#s3">Step 1: Install Karabiner-Elements</a></li><li><a href="#s4">Step 2: Allow the permissions</a></li><li><a href="#s5">Step 3: Select the built-in keyboard and map the broken keys to vk_none</a></li><li><a href="#s6">Step 4: Check that the keys are locked</a></li><li><a href="#s7">Make it work at the login window too</a></li><li><a href="#s8">When the lock doesn't work</a></li><li><a href="#s9">Alternative: disable the whole built-in keyboard</a></li><li><a href="#s10">Undoing it</a></li></ol></details></nav>
+          </div>
+          <div class="copy">
+      <figure class="article-cover">
+        <img src="../../images/articles/macbook-lock-broken-keys/cover-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/cover-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/cover-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Cover: a MacBook keyboard with the F key and the four arrow keys highlighted in yellow and marked with padlocks, titled “Lock the broken keys on your MacBook”" width="1600" height="900" fetchpriority="high">
+        <figcaption>Cover: a MacBook keyboard with the F key and the four arrow keys highlighted in yellow and marked with padlocks, titled “Lock the broken keys on your MacBook”</figcaption>
+      </figure>
+
+      <div class="prose">
+
+        <div class="callout">
+          <p class="callout-title">Download Karabiner-Elements</p>
+          <p>Download from the official site: <a href="https://karabiner-elements.pqrs.org/" target="_blank" rel="noopener">https://karabiner-elements.pqrs.org/</a></p>
+        </div>
+
+        <div class="callout">
+          <p class="callout-title">Test which keys are faulty first</p>
+          <p>Not sure which keys are dead or firing ghost presses? Test them directly in your browser with my open-source Keyboard Diagnostic Tool (keyboard-test): <a href="https://ivantw829.github.io/keyboard-test/" target="_blank" rel="noopener">Open online tool<span class="sr-only"> (opens in a new window)</span></a> (<a href="https://github.com/ivantw829/keyboard-test" target="_blank" rel="noopener">GitHub source<span class="sr-only"> (opens in a new window)</span></a>).</p>
+        </div>
+
+        <p>The MacBook Air M2 I sold off had several faulty keys on its built-in keyboard: the F key and all four arrow keys would fire on their own, and sometimes wouldn't press at all. The worst part about these “ghost presses” is that they keep interfering even when you type on an external keyboard. The fix is to lock just those keys on the built-in keyboard, while the same keys on your external keyboard keep working. Here is how to do it with the free app Karabiner-Elements.</p>
+
+        <h2 id="s1">Find out which keys are broken</h2>
+
+        <p>Before you start, list the keys you want to lock. Faulty keys usually fail in one of three ways: one press registers twice, a press does nothing, or the key fires by itself. Keys that fire by themselves need locking the most, because they insert stray characters or make the cursor jump while you type.</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/01-symptoms-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/01-symptoms-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/01-symptoms-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 01: A MacBook keyboard with the F key and the four arrow keys highlighted in yellow and marked with a red ×, meaning they fire by themselves or won&#x27;t press, and need to be dealt with." loading="lazy" width="1600" height="761">
+          <figcaption>Diagram 01: A MacBook keyboard with the F key and the four arrow keys highlighted in yellow and marked with a red ×, meaning they fire by themselves or won't press, and need to be dealt with.</figcaption>
+        </figure>
+
+        <p>This guide uses those five keys as the example. Swap in your own broken keys as you follow along.</p>
+
+        <h2 id="s2">How it works: intercept only those keys on the built-in keyboard</h2>
+
+        <p>Karabiner-Elements is a free, open-source key remapper for macOS. It sits between your keyboards and macOS and can filter per device: on the built-in keyboard only, it maps the broken keys to <code>vk_none</code>, while everything from the external keyboard passes through untouched.</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/02-how-it-works-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/02-how-it-works-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/02-how-it-works-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 02: Flowchart. Signals from both the built-in and external keyboards go into Karabiner-Elements first. The F key and four arrow keys from the built-in keyboard are mapped to vk_none, the external keyboard passes through untouched, and only then do the signals reach macOS, so macOS never sees the broken keys and the external keyboard works as usual." loading="lazy" width="1600" height="858">
+          <figcaption>Diagram 02: Flowchart. Signals from both the built-in and external keyboards go into Karabiner-Elements first. The F key and four arrow keys from the built-in keyboard are mapped to vk_none, the external keyboard passes through untouched, and only then do the signals reach macOS, so macOS never sees the broken keys and the external keyboard works as usual.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <p class="callout-title">What is vk_none?</p>
+          <p><code>vk_none</code> is a special key code in Karabiner-Elements that means “send nothing”. Mapping a key to it has the same effect as removing the key.</p>
+        </div>
+
+        <h2 id="s3">Step 1: Install Karabiner-Elements</h2>
+
+        <ol>
+          <li>Download the <code>.dmg</code> from the official site, <a href="https://karabiner-elements.pqrs.org" target="_blank" rel="noopener">https://karabiner-elements.pqrs.org</a>.</li>
+          <li>Open it, then open <code>Karabiner-Elements.pkg</code> inside and follow the installer.</li>
+          <li>Launch Karabiner-Elements from Applications.</li>
+        </ol>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/03-install-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/03-install-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/03-install-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 03: Four installation steps. One, download the .dmg from karabiner-elements.pqrs.org. Two, open Karabiner-Elements.pkg inside and finish the installer. Three, launch the app and allow each item in System Settings. Four, choose the virtual keyboard type that matches your keyboard." loading="lazy" width="1600" height="691">
+          <figcaption>Diagram 03: Four installation steps. One, download the .dmg from karabiner-elements.pqrs.org. Two, open Karabiner-Elements.pkg inside and finish the installer. Three, launch the app and allow each item in System Settings. Four, choose the virtual keyboard type that matches your keyboard.</figcaption>
+        </figure>
+
+        <p>According to the official site, it supports macOS 13 Ventura and later, including macOS 26 Tahoe. Older systems need an older release from the same site.</p>
+
+        <h2 id="s4">Step 2: Allow the permissions</h2>
+
+        <p>On first launch, the settings window lists the permissions it needs and walks you through System Settings. The official docs list four:</p>
+
+        <ul>
+          <li>Allow privileged and non-privileged background services</li>
+          <li>Accessibility</li>
+          <li>Input Monitoring (usually granted together with Accessibility)</li>
+          <li>Driver Extension for the virtual keyboard and mouse</li>
+        </ul>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/04-permissions-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/04-permissions-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/04-permissions-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 04: Checklist of the four permissions to allow on first launch, all ticked: background services, Accessibility, Input Monitoring, and the Driver Extension." loading="lazy" width="1600" height="647">
+          <figcaption>Diagram 04: Checklist of the four permissions to allow on first launch, all ticked: background services, Accessibility, Input Monitoring, and the Driver Extension.</figcaption>
+        </figure>
+
+        <p>After that, the app asks for your virtual keyboard type. Pick the type that matches your keyboard; you can change it later in the Virtual Keyboard tab. If any permission is missing, remaps won't take effect and the app will keep reminding you.</p>
+
+        <h2 id="s5">Step 3: Select the built-in keyboard and map the broken keys to vk_none</h2>
+
+        <p>This is the most important step. The Simple Modifications tab has a device menu at the top, which defaults to “For all devices”. If you remap without switching it, the same key on your external keyboard gets locked too.</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/05-pick-device-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/05-pick-device-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/05-pick-device-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 05: Side-by-side comparison. Left, wrong: with the target device set to For all devices, mapping f to vk_none also stops F on the external keyboard. Right, correct: with the target device set to Apple Internal Keyboard / Trackpad, only the built-in F is dead and the external F still works." loading="lazy" width="1600" height="694">
+          <figcaption>Diagram 05: Side-by-side comparison. Left, wrong: with the target device set to For all devices, mapping f to vk_none also stops F on the external keyboard. Right, correct: with the target device set to Apple Internal Keyboard / Trackpad, only the built-in F is dead and the external F still works.</figcaption>
+        </figure>
+
+        <ol>
+          <li>Open the Karabiner-Elements settings window and go to the Simple Modifications tab.</li>
+          <li>In the device menu at the top, choose the built-in keyboard, usually named “Apple Internal Keyboard / Trackpad”.</li>
+          <li>Click “Add item” to add a row.</li>
+          <li>In the left menu, choose the broken key, such as the letter <code>f</code>. Arrow keys are under the Arrows category.</li>
+          <li>In the right menu, go to the Disable category and choose <code>vk_none</code>.</li>
+          <li>Repeat steps 3 to 5 for every broken key, one row per key.</li>
+        </ol>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/06-simple-modifications-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/06-simple-modifications-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/06-simple-modifications-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 06: Mock-up of the Simple Modifications tab in the Karabiner-Elements settings window. The device menu at the top is set to Apple Internal Keyboard / Trackpad, and five rows map f, left_arrow, right_arrow, up_arrow and down_arrow to vk_none, with an Add item button below." loading="lazy" width="1600" height="1029">
+          <figcaption>Diagram 06: Mock-up of the Simple Modifications tab in the Karabiner-Elements settings window. The device menu at the top is set to Apple Internal Keyboard / Trackpad, and five rows map f, left_arrow, right_arrow, up_arrow and down_arrow to vk_none, with an Add item button below.</figcaption>
+        </figure>
+
+        <p>Changes take effect immediately; no restart needed.</p>
+
+        <h2 id="s6">Step 4: Check that the keys are locked</h2>
+
+        <p>Karabiner-Elements comes with a small tool called Karabiner-EventViewer that lists every key event in real time. Open it and press the same key on both keyboards: a locked key on the built-in keyboard produces no event, while the external keyboard shows up normally.</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/11-test-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/11-test-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/11-test-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 11: Testing with Karabiner-EventViewer. Pressing F and the left arrow on the built-in keyboard shows no event; F on the external keyboard shows key_code: f; G on the built-in keyboard shows key_code: g. On the right, a checklist for when a locked key still shows up: the mapping is under the built-in keyboard, the built-in keyboard is enabled in the Devices tab, all four permissions are allowed, and the key name matches what EventViewer shows." loading="lazy" width="1600" height="661">
+          <figcaption>Diagram 11: Testing with Karabiner-EventViewer. Pressing F and the left arrow on the built-in keyboard shows no event; F on the external keyboard shows key_code: f; G on the built-in keyboard shows key_code: g. On the right, a checklist for when a locked key still shows up: the mapping is under the built-in keyboard, the built-in keyboard is enabled in the Devices tab, all four permissions are allowed, and the key name matches what EventViewer shows.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/07-after-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/07-after-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/07-after-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 07: The keyboard after setup. The F key and the four arrow keys are grayed out with a padlock, meaning they are locked; all other keys work normally." loading="lazy" width="1600" height="761">
+          <figcaption>Diagram 07: The keyboard after setup. The F key and the four arrow keys are grayed out with a padlock, meaning they are locked; all other keys work normally.</figcaption>
+        </figure>
+
+        <h2 id="s7">Make it work at the login window too</h2>
+
+        <p>By default, Karabiner-Elements only applies after you log in. When you type your password at the login window, a broken key can still butt in and make you get it wrong again and again. To cover the login window, go to the Misc tab and click “Copy the current configuration to the system default configuration”.</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/09-login-window-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/09-login-window-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/09-login-window-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 09: Mock-up of the Misc tab in the Karabiner-Elements settings window, highlighting the Copy the current configuration to the system default configuration button. The copied configuration applies before anyone logs in. It is a one-time copy, so press it again whenever you change your remaps." loading="lazy" width="1600" height="815">
+          <figcaption>Diagram 09: Mock-up of the Misc tab in the Karabiner-Elements settings window, highlighting the Copy the current configuration to the system default configuration button. The copied configuration applies before anyone logs in. It is a one-time copy, so press it again whenever you change your remaps.</figcaption>
+        </figure>
+
+        <p>The official docs advise telling anyone else who uses the Mac before you turn this on, so they aren't surprised when some keys do nothing at the login window.</p>
+
+        <h2 id="s8">When the lock doesn't work</h2>
+
+        <p>Karabiner-Elements runs inside macOS, so it can't do anything before macOS is up. Broken keys may still fire:</p>
+
+        <ul>
+          <li>At the first password screen after startup on a Mac with FileVault turned on</li>
+          <li>In macOS Recovery and the startup options screen</li>
+          <li>At the login window, unless you did the previous section</li>
+        </ul>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/10-coverage-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/10-coverage-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/10-coverage-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 10: When the lock works. It doesn&#x27;t work at the startup unlock screen with FileVault on, or in Recovery. The login window works only after the step in diagram 09. After login, everyday use is covered. Use the external keyboard in the uncovered stages." loading="lazy" width="1600" height="634">
+          <figcaption>Diagram 10: When the lock works. It doesn't work at the startup unlock screen with FileVault on, or in Recovery. The login window works only after the step in diagram 09. After login, everyday use is covered. Use the external keyboard in the uncovered stages.</figcaption>
+        </figure>
+
+        <h2 id="s9">Alternative: disable the whole built-in keyboard</h2>
+
+        <p>If too many keys are broken, or you rest the external keyboard on top of the built-in one, you can disable the built-in keyboard entirely. In the Devices tab, on your external keyboard's row, turn on “Disable the built-in keyboard while this device is connected”. As long as that external keyboard is connected, the built-in keyboard is off.</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/08-disable-whole-en.webp" srcset="../../images/articles/macbook-lock-broken-keys/08-disable-whole-en-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/08-disable-whole-en.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="Diagram 08: Mock-up of the Devices tab in the Karabiner-Elements settings window. On the row for the external keyboard (for example a Bluetooth keyboard), Disable the built-in keyboard while this device is connected is ticked. The trackpad keeps working; only the keyboard is disabled." loading="lazy" width="1600" height="888">
+          <figcaption>Diagram 08: Mock-up of the Devices tab in the Karabiner-Elements settings window. On the row for the external keyboard (for example a Bluetooth keyboard), Disable the built-in keyboard while this device is connected is ticked. The trackpad keeps working; only the keyboard is disabled.</figcaption>
+        </figure>
+
+        <p>The catch: once the external keyboard disconnects, the built-in keyboard comes back, broken keys included. You can combine both methods. Disable the whole built-in keyboard while the external one is connected, and keep the per-key locks from Step 3 as a fallback for when the external keyboard runs out of battery.</p>
+
+        <h2 id="s10">Undoing it</h2>
+
+        <ul>
+          <li>To restore one key, go back to Simple Modifications and delete its row.</li>
+          <li>To remove the app completely, open the Uninstall tab, click “Launch uninstaller” and follow the prompts.</li>
+        </ul>
+
+        <p>If you copied your configuration to the login window, also remove the system default configuration from the Misc tab.</p>
+
+      </div>
+
+      <aside class="article-sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">References</h2>
+        <ol>
+          <li>Karabiner-Elements, “Installation”, Karabiner-Elements official documentation, <a href="https://karabiner-elements.pqrs.org/docs/getting-started/installation/" target="_blank" rel="noopener">link</a></li>
+          <li>Karabiner-Elements, “Configure simple modifications”, Karabiner-Elements official documentation, <a href="https://karabiner-elements.pqrs.org/docs/manual/configuration/configure-simple-modifications/" target="_blank" rel="noopener">link</a></li>
+          <li>Karabiner-Elements, “Disable built-in keyboard”, Karabiner-Elements official documentation, <a href="https://karabiner-elements.pqrs.org/docs/manual/configuration/disable-built-in-keyboard/" target="_blank" rel="noopener">link</a></li>
+          <li>Karabiner-Elements, “Use before logging in”, Karabiner-Elements official documentation, <a href="https://karabiner-elements.pqrs.org/docs/help/how-to/use-before-logging-in/" target="_blank" rel="noopener">link</a></li>
+          <li>Karabiner-Elements, “Uninstall”, Karabiner-Elements official documentation, <a href="https://karabiner-elements.pqrs.org/docs/manual/operation/uninstall/" target="_blank" rel="noopener">link</a></li>
+        </ol>
+      </aside>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <nav class="nbs" data-article-nav aria-label="Previous and next articles"><ul><li><a href="../../articles/subtitle-proofreader-guide" hreflang="zh-Hant-TW"><span>Previous</span><span lang="zh-Hant-TW">字幕校對（Subtitle Proofreader）介紹與使用教學：搭配 AI 快速校對 Whisper 字幕</span><span class="lang-note"> (in Chinese)</span></a></li><li><a href="../articles/116-ntu-sociology-interview"><span>Next</span>2027 special talent admission: NTU (Taiwan) Sociology interview round</a></li></ul></nav>
+    <section data-giscus data-title="Comments"></section>
+  </main>
+
+  <footer class="foot" data-site-footer><nav aria-labelledby="fn0"><h2 id="fn0">About &amp; working together</h2><ul><li><a href="../">Home</a></li><li><a href="../about">About me</a></li><li><a href="../now">Now (/now)</a></li><li><a href="../events">Events</a></li><li><a href="../press">Press &amp; speaking</a></li><li><a href="../sponsor">Support</a></li><li><a href="../join">Join the NPP</a></li></ul></nav><nav aria-labelledby="fn1"><h2 id="fn1">Advocacy &amp; projects</h2><ul><li><a href="../advocacy">Issue tracker</a></li><li><a href="../timeline">Timeline</a></li><li><a href="../projects">Projects</a></li><li><a href="../uses">Toolbox (/uses)</a></li><li><a href="../articles">All articles</a></li></ul></nav><nav aria-labelledby="fn2"><h2 id="fn2">Follow &amp; subscribe</h2><ul><li><a href="https://discord.gg/b8BwFtv3C9" target="_blank" rel="noopener"><span lang="zh-Hant-TW">Discord</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://www.instagram.com/ivantw829/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">Instagram</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://www.threads.com/@yian.earth" target="_blank" rel="noopener"><span lang="zh-Hant-TW">Threads</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://bsky.app/profile/me.asdtw.org" target="_blank" rel="noopener"><span lang="zh-Hant-TW">Bluesky</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://www.youtube.com/channel/UCvTDRWA06FqA7SXe5jkCEWw" target="_blank" rel="noopener"><span lang="zh-Hant-TW">YouTube</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://github.com/ivantw829" target="_blank" rel="noopener"><span lang="zh-Hant-TW">GitHub</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="../../feed.xml">Atom feed (in Chinese)</a></li></ul></nav><nav aria-labelledby="fn3"><h2 id="fn3">Friends</h2><ul><li><a href="https://asdtw.org/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">福爾摩沙自閉大公社</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://nyanko.host/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">雲端貓居 NyankoHost</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://sw.asdtw.org/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">不是社工的社工</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://tywd.org/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">社團法人臺灣障礙青年協會</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://newpowerparty.tw/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">時代力量</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://www.greenparty.org.tw/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">臺灣綠黨</span><span class="sr-only"> (opens in a new window)</span></a></li><li><a href="https://taiwangogo.tw/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">台灣前進陣線</span><span class="sr-only"> (opens in a new window)</span></a></li></ul></nav><div class="fine"><p class="acts"><a class="btn main" href="../sponsor">Support my work</a><a class="btn" href="mailto:ouob@duck.com">Email me</a></p><p>Views expressed here are my own and do not represent any organization I belong to.</p><p>Articles on this site are licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en" target="_blank" rel="noopener">CC BY-NC-ND 4.0 (opens in a new window)</a>. All rights are reserved for policy platforms, logos and other content. None of the artists whose work appears on this site allow AI-generated derivatives. The site&#39;s source code is released under the <a href="https://github.com/ivantw829/me-asdtw-org/blob/main/LICENSE" target="_blank" rel="noopener">MIT License (opens in a new window)</a>.</p><p>© <span data-year>2026</span> <span lang="zh-Hant-TW">賴奕帆</span></p></div></footer>
+  </div>
+  <script src="../../assets/js/site.js?v=f3e3e363"></script>
+</body>
+</html>

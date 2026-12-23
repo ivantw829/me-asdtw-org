@@ -9,7 +9,7 @@
   },
   "articles.html": {
     "date": "2026-12-23",
-    "hash": "3cc14b73c0f2f4c7"
+    "hash": "8ad4a2c067bb1fce"
   },
   "en/about.html": {
     "date": "2026-12-22",
@@ -21,19 +21,31 @@
   },
   "en/articles.html": {
     "date": "2026-12-23",
-    "hash": "1c171250d67c42d2"
+    "hash": "7dad94e3ea311c61"
+  },
+  "en/articles/116-fju-sociology-interview.html": {
+    "date": "2026-12-23",
+    "hash": "2c4d9904dfb5cbb0"
   },
   "en/articles/116-ntu-sociology-interview.html": {
     "date": "2026-12-23",
-    "hash": "984a309714d92696"
+    "hash": "49f62f74d953569d"
   },
   "en/articles/116-thu-sociology-admitted.html": {
     "date": "2026-12-23",
-    "hash": "464d14ec47b98b89"
+    "hash": "c5efca69c4561ed2"
+  },
+  "en/articles/macbook-lock-broken-keys.html": {
+    "date": "2026-12-23",
+    "hash": "792916a59d1a2e56"
   },
   "en/articles/military-exemption-medical-records.html": {
     "date": "2026-12-23",
     "hash": "04b97f9ce3a54b37"
+  },
+  "en/articles/minor-psychiatry-guardian-podcast.html": {
+    "date": "2026-12-23",
+    "hash": "0ea6df45be99d2c7"
   },
   "en/events.html": {
     "date": "2026-12-23",
@@ -65,11 +77,11 @@
   },
   "en/timeline.html": {
     "date": "2026-12-23",
-    "hash": "c2ea53a99e5b7dec"
+    "hash": "cf85386c18c1d733"
   },
   "en/uses.html": {
-    "date": "2026-12-15",
-    "hash": "4b95c9db816a1f9e"
+    "date": "2026-12-23",
+    "hash": "83f071c7fbae6dff"
   },
   "events.html": {
     "date": "2026-12-22",
@@ -125,19 +137,31 @@
   },
   "ja/articles.html": {
     "date": "2026-12-23",
-    "hash": "9927fa9321f802b2"
+    "hash": "9bbfd52700b13eca"
+  },
+  "ja/articles/116-fju-sociology-interview.html": {
+    "date": "2026-12-23",
+    "hash": "de97671023902d52"
   },
   "ja/articles/116-ntu-sociology-interview.html": {
     "date": "2026-12-23",
-    "hash": "7ee031e44be617db"
+    "hash": "ba28ddef60bf060e"
   },
   "ja/articles/116-thu-sociology-admitted.html": {
     "date": "2026-12-23",
-    "hash": "2b13e0ef2983fe17"
+    "hash": "bef47c6882f06dcc"
+  },
+  "ja/articles/macbook-lock-broken-keys.html": {
+    "date": "2026-12-23",
+    "hash": "9aba49ccf7bc2d91"
   },
   "ja/articles/military-exemption-medical-records.html": {
     "date": "2026-12-23",
     "hash": "1cd958f250be7b5f"
+  },
+  "ja/articles/minor-psychiatry-guardian-podcast.html": {
+    "date": "2026-12-23",
+    "hash": "a71e133e01d85bd1"
   },
   "ja/events.html": {
     "date": "2026-12-23",
@@ -169,11 +193,11 @@
   },
   "ja/timeline.html": {
     "date": "2026-12-23",
-    "hash": "a8135fe01b8081d9"
+    "hash": "f236c107ab1247bb"
   },
   "ja/uses.html": {
-    "date": "2026-12-15",
-    "hash": "e0902f41385d153b"
+    "date": "2026-12-23",
+    "hash": "49a8f9cca5af8351"
   },
   "join.html": {
     "date": "2026-12-10",

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする｜賴奕帆</title>
+  <meta name="description" content="MacBook の内蔵キーボードの一部のキーが勝手に反応したり押せなくなったりしても、キーボードごと交換する必要はありません。無料の Karabiner-Elements で内蔵キーボードの故障したキーだけをロックし、外付けキーボードは普通に使えるようにします。ログイン画面での設定、効かない場面、解除方法も、図解付きで説明します。">
+  <link rel="canonical" href="https://me.asdtw.org/ja/articles/macbook-lock-broken-keys">
+  <meta name="author" content="賴奕帆">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f8f6ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1b13" media="(prefers-color-scheme: dark)">
+  <!-- Open Graph / X (Twitter) Card -->
+  <meta property="og:site_name" content="賴奕帆">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://me.asdtw.org/ja/articles/macbook-lock-broken-keys">
+  <meta property="og:title" content="MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする">
+  <meta property="og:description" content="MacBook の内蔵キーボードの一部のキーが勝手に反応したり押せなくなったりしても、キーボードごと交換する必要はありません。無料の Karabiner-Elements で内蔵キーボードの故障したキーだけをロックし、外付けキーボードは普通に使えるようにします。ログイン画面での設定、効かない場面、解除方法も、図解付きで説明します。">
+  <meta property="og:image" content="https://me.asdtw.org/images/og/ja/articles/macbook-lock-broken-keys.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="賴奕帆の記事「MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする」のシェア画像（タグ：MacBook、チュートリアル）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする">
+  <meta name="twitter:description" content="MacBook の内蔵キーボードの一部のキーが勝手に反応したり押せなくなったりしても、キーボードごと交換する必要はありません。無料の Karabiner-Elements で内蔵キーボードの故障したキーだけをロックし、外付けキーボードは普通に使えるようにします。ログイン画面での設定、効かない場面、解除方法も、図解付きで説明します。">
+  <meta name="twitter:image" content="https://me.asdtw.org/images/og/ja/articles/macbook-lock-broken-keys.jpg">
+  <meta name="twitter:image:alt" content="賴奕帆の記事「MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする」のシェア画像（タグ：MacBook、チュートリアル）">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="https://me.asdtw.org/ja/about">
+  <meta property="article:tag" content="MacBook">
+  <meta property="article:tag" content="チュートリアル">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする","description":"MacBook の内蔵キーボードの一部のキーが勝手に反応したり押せなくなったりしても、キーボードごと交換する必要はありません。無料の Karabiner-Elements で内蔵キーボードの故障したキーだけをロックし、外付けキーボードは普通に使えるようにします。ログイン画面での設定、効かない場面、解除方法も、図解付きで説明します。","datePublished":"2026-12-07","dateModified":"2026-12-23","inLanguage":"ja","image":["https://me.asdtw.org/images/og/ja/articles/macbook-lock-broken-keys.jpg"],"keywords":"MacBook、チュートリアル","mainEntityOfPage":"https://me.asdtw.org/ja/articles/macbook-lock-broken-keys","translationOfWork":{"@type":"Article","@id":"https://me.asdtw.org/articles/macbook-lock-broken-keys","inLanguage":"zh-Hant-TW"},"author":{"@type":"Person","@id":"https://me.asdtw.org/#person","name":"賴奕帆","url":"https://me.asdtw.org/ja/about"},"publisher":{"@type":"Person","name":"賴奕帆","url":"https://me.asdtw.org/ja/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://me.asdtw.org/ja/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://me.asdtw.org/ja/articles"},{"@type":"ListItem","position":3,"name":"MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする"}]}</script>
+  <!--hreflang:start--><link rel="alternate" hreflang="zh-Hant-TW" href="https://me.asdtw.org/articles/macbook-lock-broken-keys"><link rel="alternate" hreflang="en" href="https://me.asdtw.org/en/articles/macbook-lock-broken-keys"><link rel="alternate" hreflang="ja" href="https://me.asdtw.org/ja/articles/macbook-lock-broken-keys"><link rel="alternate" hreflang="x-default" href="https://me.asdtw.org/articles/macbook-lock-broken-keys"><!--hreflang:end-->
+  <link rel="alternate" type="application/atom+xml" title="賴奕帆｜文章" href="https://me.asdtw.org/feed.xml">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;family=Noto+Serif+JP:wght@500;700;900&amp;family=Noto+Serif+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2b3905a2">
+  <script>(function(r){r.setAttribute('data-js','');try{['theme','size','face','dir'].forEach(function(k){var v=localStorage.getItem(k);if(v)r.setAttribute('data-'+k,v)})}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+  <div class="frame">
+  <header class="mast" data-site-header><p class="brand"><a href="../"><span lang="zh-Hant-TW">賴奕帆</span></a></p><p class="tag">多様性と平等を求めるアクティビスト</p><nav class="lang-switch" aria-label="言語の切り替え"><a href="../../articles/macbook-lock-broken-keys" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文</a><a href="../../en/articles/macbook-lock-broken-keys" lang="en" hreflang="en">English</a></nav><details class="prefs"><summary>表示</summary><div class="panel"><fieldset data-pref="theme"><legend>明るさ</legend><div class="votes"><label class="vote" for="pref-theme-929260"><input type="radio" id="pref-theme-929260" name="pref-theme" value="auto" checked><span>システムに合わせる</span></label><label class="vote" for="pref-theme-99a702"><input type="radio" id="pref-theme-99a702" name="pref-theme" value="light"><span>ライト</span></label><label class="vote" for="pref-theme-e6bb56"><input type="radio" id="pref-theme-e6bb56" name="pref-theme" value="dark"><span>ダーク</span></label></div></fieldset><fieldset data-pref="size"><legend>文字サイズ</legend><div class="votes"><label class="vote" for="pref-size-929260"><input type="radio" id="pref-size-929260" name="pref-size" value="auto" checked><span>標準</span></label><label class="vote" for="pref-size-acac86"><input type="radio" id="pref-size-acac86" name="pref-size" value="l"><span>大</span></label><label class="vote" for="pref-size-525a6f"><input type="radio" id="pref-size-525a6f" name="pref-size" value="xl"><span>特大</span></label></div></fieldset><fieldset data-pref="face"><legend>本文の書体</legend><div class="votes"><label class="vote" for="pref-face-929260"><input type="radio" id="pref-face-929260" name="pref-face" value="auto" checked><span>明朝体</span></label><label class="vote" for="pref-face-098e33"><input type="radio" id="pref-face-098e33" name="pref-face" value="sans"><span>ゴシック体</span></label></div></fieldset><fieldset data-pref="dir" class="wide-only"><legend>見出しの向き</legend><div class="votes"><label class="vote" for="pref-dir-929260"><input type="radio" id="pref-dir-929260" name="pref-dir" value="auto" checked><span>縦書き</span></label><label class="vote" for="pref-dir-aaa940"><input type="radio" id="pref-dir-aaa940" name="pref-dir" value="h"><span>横書き</span></label></div></fieldset></div></details></header><nav class="ballot" aria-label="メインナビゲーション"><ul><li><a class="vote" href="../"><span>ホーム</span></a></li><li><a class="vote" href="../about"><span>プロフィール</span></a></li><li><a class="vote" href="../articles" aria-current="true"><span>記事</span></a></li><li><a class="vote" href="../advocacy"><span>提言活動</span></a></li><li><a class="vote" href="../events"><span>イベント</span></a></li><li><a class="vote" href="../projects"><span>作品</span></a></li></ul></nav>
+
+  <main id="main">
+    <article class="article" data-slug="macbook-lock-broken-keys" data-copy="記事のリンクをコピー" data-copied="リンクをコピーしました">
+      <div class="inner">
+        <header class="spine t-x"><h1>MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする</h1></header>
+        <div class="body read">
+          <div class="side">
+          <p class="article-summary lead">内蔵キーボードの壊れたキーだけをロックし、外付けキーボードではいつもどおり入力できます。</p>
+          <dl class="form meta">
+            <div><dt>カテゴリー</dt><dd><a href="../articles?category=%E6%8A%80%E8%A1%93%E6%95%99%E5%AD%B8">技術解説</a></dd></div>
+            <div><dt>日付</dt><dd><time datetime="2026-12-07">2026年12月7日</time></dd></div>
+            <div><dt>更新</dt><dd><time datetime="2026-12-23">2026年12月23日</time></dd></div>
+            <div><dt>長さ</dt><dd>約8分</dd></div>
+            <div><dt>タグ</dt><dd><a href="../articles?tag=MacBook">MacBook</a>、<a href="../articles?tag=%E6%95%99%E5%AD%B8">チュートリアル</a></dd></div>
+          </dl>
+          <nav class="toc" data-article-toc aria-labelledby="toc-title"><details data-fold><summary id="toc-title">この記事の内容</summary><ol><li><a href="#s1">まず、どのキーが壊れているか確かめる</a></li><li><a href="#s2">仕組み：内蔵キーボードの特定のキーだけを止める</a></li><li><a href="#s3">手順1：Karabiner-Elements をインストールする</a></li><li><a href="#s4">手順2：権限を許可する</a></li><li><a href="#s5">手順3：内蔵キーボードを選び、壊れたキーを vk_none に変更する</a></li><li><a href="#s6">手順4：ロックされているか確認する</a></li><li><a href="#s7">ログイン画面でも有効にする</a></li><li><a href="#s8">ロックが効かない場面</a></li><li><a href="#s9">別の方法：内蔵キーボードを丸ごと無効にする</a></li><li><a href="#s10">元に戻したいとき</a></li></ol></details></nav>
+          </div>
+          <div class="copy">
+      <figure class="article-cover">
+        <img src="../../images/articles/macbook-lock-broken-keys/cover-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/cover-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/cover-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="カバー画像：MacBook のキーボードの図。F キーと4つの矢印キーが黄色で示され、南京錠が付いている。タイトルは「MacBook の壊れたキーをロックする」" width="1600" height="900" fetchpriority="high">
+        <figcaption>カバー画像：MacBook のキーボードの図。F キーと4つの矢印キーが黄色で示され、南京錠が付いている。タイトルは「MacBook の壊れたキーをロックする」</figcaption>
+      </figure>
+
+      <div class="prose">
+
+        <div class="callout">
+          <p class="callout-title">Karabiner-Elements をダウンロード</p>
+          <p>公式サイトからダウンロード：<a href="https://karabiner-elements.pqrs.org/" target="_blank" rel="noopener">https://karabiner-elements.pqrs.org/</a></p>
+        </div>
+
+        <div class="callout">
+          <p class="callout-title">まず、どのキーが壊れているか調べる</p>
+          <p>どのキーが故障しているのか、反応しないのか、勝手に入力されるのかがはっきりしないときは、わたしが作ったオープンソースのウェブツール「キーボード診断ツール（keyboard-test）」を使えば、ブラウザー上ですぐに調べられます：<a href="https://ivantw829.github.io/keyboard-test/" target="_blank" rel="noopener">オンラインで使う<span class="sr-only">（新しいウィンドウで開きます）</span></a>（<a href="https://github.com/ivantw829/keyboard-test" target="_blank" rel="noopener">GitHub のソースコード<span class="sr-only">（新しいウィンドウで開きます）</span></a>）。</p>
+        </div>
+
+        <p>以前手放した MacBook Air M2 は、内蔵キーボードのいくつかのキーに問題がありました。F キーと4つの矢印キーが勝手に反応し、押しても反応しないこともあったのです。こうした「ゴースト入力」でいちばん厄介なのは、外付けキーボードをつないでも、入力中に内蔵キーボードの壊れたキーが割り込んでくることです。解決策は、内蔵キーボードの故障したキーだけをロックし、同じキーは外付けキーボードでだけ使えるようにすることです。この記事では、無料ソフトの Karabiner-Elements でそれを実現する手順をまとめます。</p>
+
+        <h2 id="s1">まず、どのキーが壊れているか確かめる</h2>
+
+        <p>作業の前に、ロックしたいキーを書き出しておきます。よくある故障は3種類です。1回押すと2回入力される、押しても反応しない、押していないのに勝手に反応する。いちばんロックが必要なのは、勝手に反応するキーです。入力中に余計な文字を挟んだり、カーソルをあちこちに飛ばしたりするからです。</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/01-symptoms-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/01-symptoms-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/01-symptoms-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図01：MacBook のキーボード。F キーと上下左右の4つの矢印キーが黄色で示され、赤い × が付いている。勝手に反応したり、押しても反応しなかったりする、対処が必要なキーを表す。" loading="lazy" width="1600" height="760">
+          <figcaption>図01：MacBook のキーボード。F キーと上下左右の4つの矢印キーが黄色で示され、赤い × が付いている。勝手に反応したり、押しても反応しなかったりする、対処が必要なキーを表す。</figcaption>
+        </figure>
+
+        <p>この記事では、この5つのキーを例にします。状況が違う場合は、手順のなかのキーを、自分の壊れたキーに置き換えてください。</p>
+
+        <h2 id="s2">仕組み：内蔵キーボードの特定のキーだけを止める</h2>
+
+        <p>Karabiner-Elements は、macOS 用の無料でオープンソースのキーリマップソフトです。キーボードと macOS のあいだに入り、「デバイスごと」に変更するかどうかを決められます。内蔵キーボードの壊れたキーだけを <code>vk_none</code> に変更し、外付けキーボードはそのまま通します。</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/02-how-it-works-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/02-how-it-works-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/02-how-it-works-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図02：フローチャート。内蔵キーボードと外付けキーボードの信号は、どちらもまず Karabiner-Elements に入る。内蔵キーボードの F キーと4つの矢印キーは vk_none に変更され、外付けキーボードの信号はそのまま通り、最後に macOS に届く。そのため、macOS は壊れたキーの信号を受け取らず、外付けキーボードはふだんどおり使える。" loading="lazy" width="1600" height="760">
+          <figcaption>図02：フローチャート。内蔵キーボードと外付けキーボードの信号は、どちらもまず Karabiner-Elements に入る。内蔵キーボードの F キーと4つの矢印キーは vk_none に変更され、外付けキーボードの信号はそのまま通り、最後に macOS に届く。そのため、macOS は壊れたキーの信号を受け取らず、外付けキーボードはふだんどおり使える。</figcaption>
+        </figure>
+
+        <div class="callout">
+          <p class="callout-title">vk_none とは？</p>
+          <p><code>vk_none</code> は Karabiner-Elements の特殊なキーコードで、「何も送らない」という意味です。あるキーをこれに割り当てると、そのキーを取り外したのと同じ効果になります。</p>
+        </div>
+
+        <h2 id="s3">手順1：Karabiner-Elements をインストールする</h2>
+
+        <ol>
+          <li>公式サイト <a href="https://karabiner-elements.pqrs.org" target="_blank" rel="noopener">https://karabiner-elements.pqrs.org</a> から <code>.dmg</code> 形式のインストーラーをダウンロードします。</li>
+          <li>ダウンロードしたファイルを開き、中にある <code>Karabiner-Elements.pkg</code> を開いて、インストーラーの指示に従ってインストールします。</li>
+          <li>「アプリケーション」から Karabiner-Elements を開きます。</li>
+        </ol>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/03-install-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/03-install-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/03-install-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図03：インストールの4つの手順。1、karabiner-elements.pqrs.org から .dmg をダウンロードする。2、中の Karabiner-Elements.pkg を開いてインストールを完了する。3、アプリを開き、画面の指示に従ってシステム設定で項目ごとに許可する。4、自分のキーボードと同じ仮想キーボードの種類を選ぶ。" loading="lazy" width="1600" height="700">
+          <figcaption>図03：インストールの4つの手順。1、karabiner-elements.pqrs.org から .dmg をダウンロードする。2、中の Karabiner-Elements.pkg を開いてインストールを完了する。3、アプリを開き、画面の指示に従ってシステム設定で項目ごとに許可する。4、自分のキーボードと同じ仮想キーボードの種類を選ぶ。</figcaption>
+        </figure>
+
+        <p>公式サイトによると、対応しているのは macOS 26 Tahoe を含む、macOS 13 Ventura 以降です。それより古いシステムの場合は、公式サイトから対応する旧バージョンをダウンロードしてください。</p>
+
+        <h2 id="s4">手順2：権限を許可する</h2>
+
+        <p>初めて開くと、設定画面に許可が必要な権限が表示され、「システム設定」でひとつずつオンにするよう案内されます。公式ドキュメントによると、全部で4つあります。</p>
+
+        <ul>
+          <li>バックグラウンドサービスの実行を許可する（privileged／non-privileged background services）</li>
+          <li>アクセシビリティ（Accessibility）</li>
+          <li>入力監視（Input Monitoring）。通常はアクセシビリティを許可すると一緒にオンになります</li>
+          <li>仮想キーボードと仮想マウスのドライバ機能拡張（Driver Extension）</li>
+        </ul>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/04-permissions-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/04-permissions-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/04-permissions-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図04：初回起動時に許可する4つの権限のチェックリスト。バックグラウンドサービス、アクセシビリティ、入力監視、ドライバ機能拡張のすべてにチェックが入っている。" loading="lazy" width="1600" height="660">
+          <figcaption>図04：初回起動時に許可する4つの権限のチェックリスト。バックグラウンドサービス、アクセシビリティ、入力監視、ドライバ機能拡張のすべてにチェックが入っている。</figcaption>
+        </figure>
+
+        <p>権限をすべて許可すると、仮想キーボードの種類を聞かれます。自分のキーボードと同じ種類を選べば大丈夫です。あとから「Virtual Keyboard」タブで変更することもできます。権限がひとつでも欠けていると、キーの変更は有効にならず、設定画面にも案内が表示され続けます。</p>
+
+        <h2 id="s5">手順3：内蔵キーボードを選び、壊れたキーを vk_none に変更する</h2>
+
+        <p>この記事でいちばん大切な手順です。Karabiner-Elements の「Simple Modifications」タブの上部にはデバイスのメニューがあり、初期設定は「For all devices」（すべてのデバイス）です。切り替えずにそのまま変更すると、外付けキーボードの同じキーまで一緒にロックされてしまいます。</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/05-pick-device-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/05-pick-device-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/05-pick-device-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図05：左右の比較。左は間違ったやり方で、対象デバイスを「For all devices」にしたまま f を vk_none に変更すると、外付けキーボードの F まで入力できなくなる。右は正しいやり方で、対象デバイスに「Apple Internal Keyboard / Trackpad」を選ぶと、内蔵キーボードの F だけが無効になり、外付けキーボードの F はふだんどおり使える。" loading="lazy" width="1600" height="724">
+          <figcaption>図05：左右の比較。左は間違ったやり方で、対象デバイスを「For all devices」にしたまま f を vk_none に変更すると、外付けキーボードの F まで入力できなくなる。右は正しいやり方で、対象デバイスに「Apple Internal Keyboard / Trackpad」を選ぶと、内蔵キーボードの F だけが無効になり、外付けキーボードの F はふだんどおり使える。</figcaption>
+        </figure>
+
+        <ol>
+          <li>Karabiner-Elements の設定ウィンドウを開き、「Simple Modifications」タブに移動します。</li>
+          <li>上部のデバイスメニューで内蔵キーボードを選びます。名前はたいてい「Apple Internal Keyboard / Trackpad」です。</li>
+          <li>「Add item」を押して、行を1つ追加します。</li>
+          <li>左のメニューで壊れたキーを選びます。たとえば文字の <code>f</code> です。矢印キーは「Arrows」カテゴリーにあります。</li>
+          <li>右のメニューで「Disable」カテゴリーを開き、<code>vk_none</code> を選びます。</li>
+          <li>壊れたキーごとに手順3〜5を繰り返します。1つのキーにつき1行です。</li>
+        </ol>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/06-simple-modifications-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/06-simple-modifications-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/06-simple-modifications-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図06：Karabiner-Elements の設定ウィンドウにある Simple Modifications タブのイメージ。上部のデバイスメニューで Apple Internal Keyboard / Trackpad が選ばれ、その下の5行で f、left_arrow、right_arrow、up_arrow、down_arrow がそれぞれ vk_none に割り当てられている。いちばん下に Add item ボタンがある。" loading="lazy" width="1600" height="956">
+          <figcaption>図06：Karabiner-Elements の設定ウィンドウにある Simple Modifications タブのイメージ。上部のデバイスメニューで Apple Internal Keyboard / Trackpad が選ばれ、その下の5行で f、left_arrow、right_arrow、up_arrow、down_arrow がそれぞれ vk_none に割り当てられている。いちばん下に Add item ボタンがある。</figcaption>
+        </figure>
+
+        <p>設定はすぐに反映されます。再起動は必要ありません。</p>
+
+        <h2 id="s6">手順4：ロックされているか確認する</h2>
+
+        <p>Karabiner-Elements には、Karabiner-EventViewer という小さなツールが付属していて、キー入力のイベントをリアルタイムで一覧表示します。これを開き、内蔵キーボードと外付けキーボードの同じキーをそれぞれ押してみてください。内蔵キーボードのロックしたキーではイベントが何も表示されず、外付けキーボードでは普通に表示されます。</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/11-test-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/11-test-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/11-test-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図11：Karabiner-EventViewer でのテスト結果。内蔵キーボードの F と左矢印キーを押しても、イベントは表示されない。外付けキーボードの F では key_code: f、内蔵キーボードの G では key_code: g と表示される。右側は、ロックしたキーがまだ表示されるときの確認項目：割り当てが内蔵キーボードの下に作られているか、Devices タブで内蔵キーボードがオンになっているか、4つの権限をすべて許可しているか、キーの名前が EventViewer の表示と合っているか。" loading="lazy" width="1600" height="680">
+          <figcaption>図11：Karabiner-EventViewer でのテスト結果。内蔵キーボードの F と左矢印キーを押しても、イベントは表示されない。外付けキーボードの F では key_code: f、内蔵キーボードの G では key_code: g と表示される。右側は、ロックしたキーがまだ表示されるときの確認項目：割り当てが内蔵キーボードの下に作られているか、Devices タブで内蔵キーボードがオンになっているか、4つの権限をすべて許可しているか、キーの名前が EventViewer の表示と合っているか。</figcaption>
+        </figure>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/07-after-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/07-after-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/07-after-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図07：設定後のキーボード。F キーと4つの矢印キーは灰色になって南京錠が付き、ロックされていることを示す。ほかのキーは正常に使える。" loading="lazy" width="1600" height="760">
+          <figcaption>図07：設定後のキーボード。F キーと4つの矢印キーは灰色になって南京錠が付き、ロックされていることを示す。ほかのキーは正常に使える。</figcaption>
+        </figure>
+
+        <h2 id="s7">ログイン画面でも有効にする</h2>
+
+        <p>Karabiner-Elements の設定は、初期状態ではログインしたあとにだけ有効になります。つまり、ログイン画面でパスワードを入力するときには、壊れたキーがまだ割り込んで、パスワードを何度も間違えてしまうことがあります。ログイン画面にも適用するには、「Misc」タブで「Copy the current configuration to the system default configuration」を押します。</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/09-login-window-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/09-login-window-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/09-login-window-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図09：Karabiner-Elements の設定ウィンドウにある Misc タブのイメージ。「Copy the current configuration to the system default configuration」ボタンが強調されている。コピーした設定は、だれかがログインする前から適用される。これは1回限りのコピーなので、キーの設定を変えたら、もう一度押す必要がある。" loading="lazy" width="1600" height="816">
+          <figcaption>図09：Karabiner-Elements の設定ウィンドウにある Misc タブのイメージ。「Copy the current configuration to the system default configuration」ボタンが強調されている。コピーした設定は、だれかがログインする前から適用される。これは1回限りのコピーなので、キーの設定を変えたら、もう一度押す必要がある。</figcaption>
+        </figure>
+
+        <p>この Mac をほかの人も使っている場合は、有効にする前に知らせておくよう、公式ドキュメントは注意を促しています。ログイン画面で一部のキーが入力できず、相手が戸惑わないようにするためです。</p>
+
+        <h2 id="s8">ロックが効かない場面</h2>
+
+        <p>Karabiner-Elements は macOS のなかで動くソフトなので、macOS が起動する前には何もできません。次のような場面では、壊れたキーがまだ勝手に反応することがあります。</p>
+
+        <ul>
+          <li>起動後、最初のロック解除：FileVault をオンにした Mac で、起動して最初に出るパスワード画面</li>
+          <li>macOS 復旧と、起動オプションの画面</li>
+          <li>前の節の設定をしていない場合のログイン画面</li>
+        </ul>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/10-coverage-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/10-coverage-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/10-coverage-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図10：有効になる範囲。起動時のロック解除（FileVault がオンのとき、起動後最初に出るパスワード画面）と macOS 復旧では無効。ログイン画面では、図09の設定をした場合だけ有効。ログイン後のふだんの使用では、つねに有効。無効な段階では外付けキーボードで操作する。" loading="lazy" width="1600" height="684">
+          <figcaption>図10：有効になる範囲。起動時のロック解除（FileVault がオンのとき、起動後最初に出るパスワード画面）と macOS 復旧では無効。ログイン画面では、図09の設定をした場合だけ有効。ログイン後のふだんの使用では、つねに有効。無効な段階では外付けキーボードで操作する。</figcaption>
+        </figure>
+
+        <h2 id="s9">別の方法：内蔵キーボードを丸ごと無効にする</h2>
+
+        <p>壊れたキーが多すぎる場合や、外付けキーボードをいつも内蔵キーボードの上に置いて使っている場合は、丸ごと無効にする方法もあります。「Devices」タブで、外付けキーボードの行の「Disable the built-in keyboard while this device is connected」をオンにします。この外付けキーボードがつながっているあいだは、内蔵キーボード全体が無効になります。</p>
+
+        <figure>
+          <img src="../../images/articles/macbook-lock-broken-keys/08-disable-whole-ja.webp" srcset="../../images/articles/macbook-lock-broken-keys/08-disable-whole-ja-800.webp 800w, ../../images/articles/macbook-lock-broken-keys/08-disable-whole-ja.webp 1600w" sizes="(max-width: 764px) calc(100vw - 48px), 716px" alt="図08：Karabiner-Elements の設定ウィンドウにある Devices タブのイメージ。外付けキーボード（Bluetooth キーボードなど）の行で、Disable the built-in keyboard while this device is connected にチェックが入っている。トラックパッドには影響せず、キーボードだけが無効になる。" loading="lazy" width="1600" height="816">
+          <figcaption>図08：Karabiner-Elements の設定ウィンドウにある Devices タブのイメージ。外付けキーボード（Bluetooth キーボードなど）の行で、Disable the built-in keyboard while this device is connected にチェックが入っている。トラックパッドには影響せず、キーボードだけが無効になる。</figcaption>
+        </figure>
+
+        <p>この方法の欠点は、外付けキーボードの接続が切れると内蔵キーボードが元に戻り、壊れたキーも一緒に復活することです。ふたつの方法は併用できます。ふだんは外付けキーボードの接続で内蔵キーボード全体を無効にし、手順3の個別のロックも残しておけば、外付けキーボードの電池が切れたときの備えになります。</p>
+
+        <h2 id="s10">元に戻したいとき</h2>
+
+        <ul>
+          <li>特定のキーだけ元に戻す：「Simple Modifications」に戻り、その行を削除します。</li>
+          <li>ソフトを完全に削除する：「Uninstall」タブで「Launch uninstaller」を押し、画面の指示に従います。</li>
+        </ul>
+
+        <p>設定をログイン画面にもコピーした場合は、「Misc」タブでシステムのデフォルト設定を削除するのも忘れないでください。</p>
+
+      </div>
+
+      <aside class="article-sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">参考資料</h2>
+        <ol>
+          <li>Karabiner-Elements「Installation」Karabiner-Elements 公式ドキュメント、<a href="https://karabiner-elements.pqrs.org/docs/getting-started/installation/" target="_blank" rel="noopener">リンク（英語）</a></li>
+          <li>Karabiner-Elements「Configure simple modifications」Karabiner-Elements 公式ドキュメント、<a href="https://karabiner-elements.pqrs.org/docs/manual/configuration/configure-simple-modifications/" target="_blank" rel="noopener">リンク（英語）</a></li>
+          <li>Karabiner-Elements「Disable built-in keyboard」Karabiner-Elements 公式ドキュメント、<a href="https://karabiner-elements.pqrs.org/docs/manual/configuration/disable-built-in-keyboard/" target="_blank" rel="noopener">リンク（英語）</a></li>
+          <li>Karabiner-Elements「Use before logging in」Karabiner-Elements 公式ドキュメント、<a href="https://karabiner-elements.pqrs.org/docs/help/how-to/use-before-logging-in/" target="_blank" rel="noopener">リンク（英語）</a></li>
+          <li>Karabiner-Elements「Uninstall」Karabiner-Elements 公式ドキュメント、<a href="https://karabiner-elements.pqrs.org/docs/manual/operation/uninstall/" target="_blank" rel="noopener">リンク（英語）</a></li>
+        </ol>
+      </aside>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <nav class="nbs" data-article-nav aria-label="前後の記事"><ul><li><a href="../../articles/subtitle-proofreader-guide" hreflang="zh-Hant-TW"><span>前の記事</span><span lang="zh-Hant-TW">字幕校對（Subtitle Proofreader）介紹與使用教學：搭配 AI 快速校對 Whisper 字幕</span><span class="lang-note">（中国語）</span></a></li><li><a href="../articles/116-ntu-sociology-interview"><span>次の記事</span>116学年度 特別選抜：国立台湾大学社会学科の面接選考をめぐって</a></li></ul></nav>
+    <section data-giscus data-title="コメント"></section>
+  </main>
+
+  <footer class="foot" data-site-footer><nav aria-labelledby="fn0"><h2 id="fn0">プロフィール・ご依頼</h2><ul><li><a href="../">ホーム</a></li><li><a href="../about">プロフィール</a></li><li><a href="../now">近況（/now）</a></li><li><a href="../events">公開イベント</a></li><li><a href="../press">取材・登壇依頼</a></li><li><a href="../sponsor">活動支援</a></li><li><a href="../join">入党</a></li></ul></nav><nav aria-labelledby="fn1"><h2 id="fn1">提言活動・制作</h2><ul><li><a href="../advocacy">提言テーマ</a></li><li><a href="../timeline">経歴</a></li><li><a href="../projects">作品・プロジェクト</a></li><li><a href="../uses">愛用ツール（/uses）</a></li><li><a href="../articles">すべての記事</a></li></ul></nav><nav aria-labelledby="fn2"><h2 id="fn2">SNS・フィード</h2><ul><li><a href="https://discord.gg/b8BwFtv3C9" target="_blank" rel="noopener"><span lang="zh-Hant-TW">Discord</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://www.instagram.com/ivantw829/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">Instagram</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://www.threads.com/@yian.earth" target="_blank" rel="noopener"><span lang="zh-Hant-TW">Threads</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://bsky.app/profile/me.asdtw.org" target="_blank" rel="noopener"><span lang="zh-Hant-TW">Bluesky</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://www.youtube.com/channel/UCvTDRWA06FqA7SXe5jkCEWw" target="_blank" rel="noopener"><span lang="zh-Hant-TW">YouTube</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://github.com/ivantw829" target="_blank" rel="noopener"><span lang="zh-Hant-TW">GitHub</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="../../feed.xml">Atom フィード（中国語）</a></li></ul></nav><nav aria-labelledby="fn3"><h2 id="fn3">関連サイト</h2><ul><li><a href="https://asdtw.org/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">福爾摩沙自閉大公社</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://nyanko.host/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">雲端貓居 NyankoHost</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://sw.asdtw.org/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">不是社工的社工</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://tywd.org/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">社團法人臺灣障礙青年協會</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://newpowerparty.tw/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">時代力量</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://www.greenparty.org.tw/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">臺灣綠黨</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li><li><a href="https://taiwangogo.tw/" target="_blank" rel="noopener"><span lang="zh-Hant-TW">台灣前進陣線</span><span class="sr-only">（新しいウィンドウで開きます）</span></a></li></ul></nav><div class="fine"><p class="acts"><a class="btn main" href="../sponsor">活動を支援する</a><a class="btn" href="mailto:ouob@duck.com">メールで連絡する</a></p><p>発言は個人の見解であり、所属する団体を代表するものではありません。</p><p>本サイトの記事は <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ja" target="_blank" rel="noopener">CC BY-NC-ND 4.0（新しいウィンドウで開きます）</a> のもとで公開しています。綱領、ロゴ、その他のコンテンツについてはすべての権利を留保します。本サイトに掲載しているイラストの作者は、いずれも AI による二次創作を認めていません。サイトのソースコードは <a href="https://github.com/ivantw829/me-asdtw-org/blob/main/LICENSE" target="_blank" rel="noopener">MIT ライセンス（新しいウィンドウで開きます）</a> で公開しています。</p><p>© <span data-year>2026</span> <span lang="zh-Hant-TW">賴奕帆</span></p></div></footer>
+  </div>
+  <script src="../../assets/js/site.js?v=f3e3e363"></script>
+</body>
+</html>

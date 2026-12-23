@@ -14,12 +14,22 @@
     "updated": "2026-12-22",
     "i18n": {
       "en": {
-        "title": "2027 special-talent admissions: interview at the Department of Sociology, Fu Jen Catholic University",
-        "summary": "賴奕帆 shares the timeline, interview preparation, the flow of the day and the questions from three professors in the 2027 (ROC year 116) special-talent admission to the Department of Sociology at Fu Jen Catholic University, plus advice for future applicants."
+        "title": "2027 special talent admission: Fu Jen Catholic University Sociology interview",
+        "summary": "My account of interviewing for special talent admission to the Department of Sociology at Fu Jen Catholic University for the 2027 academic year: the timeline, how I prepared, how the day went, what the three professors asked, and advice for future applicants.",
+        "tags": [
+          "Special talent admission",
+          "Interview notes",
+          "Fu Jen Catholic University"
+        ]
       },
       "ja": {
         "title": "116学年度 特別選抜：輔仁大学社会学科の面接体験記",
-        "summary": "116学年度（2027年度）輔仁大学社会学科の特別選抜について、募集要項の日程、面接の準備、当日の流れ、3人の教授からの質問、これから出願する人へのアドバイスをまとめました。"
+        "summary": "116学年度（2027年度）輔仁大学社会学科の特別選抜について、募集要項の日程、面接の準備、当日の流れ、3人の教授からの質問、これから出願する人へのアドバイスをまとめました。",
+        "tags": [
+          "特別選抜",
+          "面接体験記",
+          "輔仁大学"
+        ]
       }
     }
   },
@@ -284,23 +294,32 @@
   },
   {
     "slug": "macbook-lock-broken-keys",
-    "title": "MacBook 鍵盤壞掉怎麼辦？用 Karabiner-Elements 鎖住故障按鍵（中英對照）",
+    "title": "MacBook 鍵盤壞掉怎麼辦？用 Karabiner-Elements 鎖住故障按鍵",
     "date": "2026-12-07",
     "category": "技術教學",
     "tags": [
       "MacBook",
       "教學"
     ],
-    "summary": "MacBook 內建鍵盤有幾個鍵會自己觸發或按不動時，不必整把換掉。本文用免費的 Karabiner-Elements，只封鎖內建鍵盤上故障的那幾個鍵，外接鍵盤照常使用，並說明登入畫面的設定、無法生效的時機與解除方法，附中英文版本與示意圖。",
+    "summary": "MacBook 內建鍵盤有幾個鍵會自己觸發或按不動時，不必整把換掉。本文用免費的 Karabiner-Elements，只封鎖內建鍵盤上故障的那幾個鍵，外接鍵盤照常使用，並說明登入畫面的設定、無法生效的時機與解除方法，附示意圖。",
     "readingTime": 8,
+    "updated": "2026-12-23",
     "i18n": {
       "en": {
-        "title": "Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements (Chinese and English)",
-        "summary": "When a few keys on a MacBook's built-in keyboard fire on their own or stop working, you don't have to replace the whole keyboard. This guide uses the free Karabiner-Elements to block only the faulty keys on the built-in keyboard while an external keyboard keeps working, and covers the login screen, when it won't take effect and how to undo it. Includes Chinese and English versions with illustrations."
+        "title": "Broken MacBook keyboard? Lock faulty keys with Karabiner-Elements",
+        "summary": "When a few keys on a MacBook's built-in keyboard fire on their own or stop working, you don't have to replace the whole keyboard. This guide uses the free app Karabiner-Elements to lock only the faulty keys on the built-in keyboard while an external keyboard keeps working, and covers the login window, when the lock doesn't work and how to undo it, with diagrams.",
+        "tags": [
+          "MacBook",
+          "Tutorial"
+        ]
       },
       "ja": {
-        "title": "MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする（中国語・英語）",
-        "summary": "MacBook の内蔵キーボードの一部のキーが勝手に反応したり押せなくなったりしても、キーボードごと交換する必要はありません。無料の Karabiner-Elements で内蔵キーボードの故障したキーだけを無効にし、外付けキーボードは普通に使えるようにします。ログイン画面での設定、効かない場面、解除方法も説明し、中国語版と英語版、図解付きです。"
+        "title": "MacBook のキーボードが壊れたら？ Karabiner-Elements で故障したキーをロックする",
+        "summary": "MacBook の内蔵キーボードの一部のキーが勝手に反応したり押せなくなったりしても、キーボードごと交換する必要はありません。無料の Karabiner-Elements で内蔵キーボードの故障したキーだけをロックし、外付けキーボードは普通に使えるようにします。ログイン画面での設定、効かない場面、解除方法も、図解付きで説明します。",
+        "tags": [
+          "MacBook",
+          "チュートリアル"
+        ]
       }
     }
   },
@@ -400,11 +419,19 @@
     "i18n": {
       "en": {
         "title": "Do minors need a parent to see a psychiatrist? I talked about it on 不是社工的社工",
-        "summary": "I was a guest on the podcast 不是社工的社工, talking with 馬尾 about the rule that minors need a guardian with them at psychiatric visits: what teens can't say with a parent in the room, why age is a poor measure of capacity, the clash between social workers' duty to report and client self-determination, and my own experience of going to the doctor alone. Timestamps at the end."
+        "summary": "I was a guest on the podcast 不是社工的社工, talking with 馬尾 about the rule that minors need a guardian with them at psychiatric visits: what teens can't say with a parent in the room, why age is a poor measure of capacity, the clash between social workers' duty to report and client self-determination, and my own experience of going to the doctor alone. Timestamps at the end.",
+        "tags": [
+          "Mental illness",
+          "Public policy"
+        ]
       },
       "ja": {
         "title": "未成年の精神科受診に保護者の同伴は必要？『不是社工的社工』で話しました",
-        "summary": "ポッドキャスト『不是社工的社工』にゲスト出演し、馬尾と未成年者の精神科受診に保護者の同伴が求められる問題について話しました。保護者が診察室にいると言えないこと、年齢で行為能力を線引きしても正確ではない理由、ソーシャルワーカーの通報義務と自己決定のせめぎ合い、そして私がひとりで受診したときのこと。末尾に各パートの時間を載せています。"
+        "summary": "ポッドキャスト『不是社工的社工』にゲスト出演し、馬尾と未成年者の精神科受診に保護者の同伴が求められる規定について話しました。保護者が診察室にいると言えないこと、年齢で行為能力を線引きしても正確ではない理由、ソーシャルワーカーの通報義務と自己決定のせめぎ合い、そしてわたしがひとりで受診したときのこと。末尾に各パートの時間を載せています。",
+        "tags": [
+          "精神疾患",
+          "公共政策"
+        ]
       }
     }
   },
@@ -427,30 +454,6 @@
       "ja": {
         "title": "EP2：外国人移住労働者の「勝手な抗議」？",
         "summary": "12月20日、台北駅では同じ日に二つの集会が開かれます。介護産業労働組合による移住労働者支援のデモと、雇用主協会による長期介護支援のデモです。馬尾と奕帆はデモの1週間前にこの回を収録し、雇用主協会の訴えを一つずつ取り上げながら、24時間待機なのに労働基準法すら適用されない住み込み介護者の状況や、仲介業者が労働者と雇用主の双方から手数料を取る仕組みを語ります。後半はネット上で出回る移住労働者特別法の提案を分析し、差別の問題や長期介護のコストを誰が負担すべきかを話し、いくつかの代替案を示します（中国語）。"
-      }
-    }
-  },
-  {
-    "slug": "threads-account-suspended",
-    "title": "我的 Threads 帳號被封禁了",
-    "date": "2026-12-16",
-    "category": "心得分享",
-    "tags": [
-      "人權",
-      "精神疾病",
-      "Threads"
-    ],
-    "summary": "2026 年 12 月 16 日 22 時 07 分，我的 Threads 帳號 @yian.earth 遭到封禁，理由是違反兒童性剝削、虐待和裸露的社群守則。我想到兩種可能的原因。同日 23 時 37 分申訴成功，帳號已經恢復。",
-    "readingTime": 1,
-    "updated": "2026-12-17",
-    "i18n": {
-      "en": {
-        "title": "My Threads account has been suspended",
-        "summary": "On 16 December 2026 at 22:07 (Taipei time), my Threads account @yian.earth was suspended for allegedly violating the community guidelines on child sexual exploitation, abuse and nudity. The appeal succeeded at 23:37 the same day and the account has been restored."
-      },
-      "ja": {
-        "title": "Threads アカウントが凍結されました",
-        "summary": "2026年12月16日22時07分（台北時間）、私の Threads アカウント @yian.earth が、児童の性的搾取・虐待・ヌードに関するコミュニティガイドライン違反を理由に凍結されました。同日23時37分に異議申し立てが認められ、アカウントは復旧しました。"
       }
     }
   },
