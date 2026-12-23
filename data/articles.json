@@ -523,6 +523,16 @@
       "公共政策"
     ],
     "summary": "我用身心障礙證明申請免役，公所來電要求補交診斷證明書和完整病歷。本文記下公所與縣政府的說法，並整理《徵兵規則》與 2026 年 10 月修正的《體位區分標準》對證明文件、佐證資料的規定，以及我對「全部病歷」這項要求的看法。",
-    "readingTime": 4
+    "readingTime": 4,
+    "i18n": {
+      "en": {
+        "title": "Applying for military service exemption with a disability certificate: do I still need to hand in medical records?",
+        "summary": "I applied for exemption from military service with my disability certificate, and my local office called to ask for a medical certificate and complete medical records. This article records what the local office and the county government told me, sets out what the Conscription Regulations and the Fitness Classification Standards amended in October 2026 say about documents, and gives my view on the request for “all” medical records."
+      },
+      "ja": {
+        "title": "障害者証明で兵役免除を申請しても、診療記録の追加提出は必要？",
+        "summary": "障害者証明を使って兵役免除を申請したところ、役所から診断書とすべての診療記録を追加で提出するよう電話がありました。役所と県政府の説明を記録し、徴兵規則と2026年10月に改正された体位区分基準が証明書類や裏付け資料について定めている内容、そして「すべての診療記録」という要求についての私の考えをまとめます。"
+      }
+    }
   }
 ]
