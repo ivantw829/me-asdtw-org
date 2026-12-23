@@ -1,9 +1,11 @@
 # 工作流程
 
+這份文件說明 Git 流程與發文步驟。架構、產物對照表與給程式代理的規則見 [CLAUDE.md](CLAUDE.md)。
+
 這是單人維護的個人網站，採 **trunk-based development**：`main` 永遠可部署（推到 `main` 就會自動上線到 me.asdtw.org）。
 
 - **小改動直接推 `main`**：文章、經歷、`data/*.json`、圖片、`authoring/site.json`、文字修改。本機 pre-commit 會先跑 `check.py`，推上去後 CI 會在 `main` 上再檢查一次。
-- **大改動走 PR**：`assets/css/`、`assets/js/`、`authoring/`（`site.json` 除外）、`.github/`、`.githooks/`、`CNAME`、`robots.txt`、`404.html`、新增或刪除根目錄頁面。這些一壞就影響全站，先在短命分支經 CI 檢查後再 squash merge。清單定義在 `.githooks/lib/pr-only.sh`，本機 hook 會擋。
+- **大改動走 PR**：`assets/css/`、`assets/js/`、`authoring/`（`site.json` 與產物 `words.json`、`fonts.json` 除外）、`.github/`、`.githooks/`、`CNAME`、`robots.txt`、`404.html`、新增或刪除根目錄頁面與 `en/`、`ja/` 頁面（含文章譯文）。這些一壞就影響全站，先在短命分支經 CI 檢查後再 squash merge。清單定義在 `.githooks/lib/pr-only.sh`，本機 hook 會擋。
 
 `authoring/ship.sh` 會自動判斷該走哪一種。
 
@@ -59,7 +61,8 @@ bash authoring/ship.sh "content(article): 新增〈標題〉"
 - 在 `main` 上執行、而且只有小改動：快轉到最新 `main` → commit（hook 跑檢查）→ 直接推送 `main`，約 1 分鐘上線。快轉或推送失敗時自動改走 PR。
 - 動到 PR 限定檔案、加了 `--pr`（`bash authoring/ship.sh --pr "…"`），或在功能分支上執行：開分支 → commit → push → 開 PR → 等 CI → 自動 squash merge → 同步本機。
 - CI 通過後由 GitHub 自動合併（repo 已啟用 auto-merge），合併後自動刪遠端分支、同步本機並清掉本機舊分支。
-- 提交時 pre-commit 會**自動更新 `sitemap.xml`** 並跑 `check.py`，不需要手動跑 `build-sitemap.py`。
+- 提交時 pre-commit 會**自動重建所有產物**（清單、feed、sitemap、字型子集、版本碼、分享圖）並跑 `check.py`，不需要手動跑建置腳本。
+- commit 描述有中文時，終端機要是 UTF-8 語系，否則 hook 會以位元組計算長度而誤擋；在指令前加 `LANG=en_US.UTF-8` 即可。
 
 ### 手動流程
 
@@ -69,7 +72,7 @@ bash authoring/ship.sh "content(article): 新增〈標題〉"
 git switch main && git pull           # 1. 同步（或 bash authoring/sync.sh）
 git switch -c content/<名稱>           # 2. 開分支
 # …修改、預覽（python3 authoring/serve.py 8000）…
-git add -A && git commit              # 3. 提交（hook 會更新 sitemap、檢查、驗證 commit 格式）
+git add -A && git commit              # 3. 提交（hook 會重建產物、檢查、驗證 commit 格式）
 git push                              # 4. 推分支（首次自動設定 upstream）
 gh pr create --fill                   # 5. 開 PR（標題須符合約定式 commit）
 gh pr merge --auto --squash           # 6. CI 通過後自動合併
@@ -96,7 +99,7 @@ bash authoring/publish.sh 原稿.md 圖片資料夾
 
 - **草稿**：frontmatter 寫 `draft: true`，頁面 noindex、不進列表／sitemap；知道網址的人仍看得到，不要放敏感內容。拿掉 `draft` 重跑即正式發布。
 - **排程發布**：frontmatter 寫 `publish: 2026-12-15 20:00`（台灣時間，`date` 可省略，會取公開日）。到期前和草稿一樣（`data/articles.json` 記為 `draft` + `publishAt`），可以先推上線、用網址預覽；GitHub Actions「排程發布」每 15 分鐘檢查一次，到期就公開並重建列表、sitemap、feed，再推上 `main`（GitHub 排程常延遲 5～30 分鐘）。需要 repo secret `PUBLISH_TOKEN`：站長的 fine-grained PAT，只授權這個 repo、Contents 讀寫（`main` 受保護，內建 token 推不上去）；PAT 過期時 workflow 會失敗並寄信通知；換新 token 後到 Actions →「排程發布」→ Run workflow 手動執行一次，會用 `git push --dry-run` 驗證寫入權限（不會推送任何東西）。`python3 authoring/publish-scheduled.py --list` 可列出排程中的文章。
-- **修改已發布的文章**：改原稿、加 `updated: YYYY-MM-DD`，重跑 `publish.sh`（會顯示「更新於」並更新 sitemap `lastmod`）。
+- **修改已發布的文章**：原稿仍是最新內容時，改原稿、加 `updated: YYYY-MM-DD`，重跑 `publish.sh`（會顯示「更新」日期並更新 sitemap `lastmod`）。重跑會覆蓋整頁；曾直接改過 HTML 的文章，請繼續改 HTML，並同步 `data/articles.json`、頁面的「更新」日期與 ld+json 的 `dateModified`。
 - **18+ 文章**：frontmatter 寫 `adult: true`。
 - 只想產生不上線：`python3 authoring/md2article.py 原稿.md --images 圖片資料夾`，之後自己 `bash authoring/ship.sh "content(article): 新增〈標題〉"`。
 - **靜態頁首頁尾與文章列表**：各頁的 `<header data-site-header>`／`<footer data-site-footer>` 由 `build-static.py` 依 `authoring/site.json` 產生；`index.html`、`articles.html` 的文章卡片也由它寫進 `<!--lists:start-->…<!--lists:end-->` 之間（給不執行 JS 的爬蟲）。commit 時自動更新；不要手改這些區段，要改導覽、社群連結或友站就改 `authoring/site.json`。
@@ -109,7 +112,7 @@ bash authoring/publish.sh 原稿.md 圖片資料夾
 
 ## 5. CI 檢查了什麼
 
-`authoring/check.py` 會驗證：JSON 格式與必填欄位、slug／日期格式、文章檔與登錄一致、文章不得有範本占位符或 `style`、`<img>` 必須有 `alt`、站內連結與圖片都存在、sitemap 含所有已發布頁面、robots 與 CNAME 網域一致、草稿頁 noindex、`updated` 與頁面／ld+json 一致、IndexNow 金鑰檔存在、每頁有「跳到主要內容」連結、`<th>` 有 `scope`。另外 `pr-title` 檢查 PR 標題格式。
+`authoring/check.py` 會驗證：JSON 格式與必填欄位、slug／日期格式、文章檔與登錄一致、文章不得有範本占位符或 `style`、`<img>` 必須有 `alt`、站內連結與圖片都存在、三語頁面齊全、譯文結構與中文版一致、canonical／og／hreflang 正確、各項產物為最新、無障礙基本規則、色票與設計文件一致、sitemap 含所有已發布頁面、robots 與 CNAME 網域一致、草稿頁 noindex、`updated` 與頁面／ld+json 一致、IndexNow 金鑰檔存在、每頁有「跳到主要內容」連結、`<th>` 有 `scope`。另外 `pr-title` 檢查 PR 標題格式。
 
 ## 6. 版本與還原
 
