@@ -5,8 +5,42 @@
   <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles"/>
   <link rel="self" type="application/atom+xml" href="https://me.asdtw.org/feed.xml"/>
   <id>https://me.asdtw.org/</id>
-  <updated>2026-12-22T00:00:00+08:00</updated>
+  <updated>2026-12-23T00:00:00+08:00</updated>
   <author><name>賴奕帆</name><uri>https://me.asdtw.org/about</uri></author>
+  <entry>
+    <title>用身心障礙證明申請免役，還要補病歷嗎？</title>
+    <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/military-exemption-medical-records"/>
+    <id>https://me.asdtw.org/articles/military-exemption-medical-records.html</id>
+    <published>2026-12-23T00:00:00+08:00</published>
+    <updated>2026-12-23T00:00:00+08:00</updated>
+    <summary type="text">我用身心障礙證明申請免役，公所來電要求補交診斷證明書和完整病歷。本文記下公所與縣政府的說法，並整理《徵兵規則》與 2026 年 10 月修正的《體位區分標準》對證明文件、佐證資料的規定，以及我對「全部病歷」這項要求的看法。</summary>
+    <content type="html">&lt;div class="prose"&gt;
+&lt;p&gt;2026 年 12 月 23 日，我接到公所電話，要求我為免役申請補交診斷證明書和完整病歷。我先前已經用身心障礙證明提出申請，因此查了相關法規，把經過和查到的內容整理在這裡。&lt;/p&gt;
+&lt;h2 id="s1"&gt;事情經過&lt;/h2&gt;
+&lt;p&gt;公所在電話中說，文件要在 12 月底前交齊。我詢問病歷是否只需要一年內的，對方回答要全部。由於我的就醫紀錄分散在不同醫院，要在大約一週內掛號、申請並收齊，實際上有困難。&lt;/p&gt;
+&lt;p&gt;我接著打電話給縣政府。縣府人員說，這些資料是內政部役政司要求的，2027 年 1 月 20 日以前補交即可，也不需要為此特別掛號。&lt;/p&gt;
+&lt;p&gt;以上都是電話中的說明，目前我還沒有收到書面通知。&lt;/p&gt;
+&lt;h2 id="s2"&gt;身心障礙證明可以用來判定體位&lt;/h2&gt;
+&lt;p&gt;依&lt;a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=D0040001" target="_blank" rel="noopener"&gt;《徵兵規則》&lt;/a&gt;第 17 條，役男的身心障礙證明如果符合「身心障礙或重大傷病與體位區分標準免役體位判等對照表」，由徵兵檢查會判定體位，有疑義時才送指定醫院檢查。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=F0040018" target="_blank" rel="noopener"&gt;《體位區分標準》&lt;/a&gt;第 4 條也規定，符合對照表的人出具效期內的證明文件，「得逕判定體位」，而且證明文件的效期須超過一年。我的證明符合效期這項條件，至於是否符合對照表，仍要由主管機關認定。&lt;/p&gt;
+&lt;p&gt;條文用的是「得」，所以持有身心障礙證明，不等於一定會直接判定免役。&lt;/p&gt;
+&lt;h2 id="s3"&gt;機關可以要求補資料&lt;/h2&gt;
+&lt;p&gt;《體位區分標準》在 2026 年 10 月 28 日修正，第 4 條新增役男應提供佐證資料的規定，列出的例子包括「符合該病症專科別之診斷證明書」、病歷和心理衡鑑報告。第 6 條則規定，役男在體檢或複檢時不提供相關佐證資料，導致無法獲得正確結果，而體位還沒有判定的話，該項會推定為正常。&lt;/p&gt;
+&lt;p&gt;因此，機關要求補件有法規依據，收到通知後不理會，可能對自己不利。&lt;/p&gt;
+&lt;p&gt;這次修正前，我曾代表捍衛全台學權行動參與草案的討論，2026 年 3 月 19 日出席內政部的研商會議並提出意見，4 月 10 日在國防部第 2 次研修會議發言。相關紀錄放在倡議頁的&lt;a href="https://me.asdtw.org/advocacy#military-conscription-and-hairstyle"&gt;「兵役體位區分標準研修與軍中髮式性別平權」&lt;/a&gt;。&lt;/p&gt;
+&lt;h2 id="s4"&gt;需要交到「全部病歷」嗎？&lt;/h2&gt;
+&lt;p&gt;我的身心障礙證明是以自閉症核發的，上面的診斷碼是 F84.5。依內政部的&lt;a href="https://dca.moi.gov.tw/PhysicalStatusNew/AP/TypeDetail.aspx?p=16&amp;amp;id=190" target="_blank" rel="noopener"&gt;體位區分標準索引查詢系統&lt;/a&gt;，自閉症經診斷確定屬於免役體位，備考欄要求完成心理衡鑑報告、由精神科專科醫師診斷確定，並附上報告，沒有寫到完整病歷。&lt;/p&gt;
+&lt;p&gt;同一份標準表裡，&lt;a href="https://dca.moi.gov.tw/PhysicalStatusNew/AP/TypeDetail.aspx?p=16&amp;amp;id=185" target="_blank" rel="noopener"&gt;嚴重型憂鬱症&lt;/a&gt;、&lt;a href="https://dca.moi.gov.tw/PhysicalStatusNew/AP/TypeDetail.aspx?p=16&amp;amp;id=191" target="_blank" rel="noopener"&gt;妥瑞氏症&lt;/a&gt;等項次的備考欄明文要求完整病歷，自閉症這一項沒有。不過，如果機關是依其他項次審查，需要的文件就可能不同。&lt;/p&gt;
+&lt;p&gt;《徵兵規則》和《體位區分標準》提到的對照表，我查到的最新公布版本是 &lt;a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg023247/ch03/type2/gov21/num3/images/Eg01.pdf" target="_blank" rel="noopener"&gt;2017 年 12 月修正的版本&lt;/a&gt;，備註要求役男檢附效期內的身心障礙證明，以及「身心障礙者鑑定表或相關診斷證明書」。不過，這一版依據的是 2015 年版的《體位區分標準》，標準後來又修正過，這項備註目前是否仍然適用，我還沒有確認。&lt;/p&gt;
+&lt;p&gt;內政部役政司現在的&lt;a href="https://dca.moi.gov.tw/PhysicalStatusNew/AP/Disability.aspx" target="_blank" rel="noopener"&gt;身障與重大傷病查詢&lt;/a&gt;在重大傷病部分把 F84.5 對照到&lt;a href="https://dca.moi.gov.tw/PhysicalStatusNew/AP/TypeDetail.aspx?p=16&amp;amp;id=184" target="_blank" rel="noopener"&gt;第 184 項（精神病）&lt;/a&gt;和第 190 項（自閉症）。第 184 項現行的備考欄要求一年以上完整治療病歷，第 190 項則沒有，所以機關依哪一項審查，會影響需要交的文件。&lt;/p&gt;
+&lt;p&gt;身心障礙證明則是依鑑定向度對照，例如整體心理社會功能（b122）障礙程度 1 以上，會對照到第 184、190 和 193 項，同樣包含精神病和自閉症。&lt;/p&gt;
+&lt;p&gt;內政部的&lt;a href="https://glrs.moi.gov.tw/LawContent.aspx?id=FL002440" target="_blank" rel="noopener"&gt;《役男徵兵檢查作業規定》&lt;/a&gt;（2018 年 2 月 21 日修正）第六點寫明，依對照表逕判免役體位時，應檢具效期內的身心障礙者鑑定表、身心障礙證明或重大傷病證明，沒有列出病歷。&lt;/p&gt;
+&lt;p&gt;就我的理解，機關可以依第 4 條要求病歷，但應該說明需要哪一科、哪段期間的資料，以及為什麼需要。&lt;a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030055" target="_blank" rel="noopener"&gt;《行政程序法》&lt;/a&gt;第 7 條也要求，有多種同樣能達成目的的方法時，應選擇對人民權益損害最少的。&lt;/p&gt;
+&lt;/div&gt;</content>
+    <category term="兵役"/>
+    <category term="自閉症"/>
+    <category term="公共政策"/>
+  </entry>
   <entry>
     <title>116 年特殊選才　東海大學社會學系　正取第 3 名</title>
     <link rel="alternate" type="text/html" href="https://me.asdtw.org/articles/116-thu-sociology-admitted"/>
