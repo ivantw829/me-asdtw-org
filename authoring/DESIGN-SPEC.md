@@ -34,7 +34,7 @@
 - 設計概念是「公報」：照臺灣選舉公報的體例，外粗內細的版框、細格線、黑底欄名、直排標題、由右讀到左；圈選章蓋在哪一格，就是選了哪一格。識別色是奶白、黃、青綠、墨黑（取自角色「IVAN」設定圖），不另外加主題色。
 - 裝飾語彙只有格線、欄名與圈選章，**文章內文不加其他裝飾**。
 - 前一版「舉牌」設計保留在 `archive/placard` 分支。
-- 圖片位置：`assets/img/`（hero.webp 是去背全身圖，avatar.webp 由它裁切、襯 --yellow 純色底，供媒體頁下載；另有 favicon.png、apple-touch-icon.png、icon-*.png（App 圖示）、og.jpg），文章不得更換。角色圖不可修改，也不可用 AI 二次創作。
+- 圖片位置：`assets/img/`（hero.webp 是去背全身圖，avatar.webp 由它裁切、襯 --yellow 純色底，供媒體頁下載；另有 favicon.png、favicon.svg、apple-touch-icon.png、icon-*.png（App 圖示）、og.jpg），文章不得更換。角色圖不可修改，也不可用 AI 二次創作。
 
 ## 3. 版面
 

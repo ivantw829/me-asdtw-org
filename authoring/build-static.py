@@ -847,6 +847,7 @@ def event_page(ev: dict, site: dict, domain: str, year: str, css_ver: str, js_ve
         f'  <link rel="alternate" type="application/atom+xml" title="{esc(site_name)}｜文章" href="https://{esc(domain)}/feed.xml">\n'
         f'  <link rel="icon" href="../favicon.ico" sizes="48x48">\n'
         f'  <link rel="icon" href="../assets/img/favicon.png">\n'
+        f'  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">\n'
         f'  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">\n'
         f'  <link rel="manifest" href="/manifest.webmanifest">\n'
         f'  <link rel="stylesheet" href="../assets/fonts/fonts.css?v={_asset_ver("assets/fonts/fonts.css")}">\n'
