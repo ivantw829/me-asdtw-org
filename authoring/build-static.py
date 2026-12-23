@@ -2,10 +2,10 @@
 """把「不需要 JS 也該看得到」的共用區塊與清單靜態寫進 HTML，讓爬蟲、閱讀模式、Freego 無障礙掃描與不執行 JS 的讀者都看得到完整內容。
 
 1. 頁首、語言切換、顯示設定、主導覽、次導覽與頁尾：
-   - 每個根目錄頁面、en/*.html、ja/*.html 與 articles/*.html 的 <header data-site-header>…</header>（連同緊接的主導覽
+   - 每個根目錄頁面、en/*.html、ja/*.html、articles/*.html 與有翻譯的 en/articles/*.html、ja/articles/*.html 的 <header data-site-header>…</header>（連同緊接的主導覽
      <nav class="ballot">）、<footer data-site-footer>…</footer> 依 authoring/site.json 與 data/i18n.json 重寫。
    - 屬於群組頁面的 <nav data-site-subnav …>…</nav> 依 authoring/site.json 的 subnavs 重寫。
-   - 三語都有的頁面在 <head> 寫入 <!--hreflang:start-->…<!--hreflang:end-->（互相對應的 hreflang）。
+   - 三語都有的站台頁，以及有翻譯的文章，在 <head> 寫入 <!--hreflang:start-->…<!--hreflang:end-->（互相對應的 hreflang）。
    - 各寫成單行，讓 merge-main.py 能從衝突區塊辨認出它們是產物。
 2. 靜態預渲染清單（<!--lists:start--> … <!--lists:end-->）與篩選表單（<!--filter:start--> … <!--filter:end-->），三種語言各一份：
    - index.html（最新 3 篇文章）
@@ -31,11 +31,12 @@ import sys
 import urllib.parse
 
 import wrap
-from siteurl import article_pages, clean, moved_articles
+from siteurl import article_exists, article_pages, clean, locale_article_pages, moved_articles
 from i18n import (ZH, LANGS, PREFIX, esc, lang_of, t, label, ml, ml_html, zh_span, tr, tr_html,
                   date_parts, fmt_date)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE_URL = f"https://{(ROOT / 'CNAME').read_text(encoding='utf-8').strip()}/"
 START, END = "<!--lists:start-->", "<!--lists:end-->"
 FSTART, FEND = "<!--filter:start-->", "<!--filter:end-->"
 HSTART, HEND = "<!--hreflang:start-->", "<!--hreflang:end-->"
@@ -65,11 +66,16 @@ class Ctx:
         return self.lang != ZH
 
     def href(self, path: str) -> tuple[str, bool]:
-        """站內 path（檔名）→ (連結, 是否為只有中文的頁面)。根目錄頁面連到同語言版本。"""
+        """站內 path（檔名）→ (連結, 是否為只有中文的頁面)。根目錄頁面與有翻譯的文章連到同語言版本。"""
         p = re.split(r"[?#]", path)[0]
-        localized = "/" not in p and p.endswith(".html") and p != "404.html"
-        zh_only = self.foreign and (p.startswith("articles/") or p.startswith("events/"))
+        translated = p.startswith("articles/") and self.has_article(pathlib.PurePath(p).stem)
+        localized = translated or ("/" not in p and p.endswith(".html") and p != "404.html")
+        zh_only = self.foreign and not translated and p.startswith(("articles/", "events/"))
         return clean((self.lbase if localized else self.rbase) + path), zh_only
+
+    def has_article(self, slug: str) -> bool:
+        """外語頁：這篇文章有沒有本頁語言的翻譯。"""
+        return self.foreign and article_exists(slug, self.lang)
 
     def zh_attr(self, zh_only: bool) -> str:
         return f' hreflang="{ZH}"' if zh_only else ""
@@ -98,11 +104,9 @@ def link(item: dict, c: Ctx) -> str:
 
 
 def lang_switch(rel: str, c: Ctx) -> str:
-    """連到同一頁的其他語言版本；只有中文的頁面（文章、單場行程）連到外語版的列表頁。"""
+    """連到同一頁的其他語言版本；沒有該語言版本的文章與單場行程連到該語言的列表頁。"""
     cur = rel[len(PREFIX[c.lang]):] if c.lang != ZH else rel
-    if cur.startswith("articles/"):
-        cur = "articles.html"
-    elif cur.startswith("events/"):
+    if cur.startswith("events/"):
         cur = "events.html"
     elif cur == "404.html":
         cur = "index.html"
@@ -111,6 +115,8 @@ def lang_switch(rel: str, c: Ctx) -> str:
         if lg == c.lang:
             continue
         target = PREFIX[lg] + cur
+        if cur.startswith("articles/") and not (ROOT / target).exists():
+            target = PREFIX[lg] + "articles.html"
         if not (ROOT / target).exists():
             target = PREFIX[lg] + "index.html"
         if rel == "404.html":
@@ -225,6 +231,9 @@ def shell_pages():
             yield f"{PREFIX[lang]}{p.name}", Ctx(lang, "", "../"), p.name, False
     for p in article_pages():
         yield f"articles/{p.name}", Ctx(ZH, "../", "../"), "articles.html", True
+    for p in locale_article_pages():
+        rel = p.relative_to(ROOT).as_posix()
+        yield rel, Ctx(lang_of(rel), "../", "../../"), "articles.html", True
 
 
 def apply_shell(rel: str, text: str, head: str, sub: str | None, foot: str) -> str:
@@ -240,12 +249,13 @@ def apply_shell(rel: str, text: str, head: str, sub: str | None, foot: str) -> s
 
 
 def hreflang_block(name: str, domain: str) -> str | None:
-    """name：根目錄檔名。三語版本都存在才輸出（x-default 指向中文）。"""
-    if not all((ROOT / (PREFIX[lg] + name)).exists() for lg in LANGS):
+    """name：中文版的相對路徑。站台頁三語都有才輸出；文章有任何一種翻譯就輸出（x-default 指向中文）。"""
+    langs = [lg for lg in LANGS if (ROOT / (PREFIX[lg] + name)).exists()]
+    if len(langs) < (2 if name.startswith("articles/") else len(LANGS)):
         return None
     def url(lg):
         return f"https://{domain}/" + ("" if clean(PREFIX[lg] + name) == "./" else clean(PREFIX[lg] + name))
-    links = [f'<link rel="alternate" hreflang="{lg}" href="{esc(url(lg))}">' for lg in LANGS]
+    links = [f'<link rel="alternate" hreflang="{lg}" href="{esc(url(lg))}">' for lg in langs]
     links.append(f'<link rel="alternate" hreflang="x-default" href="{esc(url(ZH))}">')
     return HSTART + "".join(links) + HEND
 
@@ -263,23 +273,25 @@ def apply_hreflang(rel: str, text: str, block: str | None) -> str:
 
 # ---------- 上一篇／下一篇 ----------
 
-def article_nav(slug: str, local: list) -> str:
+def article_nav(slug: str, local: list, c: Ctx) -> str:
     """local：本站全文文章（新到舊）。沒有可連的文章時用空的 <div>：空的 <nav> 過不了無障礙檢測。"""
     i = next((n for n, a in enumerate(local) if a["slug"] == slug), None)
     links = ""
     if i is not None:
-        for lbl, j in (("上一篇", i + 1), ("下一篇", i - 1)):
+        for key, j in (("artPrev", i + 1), ("artNext", i - 1)):
             if 0 <= j < len(local):
-                links += f'<li><a href="../articles/{esc(local[j]["slug"])}"><span>{lbl}</span>{esc(local[j]["title"])}</a></li>'
+                href, zh_only = c.href(f'articles/{local[j]["slug"]}.html')
+                title = zh_span(local[j]["title"]) if zh_only else esc(tr(local[j], "title", c.lang)[0])
+                links += f'<li><a href="{esc(href)}"{c.zh_attr(zh_only)}><span>{esc(t(c.lang, key))}</span>{title}{c.zh_note(zh_only)}</a></li>'
     if not links:
         return "<div data-article-nav></div>"
-    return f'<nav class="nbs" data-article-nav aria-label="上一篇與下一篇"><ul>{links}</ul></nav>'
+    return f'<nav class="nbs" data-article-nav aria-label="{esc(t(c.lang, "artNav"))}"><ul>{links}</ul></nav>'
 
 
 H2_RE = re.compile(r"<h2\b([^>]*)>(.*?)</h2>", re.S)
 
 
-def apply_toc(rel: str, text: str) -> str:
+def apply_toc(rel: str, text: str, lang: str) -> str:
     """文章的段落目錄：替 .prose 裡沒有 id 的 h2 補上錨點，並把兩個以上的 h2 列進 data-article-toc。"""
     a = text.find('<div class="prose">')
     b = text.find("</article>", a)
@@ -317,7 +329,7 @@ def apply_toc(rel: str, text: str) -> str:
     toc = "<div data-article-toc></div>"
     if len(items) > 1:
         lis = "".join(f'<li><a href="#{hid}"{f" lang={chr(34)}{lg}{chr(34)}" if lg else ""}>{title}</a></li>' for hid, title, lg in items)
-        toc = f'<nav class="toc" data-article-toc aria-labelledby="toc-title"><details data-fold><summary id="toc-title">本文段落</summary><ol>{lis}</ol></details></nav>'
+        toc = f'<nav class="toc" data-article-toc aria-labelledby="toc-title"><details data-fold><summary id="toc-title">{esc(t(lang, "artToc"))}</summary><ol>{lis}</ol></details></nav>'
     text, n = TOC_RE.subn(lambda m: toc, text, count=1)
     if not n:
         sys.exit(f"{rel}：找不到 data-article-toc 掛載點")
@@ -446,7 +458,9 @@ def article_chooser(articles: list, c: Ctx) -> str:
 
 
 def article_link(a: dict, c: Ctx, vertical: bool = False) -> str:
-    """文章內文只有中文，所以外語版的標題維持中文（包 lang），並附「（中文）」提示。"""
+    """外語版：有翻譯的文章用譯名並連到譯文；其餘標題維持中文（包 lang），並附「（中文）」提示。"""
+    if not a.get("externalUrl") and c.has_article(a["slug"]):
+        return f'<a href="{esc(c.lbase)}articles/{esc(a["slug"])}">{esc(tr(a, "title", c.lang)[0])}</a>'
     title = f'<span lang="{ZH}">{esc(a["title"])}</span>' if c.foreign else wrap.apply(esc(a["title"]), vertical)
     note = c.zh_note(c.foreign)
     if a.get("externalUrl"):
@@ -457,6 +471,8 @@ def article_link(a: dict, c: Ctx, vertical: bool = False) -> str:
 def article_summary(a: dict, c: Ctx) -> str:
     if a.get("adult"):
         return f'<strong>18+</strong> {esc(t(c.lang, "adultSummary"))}'
+    if c.has_article(a["slug"]):
+        return tr_html(a, "summary", c.lang)
     return zh_span(a["summary"]) if c.foreign else esc(a["summary"])
 
 
@@ -491,8 +507,8 @@ def articles_html(articles: list, c: Ctx) -> str:
             data = f' data-category="{esc(a["category"])}" data-tags="{esc("|".join(a.get("tags") or []))}"'
             if a.get("adult"):
                 data += " data-adult"
-            if c.foreign:   # 譯文不顯示，只供外語讀者搜尋
-                tx = (a.get("i18n") or {}).get(c.lang) or {}
+            if c.foreign:   # 畫面上沒有的那個語言也要搜尋得到：沒翻譯的文章放譯名，有翻譯的放中文原題
+                tx = a if c.has_article(a["slug"]) else (a.get("i18n") or {}).get(c.lang) or {}
                 hidden = " ".join(v for v in (tx.get("title"), None if a.get("adult") else tx.get("summary")) if v)
                 if hidden:
                     data += f' data-search="{esc(hidden)}"'
@@ -574,7 +590,10 @@ def timeline_html(items: list, c: Ctx) -> str:
         for i in xs:
             title = tr_html(i, "title", c.lang)
             if (i.get("url") or "").startswith("https://"):
-                title = f'<a href="{esc(i["url"])}" target="_blank" rel="noopener">{title}{c.ext()}</a>'
+                url, art = i["url"], i["url"].removeprefix(SITE_URL + "articles/")
+                if art != url and c.has_article(art):
+                    url = f"{SITE_URL}{PREFIX[c.lang]}articles/{art}"
+                title = f'<a href="{esc(url)}" target="_blank" rel="noopener">{title}{c.ext()}</a>'
             rows.append(f'<tr role="row" data-category="{esc(i["category"])}">'
                         + td(f'<time datetime="{esc(i["date"])}">{esc(re.sub(r"^\d{4}/", "", i["display"]))}</time>', "date")
                         + td(esc(label(c.lang, i["category"])), "kind") + td(title, "main")
@@ -969,11 +988,16 @@ def main() -> None:
         sub = None if is_art else subnav_for(site, c, current)
         new = apply_shell(rel, old, header(site, c, rel, current, is_art), sub, footer(site, c, year))
         if is_art:
-            block = article_nav(p.stem, local)
+            block = article_nav(p.stem, local, c)
             new, n = NAV_RE.subn(lambda m: block, new, count=1)
             if not n:
                 sys.exit(f"{rel}：找不到 data-article-nav 掛載點")
-            new = apply_toc(rel, new)
+            new = apply_toc(rel, new, c.lang)
+            new = apply_hreflang(rel, new, hreflang_block(f"articles/{p.name}", domain))
+            if c.foreign:   # 留言區與複製按鈕由 site.js 畫出，文字放在屬性裡，文章頁就不必另外抓 i18n.json
+                new = re.sub(r'(<article class="article" data-slug="[^"]*")[^>]*>',
+                             lambda m: f'{m[1]} data-copy="{esc(t(c.lang, "artCopy"))}" data-copied="{esc(t(c.lang, "artCopied"))}">', new, count=1)
+                new = re.sub(r"<section data-giscus[^>]*>", f'<section data-giscus data-title="{esc(t(c.lang, "comments"))}">', new, count=1)
         new = apply_alert(new, alert_block(site, c) if current and not is_art else None)
         if not is_art and current:
             new = apply_hreflang(rel, new, hreflang_block(current, domain))

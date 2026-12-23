@@ -7,6 +7,8 @@ import json
 import pathlib
 import re
 
+from i18n import LANGS, PREFIX, ZH
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -30,3 +32,13 @@ def article_pages() -> list:
     """articles/*.html 裡真正的文章頁；不含 build-static.py 為搬走的文章產生的轉址頁。"""
     skip = {a["slug"] for a in moved_articles()}
     return [p for p in sorted((ROOT / "articles").glob("*.html")) if p.stem not in skip]
+
+
+def locale_article_pages() -> list:
+    """有翻譯的文章：en/articles/*.html 與 ja/articles/*.html（手寫翻譯，檔名與中文版相同）。"""
+    return [p for lg in LANGS if lg != ZH for p in sorted((ROOT / PREFIX[lg] / "articles").glob("*.html"))]
+
+
+def article_exists(slug: str, lang: str) -> bool:
+    """這篇文章有沒有這個語言的版本。"""
+    return (ROOT / PREFIX[lang] / "articles" / f"{slug}.html").is_file()

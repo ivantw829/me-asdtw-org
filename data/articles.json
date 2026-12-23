@@ -383,12 +383,22 @@
     "updated": "2026-12-22",
     "i18n": {
       "en": {
-        "title": "2027 special-talent admissions: interview at the Department of Sociology, National Taiwan University",
-        "summary": "賴奕帆 shares the 2027 (ROC year 116) special-talent admission interview at the Department of Sociology, National Taiwan University: the timeline, applying, the document review, the interview shortlist, and full reflections after the interview with suggestions for the department."
+        "title": "2027 special talent admission: NTU (Taiwan) Sociology interview round",
+        "summary": "My account of special talent admission to the Department of Sociology at National Taiwan University for the 2027 academic year: the timeline, applying, the document review, the notice on who qualified for the interview, and my full reaction afterwards, with suggestions for the department.",
+        "tags": [
+          "Special talent admission",
+          "Interview notes",
+          "National Taiwan University"
+        ]
       },
       "ja": {
-        "title": "116学年度 特別選抜：国立台湾大学社会学科の面接体験記",
-        "summary": "116学年度（2027年度）国立台湾大学社会学科の特別選抜の面接体験記です。募集要項の日程、出願の流れ、書類審査、面接対象者の発表、そして試験後の率直な感想と社会学科への提案をまとめました。"
+        "title": "116学年度 特別選抜：国立台湾大学社会学科の面接選考をめぐって",
+        "summary": "116学年度（2027年度入学）国立台湾大学社会学科の特別選抜の体験記です。募集要項の日程、出願の流れ、書類審査、面接資格者の発表、そして選考を終えての率直な感想と、社会学科への提案をまとめました。",
+        "tags": [
+          "特別選抜",
+          "面接体験記",
+          "台湾大学"
+        ]
       }
     }
   },
@@ -498,7 +508,25 @@
     "summary": "賴奕帆分享 116 學年度東海大學社會學系特殊選才的甄選結果：正取第 3 名。回顧這一季報名輔大、東吳、臺大與東海社會相關學系的經過，以及從各校結果裡得到的想法。",
     "readingTime": 1,
     "updated": "2026-12-22",
-    "customOg": true
+    "customOg": true,
+    "i18n": {
+      "en": {
+        "title": "2027 special talent admission: admitted to Tunghai University Sociology, ranked 3rd",
+        "summary": "My special talent admission result from the Department of Sociology at Tunghai University for the 2027 academic year: admitted, ranked 3rd. A look back at applying to sociology and related departments at Fu Jen, Soochow, National Taiwan and Tunghai universities this season, and what I took away from each result.",
+        "tags": [
+          "Special talent admission",
+          "Tunghai University"
+        ]
+      },
+      "ja": {
+        "title": "116学年度 特別選抜：東海大学（台湾）社会学科に正規合格（3位）",
+        "summary": "116学年度（2027年度入学）東海大学（台湾）社会学科の特別選抜の結果は、正規合格（3位）でした。輔仁大学、東呉大学、台湾大学、東海大学の社会学関連学科に出願した今年度の経過と、各大学の結果から考えたことを振り返ります。",
+        "tags": [
+          "特別選抜",
+          "東海大学（台湾）"
+        ]
+      }
+    }
   },
   {
     "slug": "special-admission-and-grades",

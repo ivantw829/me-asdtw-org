@@ -292,15 +292,16 @@ const SITE = {
   }
 
   /* ---------- 文章頁：複製文章網址（canonical，不帶查詢字串與錨點）。
-     只有能複製時才由 JS 插入，所以停用 JS 的掃描（Freego）不會看到無作用的按鈕；文章只有中文，字串直接寫中文 ---------- */
+     只有能複製時才由 JS 插入，所以停用 JS 的掃描（Freego）不會看到無作用的按鈕；中文字串直接寫在這裡，譯文頁的由 build-static.py 寫在 <article data-copy data-copied> ---------- */
   const artMeta = document.querySelector(".article[data-slug] .form.meta");
   if (artMeta) {
     const canon = document.querySelector('link[rel="canonical"]');
     const url = canon ? canon.href : location.origin + location.pathname;
+    const { copy = "複製文章連結", copied } = artMeta.closest(".article").dataset;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn";
-    btn.textContent = "複製文章連結";
+    btn.textContent = copy;
     // 舊式複製：剪貼簿 API 不存在或被拒（非 https、權限設定）時使用
     const legacyCopy = () => {
       const ta = document.createElement("textarea");
@@ -317,10 +318,10 @@ const SITE = {
     };
     let timer;
     const done = () => {
-      btn.textContent = "已複製連結";
-      announce("已複製文章連結");
+      btn.textContent = copied || "已複製連結";
+      announce(copied || "已複製文章連結");
       clearTimeout(timer);
-      timer = setTimeout(() => { btn.textContent = "複製文章連結"; }, 2000);
+      timer = setTimeout(() => { btn.textContent = copy; }, 2000);
     };
     btn.addEventListener("click", () => {
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(done).catch(() => {
@@ -726,13 +727,15 @@ const SITE = {
     gc.dataset.loaded = "1";
     gc.className = "box comments";
     gc.setAttribute("aria-labelledby", "comments-title");
-    gc.innerHTML = '<h2 id="comments-title"><span>留言</span></h2><div class="cell"></div>';
+    gc.innerHTML = `<h2 id="comments-title"><span>${esc(gc.dataset.title || "留言")}</span></h2><div class="cell"></div>`;
     const s = document.createElement("script");
     s.src = "https://giscus.app/client.js";
     s.async = true; s.crossOrigin = "anonymous";
     const set = { "repo": SITE.giscus.repo, "repo-id": SITE.giscus.repoId, "category": SITE.giscus.category, "category-id": SITE.giscus.categoryId,
-      "mapping": "pathname", "strict": "0", "reactions-enabled": "1", "emit-metadata": "0", "input-position": "top",
-      "theme": giscusStyle(), "lang": "zh-TW", "loading": "lazy" };
+      // 譯文與中文版共用同一串留言：term 等於 giscus 替中文版網址算出的 pathname
+      ...(LANG === ZH ? { "mapping": "pathname" } : { "mapping": "specific", "term": here.replace(/^\/(en|ja)\//, "").replace(/\.html$/, "") }),
+      "strict": "0", "reactions-enabled": "1", "emit-metadata": "0", "input-position": "top",
+      "theme": giscusStyle(), "lang": LANG === ZH ? "zh-TW" : LANG, "loading": "lazy" };
     Object.entries(set).forEach(([k, v]) => s.setAttribute("data-" + k, v));
     gc.querySelector(".cell").appendChild(s);
   };
