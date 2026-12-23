@@ -27,8 +27,8 @@
                               #   （scheduled-publish.yml，每 15 分鐘檢查）自動公開；date 可省略，會取公開日
   adult: true                 # 選填：18+ 文章，自動套用 mark-adult.py
   customOg: true              # 選填：自備分享圖。自行放 images/og/<slug>.jpg（1200×630），build-og.py 不會覆蓋
-  title_en: …／summary_en: …   # 選填：英文版列表（/en/）顯示的標題與摘要；沒填就顯示中文並標 lang
-  title_ja: …／summary_ja: …   # 選填：日文版列表（/ja/）用，同上。文章本文只有中文
+  title_en: …／summary_en: …   # 選填：英文標題與摘要。有譯文頁（en/articles/<slug>.html）時顯示在英文版列表，沒有時只供搜尋
+  title_ja: …／summary_ja: …   # 選填：日文標題與摘要，同上。這支腳本只產生中文頁；要翻譯全文，照 CLAUDE.md 的「文章譯文」做獨立頁
   ---
   內文 Markdown。支援：
     ## 大標、### 小標、#### 更小的標、段落、- 清單、1. 清單、| 表格 |、> 引言、--- 分隔線、```程式碼區塊```
@@ -38,7 +38,7 @@
     [[影片：https://youtu.be/影片ID｜影片標題]]  # 嵌入 YouTube（youtube-nocookie），下方附「在 YouTube 觀看」連結
     [[表格標題：…]]           # 放在表格前一行，成為表格的 <caption>（建議每張表都給）
     [[目錄]]                  # 舊寫法，會被忽略：目錄由 build-static.py 依大標自動產生
-    [[語言：en]] … [[語言：結束]]  # 包成 <div lang="en" id="en">，同頁雙語時給另一種語言的段落用（id 可當錨點 #en）
+    [[語言：en]] … [[語言：結束]]  # 舊寫法，包成 <div lang="en" id="en">，只有 macbook-lock-broken-keys 還在用；新譯文不要用，改做獨立頁（見 CLAUDE.md「文章譯文」）
     `code`、**粗體**、[文字](網址)、裸網址（自動變連結）
     最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊
 """
