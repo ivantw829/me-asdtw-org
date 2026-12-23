@@ -72,6 +72,13 @@ const SITE = {
     prefs.addEventListener("focusout", (e) => { if (prefs.open && e.relatedTarget && !prefs.contains(e.relatedTarget)) prefs.open = false; });
   }
 
+  /* 舊錨點 #en、#ja：以前譯文和中文放在同一頁，拆成獨立頁後，已分享出去的連結轉到那個語言的譯文頁 */
+  const oldLang = /^#(en|ja)$/.exec(location.hash);
+  if (oldLang && !document.getElementById(oldLang[1]) && document.querySelector(`link[rel="alternate"][hreflang="${oldLang[1]}"]`)) {
+    const to = document.querySelector(`.lang-switch a[hreflang="${oldLang[1]}"]`);
+    if (to) location.replace(to.href);
+  }
+
   /* ---------- 切換語言：保留篩選、展開狀態與閱讀位置 ----------
      篩選狀態都寫在網址查詢字串（文章 ?category/?tag/?q、作品／倡議／時間軸 ?category、行程 ?status/?date/?month/?past/?cal），
      語言連結的 href 隨時跟著目前的查詢字串（syncLangLinks），所以新分頁開啟、複製連結與預先渲染也都帶得到。
