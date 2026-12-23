@@ -21,7 +21,7 @@
   <url><loc>https://me.asdtw.org/en/advocacy</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/en/timeline</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/en/projects</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/en/uses</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/en/uses</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/en/events</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/en/articles</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/ja/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority></url>
@@ -33,16 +33,15 @@
   <url><loc>https://me.asdtw.org/ja/advocacy</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/ja/timeline</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/ja/projects</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://me.asdtw.org/ja/uses</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/ja/uses</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/ja/events</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/ja/articles</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://me.asdtw.org/articles/military-exemption-medical-records</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/116-thu-sociology-admitted</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/special-admission-and-grades</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
-  <url><loc>https://me.asdtw.org/articles/threads-account-suspended</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/minor-psychiatry-guardian-podcast</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/116-ntu-sociology-interview</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
-  <url><loc>https://me.asdtw.org/articles/macbook-lock-broken-keys</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://me.asdtw.org/articles/macbook-lock-broken-keys</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/subtitle-proofreader-guide</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/npp-5th-party-representative-statement</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/npp-member-rights-guide</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
@@ -50,12 +49,18 @@
   <url><loc>https://me.asdtw.org/articles/autism-youth-identity-essay</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/build-discord-server-with-ouo-bot</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://me.asdtw.org/articles/116-fju-sociology-interview</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://me.asdtw.org/en/articles/116-fju-sociology-interview</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/en/articles/116-ntu-sociology-interview</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/en/articles/116-thu-sociology-admitted</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/en/articles/macbook-lock-broken-keys</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/en/articles/military-exemption-medical-records</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/en/articles/minor-psychiatry-guardian-podcast</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/ja/articles/116-fju-sociology-interview</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/ja/articles/116-ntu-sociology-interview</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/ja/articles/116-thu-sociology-admitted</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/ja/articles/macbook-lock-broken-keys</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/ja/articles/military-exemption-medical-records</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://me.asdtw.org/ja/articles/minor-psychiatry-guardian-podcast</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/events/2026-12-20-sbipt-rally</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/events/2026-12-12-human-rights-market</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://me.asdtw.org/events/2026-12-12-palestine-solidarity-march</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>

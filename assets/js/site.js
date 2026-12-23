@@ -248,6 +248,8 @@ const SITE = {
   const announce = (msg) => { if (status) status.textContent = msg; };
 
   if ("ResizeObserver" in window) {
+    // 文章頁不抓 i18n.json，這兩個名稱直接寫在這裡
+    const [tableName, codeName, colon] = { en: ["Table", "Code", ": "], ja: ["表", "コード", "："] }[root.lang] || ["表格", "程式碼", "："];
     const watch = (box, label) => {
       const ro = new ResizeObserver(() => {
         const on = box.scrollWidth > box.clientWidth + 1;
@@ -261,9 +263,9 @@ const SITE = {
       box.className = "table-wrap";
       t.before(box);
       box.appendChild(t);
-      watch(box, t.caption ? `表格：${t.caption.textContent.trim()}` : `表格 ${i + 1}`);
+      watch(box, t.caption ? `${tableName}${colon}${t.caption.textContent.trim()}` : `${tableName} ${i + 1}`);
     });
-    document.querySelectorAll(".prose pre").forEach((el, i) => watch(el, `程式碼 ${i + 1}`));
+    document.querySelectorAll(".prose pre").forEach((el, i) => watch(el, `${codeName} ${i + 1}`));
   }
 
   /* ---------- 窄螢幕才收合的區塊（data-fold：文章目錄、行程月曆） ----------
