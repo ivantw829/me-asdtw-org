@@ -14,7 +14,7 @@
 | [經歷](https://me.asdtw.org/timeline) | 倡議、政策參與、社會服務與研習的時間軸 |
 | [贊助](https://me.asdtw.org/sponsor) | 我做什麼、贊助會用在哪裡、贊助方案與聯絡方式 |
 
-頁首的「顯示」可以調整明暗、字級、內文字體與標題方向，預設跟隨裝置設定。網站有繁體中文、English、日本語三種版本（文章只有中文）。
+頁首的「顯示」可以調整明暗、字級、內文字體與標題方向，預設跟隨裝置設定。網站有繁體中文、English、日本語三種版本（文章多數只有中文，部分有英文與日文譯文）。
 
 版面照臺灣選舉公報的體例設計；前一版「舉牌」設計保留在 [`archive/placard`](https://github.com/ivantw829/me-asdtw-org/tree/archive/placard) 分支。
 

@@ -2,7 +2,7 @@
 """通知 Bing 等搜尋引擎（IndexNow）有新頁面或更新。只用標準函式庫。
 
 GitHub Actions（.github/workflows/indexnow.yml）在 main 有新 commit 時執行：
-  - 比對上一個 commit，找出新增／修改的 articles/*.html（排除草稿與 18+ 文章）
+  - 比對上一個 commit，找出新增／修改的 articles/*.html 與 en/、ja/ 的譯文（排除草稿與 18+ 文章）
   - 有變動就連同首頁與文章列表一起送出；等頁面真的上線（HTTP 200）後才送
 用法：
   python3 authoring/indexnow.py --dry-run     只列出會送出的網址
@@ -18,6 +18,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+from siteurl import locale_article_pages
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOST = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
@@ -41,14 +43,14 @@ def main() -> None:
     articles = json.loads((ROOT / "data" / "articles.json").read_text(encoding="utf-8"))
     public = {a["slug"] for a in articles if not a.get("draft") and not a.get("adult")}
     if every:
-        slugs = public
+        pages = {f"articles/{s}.html" for s in public}
+        pages |= {p.relative_to(ROOT).as_posix() for p in locale_article_pages() if p.stem in public}
     else:
-        changed = changed_files()
-        slugs = {pathlib.Path(f).stem for f in changed if re.fullmatch(r"articles/[^/]+\.html", f)} & public
-    if not slugs:
+        pages = {f for f in changed_files() if re.fullmatch(r"(?:(?:en|ja)/)?articles/[^/]+\.html", f) and pathlib.Path(f).stem in public}
+    if not pages:
         print("沒有需要通知的文章。")
         return
-    urls = [f"{BASE}/", f"{BASE}/articles"] + [f"{BASE}/articles/{s}" for s in sorted(slugs)]
+    urls = [f"{BASE}/", f"{BASE}/articles"] + [f"{BASE}/{p.removesuffix('.html')}" for p in sorted(pages)]
     print("要送出：\n  " + "\n  ".join(urls))
     if dry:
         return

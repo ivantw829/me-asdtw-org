@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""文章圖片響應式：替 articles/*.html 裡寬度超過 800px 的站內圖片產生 800px 版本，並補上 srcset／sizes。只用標準函式庫＋cwebp。
+"""文章圖片響應式：替 articles/*.html（含 en/articles/、ja/articles/ 的譯文）裡寬度超過 800px 的站內圖片產生 800px 版本，並補上 srcset／sizes。只用標準函式庫＋cwebp。
 
 為什麼：文章圖一律輸出成最寬 1600px 的 webp。內文欄寬約 716px，一般螢幕與多數手機用 800px 的版本就夠，
         不必下載整張 1600px；高解析螢幕仍會自動選原圖。
@@ -24,6 +24,8 @@ import shutil
 import subprocess
 import sys
 
+from siteurl import locale_article_pages
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SMALL_W = 800
 SUFFIX = f"-{SMALL_W}"
@@ -34,9 +36,10 @@ SIZES = {"prose": "(max-width: 764px) calc(100vw - 48px), 716px",
 
 # 第一張圖前面的文字（標籤、標題、摘要、日期與開頭段落）少於這個字數，就當作第一屏看得到
 TOP_CHARS = 300
+LATIN_RATIO = 3  # 英文頁以字母計，同樣的版面大約是中文字數的三倍
 
 IMG = re.compile(r'<img\b[^>]*>')
-SRC = re.compile(r'\bsrc="(\.\./images/articles/([^"/]+)/([^"/]+)\.webp)"')
+SRC = re.compile(r'\bsrc="(((?:\.\./)+images/articles/([^"/]+)/)([^"/]+)\.webp)"')
 
 
 def attr(tag: str, name: str):
@@ -48,13 +51,13 @@ def desired(tag: str, wide: bool = False):
     """回傳 (新的 <img> 標籤, 原圖路徑, 小圖路徑)；這張圖不需要 srcset 時回傳 None。
     wide：圖片在 <figure class="wide"> 裡（寬度同封面）。"""
     m = SRC.search(tag)
-    if not m or m.group(3).endswith(SUFFIX):
+    if not m or m.group(4).endswith(SUFFIX):
         return None
     width = attr(tag, "width")
     if not (width and width.isdigit() and int(width) > SMALL_W):
         return None
-    src, slug, stem = m.groups()
-    small_src = f"../images/articles/{slug}/{stem}{SUFFIX}.webp"
+    src, folder_url, slug, stem = m.groups()
+    small_src = f"{folder_url}{stem}{SUFFIX}.webp"
     extra = f' srcset="{small_src} {SMALL_W}w, {src} {width}w" sizes="{SIZES["cover" if wide or stem == "cover" else "prose"]}"'
     bare = re.sub(r'\s+(?:srcset|sizes)="[^"]*"', "", tag)
     new = bare.replace(m.group(0), m.group(0) + extra, 1)
@@ -66,7 +69,8 @@ def prioritize(text: str) -> str:
     """第一屏的主圖立即載入，並提高下載優先順序。"""
     start = text.find("<article")
     m = IMG.search(text, start) if start >= 0 else None
-    if not m or len(re.sub(r"<[^>]*>|\s", "", text[start:m.start()])) >= TOP_CHARS:
+    limit = TOP_CHARS * (LATIN_RATIO if '<html lang="en">' in text else 1)
+    if not m or len(re.sub(r"<[^>]*>|\s", "", text[start:m.start()])) >= limit:
         return text
     tag = re.sub(r'\s+(?:loading|fetchpriority)="[^"]*"', "", m.group(0))
     tag = tag[:-1].rstrip() + ' fetchpriority="high">'
@@ -86,6 +90,7 @@ def main() -> int:
     force = "--force" in args
     slugs = [a for a in args if not a.startswith("--")]
     pages = [ROOT / "articles" / f"{s}.html" for s in slugs] if slugs else sorted((ROOT / "articles").glob("*.html"))
+    pages += [p for p in locale_article_pages() if not slugs or p.stem in slugs]
     stale, changed = [], []
     for page in pages:
         if not page.exists():

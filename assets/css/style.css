@@ -200,7 +200,7 @@ legend { font: 900 1.05rem/1.4 var(--ming); margin-bottom: .4rem; }
 .article-cover { margin-bottom: 1.6rem; max-width: 52rem; } .article-cover img { display: block; width: 100%; border: var(--r) solid var(--line); } .article-cover figcaption { margin-top: .45rem; color: var(--soft); font-size: .96rem; line-height: 1.6; }
 .prose .video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: var(--r) solid var(--line); background: var(--label); } .prose cite { display: block; margin-top: .4rem; font-style: normal; color: var(--soft); } .article-sources { margin-top: 3rem; } .article-sources li + li { margin-top: .4rem; }
 .side .acts { margin: 0; } .prose [id], .box[id], .box > [id], .ev[id] { scroll-margin-top: 1rem; }
-.nbs ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); } .nbs a { display: block; height: 100%; padding: 1rem var(--pad); font: 900 1.15rem/1.5 var(--ming); text-decoration: none; } .nbs a:hover { text-decoration: underline; } .nbs li + li { border-top: var(--r) solid var(--line); } .nbs span { display: block; font: var(--wt) 1rem/1.5 var(--text); }
+.nbs ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); } .nbs a { display: block; height: 100%; padding: 1rem var(--pad); font: 900 1.15rem/1.5 var(--ming); text-decoration: none; } .nbs a:hover { text-decoration: underline; } .nbs li + li { border-top: var(--r) solid var(--line); } .nbs a > span:first-child { display: block; font: var(--wt) 1rem/1.5 var(--text); }
 .read { border-bottom: var(--r) solid var(--line); }
 
 /* ---------- 多語 ---------- */

@@ -8,7 +8,7 @@
         （2026-12-17 它曾把錯誤頁快取在帶本站 Origin 的請求上，整站退回系統字型）。emfont 只在建置時用到。
 
 怎麼算用字：
-  掃根目錄、en/、articles/、events/ 的 HTML（日文頁 ja/ 維持 Google Fonts，不在此列），
+  掃根目錄、en/、articles/、en/articles/、events/ 的 HTML（日文頁 ja/ 維持 Google Fonts，不在此列），
   依 assets/css/style.css 裡宣告 font-family／font-weight 的規則，推導每段文字會用到哪個字重（寧可多算）。
   內文（--text）可以由讀者改成黑體，所以明體與黑體都收。
   數字用的 zevhei-digits.woff2 是固定的檔案（只有數字與日期符號），由 style.css 直接宣告，不歸這支程式管。
@@ -43,7 +43,7 @@ import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 
-from siteurl import article_pages
+from siteurl import article_pages, locale_article_pages
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "authoring" / "fonts.json"
@@ -297,7 +297,7 @@ def needed() -> tuple:
         return need
 
     site = collect(p for pattern in SITE_GLOBS for p in sorted(ROOT.glob(pattern)))
-    article = collect(article_pages())
+    article = collect(article_pages() + [p for p in locale_article_pages() if ROOT / "ja" not in p.parents])
     everywhere = set(ALWAYS) | {c for c in content if not c.isspace()} | dynamic_chars()
     for f in FACE_IDS:
         site[f] |= everywhere
@@ -370,7 +370,7 @@ def download(url: str) -> bytes:
             req = urllib.request.Request(f"{url}?dl={int(time.time())}", headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=120) as r:
                 data = r.read()
-            if data[:4] == b"wOF2" and len(data) > 1000:
+            if data[:4] == b"wOF2" and int.from_bytes(data[8:12], "big") == len(data):  # 檔頭記載的總長度；只補一個字時檔案不到 1 KB
                 return data
             last = f"拿到的不是 woff2（{data[:40]!r}）"
         except (urllib.error.URLError, TimeoutError) as e:

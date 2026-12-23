@@ -6,6 +6,7 @@
   images/og/<頁面>.jpg         關於、經歷、文章列表、贊助
   images/og/<slug>.jpg         每篇已發布文章（標題、標籤、日期取自 data/articles.json；
                                articles.json 標 customOg 的文章用自備的圖，這裡不產生也不覆蓋）
+  images/og/<en|ja>/articles/<slug>.jpg  文章譯文（標題與標籤取自 articles.json 的 i18n；customOg 只管中文版，譯文一律自動產生）
   images/og/events/<slug>.jpg  每場公開行程（標題、日期、地點、狀態與分類取自 data/events.json）
 
 用法：
@@ -25,6 +26,9 @@ import sys
 import tempfile
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+
+from i18n import tr
+from siteurl import locale_article_pages
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CARD = ROOT / "authoring" / "og" / "card.html"
@@ -101,6 +105,14 @@ def main() -> None:
             continue
         jobs.append((ROOT / "images" / "og" / f"{a['slug']}.jpg",
                      dict(kind="article", title=a["title"], tags=",".join(a.get("tags", [])), date=a["date"])))
+
+    by_slug = {a["slug"]: a for a in articles}
+    for page in locale_article_pages():
+        a, lang = by_slug.get(page.stem), page.parent.parent.name
+        if a is None or (only and page.stem not in only):
+            continue
+        jobs.append((ROOT / "images" / "og" / lang / "articles" / f"{page.stem}.jpg",
+                     dict(kind="article", title=tr(a, "title", lang)[0], tags=",".join(tr(a, "tags", lang)[0] or []), date=a["date"], lang=lang)))
 
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
     for ev in events:

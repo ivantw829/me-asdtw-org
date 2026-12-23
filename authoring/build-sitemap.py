@@ -4,7 +4,7 @@
 lastmod 只反映內容更新。Google 只在 lastmod 持續準確時才採用，所以改版面、CSS／JS 版本碼、
 共用頁首頁尾都不算更新：
   - 文章：更新日期（updated），沒有就用文章日期
-  - 站台頁面與單場行程：data/lastmod.json 記著每頁的內容雜湊與日期。雜湊取自標題、摘要、結構化資料，
+  - 站台頁面、文章的譯文與單場行程：data/lastmod.json 記著每頁的內容雜湊與日期。雜湊取自標題、摘要、結構化資料，
     以及 <main> 裡的文字、連結與圖片；雜湊變了才把日期改成今天（台灣時間）
 不看 git 歷史，所以 CI 的淺層 clone 也能得到相同結果。
 要在 build-static.py 之後執行（各頁清單由它寫入）；pre-commit 會自動跑，一般不需要手動跑。
@@ -18,13 +18,14 @@ import re
 import sys
 
 import wrap
+from siteurl import locale_article_pages
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RECORD = ROOT / "data" / "lastmod.json"
 SITEMAP = ROOT / "sitemap.xml"
 TAIPEI = datetime.timezone(datetime.timedelta(hours=8))
 
-SHELL = re.compile(r"<nav\b[^>]*\bdata-(?:site-subnav|article-toc)\b.*?</nav>|<!--filter:start-->.*?<!--filter:end-->", re.S)
+SHELL = re.compile(r"<nav\b[^>]*\bdata-(?:site-subnav|article-toc|article-nav)\b.*?</nav>|<!--filter:start-->.*?<!--filter:end-->", re.S)
 KEEP_ATTR = re.compile(r'\s(?:href|src|alt)="([^"]*)"')
 
 
@@ -66,6 +67,9 @@ def main() -> None:
     for a in sorted(load("data/articles.json"), key=lambda a: a["date"], reverse=True):
         if not (a.get("draft") or a.get("adult") or a.get("externalUrl")):
             urls.append((f"articles/{a['slug']}", a.get("updated") or a["date"], "0.7"))
+    for p in locale_article_pages():
+        rel = p.relative_to(ROOT).as_posix()
+        urls.append((rel.removesuffix(".html"), lastmod(rel), "0.6"))
     for ev in sorted(load("data/events.json"), key=lambda e: (e["date"], e.get("startTime") or ""), reverse=True):
         if not ev.get("noindex"):
             urls.append((f"events/{ev['slug']}", lastmod(f"events/{ev['slug']}.html"), "0.6"))

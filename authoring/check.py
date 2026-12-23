@@ -7,6 +7,7 @@
 from __future__ import annotations
 import html
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -14,12 +15,15 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "authoring"))
-from i18n import ZH, LANGS, PREFIX, OG_LOCALE, TRANSLATABLE, lang_of  # noqa: E402
-from siteurl import article_pages  # noqa: E402
+from i18n import ZH, LANGS, PREFIX, OG_LOCALE, TRANSLATABLE, esc, fmt_date, label, lang_of, t as tx, tr  # noqa: E402
+from siteurl import article_exists, article_pages, locale_article_pages  # noqa: E402
 
 errors: list[str] = []
 # 多語頁面：英文 en/、日文 ja/，檔名與根目錄中文頁相同
 LOCALE_PAGES = [p for lg in LANGS if lg != ZH for p in sorted((ROOT / PREFIX[lg]).glob("*.html"))]
+# 中文文章與手寫的譯文（en/articles/、ja/articles/）
+LOCALE_ARTICLES = locale_article_pages()
+ARTICLE_FILES = article_pages() + LOCALE_ARTICLES
 
 
 def err(msg: str) -> None:
@@ -256,7 +260,7 @@ for a in articles:
     elif not page.exists():
         err(f"articles/{slug}.html：articles.json 有登錄但檔案不存在")
 
-for page in article_pages():
+for page in ARTICLE_FILES:
     rel = page.relative_to(ROOT).as_posix()
     text = page.read_text(encoding="utf-8")
     slug = page.stem
@@ -300,7 +304,7 @@ for ep in event_pages:
     if ep.stem not in seen_ev:
         err(f"events/{ep.name}：檔案存在但沒有登錄在 data/events.json（請執行 python3 authoring/build-static.py）")
 
-pages = [p for p in ROOT.glob("*.html")] + LOCALE_PAGES + article_pages() + event_pages
+pages = [p for p in ROOT.glob("*.html")] + LOCALE_PAGES + ARTICLE_FILES + event_pages
 for page in sorted(pages):
     rel = page.relative_to(ROOT).as_posix()
     text = page.read_text(encoding="utf-8")
@@ -341,8 +345,15 @@ for page in sorted(pages):
         err(f"{rel}：內文元素的 lang 與網頁相同（Freego HM2310200C，同語系不要另標）：{m.group(0)[:90]}")
     if want_lang != ZH:
         # 外語頁連到只有中文的文章或行程時，連結要標 hreflang，讓使用者事先知道（WCAG 2.4.4）
-        for m in re.finditer(r'<a\b[^>]*\bhref="(?:\.\./|/)(?:articles|events)/[^"]+"[^>]*>', text):
-            if f'hreflang="{ZH}"' not in m.group(0):
+        for m in re.finditer(r'<a\b[^>]*\bhref="([^"#?:]+)[^"]*"[^>]*>', text):
+            href = m.group(1)
+            dest = (ROOT / href.lstrip("/")) if href.startswith("/") else (page.parent / href)
+            dest = pathlib.Path(os.path.normpath(dest))
+            if dest.parent not in (ROOT / "articles", ROOT / "events") or f' lang="{ZH}"' in m.group(0):
+                continue   # 帶 lang 的是頁首的語言切換
+            if dest.parent.name == "articles" and article_exists(dest.name, want_lang):
+                err(f"{rel}：這篇文章已有本頁語言的譯文，連結應改成 {PREFIX[want_lang]}articles/{dest.name}，並拿掉「中文」提示：{m.group(0)[:90]}")
+            elif f'hreflang="{ZH}"' not in m.group(0):
                 err(f"{rel}：連到中文內容的連結缺少 hreflang=\"{ZH}\"：{m.group(0)[:90]}")
     if 'class="skip" href="#main"' not in text or '<main id="main">' not in text:
         err(f"{rel}：缺少「跳到主要內容」連結或 <main id=\"main\"> 目標（WCAG 2.4.1）")
@@ -400,7 +411,7 @@ for rel, pat in (("assets/css/style.css", r'href="[^"?#]*assets/css/style\.css(\
                  ("assets/js/site.js", r'src="[^"?#]*assets/js/site\.js(\?v=[0-9a-f]{8})?"'),
                  ("assets/fonts/fonts.css", r'href="[^"?#]*assets/fonts/fonts\.css(\?v=[0-9a-f]{8})?"')):
     ver = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:8]
-    for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + article_pages() + event_pages:
+    for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + ARTICLE_FILES + event_pages:
         for m in re.finditer(pat, page.read_text(encoding="utf-8")):
             if m.group(1) != f"?v={ver}":
                 err(f"{page.relative_to(ROOT).as_posix()}：{rel} 的版本碼不是最新（應為 ?v={ver}），請執行 python3 authoring/build-assets.py")
@@ -409,16 +420,15 @@ for rel, pat in (("assets/css/style.css", r'href="[^"?#]*assets/css/style\.css(\
 _r = subprocess.run([sys.executable, str(ROOT / "authoring" / "build-srcset.py"), "--check"], capture_output=True, text=True)
 if _r.returncode != 0:
     err(_r.stderr.strip() or _r.stdout.strip() or "build-srcset.py --check 失敗")
-for page in article_pages():
+for page in ARTICLE_FILES:
     for _set in re.findall(r'\bsrcset="([^"]*)"', page.read_text(encoding="utf-8")):
         for _cand in _set.split(","):
             _url = _cand.strip().split(" ")[0]
             if _url and not _url.startswith(SKIP) and not (page.parent / _url).resolve().is_file():
-                err(f"articles/{page.name}：找不到 srcset 指到的圖片「{_url}」")
+                err(f"{page.relative_to(ROOT).as_posix()}：找不到 srcset 指到的圖片「{_url}」")
 
 # ---------- 3.6 字型子集（emfont） ----------
 # 中文、英文頁與文章、行程頁的源流明體與思源黑體由 emfont 依全站用字切出（authoring/build-fonts.py）；日文頁維持 Google Fonts。
-import os
 _r = subprocess.run([sys.executable, str(ROOT / "authoring" / "build-fonts.py"), "--check"], capture_output=True, text=True)
 if _r.returncode != 0:
     _msg = _r.stderr.strip() or _r.stdout.strip() or "build-fonts.py --check 失敗"
@@ -427,7 +437,7 @@ if _r.returncode != 0:
     else:
         err(_msg)
 _ja_dir = ROOT / PREFIX["ja"]
-for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + article_pages() + event_pages + [ROOT / "authoring" / "article-template.html"]:
+for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + ARTICLE_FILES + event_pages + [ROOT / "authoring" / "article-template.html"]:
     if _ja_dir in page.parents:
         continue
     _text = page.read_text(encoding="utf-8")
@@ -522,7 +532,7 @@ if domain:
             if _r.returncode != 0:
                 err(_r.stderr.strip() or _r.stdout.strip() or "build-feed.py --check 失敗")
     FEED_TAG = f'<link rel="alternate" type="application/atom+xml" title="賴奕帆｜文章" href="https://{domain}/feed.xml">'
-    for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + article_pages() + event_pages:
+    for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + ARTICLE_FILES + event_pages:
         if FEED_TAG not in page.read_text(encoding="utf-8"):
             err(f"{page.relative_to(ROOT).as_posix()}：缺少 Atom 訂閱源的 autodiscovery <link>（見 index.html 的 <head>）")
 
@@ -553,7 +563,7 @@ if manifest is not None:
     sizes = {i.get("sizes") for i in manifest.get("icons", []) if "maskable" in i.get("purpose", "any")}
     if "512x512" not in sizes:
         err("manifest.webmanifest：缺少 512x512 的 maskable 圖示（Android 安裝用）")
-for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + article_pages() + event_pages:
+for page in sorted(ROOT.glob("*.html")) + LOCALE_PAGES + ARTICLE_FILES + event_pages:
     if MANIFEST_TAG not in page.read_text(encoding="utf-8"):
         err(f"{page.relative_to(ROOT).as_posix()}：<head> 缺少 {MANIFEST_TAG}（見 index.html）")
 
@@ -608,11 +618,12 @@ if domain:
             err(f"{rel}：og:url 應為 {want_url}")
         if meta(text, "og:locale") != OG_LOCALE[lang_of(rel)]:
             err(f"{rel}：og:locale 應為 {OG_LOCALE[lang_of(rel)]}")
-        # 三語都有的頁面：hreflang 必須互相對應且含 x-default
-        if "/" not in rel or lang_of(rel) != ZH:
-            name = rel.split("/")[-1]
-            if all((ROOT / PREFIX[lg] / name).exists() for lg in LANGS):
-                for lg in list(LANGS) + ["x-default"]:
+        # 三語都有的站台頁，以及有翻譯的文章：hreflang 必須互相對應且含 x-default
+        if "/" not in rel or rel.startswith("articles/") or lang_of(rel) != ZH:
+            name = rel.removeprefix(PREFIX[lang_of(rel)])
+            have = [lg for lg in LANGS if (ROOT / PREFIX[lg] / name).exists()]
+            if len(have) >= (2 if name.startswith("articles/") else len(LANGS)):
+                for lg in have + ["x-default"]:
                     target = PREFIX[ZH if lg == "x-default" else lg] + name
                     tpath = target.removesuffix("index.html") if target.endswith("index.html") else target.removesuffix(".html")
                     if f'<link rel="alternate" hreflang="{lg}" href="{base}/{tpath}">' not in text:
@@ -676,6 +687,44 @@ if domain:
                     pass
             if '"@type":"BreadcrumbList"' not in text:
                 err(f"{rel}：缺少 BreadcrumbList 結構化資料（ld+json）")
+        # 文章譯文專屬：標題、摘要、標籤取自 articles.json 的 i18n，日期與段落結構和中文版一致
+        if page in LOCALE_ARTICLES and page.stem in by_slug:
+            a, lg = by_slug[page.stem], lang_of(rel)
+            if a.get("draft") or a.get("adult") or a.get("externalUrl"):
+                err(f"{rel}：草稿、18+ 與外連文章不能有譯文（先公開中文版再加；成年確認目前只有中文）")
+            missing = [k for k in ("title", "summary", "tags") if tr(a, k, lg)[1]]
+            if missing:
+                err(f"{rel}：有譯文的文章，articles.json 的 i18n.{lg} 必須有 {missing}")
+                continue
+            title, summary, tags = (tr(a, k, lg)[0] for k in ("title", "summary", "tags"))
+            url_img = f"{base}/images/og/{lg}/articles/{page.stem}.jpg"
+            published_, modified = a["date"], a.get("updated") or a["date"]
+            tag_metas = [html.unescape(x) for x in re.findall(r'<meta property="article:tag" content="([^"]*)"', text)]
+            for what, got, want in (("og:type", meta(text, "og:type"), "article"), ("og:title", meta(text, "og:title"), title),
+                                    ("twitter:title", meta(text, "twitter:title", "name"), title), ("og:description", meta(text, "og:description"), summary),
+                                    ("twitter:description", meta(text, "twitter:description", "name"), summary),
+                                    ("article:published_time", meta(text, "article:published_time"), published_), ("og:image", meta(text, "og:image"), url_img),
+                                    ("article:tag", tag_metas, tags)):
+                if got != want:
+                    err(f"{rel}：{what} 應為 {want}（取自 articles.json 的 i18n.{lg}）")
+            rows = [(tx(lg, "thDate"), f'<time datetime="{published_}">{fmt_date(lg, published_)}</time>')]
+            if a.get("updated"):
+                rows.append((tx(lg, "thUpdated"), f'<time datetime="{modified}">{fmt_date(lg, modified)}</time>'))
+            for k, v in rows:
+                if f"<dt>{k}</dt><dd>{v}</dd>" not in text:
+                    err(f"{rel}：文章資訊缺少或過期：{k} {v}")
+            if f">{esc(label(lg, a['category']))}</a></dd>" not in text:
+                err(f"{rel}：分類應顯示為 {label(lg, a['category'])}")
+            lds = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)]
+            art = next((x for x in lds if x.get("@type") == "Article"), {})
+            if (art.get("headline"), art.get("description"), art.get("datePublished"), art.get("dateModified"), art.get("inLanguage")) != (title, summary, published_, modified, lg):
+                err(f"{rel}：ld+json 的 headline／description／日期／inLanguage 與 articles.json 不一致")
+            if not any(x.get("@type") == "BreadcrumbList" for x in lds):
+                err(f"{rel}：缺少 BreadcrumbList 結構化資料（ld+json）")
+            # 中文版增刪段落、圖片或連結後，譯文要跟著改；文字修改檢查不出來
+            shape = lambda s: re.findall(r"<(h[2-4]|p|li|figure|hr|table)\b", s[s.find('<div class="copy">'):s.find("</article>")]) + re.findall(r'\bsrc="(?:\.\./)+(images/[^"]+)"', s)
+            if shape(text) != shape((ROOT / "articles" / page.name).read_text(encoding="utf-8")):
+                err(f"{rel}：段落或圖片的結構與 articles/{page.name} 不同（中文版改了，譯文要一起改）")
         # 單場公開行程頁專屬：與 data/events.json 一致
         if rel.startswith("events/") and page.stem in ev_by_slug:
             ev = ev_by_slug[page.stem]
