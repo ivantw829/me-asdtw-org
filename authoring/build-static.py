@@ -128,10 +128,10 @@ def lang_switch(rel: str, c: Ctx) -> str:
 
 
 def vote(name: str, value: str, inner: str, on: bool = False) -> str:
-    """圈選格（單選鈕）。inner 是已跳脫的 HTML。"""
+    """圈選格（單選鈕）。inner 是已跳脫的 HTML。<label> 要放在 <input> 後面，不能包住它（Freego HM1130104C）。"""
     fid = f"{name}-{hashlib.sha256(value.encode()).hexdigest()[:6]}" if value else f"{name}-all"
-    return (f'<label class="vote" for="{fid}"><input type="radio" id="{fid}" name="{name}" value="{esc(value)}"{" checked" if on else ""}>'
-            f'<span>{inner}</span></label>')
+    return (f'<span class="vote"><input type="radio" id="{fid}" name="{name}" value="{esc(value)}"{" checked" if on else ""}>'
+            f'<label for="{fid}">{inner}</label></span>')
 
 
 def prefs(c: Ctx) -> str:

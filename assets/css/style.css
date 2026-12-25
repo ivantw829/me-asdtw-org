@@ -89,13 +89,13 @@ legend { font: 900 1.05rem/1.4 var(--ming); margin-bottom: .4rem; }
 .votes, .votes ul { display: flex; flex-wrap: wrap; padding-inline-start: var(--r); }
 .vote { position: relative; display: block; margin: 0 0 calc(-1 * var(--r)) calc(-1 * var(--r)); color: inherit; font: 700 1rem/1.35 var(--ming); text-decoration: none; cursor: pointer; }
 .vote input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.vote > span { display: flex; align-items: center; height: 100%; min-height: 2.9rem; padding-inline-end: .9rem; border: var(--r) solid var(--line); background: var(--paper); }
-.vote > span::before, .btn::before { content: ""; flex: none; inline-size: 2.7rem; align-self: stretch; margin-inline-end: .8rem; border-inline-end: var(--r) solid var(--line); background: center / 0 no-repeat; }
-.vote:hover > span::before, .btn:hover::before { background-image: var(--ghost); background-size: 1.95rem; }
-.vote[aria-current] > span::before, .vote input:checked + span::before, .btn[aria-pressed="true"]::before { background-image: var(--stamp); background-size: 1.95rem; }
-.vote[aria-current] > span, .vote input:checked + span { background: var(--tint); font-family: var(--ming); font-weight: 900; }
-.vote:hover { background: none; } .vote:hover > span { text-decoration: underline; text-underline-offset: .24em; }
-.vote input:focus-visible + span, a.vote:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; box-shadow: 0 0 0 7px var(--halo); position: relative; z-index: 2; }
+.vote > :is(span, label) { display: flex; align-items: center; height: 100%; min-height: 2.9rem; padding-inline-end: .9rem; border: var(--r) solid var(--line); background: var(--paper); cursor: pointer; }
+.vote > :is(span, label)::before, .btn::before { content: ""; flex: none; inline-size: 2.7rem; align-self: stretch; margin-inline-end: .8rem; border-inline-end: var(--r) solid var(--line); background: center / 0 no-repeat; }
+.vote:hover > :is(span, label)::before, .btn:hover::before { background-image: var(--ghost); background-size: 1.95rem; }
+.vote[aria-current] > span::before, .vote input:checked + label::before, .btn[aria-pressed="true"]::before { background-image: var(--stamp); background-size: 1.95rem; }
+.vote[aria-current] > span, .vote input:checked + label { background: var(--tint); font-family: var(--ming); font-weight: 900; }
+.vote:hover { background: none; } .vote:hover > :is(span, label) { text-decoration: underline; text-underline-offset: .24em; }
+.vote input:focus-visible + label, a.vote:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; box-shadow: 0 0 0 7px var(--halo); position: relative; z-index: 2; }
 .vote b { margin-inline-start: .35em; font: 400 1.05rem/1 var(--num); }
 .acts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 .btn { display: inline-flex; align-items: center; min-block-size: 2.9rem; padding: 0; padding-inline-end: 1rem; border: 2px solid var(--line); border-radius: 0; background: var(--paper) !important; color: var(--ink); font: 700 1rem/1.35 var(--ming); text-decoration: none; cursor: pointer; }
@@ -332,18 +332,18 @@ legend { font: 900 1.05rem/1.4 var(--ming); margin-bottom: .4rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  .vote input:checked + span::before { animation: press .16s ease-out; }
+  .vote input:checked + label::before { animation: press .16s ease-out; }
   @keyframes press { from { background-size: 3rem; } }
 }
 @media (prefers-contrast: more) { :root { --soft: var(--ink); --tint: var(--paper); --line: var(--ink); --r: 2px; } }
-@media (forced-colors: active) { .find select { appearance: auto; } .prefs summary { border: 2px solid ButtonText; } .vote[aria-current] > span, .vote input:checked + span { outline: 3px solid Highlight; outline-offset: -4px; } a[target="_blank"]::after { background: LinkText; forced-color-adjust: none; } .hl { text-decoration: underline; } }
+@media (forced-colors: active) { .find select { appearance: auto; } .prefs summary { border: 2px solid ButtonText; } .vote[aria-current] > span, .vote input:checked + label { outline: 3px solid Highlight; outline-offset: -4px; } a[target="_blank"]::after { background: LinkText; forced-color-adjust: none; } .hl { text-decoration: underline; } }
 @container page (max-width: 20.5rem) { .planks ul { grid-template-columns: minmax(0, 1fr); } .planks li:nth-child(even) { border-inline-start: 0; } }
 @container page (max-width: 23rem) { .mast { gap: 0 .6rem; padding-inline: 10px; } .brand { font-size: 1.45rem; } .lang-switch { gap: .7rem; } .prefs summary { padding-inline: .7rem; } }
 /* 窄螢幕的篩選：兩欄等寬，少佔幾行；英文的分類名稱太長，維持依內容排列 */
 @container page (min-width: 21rem) and (max-width: 38rem) {
   :root:not(:lang(en)) .choose {
     .votes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .vote > span { padding-inline-end: .3rem; } .vote > span::before { inline-size: 2.2rem; margin-inline-end: .55rem; } .vote:hover > span::before, .vote input:checked + span::before { background-size: 1.7rem; } .vote b { white-space: nowrap; }
+    .vote > :is(span, label) { padding-inline-end: .3rem; } .vote > :is(span, label)::before { inline-size: 2.2rem; margin-inline-end: .55rem; } .vote:hover > :is(span, label)::before, .vote input:checked + label::before { background-size: 1.7rem; } .vote b { white-space: nowrap; }
   }
 }
 @container page (min-width: 21rem) and (max-width: 38rem) { .choose { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } .find label { font-size: 1rem; } .find select { padding-inline: .6rem 2.1rem; background-position: right .7rem center; } }
@@ -355,7 +355,7 @@ legend { font: 900 1.05rem/1.4 var(--ming); margin-bottom: .4rem; }
     color-scheme: light;
     --paper: #fff; --tint: #fff; --ink: #000; --soft: #333; --line: #000; --label: #fff; --on-label: #000; --hl: #fff; --photo: #fff; --teal: #000; --r: 1px;
   }
-  html, html[data-size] { font-size: 11pt; }
+  html, html[data-size] { font-size: 91.67%; } /* 約 11pt；Freego 不接受 pt、px（CS2140401C） */
   .skip, .ballot, .lang-switch, .prefs, .choose, .votes, .acts, .toc, .ev-tools, .foot nav, .comments, [data-giscus], [data-article-nav], [data-404-suggest], .video { display: none !important; }
   .frame { display: block; margin: 0; padding: 0; border: 0; outline: 0; } .mast { padding-inline: 0; } .foot { border-top-width: 1px; }
   .spine h1 { padding: .8rem 0; } .open, .cell, .side, .copy, .fine, .who { padding-inline: 0; } .bill { padding-inline: 1rem 0; }

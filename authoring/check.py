@@ -399,11 +399,20 @@ for page in sorted(pages):
         has_label = bool(id_m and re.search(rf'<label\b[^>]*\bfor="{re.escape(id_m.group(1))}"', text))
         if not (has_aria or has_label):
             err(f"{rel}：表單欄位缺少對應的 <label for> 或 aria-label：{tag[:70]}")
+        # 單選鈕與核取方塊：<label> 要在欄位後面，包住欄位也算在前面
+        if id_m and re.search(r'\stype="(?:radio|checkbox)"', tag) and re.search(rf'<label\b[^>]*\bfor="{re.escape(id_m.group(1))}"', text[:m.start()]):
+            err(f"{rel}：單選鈕或核取方塊的 <label> 必須放在 <input> 後面，不能包住它（Freego HM1130104C）：{tag[:70]}")
     # 按鈕無障礙名稱
     for m in re.finditer(r"<button\b([^>]*)>(.*?)</button>", text, re.S):
         attrs, inner = m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip()
         if not inner and not re.search(r'\s(?:aria-label|aria-labelledby)="[^"]+"', attrs):
             err(f"{rel}：<button> 缺少文字或 aria-label")
+
+# 字級不得用絕對單位，列印樣式也一樣。font 簡寫只看開頭的字級，min()／clamp() 裡的 px 不算
+for sheet in sorted((ROOT / "assets").glob("*/*.css")):
+    rules = re.sub(r"/\*.*?\*/", "", sheet.read_text(encoding="utf-8"), flags=re.S)
+    for m in re.finditer(r"(?<![\w-])font(?:-size\s*:\s*|\s*:\s*(?:[\w-]+\s+)*)[\d.]+(?:px|pt|pc|cm|mm|in|q)\b[^;}]*", rules, re.I):
+        err(f"{sheet.relative_to(ROOT).as_posix()}：字級要用 rem、em 或 %，不可用絕對單位（Freego CS2140401C）：{m.group(0)[:70]}")
 
 # ---------- 3.5 CSS／JS 版本碼（快取） ----------
 import hashlib
