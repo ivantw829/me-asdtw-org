@@ -534,5 +534,38 @@
         ]
       }
     }
+  },
+  {
+    "slug": "accused-of-faking-autism",
+    "title": "役政司懷疑我裝病。",
+    "date": "2026-12-29",
+    "category": "心得分享",
+    "tags": [
+      "兵役",
+      "自閉症",
+      "公共政策"
+    ],
+    "summary": "民眾檢舉我「疑裝病騙取身心障礙證明」，內政部役政司發函請宜蘭縣政府查辦，羅東鎮公所再要求我補交診斷證明書與完整就醫病歷。這裡刊出三份公文與福爾摩沙自閉大公社的譴責聲明，並附文字內容。",
+    "readingTime": 7,
+    "i18n": {
+      "en": {
+        "title": "The Department of Conscription Administration Suspects I Am Faking My Condition.",
+        "summary": "Someone reported me for “faking illness to fraudulently obtain a disability certificate”. The Department of Conscription Administration asked the Yilan County Government to investigate, and the Luodong Township Office told me to submit a diagnosis certificate and complete medical records. Here are the three official letters and the Formosa Autistic Commune’s statement of condemnation, with the text of each.",
+        "tags": [
+          "Military service",
+          "Autism",
+          "Public policy"
+        ]
+      },
+      "ja": {
+        "title": "役政司は私の仮病を疑っている。",
+        "summary": "「病気を装って障害者証明をだまし取った疑いがある」と、私は市民に通報されました。内政部役政司は宜蘭県政府に調査を求め、羅東鎮公所は私に診断書とすべての診療記録の提出を求めました。3通の公文書とフォルモサ自閉大公社の非難声明を、文字に起こした内容とともに掲載します。",
+        "tags": [
+          "兵役",
+          "自閉症",
+          "公共政策"
+        ]
+      }
+    }
   }
 ]
